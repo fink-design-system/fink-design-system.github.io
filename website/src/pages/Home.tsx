@@ -57,7 +57,7 @@ export function Home() {
 				<div className="hero-actions">
 					<FinkLinkButton _label={t('Komponenten ansehen')} _href="#/components" _variant="primary" _icons="codicon codicon-symbol-misc" />
 					<FinkLinkButton _label={t('Gesamtkomposition öffnen')} _href="#/compositions" _variant="secondary" _icons="codicon codicon-play" />
-					<FinkLinkButton _label={t('Mit MUI & Co. vergleichen')} _href="#/compare" _variant="tertiary" _icons="codicon codicon-graph" />
+					<FinkLinkButton _label={t('Mit MUI & Co. vergleichen')} _href="#/reuse/vergleich" _variant="tertiary" _icons="codicon codicon-graph" />
 				</div>
 			</section>
 

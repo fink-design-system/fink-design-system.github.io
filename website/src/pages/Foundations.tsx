@@ -1,5 +1,6 @@
 import { FinkGrid, FinkPageHeader, tokens, type TokenPath } from '@fink-ui/react';
 import { t } from '../i18n';
+import { ThemingContent } from './Theming';
 
 const hexToRgb = (hex: string) => {
 	const value = hex.replace('#', '');
@@ -205,6 +206,14 @@ export function Foundations() {
 						</div>
 					))}
 				</FinkGrid>
+			</section>
+
+			<section className="section" aria-labelledby="foundations-theming">
+				<h2 id="foundations-theming">{t('Theming')}</h2>
+				<p className="section-intro">
+					{t('Fink ist ein KoliBri-Theme plus Tokens. KoliBri-Atome bekommen ihre Optik über adoptierte Stylesheets, Fink-Komposita lesen dieselben Tokens.')}
+				</p>
+				<ThemingContent />
 			</section>
 		</>
 	);

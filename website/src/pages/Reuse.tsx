@@ -53,7 +53,7 @@ export function Reuse() {
 
 			<section className="section" aria-labelledby="reports">
 				<h2 id="reports">{t('Reports')}</h2>
-				<p className="section-intro">{t('Aufbereitete Messungen des Basisvergleichs vom 28.11.2026 als eigene Seiten.')}</p>
+				<p className="section-intro">{t('Der Basisvergleich vom 28.11.2026 und die Abdeckung der Vergleichsmatrix, als eigene Seiten.')}</p>
 				<FinkGrid _min="17rem">
 					<article className="catalog-card" aria-labelledby="report-composition">
 						<h3 id="report-composition">{t('Zusammensetzung')}</h3>
@@ -73,6 +73,13 @@ export function Reuse() {
 						<h3 id="report-migration">{t('Migration & Mapping')}</h3>
 						<p>{t('Lösungskonzept: 50 Komponenten 1:1 unter dem Fink-Präfix, Umstiegsschritte für Anwendungen.')}</p>
 						<a className="teaser-link" href="#/reuse/migration">
+							{t('Report öffnen')}
+						</a>
+					</article>
+					<article className="catalog-card" aria-labelledby="report-compare">
+						<h3 id="report-compare">{t('Vergleich')}</h3>
+						<p>{t('Die komplette Abdeckungsmatrix gegen MUI, Vuetify, Material 3, Carbon und Ant Design.')}</p>
+						<a className="teaser-link" href="#/reuse/vergleich">
 							{t('Report öffnen')}
 						</a>
 					</article>

@@ -33,4 +33,8 @@ export const composition: Record<string, string> = {
 		'Bundle size, render time and JS memory of the KoliBri versions from 4.0.3 to 5.0.0-beta.4.',
 	'Report öffnen': 'Open report',
 	'← Zurück zur Übersicht': '← Back to overview',
+	'Der Basisvergleich vom 28.11.2026 und die Abdeckung der Vergleichsmatrix, als eigene Seiten.':
+		'The baseline comparison of 28 Nov 2026 and the comparison-matrix coverage, on dedicated pages.',
+	'Die komplette Abdeckungsmatrix gegen MUI, Vuetify, Material 3, Carbon und Ant Design.':
+		'The complete coverage matrix against MUI, Vuetify, Material 3, Carbon and Ant Design.',
 };

@@ -33,6 +33,9 @@ export function Compare() {
 	const kolibri = benchmark.filter((row) => row.coverage === 'kolibri').length;
 	return (
 		<>
+			<p className="report-back">
+				<a href="#/reuse">{t('← Zurück zur Übersicht')}</a>
+			</p>
 			<FinkPageHeader
 				_heading={t('Vergleich')}
 				_description={t(

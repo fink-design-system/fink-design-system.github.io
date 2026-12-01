@@ -1,4 +1,4 @@
-import { FinkGrid, FinkLink, FinkPageHeader } from '@fink-ui/react';
+import { FinkGrid, FinkLink } from '@fink-ui/react';
 import { t } from '../i18n';
 import { REPO_URL } from '../site/GitHubLink';
 
@@ -33,27 +33,22 @@ const starters: Starter[] = [
 
 const sampleUrl = (id: string) => `${import.meta.env.BASE_URL}samples/${id}/`;
 
-export function Starters() {
+/** Die Starter-Galerie ohne Seitenkopf – eingebettet in Getting Started. */
+export function StarterGallery() {
 	return (
-		<>
-			<FinkPageHeader
-				_heading={t('Starter')}
-				_description={t('Acht lauffähige Einstiege, je Framework einer. Alle zeigen dieselbe Startseite und beziehen Fink von npm.')}
-			/>
-			<FinkGrid _min="24rem">
-				{starters.map((s) => (
-					<article key={s.id} className="catalog-card starter-card" aria-labelledby={`starter-${s.id}`}>
-						<h2 id={`starter-${s.id}`}>{s.title}</h2>
-						<p>{s.summary}</p>
-						<code className="starter-install">npm install {s.install}</code>
-						<iframe className="starter-frame" src={sampleUrl(s.id)} title={t('Vorschau des Starters {{name}}', { name: s.title })} loading="lazy" />
-						<span className="starter-links">
-							<FinkLink _href={sampleUrl(s.id)} _label={t('In neuem Tab öffnen')} _target="_blank" />
-							<FinkLink _href={`${REPO_URL}/tree/develop/samples/${s.id}`} _label={t('Quellcode')} _target="_blank" />
-						</span>
-					</article>
-				))}
-			</FinkGrid>
-		</>
+		<FinkGrid _min="24rem">
+			{starters.map((s) => (
+				<article key={s.id} className="catalog-card starter-card" aria-labelledby={`starter-${s.id}`}>
+					<h2 id={`starter-${s.id}`}>{s.title}</h2>
+					<p>{s.summary}</p>
+					<code className="starter-install">npm install {s.install}</code>
+					<iframe className="starter-frame" src={sampleUrl(s.id)} title={t('Vorschau des Starters {{name}}', { name: s.title })} loading="lazy" />
+					<span className="starter-links">
+						<FinkLink _href={sampleUrl(s.id)} _label={t('In neuem Tab öffnen')} _target="_blank" />
+						<FinkLink _href={`${REPO_URL}/tree/develop/samples/${s.id}`} _label={t('Quellcode')} _target="_blank" />
+					</span>
+				</article>
+			))}
+		</FinkGrid>
 	);
 }

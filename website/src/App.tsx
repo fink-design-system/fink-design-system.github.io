@@ -15,8 +15,6 @@ import { Reuse } from './pages/Reuse';
 import { ReuseComposition } from './pages/ReuseComposition';
 import { ReuseMigration } from './pages/ReuseMigration';
 import { ReusePerformance } from './pages/ReusePerformance';
-import { Starters } from './pages/Starters';
-import { Theming } from './pages/Theming';
 import { navigate, useRoute } from './router';
 import { GitHubLink } from './site/GitHubLink';
 import { LanguageToggle } from './site/LanguageToggle';
@@ -27,30 +25,27 @@ import { FINK_VERSION } from './site/finkVersion';
 
 const NAV_COMPACT_KEY = 'fink-nav-compact';
 
+// Sieben Hauptthemen: Starter gehören zu Getting Started, Theming zu den Grundlagen,
+// der Vergleich ist ein Report der KoliBri-Nachnutzung (/reuse/vergleich).
 const pages = [
 	{ path: '/', label: t('Start'), icon: 'codicon codicon-home' },
 	{ path: '/getting-started', label: t('Getting Started'), icon: 'codicon codicon-rocket' },
-	{ path: '/starter', label: t('Starter'), icon: 'codicon codicon-browser' },
 	{ path: '/foundations', label: t('Grundlagen'), icon: 'codicon codicon-symbol-color' },
-	{ path: '/theming', label: t('Theming'), icon: 'codicon codicon-paintcan' },
 	{ path: '/components', label: t('Komponenten'), icon: 'codicon codicon-symbol-misc' },
 	{ path: '/patterns', label: t('Patterns'), icon: 'codicon codicon-library' },
 	{ path: '/compositions', label: t('Kompositionen'), icon: 'codicon codicon-play' },
-	{ path: '/compare', label: t('Vergleich'), icon: 'codicon codicon-graph' },
 	{ path: '/reuse', label: t('KoliBri-Nachnutzung'), icon: 'codicon codicon-references' },
 ];
 
 function renderPage(route: string) {
 	if (route === '/getting-started') return <GettingStarted />;
-	if (route === '/starter') return <Starters />;
 	if (route === '/foundations') return <Foundations />;
-	if (route === '/theming') return <Theming />;
 	if (route === '/components') return <ComponentsIndex />;
 	if (route.startsWith('/components/')) return <ComponentDetail id={decodeURIComponent(route.slice('/components/'.length))} />;
 	if (route === '/patterns') return <PatternsIndex />;
 	if (route.startsWith('/patterns/')) return <PatternDetail id={decodeURIComponent(route.slice('/patterns/'.length))} />;
 	if (route === '/compositions') return <CompositionsIndex />;
-	if (route === '/compare') return <Compare />;
+	if (route === '/reuse/vergleich') return <Compare />;
 	if (route === '/reuse') return <Reuse />;
 	if (route === '/reuse/composition') return <ReuseComposition />;
 	if (route === '/reuse/performance') return <ReusePerformance />;
@@ -90,6 +85,10 @@ export function App() {
 
 	useEffect(() => {
 		if (route === '/composition' || route.startsWith('/composition/')) navigate(route.replace('/composition', '/compositions/foerderportal'));
+		// Eingestellte Routen auf die sieben Hauptthemen umleiten
+		if (route === '/starter') navigate('/getting-started');
+		if (route === '/theming') navigate('/foundations');
+		if (route === '/compare') navigate('/reuse/vergleich');
 	}, [route]);
 
 	useEffect(() => {
@@ -103,7 +102,9 @@ export function App() {
 					? t('Performance')
 					: route === '/reuse/migration'
 						? t('Migration & Mapping')
-						: undefined;
+						: route === '/reuse/vergleich'
+							? t('Vergleich')
+							: undefined;
 		document.title = `${reportTitle ?? page?.label ?? 'Start'} · Fink Design System`;
 		window.scrollTo({ top: 0 });
 	}, [route]);

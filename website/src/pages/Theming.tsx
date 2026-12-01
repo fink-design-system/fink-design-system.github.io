@@ -8,7 +8,6 @@ import {
 	FinkInputRange,
 	FinkInputText,
 	FinkLink,
-	FinkPageHeader,
 	FinkSingleSelect,
 	FinkStack,
 	FinkStatCard,
@@ -155,7 +154,8 @@ function ThemeScope({ theme, children }: { theme: string; children: ReactNode })
 	);
 }
 
-export function Theming() {
+/** Der Theming-Inhalt ohne Seitenkopf – eingebettet in Grundlagen. */
+export function ThemingContent() {
 	const { colorScheme, themes } = useFink();
 	const [primary, setPrimary] = useState<string>(tokens['color.primary'].light!);
 	const [radius, setRadius] = useState(10);
@@ -178,13 +178,6 @@ export function Theming() {
 
 	return (
 		<>
-			<FinkPageHeader
-				_heading={t('Theming')}
-				_description={t(
-					'Fink ist ein KoliBri-Theme plus Tokens. KoliBri-Atome bekommen ihre Optik über adoptierte Stylesheets, Fink-Komposita lesen dieselben Tokens.',
-				)}
-			/>
-
 			<section className="section" aria-labelledby="compare">
 				<h2 id="compare">{t('Ein Komponentensatz, sechs Design-Systeme')}</h2>
 				<p className="section-intro">
