@@ -139,7 +139,7 @@ export function App() {
 				<div className="site-banner">
 					<p className="site-banner-text">
 						{t(
-							'Fink basiert wie KoliBri vollständig auf dem Web-Components-Standard. In jedem webbasierten Ansatz sind alle Komponenten robust wiederverwendbar: semantisch, im Verhalten und im Corporate Design.',
+							'Fink ist ein Showcase und baut vollständig auf der Technologie von KoliBri auf: KoliBri liefert das Fundament mit Semantik, Verhalten und Barrierefreiheit, Fink zeigt, wie Corporate Design und Anwendungsbausteine obendraufkommen. Weil alles Web Components sind, lässt sich das in jedem webbasierten Projekt robust wiederverwenden.',
 						)}
 					</p>
 				</div>
