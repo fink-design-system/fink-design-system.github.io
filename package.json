@@ -19,6 +19,9 @@
 			"esbuild",
 			"sharp",
 			"unrs-resolver"
-		]
+		],
+		"overrides": {
+			"cross-spawn": "^7.1.0"
+		}
 	}
 }

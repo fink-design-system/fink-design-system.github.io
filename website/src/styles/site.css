@@ -1276,3 +1276,74 @@ pre {
 	flex-wrap: wrap;
 	gap: var(--fink-space-4);
 }
+
+/* Segment-Balkendiagramme (Zusammensetzung auf der KoliBri-Nachnutzungs-Seite) */
+.segment-chart {
+	margin: 0 0 var(--fink-space-6);
+}
+
+.segment-bar {
+	display: flex;
+	height: 1.4rem;
+	border: 1px solid var(--fink-color-edge);
+	border-radius: var(--fink-radius-sm);
+	background: var(--fink-color-surface);
+	overflow: hidden;
+}
+
+.segment {
+	flex-basis: 0;
+	min-width: 3px;
+	height: 100%;
+}
+
+.segment-chip {
+	display: inline-block;
+	width: 0.8rem;
+	height: 0.8rem;
+	border-radius: 3px;
+}
+
+.segment-tone-success {
+	background: var(--fink-color-success);
+}
+
+.segment-tone-primary {
+	background: var(--fink-color-primary);
+}
+
+.segment-tone-primary-soft {
+	background: color-mix(in srgb, var(--fink-color-primary) 40%, var(--fink-color-light));
+}
+
+.segment-tone-warning {
+	background: var(--fink-color-warning);
+}
+
+.segment-tone-info {
+	background: var(--fink-color-info);
+}
+
+.segment-tone-neutral {
+	background: var(--fink-color-mute-variant);
+}
+
+.segment-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem 1.2rem;
+	margin: 0.6rem 0 0.3rem;
+	padding: 0;
+	list-style: none;
+	font-size: var(--fink-type-scale-sm);
+}
+
+.segment-legend li {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+.segment-total {
+	margin: 0;
+}
