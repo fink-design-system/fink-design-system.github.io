@@ -236,11 +236,11 @@ importers:
   website:
     dependencies:
       '@fink-ui/components':
-        specifier: 0.1.4
-        version: 0.1.4(adopted-style-sheets@1.2.0-rc.3)(typescript@5.9.3)
+        specifier: 0.1.5
+        version: 0.1.5(adopted-style-sheets@1.2.0-rc.3)(typescript@5.9.3)
       '@fink-ui/react':
-        specifier: 0.1.4
-        version: 0.1.4(@stencil/core@4.45.5)(@types/react@19.3.3)(adopted-style-sheets@1.2.0-rc.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3)
+        specifier: 0.1.5
+        version: 0.1.5(@stencil/core@4.45.5)(@types/react@19.3.3)(adopted-style-sheets@1.2.0-rc.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3)
       i18next:
         specifier: 26.3.4
         version: 26.3.4(typescript@5.9.3)
@@ -1135,8 +1135,8 @@ packages:
   '@fink-ui/components@0.1.2':
     resolution: {integrity: sha512-YgLia2J1jVcC+13V1j5cQth7BLjXPVvoM46awt6lXpk5KS2dPNigI/bkSAi/+stC19ivC/GqoUtsgz1FbDhhOA==}
 
-  '@fink-ui/components@0.1.4':
-    resolution: {integrity: sha512-qpFJvY+8BSz/PC5eWRC/rdiYGbuiuSlX61i6BWYWlp7SF6x8MVA0kVXHD9SSigrVPrRXaEX+/O8T25ZtgppZvg==}
+  '@fink-ui/components@0.1.5':
+    resolution: {integrity: sha512-MYuC/D0oherd0e9V22WPlwyYZz6cQJTysOL/pBL8LvwKbPdWBXFeiViupASIF0jGrtzAL6BHlQ1/UZFiImsmyw==}
 
   '@fink-ui/react@0.1.2':
     resolution: {integrity: sha512-Set94OkVcjA/gUjxyTuEtYsrXcnkK2kZcFenlfONkquhg9tDPNyPE6r1uE5mKwF6iS6ogZXmqwzWgtKVcZ3cEw==}
@@ -1144,8 +1144,8 @@ packages:
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  '@fink-ui/react@0.1.4':
-    resolution: {integrity: sha512-j2gKwHMhWYhZ96p7lRNPt8z73oITbJXhtaUZprI7Znlte6+OWd7Caa7e907xxd5ljcNlNhU8QmtExPzLtOqTyA==}
+  '@fink-ui/react@0.1.5':
+    resolution: {integrity: sha512-NL4JgHCN/z/sq0PHT9puBFseJJs3Vs5oo21yo1u79d2VjFXJnbqEsj5cuLqd+ssp6FNXH9U5p/vp/wFUpK4czg==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -7910,7 +7910,7 @@ snapshots:
       - adopted-style-sheets
       - typescript
 
-  '@fink-ui/components@0.1.4(adopted-style-sheets@1.2.0-rc.3)(typescript@5.9.3)':
+  '@fink-ui/components@0.1.5(adopted-style-sheets@1.2.0-rc.3)(typescript@5.9.3)':
     dependencies:
       '@public-ui/components': 5.0.0-beta.3(adopted-style-sheets@1.2.0-rc.3)
       i18next: 26.3.4(typescript@5.9.3)
@@ -7932,9 +7932,9 @@ snapshots:
       - adopted-style-sheets
       - typescript
 
-  '@fink-ui/react@0.1.4(@stencil/core@4.45.5)(@types/react@19.3.3)(adopted-style-sheets@1.2.0-rc.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3)':
+  '@fink-ui/react@0.1.5(@stencil/core@4.45.5)(@types/react@19.3.3)(adopted-style-sheets@1.2.0-rc.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3)':
     dependencies:
-      '@fink-ui/components': 0.1.4(adopted-style-sheets@1.2.0-rc.3)(typescript@5.9.3)
+      '@fink-ui/components': 0.1.5(adopted-style-sheets@1.2.0-rc.3)(typescript@5.9.3)
       '@public-ui/components': 5.0.0-beta.3(adopted-style-sheets@1.2.0-rc.3)
       '@public-ui/react-v19': 5.0.0-beta.3(@public-ui/components@5.0.0-beta.3(adopted-style-sheets@1.2.0-rc.3))(@stencil/core@4.45.5)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@stencil/react-output-target': 1.8.1(@stencil/core@4.45.5)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
