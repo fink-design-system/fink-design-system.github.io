@@ -12,6 +12,9 @@ import { Home } from './pages/Home';
 import { PatternDetail } from './pages/PatternDetail';
 import { PatternsIndex } from './pages/PatternsIndex';
 import { Reuse } from './pages/Reuse';
+import { ReuseComposition } from './pages/ReuseComposition';
+import { ReuseMigration } from './pages/ReuseMigration';
+import { ReusePerformance } from './pages/ReusePerformance';
 import { Starters } from './pages/Starters';
 import { Theming } from './pages/Theming';
 import { navigate, useRoute } from './router';
@@ -49,6 +52,9 @@ function renderPage(route: string) {
 	if (route === '/compositions') return <CompositionsIndex />;
 	if (route === '/compare') return <Compare />;
 	if (route === '/reuse') return <Reuse />;
+	if (route === '/reuse/composition') return <ReuseComposition />;
+	if (route === '/reuse/performance') return <ReusePerformance />;
+	if (route === '/reuse/migration') return <ReuseMigration />;
 	return <Home />;
 }
 
@@ -89,7 +95,16 @@ export function App() {
 	useEffect(() => {
 		setNavOpen(false);
 		const page = [...pages].reverse().find((p) => (p.path === '/' ? route === '/' : route.startsWith(p.path)));
-		document.title = `${page?.label ?? 'Start'} · Fink Design System`;
+		// Unterseiten der Reports tragen ihren eigenen Titel
+		const reportTitle =
+			route === '/reuse/composition'
+				? t('Zusammensetzung')
+				: route === '/reuse/performance'
+					? t('Performance')
+					: route === '/reuse/migration'
+						? t('Migration & Mapping')
+						: undefined;
+		document.title = `${reportTitle ?? page?.label ?? 'Start'} · Fink Design System`;
 		window.scrollTo({ top: 0 });
 	}, [route]);
 

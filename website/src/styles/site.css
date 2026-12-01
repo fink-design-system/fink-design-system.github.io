@@ -1347,3 +1347,60 @@ pre {
 .segment-total {
 	margin: 0;
 }
+
+/* Balkenlisten (Performance auf der KoliBri-Nachnutzungs-Seite) */
+.barlist {
+	display: grid;
+	gap: 0.35rem;
+	margin: 0 0 var(--fink-space-6);
+}
+
+.barlist-row {
+	display: grid;
+	grid-template-columns: minmax(5.5rem, auto) 1fr auto;
+	align-items: center;
+	gap: var(--fink-space-3);
+}
+
+.barlist-label {
+	font-size: var(--fink-type-scale-sm);
+}
+
+.barlist-track {
+	height: 0.85rem;
+	border: 1px solid var(--fink-color-edge);
+	border-radius: var(--fink-radius-sm);
+	background: var(--fink-color-surface);
+	overflow: hidden;
+}
+
+.barlist-bar {
+	display: block;
+	height: 100%;
+}
+
+.barlist-value {
+	font-size: var(--fink-type-scale-sm);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* Bericht-Unterseiten (Zusammensetzung, Performance) */
+.report-back {
+	margin: 0 0 var(--fink-space-2);
+	font-size: var(--fink-type-scale-sm);
+}
+
+/* Wortmarke in der Kopfzeile als Link zur Startseite */
+.brand-link {
+	display: inline-flex;
+	align-items: center;
+	color: inherit;
+	text-decoration: none;
+}
+
+.brand-link:focus-visible {
+	outline: 3px solid var(--fink-color-focus);
+	outline-offset: 3px;
+	border-radius: var(--fink-radius-sm);
+}
