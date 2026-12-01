@@ -1,4 +1,5 @@
 import { a11y } from './en/a11y';
+import { composition } from './en/composition';
 import { gettingStarted } from './en/getting-started';
 import { site } from './en/site';
 import { site2 } from './en/site2';
@@ -11,6 +12,7 @@ export const en: Record<string, string> = {
 	...site,
 	...site2,
 	...site3,
+	...composition,
 	...a11y,
 	...themes,
 	...gettingStarted,
