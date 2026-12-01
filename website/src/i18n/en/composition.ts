@@ -24,4 +24,13 @@ export const composition: Record<string, string> = {
 	'Das Fink-Paket enthält die übernommenen KoliBri-Komponenten in kompilierter Form; ohne Source Maps sind seine Anteile über die Chunk-Namen zugeordnet.':
 		'The Fink package ships the adopted KoliBri components in compiled form; without source maps, its shares are attributed via chunk names.',
 	Gesamt: 'Total',
+	Reports: 'Reports',
+	'Aufbereitete Messungen des Basisvergleichs vom 28.11.2026 als eigene Seiten.':
+		'Prepared measurements from the baseline comparison of 28 Nov 2026, on dedicated pages.',
+	'Anteile von KoliBri und Fink – in Komponenten, in der Abdeckung der Vergleichsmatrix und in den geladenen Bytes.':
+		'Shares of KoliBri and Fink – in components, in comparison-matrix coverage and in loaded bytes.',
+	'Einbindungsgröße, Renderzeit und JS-Speicher der KoliBri-Versionen von 4.0.3 bis 5.0.0-beta.4.':
+		'Bundle size, render time and JS memory of the KoliBri versions from 4.0.3 to 5.0.0-beta.4.',
+	'Report öffnen': 'Open report',
+	'← Zurück zur Übersicht': '← Back to overview',
 };
