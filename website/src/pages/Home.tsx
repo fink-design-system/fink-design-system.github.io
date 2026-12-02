@@ -46,7 +46,7 @@ export function Home() {
 		<>
 			<section className="hero" aria-labelledby="hero-title">
 				<span style={{ justifySelf: 'start' }}>
-					<FinkVersion _label={`${FINK_VERSION} · ${t('Prototyp')}`} />
+					<FinkVersion _label={`${FINK_VERSION} · ${t('Showcase')}`} />
 				</span>
 				<h1 id="hero-title">{t('Ein Design System auf dem Fundament von KoliBri.')}</h1>
 				<p className="lead">
