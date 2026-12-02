@@ -39,7 +39,7 @@ pre {
 	color: var(--fink-color-subtle);
 }
 
-/* Banner oben im Inhaltsbereich: flach, ohne Schatten, in Primärfarbe. */
+/* Banner oben im Inhaltsbereich: flach, ohne Schatten, in Primärfarbe. Der Text läuft über die volle Breite. */
 .site-banner {
 	margin-bottom: var(--fink-space-5);
 	border-radius: var(--fink-radius-md);
@@ -48,10 +48,7 @@ pre {
 }
 
 .site-banner-text {
-	max-width: 80ch;
-	margin: 0 auto;
-	padding: var(--fink-space-2) var(--fink-space-5);
-	text-align: center;
+	padding: var(--fink-space-3) var(--fink-space-5);
 	font-size: 0.9375rem;
 }
 
