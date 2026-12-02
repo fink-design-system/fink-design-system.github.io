@@ -23,8 +23,8 @@ export const migration: Record<string, string> = {
 	'Umstieg von KoliBri direkt auf Fink, Vorher und Nachher': 'Switching from KoliBri directly to Fink, before and after',
 	'Vorher (KoliBri direkt)': 'Before (KoliBri directly)',
 	'Nachher (Fink)': 'After (Fink)',
-	'Unverändert bleiben Props (_label, _on …), Events der eigenen Komponenten (finkTaskSelect …), CSS-Klassen im Shadow DOM (.kol-button), die KoliBri-Hooks (--kolibri-*, --kol-surface) und die Übersetzungsschlüssel.':
-		'Unchanged: props (_label, _on …), events of the own components (finkTaskSelect …), CSS classes in the shadow DOM (.kol-button), the KoliBri hooks (--kolibri-*, --kol-surface) and the translation keys.',
+	'Unverändert bleiben Props (_label, _on), Events der eigenen Komponenten (finkTaskSelect), CSS-Klassen im Shadow DOM (.kol-button), die KoliBri-Hooks (--kolibri-*, --kol-surface) und die Übersetzungsschlüssel.':
+		'Unchanged: props (_label, _on), events of the own components (finkTaskSelect), CSS classes in the shadow DOM (.kol-button), the KoliBri hooks (--kolibri-*, --kol-surface) and the translation keys.',
 	'Schritte für eine Anwendung': 'Steps for an application',
 	'Nur den Adapter eintragen (@fink/react, @fink/vue, @fink/angular; ohne Framework @fink/components), andere @fink/*- und @public-ui/*-Pakete entfernen.':
 		'Add only the adapter (@fink/react, @fink/vue, @fink/angular; without a framework @fink/components) and remove other @fink/* and @public-ui/* packages.',
