@@ -511,8 +511,8 @@ export const site: Record<string, string> = {
 	'Filter- und Eingabe-Chips': 'Filter and input chips',
 	'Filter-Chips & Facetten': 'Filter chips & facets',
 	'Filter-Chips sind Umschalter (aria-pressed).': 'Filter chips are toggles (aria-pressed).',
-	'Fink basiert wie KoliBri vollständig auf dem Web-Components-Standard. In jedem webbasierten Ansatz sind alle Komponenten robust wiederverwendbar: semantisch, im Verhalten und im Corporate Design.':
-		'Fink, like KoliBri, is fully based on the web components standard. In any web-based approach, all components can be reused robustly: semantically, in behaviour and in corporate design.',
+	'Fink ist ein Showcase und baut vollständig auf der Technologie von KoliBri auf: KoliBri liefert das Fundament mit Semantik, Verhalten und Barrierefreiheit, Fink zeigt, wie Corporate Design und Anwendungsbausteine obendraufkommen. Weil alles Web Components sind, lässt sich das in jedem webbasierten Projekt robust wiederverwenden.':
+		'Fink is a showcase and is built entirely on the technology of KoliBri: KoliBri provides the foundation with semantics, behaviour and accessibility, Fink shows how corporate design and application building blocks sit on top. All of it is web components, so it can be reused robustly in any web-based project.',
 	'Fink Design System wird geladen': 'Loading Fink Design System',
 	'Fink ergänzt die barrierefreien KoliBri-Atome um Tokens, ein eigenes Theme, zusammengesetzte Komponenten und eine React-Schicht – ähnlich wie MUI oder Vuetify, aber ohne die Barrierefreiheit neu erfinden zu müssen.':
 		'Fink adds tokens, its own theme, composite components and a React layer to the accessible KoliBri atoms – similar to MUI or Vuetify, but without having to reinvent accessibility.',
