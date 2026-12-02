@@ -7,7 +7,7 @@ export const site2: Record<string, string> = {
 	'{{label}} · Komposition des Fink Design Systems · Demo-Daten': '{{label}} · Fink Design System composition · demo data',
 	'Das Fink-Theme (privat, gebündelt in @fink-ui/components) übernimmt alle Styles von @public-ui/theme-default, registriert sie unter dem Namen „fink“ und hängt pro Komponente Overrides im Layer kol-theme-component an. Farben, Radius, Spacing und Schrift fließen über die --kolibri-*-Hooks aus den Tokens ein.':
 		'The Fink theme (private, bundled into @fink-ui/components) takes all styles from @public-ui/theme-default, registers them under the name "fink" and adds overrides per component in the layer kol-theme-component. Colours, radius, spacing and font come from the tokens through the --kolibri-* hooks.',
-	Prototyp: 'prototype',
+	Showcase: 'showcase',
 	'42 Anträge': '42 applications',
 	'Abkürzung mit ausgeschriebener Bedeutung als Tooltip.': 'Abbreviation with its full meaning as a tooltip.',
 	Abkürzungen: 'Abbreviations',
@@ -72,7 +72,7 @@ export const site2: Record<string, string> = {
 	Favorit: 'Favourite',
 	Fehlerliste: 'Error list',
 	'Filter-Drawer': 'Filter drawer',
-	'Fink Design System · Prototyp auf Basis von Public UI – KoliBri (EUPL-1.2)': 'Fink Design System · prototype based on Public UI – KoliBri (EUPL-1.2)',
+	'Fink Design System · Showcase auf Basis von Public UI – KoliBri (EUPL-1.2)': 'Fink Design System · showcase based on Public UI – KoliBri (EUPL-1.2)',
 	'Fink erfüllt': 'Fink meets',
 	'Fördersumme in Euro': 'Funding amount in euros',
 	'Formular-Hülle mit Pflichtfeld-Hinweis und verlinkter Fehlerliste.': 'Form wrapper with required-field hint and linked error list.',

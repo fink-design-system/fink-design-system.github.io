@@ -147,7 +147,7 @@ export function App() {
 				<FinkBackToTop />
 				<span slot="footer" className="site-footer">
 					<FinkKolibri _labeled className="site-footer-logo" />
-					<span>{t('Fink Design System · Prototyp auf Basis von Public UI – KoliBri (EUPL-1.2)')}</span>
+					<span>{t('Fink Design System · Showcase auf Basis von Public UI – KoliBri (EUPL-1.2)')}</span>
 				</span>
 			</FinkAppShell>
 		</>
