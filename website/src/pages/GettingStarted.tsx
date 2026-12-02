@@ -1,6 +1,7 @@
 import { FinkCodeBlock, FinkLink, FinkPageHeader, type FinkCodeTab } from '@fink-ui/react';
 import { t } from '../i18n';
 import { REPO_URL } from '../site/GitHubLink';
+import { StarterGallery } from './Starters';
 
 const html: FinkCodeTab[] = [
 	{ label: 'Terminal', language: 'bash', filename: 'Terminal', code: 'npm install @fink-ui/components' },
@@ -305,7 +306,7 @@ export function GettingStarted() {
 				<h2 id="gs-next">{t('Weiter')}</h2>
 				<ul className="prose">
 					<li>
-						<FinkLink _href="#/theming" _label={t('Design anpassen: Tokens und Themes')} />
+						<FinkLink _href="#/foundations" _label={t('Design anpassen: Tokens und Themes')} />
 					</li>
 					<li>
 						<FinkLink _href="#/components" _label={t('Alle Komponenten')} />
@@ -314,6 +315,12 @@ export function GettingStarted() {
 						<FinkLink _href="#/patterns" _label={t('Patterns')} />
 					</li>
 				</ul>
+			</section>
+
+			<section className="section" aria-labelledby="gs-starters">
+				<h2 id="gs-starters">{t('Starter')}</h2>
+				<p className="section-intro">{t('Acht lauffähige Einstiege, je Framework einer. Alle zeigen dieselbe Startseite und beziehen Fink von npm.')}</p>
+				<StarterGallery />
 			</section>
 		</>
 	);

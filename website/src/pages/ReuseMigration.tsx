@@ -107,7 +107,7 @@ export function ReuseMigration() {
 				/>
 				<p className="section-intro">
 					{t(
-						'Unverändert bleiben Props (_label, _on …), Events der eigenen Komponenten (finkTaskSelect …), CSS-Klassen im Shadow DOM (.kol-button), die KoliBri-Hooks (--kolibri-*, --kol-surface) und die Übersetzungsschlüssel.',
+						'Unverändert bleiben Props (_label, _on), Events der eigenen Komponenten (finkTaskSelect), CSS-Klassen im Shadow DOM (.kol-button), die KoliBri-Hooks (--kolibri-*, --kol-surface) und die Übersetzungsschlüssel.',
 					)}
 				</p>
 			</section>
