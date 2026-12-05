@@ -193,7 +193,7 @@ const paarRows = [
 /** Report „Headless-Vergleich“: KoliBri gegen vier Headless-Basen für den Bau eines Design Systems. */
 export function ReuseHeadless() {
 	return (
-		<>
+		<div style={{ overflowX: 'clip' }}>
 			<p className="report-back">
 				<a href="#/reuse">{t('← Zurück zur Übersicht')}</a>
 			</p>
@@ -1049,7 +1049,13 @@ export function ReuseHeadless() {
 					</table>
 				</div>
 				<p className="section-intro">{t('Starten (im Experiment-Ordner):')}</p>
-				<pre className="code-block" style={{ overflowX: 'auto' }}>
+				<pre
+					className="code-block"
+					style={{ overflowX: 'auto' }}
+					tabIndex={0}
+					role="region"
+					aria-label={t('Startbefehl für die Prüfstände (horizontal scrollbar)')}
+				>
 					<code>{`corepack pnpm@10.34.5 install
 corepack pnpm@10.34.5 stichprobe:build
 node node_modules/vite/bin/vite.js preview --config vite.stichprobe.config.ts --port 4319`}</code>
@@ -1098,6 +1104,6 @@ node node_modules/vite/bin/vite.js preview --config vite.stichprobe.config.ts --
 				{t(', Fink-Quellen am Tag')} {e.finkTag}.{' '}
 				{t('Anbieterdaten: Design-System-Landschaft europäischer Peers (docs/design-system-landschaft.md), Stand 20.11.2026.')}
 			</p>
-		</>
+		</div>
 	);
 }
