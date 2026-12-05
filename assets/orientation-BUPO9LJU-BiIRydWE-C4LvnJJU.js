@@ -1,0 +1,1 @@
+import"./theme-store-DroJsU6S-CNdF9au3-E-8ekCSP.js";import{c as t,o as i}from"./props-from-config-DqFgiUwD-BlPibITX-DTmJBxXP.js";const r=["horizontal","vertical"];function a(n){const o=i(n);if(r.includes(o))return o;throw new Error(`Invalid orientation: ${o}`)}const c=t("orientation","horizontal",a);export{a as n,c as o};

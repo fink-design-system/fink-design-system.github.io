@@ -1,0 +1,1 @@
+import{L as o}from"./theme-store-DroJsU6S-CNdF9au3-E-8ekCSP.js";import{t as r}from"./props-from-config-DqFgiUwD-BlPibITX-DTmJBxXP.js";const t=new Set;function n(a){const e=r(a);t.has(e)?o.warn(`There already is a nav element with the label "${e}"`):t.add(e)}function i(a){const e=r(a);t.delete(e)}export{n as a,i as r};

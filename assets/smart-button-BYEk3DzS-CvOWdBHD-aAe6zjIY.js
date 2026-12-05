@@ -1,0 +1,1 @@
+import{D as r}from"./theme-store-DroJsU6S-CNdF9au3-E-8ekCSP.js";import{c as n}from"./props-from-config-DqFgiUwD-BlPibITX-DTmJBxXP.js";function s(t){const o=typeof t=="string"?r(t):t;if(typeof o=="object"&&o!==null)return o;throw new Error(`Invalid smart button: ${typeof t}`)}const i=n("smartButton",{_label:""},s);export{i as s};

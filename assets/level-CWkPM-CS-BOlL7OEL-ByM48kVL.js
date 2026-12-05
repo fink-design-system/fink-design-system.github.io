@@ -1,0 +1,1 @@
+import"./theme-store-DroJsU6S-CNdF9au3-E-8ekCSP.js";import{c as o,f as i}from"./props-from-config-DqFgiUwD-BlPibITX-DTmJBxXP.js";const n=[0,1,2,3,4,5,6],l=o("level",0,e=>i(e),e=>n.includes(e));export{l};

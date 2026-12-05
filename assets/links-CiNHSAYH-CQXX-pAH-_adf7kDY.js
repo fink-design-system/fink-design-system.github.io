@@ -1,0 +1,1 @@
+import{P as o}from"./theme-store-DroJsU6S-CNdF9au3-E-8ekCSP.js";import{c as i,w as t}from"./props-from-config-DqFgiUwD-BlPibITX-DTmJBxXP.js";function p(n){return i("links",[],e=>t(e),e=>e.every(r=>typeof r=="object"&&r!==null&&(typeof r._href=="string"||typeof r._label=="string")),{hints:(e,r)=>o(n,r.length)})}export{p as c};

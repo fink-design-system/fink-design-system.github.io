@@ -1,0 +1,1 @@
+import"./theme-store-DroJsU6S-CNdF9au3-E-8ekCSP.js";import{c as i,o}from"./props-from-config-DqFgiUwD-BlPibITX-DTmJBxXP.js";import{b as r}from"./validators-yh10eyXe-w-ZzOFvZ-CY5JOJAr.js";import{l as a}from"./label-hints-DiRb_zIZ-CJOam2km-Th5ifqdj.js";const s=i("label",void 0,o,r,{hints:a});export{s as l};

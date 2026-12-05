@@ -1,0 +1,1 @@
+import"./theme-store-DroJsU6S-CNdF9au3-E-8ekCSP.js";import{i as a,u as i}from"./props-from-config-DqFgiUwD-BlPibITX-DTmJBxXP.js";const t=/^[a-zA-Z][a-zA-Z0-9_-]{0,60}$/,n=s=>typeof s=="string"&&t.test(s),e=i,r=s=>s===""||a(s),c=s=>s===""||e(s);export{r as a,e as b,c,n as i};
