@@ -308,7 +308,7 @@ export async function findReflow(page: Page): Promise<Finding[]> {
 				for (const h of hidden) (h.el as HTMLElement).style.display = h.display;
 				hidden.length = 0;
 			};
-			const all = (scope: Document | ShadowRoot): Element[] => [...scope.children];
+			const all = (scope: ParentNode): Element[] => [...scope.children];
 			// Sequentielle Eliminierung: Kinder bleiben hidden, bis einer den Überlauf alleine wegnimmt.
 			let scope: ParentNode = document;
 			let path = 'body';
