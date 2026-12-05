@@ -1071,8 +1071,8 @@ export const site: Record<string, string> = {
 		'You will receive a confirmation by email. Processing takes about 10 working days.',
 	'Sie erhalten eine Eingangsbestätigung per E-Mail.': 'You will receive a confirmation of receipt by email.',
 	'Theme und Tokens': 'Theme and tokens',
-	'Enthalten in @fink-ui/components und fink.css: Design Tokens (Farben hell/dunkel, Typo, Spacing, Radien), Theme FINK auf Basis von @public-ui/theme-default, Marken-Themes und KoliBri-Texte.':
-		'Included in @fink-ui/components and fink.css: design tokens (colours light/dark, type, spacing, radii), theme FINK on top of @public-ui/theme-default, brand themes and KoliBri texts.',
+	'Privat, gebündelt in @fink-ui/components: Design Tokens (Farben hell/dunkel, Typo, Spacing, Radien), Theme FINK auf Basis von @public-ui/theme-default, Marken-Themes und KoliBri-Texte.':
+		'Private, bundled into @fink-ui/components: design tokens (colours light/dark, type, spacing, radii), theme FINK on top of @public-ui/theme-default, brand themes and KoliBri texts.',
 	Sitzungen: 'Sessions',
 	'Skeleton: Inhalte > 300 ms.': 'Skeleton: content > 300 ms.',
 	'Skeletons für Inhalte, Spinner für kurze Aktionen, Fortschrittsbalken für messbare Vorgänge.':
