@@ -255,7 +255,51 @@ export async function findReflow(page: Page): Promise<Finding[]> {
 			});
 		};
 		walk(document, '');
-		return [...lines, ...out.slice(0, 40)];
+		// Pseudo-Elemente: absolut positionierte ::before/::after mit negativem right oder links über dem Rand.
+		const pseudo: string[] = [];
+		const walkPseudo = (scope: Document | ShadowRoot, label: string) => {
+			scope.querySelectorAll('*').forEach((el) => {
+				for (const kind of ['::before', '::after'] as const) {
+					const cs = getComputedStyle(el, kind);
+					const content = cs.content;
+					if (!content || content === 'none' || content === 'normal') continue;
+					const pos = cs.position;
+					const right = cs.right;
+					const width = cs.width;
+					if (pos === 'absolute' && (right.startsWith('-') || right === '0px' || width === '0px'))
+						pseudo.push(`${label}${el.localName}${el.id ? '#' + el.id : ''}${kind} pos=${pos} right=${right} w=${width} ff=${cs.fontFamily.slice(0, 30)}`);
+				}
+				if (el.shadowRoot) walkPseudo(el.shadowRoot, `${label}${el.localName}>>>`);
+			});
+		};
+		walkPseudo(document, '');
+		// Differential: scrollWidth einmal normal, einmal mit content:none auf allen Pseudos (Dokument + Shadow Roots).
+		const before = document.documentElement.scrollWidth;
+		const killed: HTMLStyleElement[] = [];
+		const kill = document.createElement('style');
+		kill.textContent = '*::before, *::after { content: none !important; }';
+		document.head.append(kill);
+		killed.push(kill);
+		const killShadows = (scope: Document | ShadowRoot) => {
+			scope.querySelectorAll('*').forEach((el) => {
+				if (el.shadowRoot) {
+					const s = document.createElement('style');
+					s.textContent = '*::before, *::after { content: none !important; }';
+					el.shadowRoot.append(s);
+					killed.push(s);
+					killShadows(el.shadowRoot);
+				}
+			});
+		};
+		killShadows(document);
+		const after = document.documentElement.scrollWidth;
+		for (const s of killed) s.remove();
+		return [
+			...lines,
+			`pseudoDiff: swVorher=${before} swOhnePseudos=${after}`,
+			...out.slice(0, 40),
+			...pseudo.slice(0, 40),
+		];
 	});
 	if (!hits.length) return [];
 	return [
