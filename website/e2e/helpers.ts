@@ -295,6 +295,56 @@ export async function findReflow(page: Page): Promise<Finding[]> {
 			for (const s of killedM) s.remove();
 			out.unshift(`--- Randzone (mr!=0 | right>vw): ${near.length} ---`, ...near.slice(0, 60), `marginDiff: swMit=${swNow} swOhneMargins=${swOhneMargins}`);
 		}
+		// Layout-Bisect: Blende Kinder schrittweise aus und finde das minimale Element, das die 336 px verursacht.
+		const bisect: string[] = [];
+		if (document.documentElement.scrollWidth > vw + 1) {
+			const overflowed = () => document.documentElement.scrollWidth > vw + 1;
+			const hidden: { el: Element; display: string }[] = [];
+			const hide = (el: Element) => {
+				hidden.push({ el, display: (el as HTMLElement).style.display });
+				(el as HTMLElement).style.display = 'none';
+			};
+			const restore = () => {
+				for (const h of hidden) (h.el as HTMLElement).style.display = h.display;
+				hidden.length = 0;
+			};
+			const all = (scope: Document | ShadowRoot): Element[] => [...scope.children];
+			// Suche über die Kinderkette: gehe so lange zum Kind, das allein den Überlauf erzeugt.
+			let scope: Document | ShadowRoot = document;
+			let path = 'body';
+			for (let depth = 0; depth < 25; depth += 1) {
+				const kids = all(scope);
+				const bad: string[] = [];
+				let deeper: Element | undefined;
+				for (const kid of kids) {
+					if (kid.localName === 'style' || kid.localName === 'script') continue;
+					hide(kid);
+					const stillOverflow = overflowed(); // Überlauf bleibt ohne dieses Kind? Dann ist es unschuldig.
+					restore();
+					if (!stillOverflow) {
+						bad.push(`${(kid as HTMLElement).tagName.toLowerCase()}${kid.id ? '#' + kid.id : ''}.${typeof kid.className === 'string' ? kid.className.split(' ')[0] : ''}`);
+						deeper = kid;
+					}
+				}
+				if (!deeper) break;
+				bisect.push(`${path} → ${bad.join(', ')} (sw=${document.documentElement.scrollWidth})`);
+				path += ' > ' + `${(deeper as HTMLElement).tagName.toLowerCase()}${deeper.id ? '#' + deeper.id : ''}`;
+				const sr = (deeper as HTMLElement).shadowRoot;
+				if (sr) {
+					scope = sr;
+					path += '>>>';
+				} else if (deeper.children.length) {
+					scope = deeper;
+				} else {
+					bisect.push(`ENDBLATT: ${path} outerHTML=${(deeper as HTMLElement).outerHTML.slice(0, 300)}`);
+					break;
+				}
+				if (!all(scope).length) {
+					bisect.push(`ENDBLATT leer: ${path} outerHTML=${(deeper as HTMLElement).outerHTML.slice(0, 300)}`);
+					break;
+				}
+			}
+		}
 		// Pseudo-Elemente: absolut positionierte ::before/::after mit negativem right oder links über dem Rand.
 		const pseudo: string[] = [];
 		const walkPseudo = (scope: Document | ShadowRoot, label: string) => {
@@ -337,6 +387,7 @@ export async function findReflow(page: Page): Promise<Finding[]> {
 		return [
 			...lines,
 			`pseudoDiff: swVorher=${before} swOhnePseudos=${after}`,
+			...bisect.slice(0, 40),
 			...out.slice(0, 120),
 			...pseudo.slice(0, 40),
 		];
