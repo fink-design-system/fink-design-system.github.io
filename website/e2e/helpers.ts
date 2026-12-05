@@ -247,9 +247,9 @@ export async function findReflow(page: Page): Promise<Finding[]> {
 		const walk = (scope: Document | ShadowRoot, label: string) => {
 			scope.querySelectorAll('*').forEach((el) => {
 				const r = el.getBoundingClientRect();
-				if (r.right > vw + 1 && r.width > 0 && !inScroller(el))
+				if (r.right > vw + 1 && !inScroller(el))
 					out.push(
-						`${label}${el.localName}${el.id ? '#' + el.id : ''} right=${Math.round(r.right)} w=${Math.round(r.width)} «${(el.textContent ?? '').trim().slice(0, 60)}»`,
+						`${label}${el.localName}${el.id ? '#' + el.id : ''} right=${Math.round(r.right)} w=${Math.round(r.width)} h=${Math.round(r.height)} «${(el.textContent ?? '').trim().slice(0, 60)}»`,
 					);
 				if (el.shadowRoot) walk(el.shadowRoot, `${label}${el.localName}>>>`);
 			});
