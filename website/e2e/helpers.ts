@@ -309,7 +309,7 @@ export async function findReflow(page: Page): Promise<Finding[]> {
 				hidden.length = 0;
 			};
 			const all = (scope: Document | ShadowRoot): Element[] => [...scope.children];
-			// Suche über die Kinderkette: gehe so lange zum Kind, das allein den Überlauf erzeugt.
+			// Sequentielle Eliminierung: Kinder bleiben hidden, bis einer den Überlauf alleine wegnimmt.
 			let scope: Document | ShadowRoot = document;
 			let path = 'body';
 			for (let depth = 0; depth < 25; depth += 1) {
@@ -319,14 +319,19 @@ export async function findReflow(page: Page): Promise<Finding[]> {
 				for (const kid of kids) {
 					if (kid.localName === 'style' || kid.localName === 'script') continue;
 					hide(kid);
-					const stillOverflow = overflowed(); // Überlauf bleibt ohne dieses Kind? Dann ist es unschuldig.
-					restore();
-					if (!stillOverflow) {
+					if (!overflowed()) {
+						// Ohne dieses Kind ist der Überlauf weg: Täter gefunden (bleibt für die Folgeebene hidden).
+						restore();
 						bad.push(`${(kid as HTMLElement).tagName.toLowerCase()}${kid.id ? '#' + kid.id : ''}.${typeof kid.className === 'string' ? kid.className.split(' ')[0] : ''}`);
 						deeper = kid;
+						hide(kid);
+						break;
 					}
 				}
-				if (!deeper) break;
+				if (!deeper) {
+					bisect.push(`${path}: kein einzelnes Kind trägt den Überlauf (alle hidden, sw=${document.documentElement.scrollWidth}) — Ursache ist der Knoten selbst`);
+					break;
+				}
 				bisect.push(`${path} → ${bad.join(', ')} (sw=${document.documentElement.scrollWidth})`);
 				path += ' > ' + `${(deeper as HTMLElement).tagName.toLowerCase()}${deeper.id ? '#' + deeper.id : ''}`;
 				const sr = (deeper as HTMLElement).shadowRoot;
