@@ -132,6 +132,22 @@ pre {
 	color: var(--fink-color-subtle);
 }
 
+/* Lange Fachwörter („Optimierungspotenziale“, „Barrierefreiheits-Erklärung“) brechen um, statt
+   bei 320 px zu überlaufen — in den CI-Schriftmetriken (DejaVu) ist „Optimierungspotenziale“ in
+   H2-Größe breiter als der Viewport, der Überlauf steckt im Textknoten und ist für die
+   Element-Scans unsichtbar (WCAG 1.4.10). hyphens trennt dort, wo ein Wörterbuch vorliegt. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.section p,
+.prose {
+	overflow-wrap: anywhere;
+	hyphens: auto;
+}
+
 .muted {
 	color: var(--fink-color-subtle);
 }
