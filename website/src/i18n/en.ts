@@ -50,4 +50,10 @@ export const en: Record<string, string> = {
 	LÖSCHEN: 'DELETE',
 	'Geben Sie zur Bestätigung LÖSCHEN ein.': 'Type DELETE to confirm.',
 	'Mehr erfahren': 'Learn more',
+	'Datenschutz-Einstellungen': 'Privacy settings',
+	'Diese Website misst die Nutzung der Seiten mit einer eigenen Matomo-Statistik (stats.modevel.de, ohne Weitergabe an Dritte). Die Messung wird erst nach Ihrer Zustimmung geladen; bei Ablehnen werden keine Statistik-Cookies gesetzt und nichts geladen.':
+		'This website measures page usage with its own Matomo statistics (stats.modevel.de, no sharing with third parties). Measurement is only loaded after your consent; if you decline, no statistics cookies are set and nothing is loaded.',
+	Zustimmen: 'Accept',
+	Ablehnen: 'Decline',
+	'Cookie-Einstellungen': 'Cookie settings',
 };
