@@ -308,9 +308,10 @@ export async function findReflow(page: Page): Promise<Finding[]> {
 				for (const h of hidden) (h.el as HTMLElement).style.display = h.display;
 				hidden.length = 0;
 			};
-			const all = (scope: ParentNode): Element[] => [...scope.children];
+			const all = (scope: ParentNode | HTMLSlotElement): Element[] =>
+				scope instanceof HTMLSlotElement ? scope.assignedElements() : [...scope.children];
 			// Sequentielle Eliminierung: Kinder bleiben hidden, bis einer den Überlauf alleine wegnimmt.
-			let scope: ParentNode = document;
+			let scope: ParentNode | HTMLSlotElement = document;
 			let path = 'body';
 			for (let depth = 0; depth < 25; depth += 1) {
 				const kids = all(scope);
@@ -341,7 +342,7 @@ export async function findReflow(page: Page): Promise<Finding[]> {
 				if (sr) {
 					scope = sr;
 					path += '>>>';
-				} else if (deeper.children.length) {
+				} else if (deeper instanceof HTMLSlotElement || deeper.children.length) {
 					scope = deeper;
 				} else {
 					bisect.push(`ENDBLATT: ${path} outerHTML=${(deeper as HTMLElement).outerHTML.slice(0, 300)}`);
