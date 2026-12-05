@@ -255,24 +255,24 @@ export async function findReflow(page: Page): Promise<Finding[]> {
 			});
 		};
 		walk(document, '');
-		// Randzone: Elemente nahe/am rechten Rand mit ihrem margin-right (Margin-Boxen zählen in scrollWidth).
+		// Randzone: NUR Elemente nahe/am rechten Rand mit margin-right != 0 oder right > Viewport.
 		if (document.documentElement.scrollWidth > vw + 1) {
 			const swNow = document.documentElement.scrollWidth;
 			const near: string[] = [];
 			const walkNear = (scope: Document | ShadowRoot, label: string) => {
 				scope.querySelectorAll('*').forEach((el) => {
 					const r = el.getBoundingClientRect();
-					if (r.right >= vw - 32 && r.right <= vw + 80 && r.width >= 0) {
+					if (r.right >= vw - 32 && r.right <= vw + 200) {
 						const cs = getComputedStyle(el);
-						near.push(
-							`${label}${el.localName}${el.id ? '#' + el.id : ''} right=${Math.round(r.right)} w=${Math.round(r.width)} mr=${cs.marginRight} ml=${cs.marginLeft} pr=${cs.paddingRight} display=${cs.display} pos=${cs.position} «${(el.textContent ?? '').trim().slice(0, 40)}»`,
-						);
+						if (cs.marginRight !== '0px' || r.right > vw + 1)
+							near.push(
+								`${label}${el.localName}${el.id ? '#' + el.id : ''} right=${Math.round(r.right)} w=${Math.round(r.width)} mr=${cs.marginRight} ml=${cs.marginLeft} display=${cs.display} pos=${cs.position} «${(el.textContent ?? '').trim().slice(0, 40)}»`,
+							);
 					}
 					if (el.shadowRoot) walkNear(el.shadowRoot, `${label}${el.localName}>>>`);
 				});
 			};
 			walkNear(document, '');
-			out.push(`--- Randzone (${near.length}) ---`, ...near.slice(0, 50));
 			// Differential: scrollWidth mit überall margin-right:0 (Dokument + Shadow Roots).
 			const killedM: HTMLStyleElement[] = [];
 			const style = document.createElement('style');
@@ -291,8 +291,9 @@ export async function findReflow(page: Page): Promise<Finding[]> {
 				});
 			};
 			killShadowMargins(document);
-			out.push(`marginDiff: swMit=${swNow} swOhneMargins=${document.documentElement.scrollWidth}`);
+			const swOhneMargins = document.documentElement.scrollWidth;
 			for (const s of killedM) s.remove();
+			out.unshift(`--- Randzone (mr!=0 | right>vw): ${near.length} ---`, ...near.slice(0, 60), `marginDiff: swMit=${swNow} swOhneMargins=${swOhneMargins}`);
 		}
 		// Pseudo-Elemente: absolut positionierte ::before/::after mit negativem right oder links über dem Rand.
 		const pseudo: string[] = [];
@@ -336,7 +337,7 @@ export async function findReflow(page: Page): Promise<Finding[]> {
 		return [
 			...lines,
 			`pseudoDiff: swVorher=${before} swOhnePseudos=${after}`,
-			...out.slice(0, 40),
+			...out.slice(0, 120),
 			...pseudo.slice(0, 40),
 		];
 	});
