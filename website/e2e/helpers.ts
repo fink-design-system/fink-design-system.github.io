@@ -225,14 +225,15 @@ export async function findTruncation(page: Page): Promise<Finding[]> {
 }
 
 /**
- * WCAG 1.4.10 Reflow / BITV 9.1.4.10: Bei 320 CSS-Pixeln Breite kein horizontales Scrollen der Seite.
- * Gemeldet werden die Elemente, die über den Viewport hinausragen.
+ * DEBUG (Branch debug/reflow-320): misst den horizontalen Überlauf inklusive Shadow DOM und
+ * html/body-Kennzahlen und meldet die Details immer, damit der CI-Lauf sie ausgeschrieben liefert.
  */
 export async function findReflow(page: Page): Promise<Finding[]> {
 	const hits = await page.evaluate(() => {
 		const vw = document.documentElement.clientWidth;
-		const scroll = document.documentElement.scrollWidth;
-		if (scroll <= vw + 1) return [] as string[];
+		const lines = [
+			`cw=${vw} docSW=${document.documentElement.scrollWidth} bodySW=${document.body.scrollWidth} bodyCW=${document.body.clientWidth} innerW=${window.innerWidth}`,
+		];
 		const out: string[] = [];
 		const inScroller = (el: Element) => {
 			let n: Element | null = el.parentElement;
@@ -243,21 +244,25 @@ export async function findReflow(page: Page): Promise<Finding[]> {
 			}
 			return false;
 		};
-		document.querySelectorAll('body *').forEach((el) => {
-			const r = el.getBoundingClientRect();
-			if (r.right > vw + 1 && r.width > 0 && !inScroller(el))
-				out.push(
-					`${el.localName}${el.id ? '#' + el.id : ''}${typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\s+/).join('.') : ''} (right=${Math.round(r.right)})`,
-				);
-		});
-		return [`scrollWidth ${scroll} > ${vw}`, ...out.slice(0, 15)];
+		const walk = (scope: Document | ShadowRoot, label: string) => {
+			scope.querySelectorAll('*').forEach((el) => {
+				const r = el.getBoundingClientRect();
+				if (r.right > vw + 1 && r.width > 0 && !inScroller(el))
+					out.push(
+						`${label}${el.localName}${el.id ? '#' + el.id : ''} right=${Math.round(r.right)} w=${Math.round(r.width)} «${(el.textContent ?? '').trim().slice(0, 60)}»`,
+					);
+				if (el.shadowRoot) walk(el.shadowRoot, `${label}${el.localName}>>>`);
+			});
+		};
+		walk(document, '');
+		return [...lines, ...out.slice(0, 40)];
 	});
 	if (!hits.length) return [];
 	return [
 		{
-			rule: 'fink-reflow-320',
-			impact: 'serious',
-			help: 'Bei 320 CSS-Pixeln Breite darf die Seite nicht horizontal scrollen (WCAG 1.4.10).',
+			rule: 'fink-reflow-debug',
+			impact: 'minor',
+			help: 'Debug-Scan: horizontale Überläufer inklusive Shadow DOM.',
 			targets: hits,
 			html: [],
 		},
