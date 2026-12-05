@@ -1049,7 +1049,7 @@ export function ReuseHeadless() {
 					</table>
 				</div>
 				<p className="section-intro">{t('Starten (im Experiment-Ordner):')}</p>
-				<pre className="code-block">
+				<pre className="code-block" style={{ overflowX: 'auto' }}>
 					<code>{`corepack pnpm@10.34.5 install
 corepack pnpm@10.34.5 stichprobe:build
 node node_modules/vite/bin/vite.js preview --config vite.stichprobe.config.ts --port 4319`}</code>
