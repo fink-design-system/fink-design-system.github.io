@@ -320,11 +320,14 @@ export async function findReflow(page: Page): Promise<Finding[]> {
 					if (kid.localName === 'style' || kid.localName === 'script') continue;
 					hide(kid);
 					if (!overflowed()) {
-						// Ohne dieses Kind ist der Überlauf weg: Täter gefunden (bleibt für die Folgeebene hidden).
+						// Ohne dieses Kind ist der Überlauf weg: Täter gefunden. Es bleibt SICHTBAR (Wiederherstellung),
+						// seine unschuldigen Geschwister bleiben ausgeblendet, damit der Überlauf auf der Folgeebene messbar bleibt.
 						restore();
 						bad.push(`${(kid as HTMLElement).tagName.toLowerCase()}${kid.id ? '#' + kid.id : ''}.${typeof kid.className === 'string' ? kid.className.split(' ')[0] : ''}`);
 						deeper = kid;
-						hide(kid);
+						for (const other of kids) {
+							if (other !== kid && other.localName !== 'style' && other.localName !== 'script') hide(other);
+						}
 						break;
 					}
 				}
