@@ -17,6 +17,8 @@ import { ReuseHeadless } from './pages/ReuseHeadless';
 import { ReuseMigration } from './pages/ReuseMigration';
 import { ReusePerformance } from './pages/ReusePerformance';
 import { navigate, useRoute } from './router';
+import { readConsent, resetConsent, saveConsent, startTracking, type Consent } from './site/analytics';
+import { CookieBanner } from './site/CookieBanner';
 import { GitHubLink } from './site/GitHubLink';
 import { LanguageToggle } from './site/LanguageToggle';
 import { Logo } from './site/Logo';
@@ -74,6 +76,19 @@ export function App() {
 			// ohne Speicher gilt die Wahl bis zum Neuladen
 		}
 	};
+	// Cookie-Banner: offen, bis eine Entscheidung gespeichert ist; „Cookie-Einstellungen“ fragt erneut.
+	const [consent, setConsent] = useState<Consent | undefined>(() => readConsent());
+	useEffect(() => {
+		if (consent === 'granted') startTracking();
+	}, [consent]);
+	const chooseConsent = (choice: Consent) => {
+		setConsent(choice);
+		saveConsent(choice);
+	};
+	const openCookieSettings = () => {
+		resetConsent();
+		setConsent(undefined);
+	};
 	const links = useMemo(
 		() =>
 			pages.map((page) => ({
@@ -115,9 +130,15 @@ export function App() {
 
 	const compositionMatch = route.match(/^\/compositions\/([^/]+)/);
 	const composition = compositionMatch ? findComposition(compositionMatch[1]) : undefined;
+	const cookieBanner = <CookieBanner open={consent === undefined} onChoose={chooseConsent} />;
 	if (composition) {
 		const CompositionComponent = composition.app;
-		return <CompositionComponent />;
+		return (
+			<>
+				<CompositionComponent />
+				{cookieBanner}
+			</>
+		);
 	}
 
 	return (
@@ -152,8 +173,12 @@ export function App() {
 				<span slot="footer" className="site-footer">
 					<FinkKolibri _labeled className="site-footer-logo" />
 					<span>{t('Fink Design System · Showcase auf Basis von Public UI – KoliBri (EUPL-1.2)')}</span>
+					<button type="button" className="cookie-settings-link" onClick={openCookieSettings}>
+						{t('Cookie-Einstellungen')}
+					</button>
 				</span>
 			</FinkAppShell>
+			{cookieBanner}
 		</>
 	);
 }
