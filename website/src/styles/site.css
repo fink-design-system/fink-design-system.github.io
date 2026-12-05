@@ -132,6 +132,22 @@ pre {
 	color: var(--fink-color-subtle);
 }
 
+/* Lange Fachwörter („Optimierungspotenziale“, „Barrierefreiheits-Erklärung“) brechen um, statt
+   bei 320 px zu überlaufen — in den CI-Schriftmetriken (DejaVu) ist „Optimierungspotenziale“ in
+   H2-Größe breiter als der Viewport, der Überlauf steckt im Textknoten und ist für die
+   Element-Scans unsichtbar (WCAG 1.4.10). hyphens trennt dort, wo ein Wörterbuch vorliegt. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.section p,
+.prose {
+	overflow-wrap: anywhere;
+	hyphens: auto;
+}
+
 .muted {
 	color: var(--fink-color-subtle);
 }
@@ -1400,4 +1416,75 @@ pre {
 	outline: 3px solid var(--fink-color-focus);
 	outline-offset: 3px;
 	border-radius: var(--fink-radius-sm);
+}
+
+/* Cookie-Banner: fest am unteren Rand, opake Fläche (die Fläche darf nie transparent werden),
+   offen bis zur ersten Entscheidung; beide Knöpfe gleichwertig, keine Dark Patterns. */
+.cookie-banner {
+	position: fixed;
+	inset-inline: 0;
+	bottom: 0;
+	z-index: 50;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--fink-space-3);
+	padding: var(--fink-space-3) var(--fink-space-5);
+	border-top: 1px solid var(--fink-color-mute);
+	background: var(--fink-color-surface);
+	color: var(--fink-color-text);
+	box-shadow: 0 -0.25rem 1rem rgba(0, 0, 0, 0.2);
+}
+
+.cookie-banner-text {
+	flex: 1 1 24rem;
+	margin: 0;
+	font-size: var(--fink-type-scale-sm);
+}
+
+.cookie-banner-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--fink-space-2);
+}
+
+.cookie-banner-button {
+	padding: 0.4rem var(--fink-space-4);
+	border: 1px solid var(--fink-color-primary);
+	border-radius: var(--fink-radius-md);
+	background: var(--fink-color-primary);
+	color: var(--fink-color-light);
+	font: inherit;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.cookie-banner-button:hover {
+	background: var(--fink-color-secondary);
+	color: var(--fink-color-primary);
+}
+
+.cookie-banner-button:focus-visible {
+	outline: 3px solid var(--fink-color-focus);
+	outline-offset: 3px;
+}
+
+/* Cookie-Einstellungen in der Fußzeile: öffnet das Banner erneut. */
+.cookie-settings-link {
+	padding: 0;
+	border: none;
+	background: none;
+	color: var(--fink-color-subtle);
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.cookie-settings-link:hover {
+	color: var(--fink-color-primary);
+}
+
+.cookie-settings-link:focus-visible {
+	outline: 3px solid var(--fink-color-focus);
+	outline-offset: 3px;
 }

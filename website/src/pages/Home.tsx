@@ -24,10 +24,10 @@ const layers = [
 		color: 'var(--fink-color-primary)',
 	},
 	{
-		name: t('Theme und Tokens'),
-		pkg: 'fink.css',
+		name: '@fink-ui/theme',
+		pkg: t('Theme und Tokens'),
 		text: t(
-			'Enthalten in @fink-ui/components und fink.css: Design Tokens (Farben hell/dunkel, Typo, Spacing, Radien), Theme FINK auf Basis von @public-ui/theme-default, Marken-Themes und KoliBri-Texte.',
+			'Privat, gebündelt in @fink-ui/components: Design Tokens (Farben hell/dunkel, Typo, Spacing, Radien), Theme FINK auf Basis von @public-ui/theme-default, Marken-Themes und KoliBri-Texte.',
 		),
 		color: 'var(--fink-color-success)',
 	},

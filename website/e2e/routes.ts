@@ -168,6 +168,7 @@ export const routes: string[] = [
 	'/patterns/view-switch',
 	'/reuse',
 	'/reuse/composition',
+	'/reuse/headless',
 	'/reuse/migration',
 	'/reuse/performance',
 	'/reuse/vergleich',

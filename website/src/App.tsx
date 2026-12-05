@@ -13,9 +13,12 @@ import { PatternDetail } from './pages/PatternDetail';
 import { PatternsIndex } from './pages/PatternsIndex';
 import { Reuse } from './pages/Reuse';
 import { ReuseComposition } from './pages/ReuseComposition';
+import { ReuseHeadless } from './pages/ReuseHeadless';
 import { ReuseMigration } from './pages/ReuseMigration';
 import { ReusePerformance } from './pages/ReusePerformance';
 import { navigate, useRoute } from './router';
+import { readConsent, resetConsent, saveConsent, startTracking, type Consent } from './site/analytics';
+import { CookieBanner } from './site/CookieBanner';
 import { GitHubLink } from './site/GitHubLink';
 import { LanguageToggle } from './site/LanguageToggle';
 import { Logo } from './site/Logo';
@@ -50,6 +53,7 @@ function renderPage(route: string) {
 	if (route === '/reuse/composition') return <ReuseComposition />;
 	if (route === '/reuse/performance') return <ReusePerformance />;
 	if (route === '/reuse/migration') return <ReuseMigration />;
+	if (route === '/reuse/headless') return <ReuseHeadless />;
 	return <Home />;
 }
 
@@ -71,6 +75,19 @@ export function App() {
 		} catch {
 			// ohne Speicher gilt die Wahl bis zum Neuladen
 		}
+	};
+	// Cookie-Banner: offen, bis eine Entscheidung gespeichert ist; „Cookie-Einstellungen“ fragt erneut.
+	const [consent, setConsent] = useState<Consent | undefined>(() => readConsent());
+	useEffect(() => {
+		if (consent === 'granted') startTracking();
+	}, [consent]);
+	const chooseConsent = (choice: Consent) => {
+		setConsent(choice);
+		saveConsent(choice);
+	};
+	const openCookieSettings = () => {
+		resetConsent();
+		setConsent(undefined);
 	};
 	const links = useMemo(
 		() =>
@@ -104,16 +121,24 @@ export function App() {
 						? t('Migration & Mapping')
 						: route === '/reuse/vergleich'
 							? t('Vergleich')
-							: undefined;
+							: route === '/reuse/headless'
+								? t('Headless-Vergleich')
+								: undefined;
 		document.title = `${reportTitle ?? page?.label ?? 'Start'} · Fink Design System`;
 		window.scrollTo({ top: 0 });
 	}, [route]);
 
 	const compositionMatch = route.match(/^\/compositions\/([^/]+)/);
 	const composition = compositionMatch ? findComposition(compositionMatch[1]) : undefined;
+	const cookieBanner = <CookieBanner open={consent === undefined} onChoose={chooseConsent} />;
 	if (composition) {
 		const CompositionComponent = composition.app;
-		return <CompositionComponent />;
+		return (
+			<>
+				<CompositionComponent />
+				{cookieBanner}
+			</>
+		);
 	}
 
 	return (
@@ -148,8 +173,12 @@ export function App() {
 				<span slot="footer" className="site-footer">
 					<FinkKolibri _labeled className="site-footer-logo" />
 					<span>{t('Fink Design System · Showcase auf Basis von Public UI – KoliBri (EUPL-1.2)')}</span>
+					<button type="button" className="cookie-settings-link" onClick={openCookieSettings}>
+						{t('Cookie-Einstellungen')}
+					</button>
 				</span>
 			</FinkAppShell>
+			{cookieBanner}
 		</>
 	);
 }
