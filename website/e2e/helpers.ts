@@ -255,6 +255,45 @@ export async function findReflow(page: Page): Promise<Finding[]> {
 			});
 		};
 		walk(document, '');
+		// Randzone: Elemente nahe/am rechten Rand mit ihrem margin-right (Margin-Boxen zählen in scrollWidth).
+		if (document.documentElement.scrollWidth > vw + 1) {
+			const swNow = document.documentElement.scrollWidth;
+			const near: string[] = [];
+			const walkNear = (scope: Document | ShadowRoot, label: string) => {
+				scope.querySelectorAll('*').forEach((el) => {
+					const r = el.getBoundingClientRect();
+					if (r.right >= vw - 32 && r.right <= vw + 80 && r.width >= 0) {
+						const cs = getComputedStyle(el);
+						near.push(
+							`${label}${el.localName}${el.id ? '#' + el.id : ''} right=${Math.round(r.right)} w=${Math.round(r.width)} mr=${cs.marginRight} ml=${cs.marginLeft} pr=${cs.paddingRight} display=${cs.display} pos=${cs.position} «${(el.textContent ?? '').trim().slice(0, 40)}»`,
+						);
+					}
+					if (el.shadowRoot) walkNear(el.shadowRoot, `${label}${el.localName}>>>`);
+				});
+			};
+			walkNear(document, '');
+			out.push(`--- Randzone (${near.length}) ---`, ...near.slice(0, 50));
+			// Differential: scrollWidth mit überall margin-right:0 (Dokument + Shadow Roots).
+			const killedM: HTMLStyleElement[] = [];
+			const style = document.createElement('style');
+			style.textContent = '* { margin-right: 0 !important; }';
+			document.head.append(style);
+			killedM.push(style);
+			const killShadowMargins = (scope: Document | ShadowRoot) => {
+				scope.querySelectorAll('*').forEach((el) => {
+					if (el.shadowRoot) {
+						const s = document.createElement('style');
+						s.textContent = '* { margin-right: 0 !important; }';
+						el.shadowRoot.append(s);
+						killedM.push(s);
+						killShadowMargins(el.shadowRoot);
+					}
+				});
+			};
+			killShadowMargins(document);
+			out.push(`marginDiff: swMit=${swNow} swOhneMargins=${document.documentElement.scrollWidth}`);
+			for (const s of killedM) s.remove();
+		}
 		// Pseudo-Elemente: absolut positionierte ::before/::after mit negativem right oder links über dem Rand.
 		const pseudo: string[] = [];
 		const walkPseudo = (scope: Document | ShadowRoot, label: string) => {
