@@ -141,6 +141,26 @@ React-Adapter (Web Components) heute schon 237 KB. Zum Vergleich React Aria 166 
 
 ---
 
+## Nachtrag · Pflegeanteil und die Rolle von KI (06.12.2026, nicht von der Jury geprüft)
+
+Auf Hinweis des Auftraggebers ergänzt: Der Zeilenvergleich misst nur den Bau. Jede eigene Zeile bleibt dauerhaft bei
+Fink: Sie wird gepflegt, bei jedem Update der Basis neu geprüft, bei Fehlern selbst behoben und gegenüber den
+Nutzenden verantwortet, auch für Barrierefreiheit. Der Report hat dafür einen eigenen Abschnitt („Schritt 6 ·
+Pflegeanteil“), der bisherige Schritt 6 ist jetzt Schritt 7.
+
+- Fink baut, pflegt und verantwortet auf KoliBri 47 von 97 Bausteinen selbst, auf jeder Headless-Basis alle 97.
+  Quelle: Hochrechnung (`eigen` und `n` je Art in `website/src/site/headless-ergebnis.ts`).
+- Eigener Code, dauerhaft zu pflegen: 7.535 Zeilen (7.708 mit Overrides) gegen 10.570 bis 13.452 auf den
+  Headless-Basen (Modelle A bis C). Alle Zeilen ohne Tests: gezählt sind nur die Quellen der Bausteine (Logik,
+  Gestaltung, Helfer, deutsche Texte).
+- KI: Alle Nachbauten sind KI-gestützt mit Fink als Vorlage entstanden. Schreiben ist damit kein Engpass mehr;
+  Gewissheit entsteht dadurch nicht. Die Nachbauten bestanden, weil eine geprüfte Vorlage den Maßstab setzte.
+  Automatische Prüfungen (axe-core, Verhaltenstests) decken nur einen Teil ab, Screenreader-Bedienung und Texte im
+  echten Einsatz prüft ein Mensch, und die Verantwortung bleibt beim ausliefernden Team.
+- Der menschliche Anteil hängt an den Bausteinen, die vorgegeben, durchgesehen, mit Hilfsmitteln geprüft und
+  freigegeben werden müssen: 47 auf KoliBri gegen 97, rund doppelt so viele. Ein Aufwand in Personentagen ist nicht
+  gemessen.
+
 ## Nachmessung und Proben
 
 Alle Dateien in `nachmessung/`. Sie laufen im Ordner `experiments/basis-vergleich` des Archiv-Branches
