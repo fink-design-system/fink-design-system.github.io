@@ -11,7 +11,7 @@ const layers = [
 		name: '@fink-ui/react',
 		pkg: t('Framework-Schicht'),
 		text: t(
-			'FinkProvider, useFink, useToast und generierte React-Wrapper: eigene Komponenten und alle KoliBri-Komponenten als Fink* (FinkButton). Dazu @fink-ui/vue und @fink-ui/angular.',
+			'FinkProvider, useFink und generierte React-Wrapper: eigene Komponenten und alle KoliBri-Komponenten als Fink* (FinkButton). Dazu @fink-ui/vue und @fink-ui/angular.',
 		),
 		color: 'var(--fink-color-info)',
 	},

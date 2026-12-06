@@ -1,4 +1,5 @@
-import { FinkAppShell, FinkAvatar, FinkLinkButton, FinkNav, useToast } from '@fink-ui/react';
+import { FinkAppShell, FinkAvatar, FinkLinkButton, FinkNav } from '@fink-ui/react';
+import { useNotice } from '../../site/notice';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { t } from '../../i18n';
 import { navigate, useRoute } from '../../router';
@@ -23,7 +24,7 @@ export function CompositionApp() {
 	const route = useRoute();
 	const view = route.slice(BASE.length).replace(/^\//, '') || 'overview';
 	const applications = useApplications();
-	const toast = useToast();
+	const notice = useNotice();
 	const [navOpen, setNavOpen] = useState(false);
 	const [selectedId, setSelectedId] = useState<string | null>(null);
 	const [dialogOpen, setDialogOpen] = useState(false);
@@ -84,7 +85,7 @@ export function CompositionApp() {
 				onSubmit={(input) => {
 					const created = applicationsStore.add(input);
 					setDialogOpen(false);
-					toast.show({ type: 'success', label: t('Antrag eingereicht'), description: `${created.id} von ${created.applicant} wurde angelegt.` });
+					notice.show({ type: 'success', label: t('Antrag eingereicht'), description: `${created.id} von ${created.applicant} wurde angelegt.` });
 					navigate(`${BASE}/applications`);
 					setSelectedId(created.id);
 				}}

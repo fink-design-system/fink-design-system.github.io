@@ -16,8 +16,8 @@ import {
 	FinkStack,
 	FinkSummaryList,
 	FinkTimeline,
-	useToast,
 } from '@fink-ui/react';
+import { useNotice } from '../../site/notice';
 import { useRef, useState, type RefObject } from 'react';
 import { t } from '../../i18n';
 import { navigate, useRoute } from '../../router';
@@ -111,7 +111,7 @@ function Login() {
 }
 
 function ProfileView({ account }: { account: Account }) {
-	const toast = useToast();
+	const notice = useNotice();
 	const [editing, setEditing] = useState(false);
 	const [form, setForm] = useState(account.profile);
 	const [touched, setTouched] = useState(false);
@@ -131,7 +131,7 @@ function ProfileView({ account }: { account: Account }) {
 								if (emailError || nameError) return;
 								store.set((a) => ({ ...a, profile: form }));
 								setEditing(false);
-								toast.show({ type: 'success', label: t('Profil gespeichert') });
+								notice.show({ type: 'success', label: t('Profil gespeichert') });
 							},
 						}}
 					>
@@ -195,10 +195,10 @@ function ProfileView({ account }: { account: Account }) {
 }
 
 function NotificationsView({ account }: { account: Account }) {
-	const toast = useToast();
+	const notice = useNotice();
 	const set = (key: keyof Account['prefs'], label: string) => (_e: unknown, v: unknown) => {
 		store.set((a) => ({ ...a, prefs: { ...a.prefs, [key]: Boolean(v) } }));
-		toast.show({ type: 'success', label: v ? t('{{label}} aktiviert', { label }) : t('{{label}} deaktiviert', { label }) });
+		notice.show({ type: 'success', label: v ? t('{{label}} aktiviert', { label }) : t('{{label}} deaktiviert', { label }) });
 	};
 	return (
 		<>
@@ -238,7 +238,7 @@ function NotificationsView({ account }: { account: Account }) {
 						]}
 						onFinkChange={(e) => {
 							store.set((a) => ({ ...a, prefs: { ...a.prefs, frequency: e.detail } }));
-							toast.show({ type: 'info', label: t('Häufigkeit geändert') });
+							notice.show({ type: 'info', label: t('Häufigkeit geändert') });
 						}}
 					/>
 				</FinkPanel>
@@ -248,7 +248,7 @@ function NotificationsView({ account }: { account: Account }) {
 }
 
 function SecurityView({ account }: { account: Account }) {
-	const toast = useToast();
+	const notice = useNotice();
 	// Zwei-Faktor einrichten: erst nach Bestätigung mit einem Code aus der Authenticator-App aktiv.
 	const [pending2fa, setPending2fa] = useState(false);
 	const [codeError, setCodeError] = useState<string>();
@@ -278,7 +278,7 @@ function SecurityView({ account }: { account: Account }) {
 								if (list.length) return focusErrors();
 								setPw({ current: '', next: '', repeat: '' });
 								setTouched(false);
-								toast.show({ type: 'success', label: t('Passwort geändert'), description: t('Andere Sitzungen wurden abgemeldet.') });
+								notice.show({ type: 'success', label: t('Passwort geändert'), description: t('Andere Sitzungen wurden abgemeldet.') });
 							},
 						}}
 					>
@@ -330,7 +330,7 @@ function SecurityView({ account }: { account: Account }) {
 								}
 								setPending2fa(false);
 								store.set((a) => ({ ...a, twoFactor: false }));
-								toast.show({ type: 'warning', label: t('Zwei-Faktor-Anmeldung deaktiviert') });
+								notice.show({ type: 'warning', label: t('Zwei-Faktor-Anmeldung deaktiviert') });
 							},
 						}}
 					/>
@@ -347,7 +347,7 @@ function SecurityView({ account }: { account: Account }) {
 								}
 								setPending2fa(false);
 								store.set((a) => ({ ...a, twoFactor: true }));
-								toast.show({ type: 'success', label: t('Zwei-Faktor-Anmeldung aktiv') });
+								notice.show({ type: 'success', label: t('Zwei-Faktor-Anmeldung aktiv') });
 							}}
 						/>
 					)}
@@ -362,7 +362,7 @@ function SecurityView({ account }: { account: Account }) {
 							_on={{
 								onClick: () => {
 									store.set((a) => ({ ...a, sessions: a.sessions.filter((s) => s.current) }));
-									toast.show({ type: 'success', label: t('Andere Sitzungen abgemeldet') });
+									notice.show({ type: 'success', label: t('Andere Sitzungen abgemeldet') });
 								},
 							}}
 						/>

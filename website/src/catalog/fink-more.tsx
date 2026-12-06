@@ -24,8 +24,8 @@ import {
 	FinkTour,
 	FinkTransferList,
 	FinkVirtualList,
-	useToast,
 } from '@fink-ui/react';
+import { useNotice } from '../site/notice';
 import { useState, type CSSProperties } from 'react';
 import { t } from '../i18n';
 import type { CatalogEntry } from './types';
@@ -95,7 +95,7 @@ function ListDemo() {
 }
 
 function MenuDemo() {
-	const toast = useToast();
+	const notice = useNotice();
 	const [view, setView] = useState({ compact: false, archived: true });
 	return (
 		<FinkStack _direction="row" _gap="4" _align="center">
@@ -110,7 +110,7 @@ function MenuDemo() {
 					{ type: 'divider' },
 					{ id: 'delete', label: t('Löschen'), icon: 'codicon codicon-trash', danger: true },
 				]}
-				onFinkSelect={(e) => toast.show({ type: 'info', label: t('Gewählt: {{view}}', { view: e.detail }) })}
+				onFinkSelect={(e) => notice.show({ type: 'info', label: t('Gewählt: {{view}}', { view: e.detail }) })}
 			/>
 			<FinkMenu
 				_label={t('Ansicht anpassen')}
@@ -147,11 +147,11 @@ function TagInputDemo() {
 }
 
 function FabDemo() {
-	const toast = useToast();
+	const notice = useNotice();
 	return (
 		<FinkStack _direction="row" _gap="6" _align="end">
-			<FinkFab _label={t('Neuer Antrag')} onFinkClick={() => toast.show({ type: 'info', label: t('Neuer Antrag') })} />
-			<FinkFab _label={t('Neuer Antrag')} _extended _icons="codicon codicon-edit" onFinkClick={() => toast.show({ type: 'info', label: t('Neuer Antrag') })} />
+			<FinkFab _label={t('Neuer Antrag')} onFinkClick={() => notice.show({ type: 'info', label: t('Neuer Antrag') })} />
+			<FinkFab _label={t('Neuer Antrag')} _extended _icons="codicon codicon-edit" onFinkClick={() => notice.show({ type: 'info', label: t('Neuer Antrag') })} />
 			<FinkFab
 				_label={t('Erstellen')}
 				_actions={[
@@ -159,7 +159,7 @@ function FabDemo() {
 					{ id: 'message', label: t('Nachricht'), icon: 'codicon codicon-mail' },
 					{ id: 'appointment', label: t('Termin'), icon: 'codicon codicon-calendar' },
 				]}
-				onFinkSelect={(e) => toast.show({ type: 'success', label: t('Gewählt: {{view}}', { view: e.detail }) })}
+				onFinkSelect={(e) => notice.show({ type: 'success', label: t('Gewählt: {{view}}', { view: e.detail }) })}
 			/>
 		</FinkStack>
 	);
@@ -388,7 +388,7 @@ function ImageListDemo() {
 
 function TourDemo() {
 	const [open, setOpen] = useState(false);
-	const toast = useToast();
+	const notice = useNotice();
 	return (
 		<FinkStack _gap="4">
 			<div className="tour-demo">
@@ -412,7 +412,7 @@ function TourDemo() {
 					{ target: '#tour-inbox', title: t('Rückfragen im Blick'), description: t('Neue Nachrichten und Rückfragen landen im Postfach.') },
 				]}
 				onFinkClose={() => setOpen(false)}
-				onFinkFinish={() => toast.show({ type: 'success', label: t('Tour abgeschlossen') })}
+				onFinkFinish={() => notice.show({ type: 'success', label: t('Tour abgeschlossen') })}
 			/>
 		</FinkStack>
 	);
@@ -437,7 +437,7 @@ function VirtualDemo() {
 }
 
 function PopconfirmDemo() {
-	const toast = useToast();
+	const notice = useNotice();
 	return (
 		<FinkStack _direction="row" _gap="3" _align="center">
 			<FinkPopconfirm
@@ -448,13 +448,13 @@ function PopconfirmDemo() {
 				_question={t('Entwurf wirklich löschen?')}
 				_description={t('Der Entwurf kann danach nicht wiederhergestellt werden.')}
 				_confirmLabel={t('Löschen')}
-				onFinkConfirm={() => toast.show({ type: 'success', label: t('Entwurf gelöscht') })}
+				onFinkConfirm={() => notice.show({ type: 'success', label: t('Entwurf gelöscht') })}
 			/>
 			<FinkPopconfirm
 				_label={t('Archivieren')}
 				_icons="codicon codicon-archive"
 				_question={t('Antrag archivieren?')}
-				onFinkConfirm={() => toast.show({ type: 'info', label: t('Archiviert') })}
+				onFinkConfirm={() => notice.show({ type: 'info', label: t('Archiviert') })}
 			/>
 		</FinkStack>
 	);

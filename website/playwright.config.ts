@@ -4,7 +4,7 @@ import type { A11yOptions } from './e2e/fixtures';
 const port = Number(process.env.PORT ?? 4173);
 const desktop = { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' as const };
 
-/** Marken-Themes aus @fink-ui/react; je Theme hell und dunkel über alle Routen. */
+/** Stil-Adaptionen der Website (Module in src/themes, beim Start aus der gespeicherten Wahl geladen); je Theme hell und dunkel über alle Routen. */
 const brandThemes = ['db', 'porsche', 'siemens-ix', 'telekom', 'thueringen'];
 
 /**

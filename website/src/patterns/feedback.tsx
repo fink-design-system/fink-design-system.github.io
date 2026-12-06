@@ -13,14 +13,14 @@ import {
 	FinkSkeleton,
 	FinkSpin,
 	FinkStack,
-	useToast,
 } from '@fink-ui/react';
+import { useNotice } from '../site/notice';
 import { useEffect, useRef, useState } from 'react';
 import { t } from '../i18n';
 import type { PatternDefinition } from './types';
 
 function SnackbarDemo() {
-	const toast = useToast();
+	const notice = useNotice();
 	const [items, setItems] = useState([t('Antrag FD-0141'), t('Antrag FD-0140'), t('Antrag FD-0139')]);
 	return (
 		<FinkStack _gap="4">
@@ -36,7 +36,7 @@ function SnackbarDemo() {
 							_on={{
 								onClick: () => {
 									setItems((list) => list.filter((i) => i !== item));
-									toast.show({ type: 'success', label: t('Archiviert'), description: `${item} wurde archiviert.` });
+									notice.show({ type: 'success', label: t('Archiviert'), description: `${item} wurde archiviert.` });
 								},
 							}}
 						/>
@@ -79,7 +79,7 @@ function BannersDemo() {
 
 function DialogDemo() {
 	const ref = useRef<HTMLKolDialogElement>(null);
-	const toast = useToast();
+	const notice = useNotice();
 	const [confirm, setConfirm] = useState('');
 	const ok = confirm.trim() === t('LÖSCHEN');
 	return (
@@ -103,7 +103,7 @@ function DialogDemo() {
 							_on={{
 								onClick: () => {
 									void ref.current?.closeModal();
-									toast.show({ type: 'success', label: t('Konto gelöscht'), description: t('(Demo – es wurde nichts gelöscht.)') });
+									notice.show({ type: 'success', label: t('Konto gelöscht'), description: t('(Demo – es wurde nichts gelöscht.)') });
 								},
 							}}
 						/>
@@ -248,8 +248,8 @@ export const feedbackPatterns: PatternDefinition[] = [
 		problem: t('Nutzende brauchen eine Rückmeldung, dass eine Aktion erfolgreich war, ohne unterbrochen zu werden.'),
 		when: [t('Bestätigung abgeschlossener Aktionen (gespeichert, archiviert).')],
 		avoid: [t('Kritische Fehler, die eine Entscheidung erfordern (dort Dialog oder Banner).')],
-		components: ['fink-toast-container', 'fink-button'],
-		a11y: [t('Toasts werden als Statusmeldung angesagt und bleiben lange genug sichtbar.')],
+		components: ['fink-alert', 'fink-button'],
+		a11y: [t('Meldungen stehen in einer Live-Region (role="status"), werden angesagt und verschwinden nicht von selbst.')],
 		sources: [
 			{ system: 'Material 3', name: 'Snackbar' },
 			{ system: 'MUI', name: 'Snackbar' },
@@ -258,12 +258,20 @@ export const feedbackPatterns: PatternDefinition[] = [
 		],
 		demo: () => <SnackbarDemo />,
 		code: {
-			react: `const toast = useToast();
+			react: `// Fink hat keinen Toast-Dienst (KoliBri 5.0.0-beta.5 hat ihn entfernt): FinkAlert in einer Live-Region.
+const [notices, setNotices] = useState<{ id: number; label: string }[]>([]);
 
-toast.show({ type: 'success', label: 'Archiviert', description: 'FD-0141 wurde archiviert.' });`,
-			html: `<script type="module">
-  import { ToasterService } from '@public-ui/components';
-  ToasterService.getInstance(document).enqueue({ type: 'success', label: 'Archiviert' });
+<div className="notice-region" role="status">
+  {notices.map((n) => (
+    <FinkAlert key={n.id} _type="success" _variant="card" _label={n.label} _hasCloser
+      _on={{ onClose: () => setNotices((list) => list.filter((x) => x.id !== n.id)) }} />
+  ))}
+</div>`,
+			html: `<div class="notice-region" role="status"></div>
+<script type="module">
+  const alert = document.createElement('fink-alert');
+  Object.assign(alert, { _type: 'success', _variant: 'card', _label: 'Archiviert', _hasCloser: true });
+  document.querySelector('.notice-region').append(alert);
 </script>`,
 		},
 	},

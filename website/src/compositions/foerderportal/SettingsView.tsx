@@ -1,5 +1,7 @@
-import { FinkButton, FinkInputRadio, FinkPageHeader, FinkPanel, FinkStack, useFink, useToast, type FinkColorScheme, type FinkThemeName } from '@fink-ui/react';
+import { FinkButton, FinkInputRadio, FinkPageHeader, FinkPanel, FinkStack, useFink, type FinkColorScheme, type FinkThemeName } from '@fink-ui/react';
+import { useNotice } from '../../site/notice';
 import { t } from '../../i18n';
+import { useThemeChoice } from '../../themes';
 import { applicationsStore } from './store';
 
 const SCHEME_OPTIONS = [
@@ -10,9 +12,10 @@ const SCHEME_OPTIONS = [
 
 /** Einstellungen: Farbschema, Theme und Demo-Daten. */
 export function SettingsView() {
-	const { colorScheme, setColorScheme, theme, setTheme, themes } = useFink();
+	const { colorScheme, setColorScheme } = useFink();
+	const { theme, select, options: themes } = useThemeChoice();
 	const themeOptions = themes.map((item) => ({ label: item.label, value: item.name }));
-	const toast = useToast();
+	const notice = useNotice();
 	return (
 		<>
 			<FinkPageHeader _heading={t('Einstellungen')} _description={t('Darstellung und Demo-Daten dieser Sitzung.')} />
@@ -32,7 +35,7 @@ export function SettingsView() {
 							_orientation="horizontal"
 							_options={themeOptions}
 							_value={theme}
-							_on={{ onChange: (_e, value) => setTheme(value as FinkThemeName) }}
+							_on={{ onChange: (_e, value) => void select(value as FinkThemeName) }}
 						/>
 					</FinkStack>
 				</FinkPanel>
@@ -44,7 +47,7 @@ export function SettingsView() {
 						_on={{
 							onClick: () => {
 								applicationsStore.reset();
-								toast.show({ type: 'info', label: t('Zurückgesetzt'), description: t('Die Beispieldaten wurden neu geladen.') });
+								notice.show({ type: 'info', label: t('Zurückgesetzt'), description: t('Die Beispieldaten wurden neu geladen.') });
 							},
 						}}
 					/>

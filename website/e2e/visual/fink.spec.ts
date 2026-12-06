@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { expect, test } from '../fixtures';
 import { VISUAL_LIBS } from './libs';
 
@@ -16,6 +17,12 @@ import { VISUAL_LIBS } from './libs';
 const MAX_DIFF = 0.35;
 const updating = process.argv.some((arg) => arg.includes('update-snapshots'));
 
+/** Nur Fink ist eingebaut: Die Website lädt das Theme-Modul beim Start aus der gespeicherten Wahl und registriert es. */
+const preloadTheme = (page: Page, theme: string) =>
+	page.addInitScript((name) => {
+		localStorage.setItem('fink-theme', name);
+	}, theme);
+
 /** data-element → Markup der Fink-Seite, gleiche Elemente und Labels wie beim Original. */
 const FINK_CELLS: Record<string, string> = {
 	'button-primary': '<fink-button _label="Primary" _variant="primary"></fink-button>',
@@ -29,6 +36,7 @@ for (const lib of VISUAL_LIBS) {
 		if (process.env.FINK_VISUAL === undefined) test.skip(true, 'Visual-Vergleich nur über `pnpm test:visual`');
 		if (updating) test.skip(true, 'Baselines nur über originals.spec erzeugen — dieser Spec vergleicht nur');
 		if (lib.todo) test.skip(true, `${lib.theme}: ${lib.todo}`);
+		await preloadTheme(page, lib.theme);
 		await page.goto('/');
 		// History-Eintrag für visited-Zellen: der Fragment-Link muss „besucht“ sein, damit :visited greift.
 		const needsVisited = Object.keys(lib.cells).some((element) => element.endsWith('visited'));
@@ -96,6 +104,7 @@ for (const lib of VISUAL_LIBS.filter((item) => item.theme === 'kern')) {
 	test(`fink kern focus`, async ({ page }) => {
 		if (process.env.FINK_VISUAL === undefined) test.skip(true, 'Visual-Vergleich nur über `pnpm test:visual`');
 		if (updating) test.skip(true, 'Baselines nur über originals.spec erzeugen — dieser Spec vergleicht nur');
+		await preloadTheme(page, 'kern');
 		await page.goto('/');
 		await page.evaluate(() => {
 			const section = document.createElement('section');

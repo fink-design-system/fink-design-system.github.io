@@ -22,8 +22,8 @@ import {
 	type FinkTask,
 	FinkTaskList,
 	FinkTextarea,
-	useToast,
 } from '@fink-ui/react';
+import { useNotice } from '../site/notice';
 import { useState } from 'react';
 import { t } from '../i18n';
 import { useFormErrorFocus } from '../site/useFormErrorFocus';
@@ -71,7 +71,7 @@ type Field = 'name' | 'email' | 'iban';
 function ValidationDemo() {
 	const [values, setValues] = useState({ name: '', email: '', iban: '' });
 	const [submitted, setSubmitted] = useState(false);
-	const toast = useToast();
+	const notice = useNotice();
 	const errors: Partial<Record<Field, string>> = {};
 	if (values.name.trim().length < 2) errors.name = t('Geben Sie Ihren vollständigen Namen ein');
 	if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = t('Geben Sie eine E-Mail-Adresse im richtigen Format ein, z. B. name@example.org');
@@ -88,7 +88,7 @@ function ValidationDemo() {
 				onSubmit: () => {
 					setSubmitted(true);
 					if (list.length) focusErrors();
-					else toast.show({ type: 'success', label: t('Bankverbindung gespeichert') });
+					else notice.show({ type: 'success', label: t('Bankverbindung gespeichert') });
 				},
 			}}
 		>
@@ -234,11 +234,11 @@ function DatesDemo() {
 }
 
 function SettingsDemo() {
-	const toast = useToast();
+	const notice = useNotice();
 	const [prefs, setPrefs] = useState({ mail: true, push: false, digest: true });
 	const toggle = (key: keyof typeof prefs, label: string) => (_e: unknown, v: unknown) => {
 		setPrefs((p) => ({ ...p, [key]: Boolean(v) }));
-		toast.show({ type: 'success', label: v ? t('{{label}} aktiviert', { label }) : t('{{label}} deaktiviert', { label }) });
+		notice.show({ type: 'success', label: v ? t('{{label}} aktiviert', { label }) : t('{{label}} deaktiviert', { label }) });
 	};
 	return (
 		<FinkPanel _heading={t('Benachrichtigungen')} _description={t('Änderungen werden sofort gespeichert.')} _level={3}>

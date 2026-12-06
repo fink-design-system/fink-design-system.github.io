@@ -1,5 +1,4 @@
 import {
-	FINK_THEMES,
 	FinkAlert,
 	FinkBadge,
 	FinkButton,
@@ -12,14 +11,14 @@ import {
 	FinkStack,
 	FinkStatCard,
 	FinkStatus,
-	brandThemes,
 	tokens,
 	useFink,
 	type FinkThemeName,
 } from '@fink-ui/react';
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { t } from '../i18n';
 import { CodeBlock } from '../site/CodeBlock';
+import { getLoadedTheme, loadAllThemes, THEME_OPTIONS, useThemeChoice } from '../themes';
 
 /** Beispielcode für ein abgeleitetes Theme: mit React und ohne Framework. */
 const DERIVE_EXAMPLE = [
@@ -32,7 +31,7 @@ const DERIVE_EXAMPLE = [
 const forest = defineFinkTheme({
   name: 'fink-forest',
   label: 'Fink Forest',
-  extends: 'fink', // oder 'telekom', 'db', 'default' oder ein eigenes Theme
+  extends: 'fink', // oder ein anderes eigenes Theme
   tokens: {
     color: {
       primary: { light: '#1d6b3c', dark: '#8fdcae' },
@@ -63,9 +62,24 @@ const forest = defineFinkTheme({
   extends: 'fink',
   tokens: { color: { primary: { light: '#1d6b3c', dark: '#8fdcae' } } },
 });
-addFinkThemes([forest]); // vor defineCustomElements()
+await addFinkThemes([forest]); // vor oder nach defineCustomElements()
 document.documentElement.dataset.theme = 'fink-forest';
 await defineCustomElements();`,
+	},
+	{
+		label: 'Als Modul nachladen',
+		language: 'tsx' as const,
+		filename: 'ThemeSwitch.tsx',
+		code: `// themes/forest.ts: export default defineFinkTheme({ name: 'fink-forest', … });
+import { addFinkThemes, useFink } from '@fink-ui/react';
+
+const { setTheme } = useFink();
+
+async function chooseForest() {
+  const { default: forest } = await import('./themes/forest'); // eigener Chunk
+  await addFinkThemes([forest]); // registriert bei KoliBri, auch nach dem Start
+  setTheme('fink-forest');
+}`,
 	},
 ];
 
@@ -76,14 +90,14 @@ const PROGRAM_OPTIONS = [
 
 /** Theme der ganzen Seite; auf Smartphones der einzige Umschalter, weil der Kopf dafür keinen Platz hat. */
 function PageThemeSelect() {
-	const { theme, setTheme, themes } = useFink();
+	const { theme, select, options: themes } = useThemeChoice();
 	return (
 		<FinkSingleSelect
 			_label={t('Theme dieser Seite')}
 			_hint={t('Gilt für die ganze Showcase und wird gespeichert.')}
 			_options={themes.map((item) => ({ label: item.label, value: item.name }))}
 			_value={theme}
-			_on={{ onChange: (_e, value) => setTheme(String(value) as FinkThemeName) }}
+			_on={{ onChange: (_e, value) => void select(String(value) as FinkThemeName) }}
 		/>
 	);
 }
@@ -94,19 +108,12 @@ const FONT_OPTIONS = [
 	{ label: t('Monospace'), value: 'ui-monospace, Menlo, monospace' },
 ];
 
-/** brandThemes und FINK_THEMES kommen aus dem Paket untypisiert; hier die vom Showcase benutzte Struktur. */
-type BrandThemeInfo = { name: string; flat: Record<string, { value?: string; light?: string; dark?: string }> };
-type CatalogTheme = { name: string; label: string; source: string; brand?: boolean };
-
-const brandThemeList = brandThemes as BrandThemeInfo[];
-const catalogThemes = FINK_THEMES as CatalogTheme[];
-
 /**
  * Primärfarbe eines Themes als Hex-Wert; fink-badge wertet Farben selbst aus und akzeptiert keine
  * var(). Je Farbschema der passende Wert — sonst zeigt der Dunkelmodus die hellen Light-Werte.
  */
 const primaryOf = (theme: string | undefined, scheme: 'light' | 'dark'): string => {
-	const info = brandThemeList.find((item) => item.name === theme)?.flat['color.primary'] ?? tokens['color.primary'];
+	const info = (theme ? getLoadedTheme(theme)?.tokens['color.primary'] : undefined) ?? tokens['color.primary'];
 	return scheme === 'dark' ? (info.dark ?? info.value!) : (info.light ?? info.value!);
 };
 
@@ -133,7 +140,7 @@ function Sample({ theme, scheme }: { theme?: string; scheme: 'light' | 'dark' })
 				{t('Gleiche Komponenten, anderes Theme.')}
 			</FinkAlert>
 			<FinkStack _direction="row" _gap="2" _align="center">
-				{brandThemeList.some((item) => item.name === theme) && (
+				{theme && getLoadedTheme(theme)?.info.brand && (
 					<FinkBadge _label={t('Badge')} _color={{ backgroundColor: primaryOf(theme, scheme), foregroundColor: foregroundOn(primaryOf(theme, scheme)) }} />
 				)}
 				<FinkStatus _label={t('Fink-Status')} _tone="success" />
@@ -160,6 +167,10 @@ export function ThemingContent() {
 	const [primary, setPrimary] = useState<string>(tokens['color.primary'].light!);
 	const [radius, setRadius] = useState(10);
 	const [font, setFont] = useState('var(--fink-font-family)');
+	// Der Vergleich zeigt alle Themes: Ihre Module werden hier nachgeladen; jedes erscheint, sobald KoliBri es kennt.
+	useEffect(() => {
+		void loadAllThemes().catch((error: unknown) => console.error('[Fink] Themes konnten nicht geladen werden', error));
+	}, []);
 
 	const scoped = {
 		'--fink-color-primary': primary,
@@ -181,7 +192,7 @@ export function ThemingContent() {
 			<section className="section" aria-labelledby="compare">
 				<h2 id="compare">{t('Ein Komponentensatz, sechs Design-Systeme')}</h2>
 				<p className="section-intro">
-					{t('Alle Themes sind registriert. KoliBri sucht beim Mounten das nächste')} <code>{t('data-theme')}</code>
+					{t('Diese Seite lädt alle Themes als Module nach. KoliBri sucht beim Mounten das nächste')} <code>{t('data-theme')}</code>
 					{t('-Attribut – so lassen sich Themes sogar auf einer Seite mischen.')}{' '}
 					{t(
 						'Neben Fink und dem KoliBri-Default stehen Stil-Adaptionen von DB UX Design System, Porsche Design System, Telekom Scale und Siemens iX: dieselben KoliBri- und Fink-Komponenten, nur andere Tokens und wenige Overrides. Für die ganze Seite wählt man das Theme über das Farbeimer-Symbol im Kopf.',
@@ -210,13 +221,11 @@ export function ThemingContent() {
 					)}
 				</p>
 				<ul className="section-intro brand-notes">
-					{catalogThemes
-						.filter((theme) => theme.brand)
-						.map((theme) => (
-							<li key={theme.name}>
-								<FinkLink _href={theme.source} _label={theme.label} _target="_blank" />: Theme <code>{theme.name}</code> aus <code>@fink-ui/react</code>
-							</li>
-						))}
+					{THEME_OPTIONS.filter((theme) => theme.brand).map((theme) => (
+						<li key={theme.name}>
+							<FinkLink _href={theme.source} _label={theme.label} _target="_blank" />: Theme <code>{theme.name}</code>
+						</li>
+					))}
 				</ul>
 			</section>
 
@@ -262,7 +271,7 @@ export function ThemingContent() {
 				<h2 id="derive">{t('Eigenes Theme ableiten')}</h2>
 				<p className="section-intro">
 					{t(
-						'Ein eigenes Theme übernimmt Tokens und KoliBri-Overrides eines vorhandenen Themes und ändert nur, was abweicht. Elternteil kann Fink, der KoliBri-Default, jede Stil-Adaption oder ein anderes eigenes Theme sein. Unbekannte Tokens sind ein Fehler, damit alle Themes dieselbe Struktur behalten.',
+						'Ein eigenes Theme übernimmt Tokens und KoliBri-Overrides eines vorhandenen Themes und ändert nur, was abweicht. Elternteil kann Fink oder ein anderes eigenes Theme sein. Eingebaut ist nur Fink; KoliBri-Default und die Stil-Adaptionen dieser Website sind selbst eigene Themes, je ein Modul, das erst bei Auswahl geladen wird. Unbekannte Tokens sind ein Fehler, damit alle Themes dieselbe Struktur behalten.',
 					)}{' '}
 					{t('Das Theme „Fink Forest“ im Vergleich oben und im Umschalter ist so entstanden.')}
 				</p>

@@ -97,7 +97,6 @@ export const routes: string[] = [
 	'/components/fink-table-stateless',
 	'/components/fink-tabs',
 	'/components/fink-textarea',
-	'/components/fink-toast',
 	'/components/fink-toolbar',
 	'/components/fink-tree',
 	'/components/fink-version',

@@ -1488,3 +1488,19 @@ h6,
 	outline: 3px solid var(--fink-color-focus);
 	outline-offset: 3px;
 }
+
+/* Statusmeldungen (site/notice.tsx): unten rechts über dem Inhalt, die neueste unten; unter dem Cookie-Banner, damit
+   dessen Knöpfe bis zur Entscheidung bedienbar bleiben. */
+.notice-region {
+	position: fixed;
+	inset-inline-end: var(--fink-space-4);
+	bottom: var(--fink-space-4);
+	z-index: 40;
+	display: grid;
+	gap: var(--fink-space-2);
+	width: min(26rem, calc(100vw - 2 * var(--fink-space-4)));
+}
+
+.notice-region:empty {
+	display: none;
+}

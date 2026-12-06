@@ -16,8 +16,8 @@ import {
 	FinkTree,
 	FinkTreeItem,
 	FinkVersion,
-	useToast,
 } from '@fink-ui/react';
+import { useNotice } from '../site/notice';
 import { useState, type CSSProperties } from 'react';
 import { t } from '../i18n';
 import type { PatternDefinition } from './types';
@@ -169,15 +169,15 @@ function BottomNavDemo() {
 }
 
 function MenuDemo() {
-	const toast = useToast();
+	const notice = useNotice();
 	return (
 		<FinkStack _direction="row" _gap="4" _align="center">
-			<FinkSplitButton _label={t('Speichern')} _variant="primary" _on={{ onClick: () => toast.show({ type: 'success', label: t('Gespeichert') }) }}>
+			<FinkSplitButton _label={t('Speichern')} _variant="primary" _on={{ onClick: () => notice.show({ type: 'success', label: t('Gespeichert') }) }}>
 				<div className="menu">
 					<FinkButton
 						_label={t('Als Entwurf speichern')}
 						_variant="ghost"
-						_on={{ onClick: () => toast.show({ type: 'info', label: t('Entwurf gespeichert') }) }}
+						_on={{ onClick: () => notice.show({ type: 'info', label: t('Entwurf gespeichert') }) }}
 					/>
 					<FinkButton _label={t('Speichern und schließen')} _variant="ghost" />
 				</div>
@@ -193,7 +193,7 @@ function MenuDemo() {
 					{ type: 'divider' },
 					{ id: 'delete', label: t('Löschen'), icon: 'codicon codicon-trash', danger: true },
 				]}
-				onFinkSelect={(e) => toast.show({ type: 'info', label: t('Gewählt: {{view}}', { view: e.detail }) })}
+				onFinkSelect={(e) => notice.show({ type: 'info', label: t('Gewählt: {{view}}', { view: e.detail }) })}
 			/>
 			<AccountMenu />
 		</FinkStack>

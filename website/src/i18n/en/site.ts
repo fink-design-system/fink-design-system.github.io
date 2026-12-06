@@ -529,8 +529,8 @@ export const site: Record<string, string> = {
 	'Alle Elemente heißen fink-*: KoliBri-Komponenten 1:1 unter dem Fink-Präfix und eigene Fink-Komposita aus diesen Bausteinen. Beide Schichten tragen das Fink-Theme und stehen über @fink-ui/react bereit.':
 		'Every element is called fink-*: KoliBri components 1:1 under the Fink prefix and Fink composites built from them. Both layers carry the Fink theme and are available through @fink-ui/react.',
 	'Fink-Status': 'Fink status',
-	'FinkProvider, useFink, useToast und generierte React-Wrapper: eigene Komponenten und alle KoliBri-Komponenten als Fink* (FinkButton). Dazu @fink-ui/vue und @fink-ui/angular.':
-		'FinkProvider, useFink, useToast and generated React wrappers: own components and every KoliBri component as Fink* (FinkButton). Plus @fink-ui/vue and @fink-ui/angular.',
+	'FinkProvider, useFink und generierte React-Wrapper: eigene Komponenten und alle KoliBri-Komponenten als Fink* (FinkButton). Dazu @fink-ui/vue und @fink-ui/angular.':
+		'FinkProvider, useFink and generated React wrappers: own components and every KoliBri component as Fink* (FinkButton). Plus @fink-ui/vue and @fink-ui/angular.',
 	'Finn Petersen wurde eingeladen': 'Finn Petersen was invited',
 	'Flache Anwendungen oder lineare Abläufe (dort Stepper).': 'Flat applications or linear flows (use a stepper there).',
 	Fließtext: 'Body text',
@@ -770,8 +770,6 @@ export const site: Record<string, string> = {
 	'Kurzbeschreibung unter der Überschrift.': 'Short description below the heading.',
 	'Kurze Beschreibung unter der Überschrift.': 'Short description below the heading.',
 	'Kurze, nicht blockierende Bestätigung nach einer Aktion.': 'Short, non-blocking confirmation after an action.',
-	'Kurzmeldungen über den KoliBri-ToasterService, in Fink als Hook useToast().':
-		'Short messages via the KoliBri ToasterService, in Fink as the useToast() hook.',
 	'Lade-Platzhalter; kol-skeleton ist eine Demo-Komponente der Komponentenstruktur, kein Ladezustand.':
 		'Loading placeholder; kol-skeleton is a demo component of the component structure, not a loading state.',
 	'Laden Sie einen Kostenvoranschlag oder ein Angebot hoch.': 'Upload a cost estimate or quotation.',
@@ -1147,8 +1145,9 @@ export const site: Record<string, string> = {
 	Thema: 'Topic',
 	Themen: 'Topics',
 	'Titel enthält': 'Title contains',
-	'Toasts auslösen': 'Trigger toasts',
-	'Toasts werden als Statusmeldung angesagt und bleiben lange genug sichtbar.': 'Toasts are announced as status messages and stay visible long enough.',
+	'Meldungen stehen in einer Live-Region (role="status"), werden angesagt und verschwinden nicht von selbst.':
+		'Messages sit in a live region (role="status"), are announced and do not disappear on their own.',
+	Statusmeldungen: 'Status messages',
 	'Tokens sind CSS Custom Properties und erben in jede Shadow Root. Wer sie in einem Teilbaum überschreibt, ändert KoliBri-Atome und Fink-Komposita gemeinsam – ohne Neuladen.':
 		'Tokens are CSS custom properties and inherit into every shadow root. Overriding them in a subtree changes KoliBri atoms and Fink composites together – without reloading.',
 	'Trefferanzahl als Live-Region ansagen.': 'Announce the number of results as a live region.',

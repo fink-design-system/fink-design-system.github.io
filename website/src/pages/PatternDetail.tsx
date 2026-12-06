@@ -10,7 +10,6 @@ const catalogIdFor = (tag: string) => {
 	if (catalog.some((entry) => entry.id === tag)) return tag;
 	if (tag.startsWith('fink-input') || tag === 'fink-textarea' || tag === 'fink-single-select' || tag === 'fink-combobox' || tag === 'fink-form')
 		return 'fink-inputs';
-	if (tag === 'fink-toast-container') return 'fink-toast';
 	return undefined;
 };
 
@@ -118,7 +117,7 @@ export function PatternDetail({ id }: { id: string }) {
 				<CodeBlock
 					code={{
 						bash: 'pnpm add @fink-ui/react @public-ui/components',
-						react: `import { ${[...new Set(pattern.components.map((tag) => tag.replace(/(^|-)([a-z])/g, (_m, _d, c: string) => c.toUpperCase()).replace(/^Kol(ToastContainer)$/, 'useToast')))].join(', ')} } from '@fink-ui/react';`,
+						react: `import { ${[...new Set(pattern.components.map((tag) => tag.replace(/(^|-)([a-z])/g, (_m, _d, c: string) => c.toUpperCase())))].join(', ')} } from '@fink-ui/react';`,
 					}}
 				/>
 			</section>
