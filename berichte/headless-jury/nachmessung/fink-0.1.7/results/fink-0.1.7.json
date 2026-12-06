@@ -1,0 +1,134 @@
+{
+	"v016": {
+		"startJsGzip": 702239,
+		"themeBlockGzip": 242945,
+		"startJsOhneThemeBlockGzip": 459294,
+		"startDateien": 49,
+		"gleicheDateienInAllenLaeufen": true,
+		"distJsGzip": 1068884,
+		"distDateien": 199,
+		"laeufe": [
+			{
+				"bereitMs": 888,
+				"start": {
+					"tags": 6,
+					"elemente": 12,
+					"undefiniert": 0,
+					"leer": 0
+				},
+				"alertNachKlick": "nachweise",
+				"fehler": []
+			},
+			{
+				"bereitMs": 976,
+				"start": {
+					"tags": 6,
+					"elemente": 12,
+					"undefiniert": 0,
+					"leer": 0
+				},
+				"alertNachKlick": "nachweise",
+				"fehler": []
+			},
+			{
+				"bereitMs": 899,
+				"start": {
+					"tags": 6,
+					"elemente": 12,
+					"undefiniert": 0,
+					"leer": 0
+				},
+				"alertNachKlick": "nachweise",
+				"fehler": []
+			}
+		]
+	},
+	"kol5": {
+		"startJsGzip": 572919,
+		"themeBlockGzip": 242945,
+		"startJsOhneThemeBlockGzip": 329974,
+		"startDateien": 49,
+		"gleicheDateienInAllenLaeufen": true,
+		"distJsGzip": 939564,
+		"distDateien": 199,
+		"laeufe": [
+			{
+				"bereitMs": 893,
+				"start": {
+					"tags": 6,
+					"elemente": 12,
+					"undefiniert": 0,
+					"leer": 0
+				},
+				"alertNachKlick": "nachweise",
+				"fehler": []
+			},
+			{
+				"bereitMs": 927,
+				"start": {
+					"tags": 6,
+					"elemente": 12,
+					"undefiniert": 0,
+					"leer": 0
+				},
+				"alertNachKlick": "nachweise",
+				"fehler": []
+			},
+			{
+				"bereitMs": 977,
+				"start": {
+					"tags": 6,
+					"elemente": 12,
+					"undefiniert": 0,
+					"leer": 0
+				},
+				"alertNachKlick": "nachweise",
+				"fehler": []
+			}
+		]
+	},
+	"sim017": {
+		"startJsGzip": 533594,
+		"themeBlockGzip": 242945,
+		"startJsOhneThemeBlockGzip": 290649,
+		"startDateien": 49,
+		"gleicheDateienInAllenLaeufen": true,
+		"distJsGzip": 900239,
+		"distDateien": 199,
+		"laeufe": [
+			{
+				"bereitMs": 876,
+				"start": {
+					"tags": 6,
+					"elemente": 12,
+					"undefiniert": 0,
+					"leer": 0
+				},
+				"alertNachKlick": "nachweise",
+				"fehler": []
+			},
+			{
+				"bereitMs": 882,
+				"start": {
+					"tags": 6,
+					"elemente": 12,
+					"undefiniert": 0,
+					"leer": 0
+				},
+				"alertNachKlick": "nachweise",
+				"fehler": []
+			},
+			{
+				"bereitMs": 900,
+				"start": {
+					"tags": 6,
+					"elemente": 12,
+					"undefiniert": 0,
+					"leer": 0
+				},
+				"alertNachKlick": "nachweise",
+				"fehler": []
+			}
+		]
+	}
+}
