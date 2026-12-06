@@ -41,7 +41,6 @@ import {
 	FinkTreeItem,
 	FinkVersion,
 } from '@fink-ui/react';
-import { useNotice } from '../site/notice';
 import { useState, type ReactNode } from 'react';
 import { t } from '../i18n';
 import type { CatalogEntry, Category } from './types';
@@ -118,7 +117,6 @@ function SpinDemo() {
 }
 
 function ToolbarDemo() {
-	const notice = useNotice();
 	return (
 		<FinkToolbar
 			_label={t('Tabellenaktionen')}
@@ -127,7 +125,6 @@ function ToolbarDemo() {
 					type: 'button',
 					_label: t('Exportieren'),
 					_icons: 'codicon codicon-export',
-					_on: { onClick: () => notice.show({ type: 'success', label: t('Export erstellt') }) },
 				},
 				{ type: 'button', _label: t('Drucken'), _icons: 'codicon codicon-file-pdf' },
 				{ type: 'hr' },

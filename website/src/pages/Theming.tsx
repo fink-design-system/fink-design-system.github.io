@@ -168,8 +168,16 @@ export function ThemingContent() {
 	const [radius, setRadius] = useState(10);
 	const [font, setFont] = useState('var(--fink-font-family)');
 	// Der Vergleich zeigt alle Themes: Ihre Module werden hier nachgeladen; jedes erscheint, sobald KoliBri es kennt.
+	// Bis alle da sind, ist der Vergleich aria-busy.
+	const [loading, setLoading] = useState(true);
 	useEffect(() => {
-		void loadAllThemes().catch((error: unknown) => console.error('[Fink] Themes konnten nicht geladen werden', error));
+		let active = true;
+		loadAllThemes()
+			.catch((error: unknown) => console.error('[Fink] Themes konnten nicht geladen werden', error))
+			.finally(() => active && setLoading(false));
+		return () => {
+			active = false;
+		};
 	}, []);
 
 	const scoped = {
@@ -201,7 +209,7 @@ export function ThemingContent() {
 				<div className="theme-select">
 					<PageThemeSelect />
 				</div>
-				<div className="compare">
+				<div className="compare" aria-busy={loading}>
 					{themes.map((theme) => (
 						<ThemeScope key={theme.name} theme={theme.name}>
 							<h3>

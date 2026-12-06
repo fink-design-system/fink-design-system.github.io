@@ -159,7 +159,6 @@ export const routes: string[] = [
 	'/patterns/result-pages',
 	'/patterns/search',
 	'/patterns/settings',
-	'/patterns/snackbar',
 	'/patterns/stepper',
 	'/patterns/tabs',
 	'/patterns/task-list',

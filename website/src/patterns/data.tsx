@@ -20,7 +20,6 @@ import {
 	FinkTimeline,
 	FinkToolbar,
 } from '@fink-ui/react';
-import { useNotice } from '../site/notice';
 import { useMemo, useState } from 'react';
 import { ILLUSTRATION } from '../catalog/kolibri-more';
 import { t } from '../i18n';
@@ -141,7 +140,6 @@ function FilterDemo() {
 }
 
 function DataTableDemo() {
-	const notice = useNotice();
 	const [rows, setRows] = useState(people.slice(0, 8));
 	const [selected, setSelected] = useState<string[]>([]);
 	const selection = useMemo(
@@ -175,11 +173,7 @@ function DataTableDemo() {
 	return (
 		<FinkStack _gap="3">
 			<FinkSelectionBar _count={selected.length} _itemLabel={t('Personen')} onFinkClear={() => setSelected([])}>
-				<FinkButton
-					_label={t('Exportieren')}
-					_icons="codicon codicon-export"
-					_on={{ onClick: () => notice.show({ type: 'success', label: t('{{count}} Personen exportiert', { count: selected.length }) }) }}
-				/>
+				<FinkButton _label={t('Exportieren')} _icons="codicon codicon-export" />
 				<FinkButton
 					_label={t('Deaktivieren')}
 					_variant="danger"
@@ -187,7 +181,6 @@ function DataTableDemo() {
 					_on={{
 						onClick: () => {
 							setRows((list) => list.map((p) => (selected.includes(p.id) ? { ...p, active: false } : p)));
-							notice.show({ type: 'warning', label: t('{{count}} Personen deaktiviert', { count: selected.length }) });
 							setSelected([]);
 						},
 					}}
@@ -200,7 +193,6 @@ function DataTableDemo() {
 						type: 'button',
 						_label: t('Alle exportieren'),
 						_icons: 'codicon codicon-export',
-						_on: { onClick: () => notice.show({ type: 'success', label: t('Export erstellt') }) },
 					},
 					{ type: 'button', _label: t('Drucken'), _icons: 'codicon codicon-file-pdf', _on: { onClick: () => window.print() } },
 					{ type: 'hr' },

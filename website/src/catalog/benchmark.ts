@@ -106,6 +106,7 @@ export const benchmark: BenchmarkRow[] = [
 		tier: 1,
 		fink: [],
 		coverage: 'missing',
+		note: 'bewusst nicht unterstützt',
 		mui: 'Snackbar',
 		vuetify: 'v-snackbar',
 		m3: 'Snackbar',

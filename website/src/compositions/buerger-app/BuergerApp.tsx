@@ -15,7 +15,6 @@ import {
 	FinkStatus,
 	FinkSummaryList,
 } from '@fink-ui/react';
-import { useNotice } from '../../site/notice';
 import { useState } from 'react';
 import { locale, t } from '../../i18n';
 import { LanguageToggle } from '../../site/LanguageToggle';
@@ -113,7 +112,6 @@ function HomeTab() {
 }
 
 function AppointmentsTab() {
-	const notice = useNotice();
 	const [state, set] = store.use();
 	const [sheet, setSheet] = useState(false);
 	const [service, setService] = useState(SERVICES[0].value);
@@ -122,7 +120,6 @@ function AppointmentsTab() {
 	const book = () => {
 		set((s) => ({ ...s, appointments: [...s.appointments, { id: Date.now(), service, date, time }].sort((a, b) => a.date.localeCompare(b.date)) }));
 		setSheet(false);
-		notice.show({ type: 'success', label: t('Termin gebucht'), description: `${service} · ${dateLabel(date)} · ${time}` });
 	};
 	return (
 		<FinkStack _gap="4">
@@ -148,7 +145,6 @@ function AppointmentsTab() {
 								_on={{
 									onClick: () => {
 										set((s) => ({ ...s, appointments: s.appointments.filter((x) => x.id !== a.id) }));
-										notice.show({ type: 'warning', label: t('Termin abgesagt') });
 									},
 								}}
 							/>
@@ -184,7 +180,6 @@ function AppointmentsTab() {
 }
 
 function InboxTab() {
-	const notice = useNotice();
 	const [state, set] = store.use();
 	const [openId, setOpenId] = useState<number | null>(null);
 	const open = state.messages.find((m) => m.id === openId);
@@ -202,7 +197,6 @@ function InboxTab() {
 						onClick: () => {
 							set((s) => ({ ...s, messages: s.messages.filter((m) => m.id !== open.id) }));
 							setOpenId(null);
-							notice.show({ type: 'success', label: t('Nachricht archiviert') });
 						},
 					}}
 				/>
@@ -278,7 +272,7 @@ export function BuergerApp() {
 		<div className="phone-page">
 			<aside className="phone-intro" aria-label={t('Über diese Komposition')}>
 				<FinkLinkButton _label={t('Alle Kompositionen')} _href="#/compositions" _icons="codicon codicon-arrow-left" _variant="tertiary" />
-				<p className="muted small">{t('Mobile Ansicht im Stil von Material Design 3: Bottom Navigation, Bottom Sheet, Snackbar und Banner.')}</p>
+				<p className="muted small">{t('Mobile Ansicht im Stil von Material Design 3: Bottom Navigation, Bottom Sheet und Banner.')}</p>
 			</aside>
 			<div className="phone">
 				<FinkSkipNav

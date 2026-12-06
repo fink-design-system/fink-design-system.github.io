@@ -23,7 +23,6 @@ import {
 	FinkTaskList,
 	FinkTextarea,
 } from '@fink-ui/react';
-import { useNotice } from '../site/notice';
 import { useState } from 'react';
 import { t } from '../i18n';
 import { useFormErrorFocus } from '../site/useFormErrorFocus';
@@ -71,7 +70,6 @@ type Field = 'name' | 'email' | 'iban';
 function ValidationDemo() {
 	const [values, setValues] = useState({ name: '', email: '', iban: '' });
 	const [submitted, setSubmitted] = useState(false);
-	const notice = useNotice();
 	const errors: Partial<Record<Field, string>> = {};
 	if (values.name.trim().length < 2) errors.name = t('Geben Sie Ihren vollständigen Namen ein');
 	if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = t('Geben Sie eine E-Mail-Adresse im richtigen Format ein, z. B. name@example.org');
@@ -88,7 +86,6 @@ function ValidationDemo() {
 				onSubmit: () => {
 					setSubmitted(true);
 					if (list.length) focusErrors();
-					else notice.show({ type: 'success', label: t('Bankverbindung gespeichert') });
 				},
 			}}
 		>
@@ -234,34 +231,22 @@ function DatesDemo() {
 }
 
 function SettingsDemo() {
-	const notice = useNotice();
 	const [prefs, setPrefs] = useState({ mail: true, push: false, digest: true });
-	const toggle = (key: keyof typeof prefs, label: string) => (_e: unknown, v: unknown) => {
+	const toggle = (key: keyof typeof prefs) => (_e: unknown, v: unknown) => {
 		setPrefs((p) => ({ ...p, [key]: Boolean(v) }));
-		notice.show({ type: 'success', label: v ? t('{{label}} aktiviert', { label }) : t('{{label}} deaktiviert', { label }) });
 	};
 	return (
 		<FinkPanel _heading={t('Benachrichtigungen')} _description={t('Änderungen werden sofort gespeichert.')} _level={3}>
 			<FinkStack _gap="4">
-				<FinkInputCheckbox
-					_variant="switch"
-					_label={t('E-Mail bei Statusänderungen')}
-					_checked={prefs.mail}
-					_on={{ onChange: toggle('mail', 'E-Mail-Benachrichtigung') }}
-				/>
+				<FinkInputCheckbox _variant="switch" _label={t('E-Mail bei Statusänderungen')} _checked={prefs.mail} _on={{ onChange: toggle('mail') }} />
 				<FinkInputCheckbox
 					_variant="switch"
 					_label={t('Push-Mitteilungen im Browser')}
 					_hint={t('Erfordert die Zustimmung Ihres Browsers.')}
 					_checked={prefs.push}
-					_on={{ onChange: toggle('push', 'Push-Mitteilungen') }}
+					_on={{ onChange: toggle('push') }}
 				/>
-				<FinkInputCheckbox
-					_variant="switch"
-					_label={t('Wöchentliche Zusammenfassung')}
-					_checked={prefs.digest}
-					_on={{ onChange: toggle('digest', 'Zusammenfassung') }}
-				/>
+				<FinkInputCheckbox _variant="switch" _label={t('Wöchentliche Zusammenfassung')} _checked={prefs.digest} _on={{ onChange: toggle('digest') }} />
 			</FinkStack>
 		</FinkPanel>
 	);
@@ -471,7 +456,7 @@ export const formPatterns: PatternDefinition[] = [
 		when: [t('Binäre Optionen mit sofortiger Wirkung.')],
 		avoid: [t('Switches in Formularen, die erst mit „Absenden“ wirken (dort Checkbox).')],
 		components: ['fink-input-checkbox', 'fink-panel'],
-		a11y: [t('Switch-Rolle mit Zustand; Bestätigung per Toast.')],
+		a11y: [t('Switch-Rolle mit Zustand.')],
 		sources: [
 			{ system: 'Material 3', name: 'Switch' },
 			{ system: 'MUI', name: 'Switch' },

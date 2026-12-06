@@ -14,45 +14,9 @@ import {
 	FinkSpin,
 	FinkStack,
 } from '@fink-ui/react';
-import { useNotice } from '../site/notice';
 import { useEffect, useRef, useState } from 'react';
 import { t } from '../i18n';
 import type { PatternDefinition } from './types';
-
-function SnackbarDemo() {
-	const notice = useNotice();
-	const [items, setItems] = useState([t('Antrag FD-0141'), t('Antrag FD-0140'), t('Antrag FD-0139')]);
-	return (
-		<FinkStack _gap="4">
-			<ul className="result-list">
-				{items.map((item) => (
-					<li key={item} className="row-between">
-						<span>{item}</span>
-						<FinkButton
-							_label={t('{{item}} archivieren', { item })}
-							_hideLabel
-							_icons="codicon codicon-archive"
-							_variant="tertiary"
-							_on={{
-								onClick: () => {
-									setItems((list) => list.filter((i) => i !== item));
-									notice.show({ type: 'success', label: t('Archiviert'), description: `${item} wurde archiviert.` });
-								},
-							}}
-						/>
-					</li>
-				))}
-			</ul>
-			{items.length === 0 && (
-				<FinkButton
-					_label={t('Beispiele wiederherstellen')}
-					_variant="tertiary"
-					_on={{ onClick: () => setItems([t('Antrag FD-0141'), t('Antrag FD-0140'), t('Antrag FD-0139')]) }}
-				/>
-			)}
-		</FinkStack>
-	);
-}
 
 function BannersDemo() {
 	const [visible, setVisible] = useState(true);
@@ -79,7 +43,6 @@ function BannersDemo() {
 
 function DialogDemo() {
 	const ref = useRef<HTMLKolDialogElement>(null);
-	const notice = useNotice();
 	const [confirm, setConfirm] = useState('');
 	const ok = confirm.trim() === t('LÖSCHEN');
 	return (
@@ -103,7 +66,6 @@ function DialogDemo() {
 							_on={{
 								onClick: () => {
 									void ref.current?.closeModal();
-									notice.show({ type: 'success', label: t('Konto gelöscht'), description: t('(Demo – es wurde nichts gelöscht.)') });
 								},
 							}}
 						/>
@@ -239,45 +201,8 @@ function ResultDemo() {
 
 export const feedbackPatterns: PatternDefinition[] = [
 	{
-		id: 'snackbar',
-		number: 25,
-		title: t('Snackbar & Toast'),
-		category: 'Feedback & Status',
-		icon: 'codicon codicon-bell',
-		summary: t('Kurze, nicht blockierende Bestätigung nach einer Aktion.'),
-		problem: t('Nutzende brauchen eine Rückmeldung, dass eine Aktion erfolgreich war, ohne unterbrochen zu werden.'),
-		when: [t('Bestätigung abgeschlossener Aktionen (gespeichert, archiviert).')],
-		avoid: [t('Kritische Fehler, die eine Entscheidung erfordern (dort Dialog oder Banner).')],
-		components: ['fink-alert', 'fink-button'],
-		a11y: [t('Meldungen stehen in einer Live-Region (role="status"), werden angesagt und verschwinden nicht von selbst.')],
-		sources: [
-			{ system: 'Material 3', name: 'Snackbar' },
-			{ system: 'MUI', name: 'Snackbar' },
-			{ system: 'Vuetify', name: 'v-snackbar' },
-			{ system: 'Carbon', name: 'Notification (toast)' },
-		],
-		demo: () => <SnackbarDemo />,
-		code: {
-			react: `// Fink hat keinen Toast-Dienst (KoliBri 5.0.0-beta.5 hat ihn entfernt): FinkAlert in einer Live-Region.
-const [notices, setNotices] = useState<{ id: number; label: string }[]>([]);
-
-<div className="notice-region" role="status">
-  {notices.map((n) => (
-    <FinkAlert key={n.id} _type="success" _variant="card" _label={n.label} _hasCloser
-      _on={{ onClose: () => setNotices((list) => list.filter((x) => x.id !== n.id)) }} />
-  ))}
-</div>`,
-			html: `<div class="notice-region" role="status"></div>
-<script type="module">
-  const alert = document.createElement('fink-alert');
-  Object.assign(alert, { _type: 'success', _variant: 'card', _label: 'Archiviert', _hasCloser: true });
-  document.querySelector('.notice-region').append(alert);
-</script>`,
-		},
-	},
-	{
 		id: 'banners',
-		number: 26,
+		number: 25,
 		title: t('Banner, Meldungen & Einwilligung'),
 		category: 'Feedback & Status',
 		icon: 'codicon codicon-megaphone',
@@ -307,7 +232,7 @@ const [notices, setNotices] = useState<{ id: number; label: string }[]>([]);
 	},
 	{
 		id: 'dialogs',
-		number: 27,
+		number: 26,
 		title: t('Dialog & Bestätigung'),
 		category: 'Feedback & Status',
 		icon: 'codicon codicon-multiple-windows',
@@ -337,7 +262,7 @@ const [notices, setNotices] = useState<{ id: number; label: string }[]>([]);
 	},
 	{
 		id: 'empty-states',
-		number: 28,
+		number: 27,
 		title: t('Leerzustände'),
 		category: 'Feedback & Status',
 		icon: 'codicon codicon-inbox',
@@ -368,7 +293,7 @@ const [notices, setNotices] = useState<{ id: number; label: string }[]>([]);
 	},
 	{
 		id: 'loading',
-		number: 29,
+		number: 28,
 		title: t('Ladezustände'),
 		category: 'Feedback & Status',
 		icon: 'codicon codicon-loading',
@@ -400,7 +325,7 @@ const [notices, setNotices] = useState<{ id: number; label: string }[]>([]);
 	},
 	{
 		id: 'result-pages',
-		number: 30,
+		number: 29,
 		title: t('Bestätigungs- & Fehlerseiten'),
 		category: 'Feedback & Status',
 		icon: 'codicon codicon-pass',

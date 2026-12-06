@@ -1,5 +1,4 @@
 import { FinkButton, FinkInputRadio, FinkPageHeader, FinkPanel, FinkStack, useFink, type FinkColorScheme, type FinkThemeName } from '@fink-ui/react';
-import { useNotice } from '../../site/notice';
 import { t } from '../../i18n';
 import { useThemeChoice } from '../../themes';
 import { applicationsStore } from './store';
@@ -15,7 +14,6 @@ export function SettingsView() {
 	const { colorScheme, setColorScheme } = useFink();
 	const { theme, select, options: themes } = useThemeChoice();
 	const themeOptions = themes.map((item) => ({ label: item.label, value: item.name }));
-	const notice = useNotice();
 	return (
 		<>
 			<FinkPageHeader _heading={t('Einstellungen')} _description={t('Darstellung und Demo-Daten dieser Sitzung.')} />
@@ -47,7 +45,6 @@ export function SettingsView() {
 						_on={{
 							onClick: () => {
 								applicationsStore.reset();
-								notice.show({ type: 'info', label: t('Zurückgesetzt'), description: t('Die Beispieldaten wurden neu geladen.') });
 							},
 						}}
 					/>

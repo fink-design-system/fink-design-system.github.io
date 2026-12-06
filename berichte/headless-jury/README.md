@@ -158,6 +158,8 @@ SE=1 node scripts/ein-theme-messen.mjs
   React-Adapter; `src/ein-theme-wc`, `seiten/ein-theme-wc`: dasselbe als reine Web Components mit Lazy-Loader.
 - `results/ein-theme.json`: Nachmessung aller Stichprobenseiten (Headless-Werte exakt reproduziert);
   `results/ein-theme-se.json`: dieselben Seiten mit seiteneffektfreien Komponentenmodulen (Fix K1).
+- `fink-0.1.7/`: Nachmessung der Fink-App mit KoliBri 5.0.0-beta.5 und der `sideEffects`-Liste (Simulation von
+  Fink 0.1.7): −165 KB Start-JS gzip (−24 %); dazu die Befunde für den Release (Toast, ein Theme).
 - `probe/`: Tree-Shaking-Proben (`a`–`f`, Auswertung `statisch.cjs`), Laufzeitprobe (`g-render`, `render-check.mjs`),
   Theme-Zählung (`theme-extract.cjs`, `theme-zeilen.mjs`, `overrides-zeilen.mjs`, `theme-gzip.cjs`).
 - `modelle.py`: die drei Hochrechnungsmodelle aus Runde 2.

@@ -1,5 +1,4 @@
 import { FinkButton, FinkEmptyState, FinkInputText, FinkPageHeader, FinkPanel, FinkSingleSelect, FinkStatus, FinkToolbar } from '@fink-ui/react';
-import { useNotice } from '../../site/notice';
 import { useMemo, useState } from 'react';
 import { t } from '../../i18n';
 import { ApplicationsTable } from './ApplicationsTable';
@@ -18,7 +17,6 @@ const programOptions = [
 ];
 
 export function ApplicationsView({ applications, onNew, onOpen }: Props) {
-	const notice = useNotice();
 	const [query, setQuery] = useState('');
 	const [status, setStatus] = useState('all');
 	const [program, setProgram] = useState('all');
@@ -51,7 +49,6 @@ export function ApplicationsView({ applications, onNew, onOpen }: Props) {
 		link.download = 'antraege.csv';
 		link.click();
 		URL.revokeObjectURL(url);
-		notice.show({ type: 'success', label: t('Export erstellt'), description: `${filtered.length} Anträge als CSV heruntergeladen.` });
 	};
 
 	return (

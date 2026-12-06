@@ -38,6 +38,8 @@ export async function waitForApp(page: Page) {
 	await page.waitForFunction(
 		() => {
 			if (document.querySelector('.boot')) return false;
+			// Bereiche, die noch nachladen (z. B. Theme-Module im Theming-Vergleich), melden aria-busy.
+			if (document.querySelector('[aria-busy="true"]')) return false;
 			const root = document.getElementById('root');
 			if (!root || !root.children.length) return false;
 			const pending: Element[] = [];

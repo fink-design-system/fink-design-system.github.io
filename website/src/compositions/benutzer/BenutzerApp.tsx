@@ -27,7 +27,6 @@ import {
 	FinkTree,
 	FinkTreeItem,
 } from '@fink-ui/react';
-import { useNotice } from '../../site/notice';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { locale, t } from '../../i18n';
 import { people, type Person } from '../../patterns/sample-data';
@@ -72,7 +71,6 @@ const log = (text: string, tone: LogEntry['tone'], personId?: string) =>
 	store.set((s) => ({ ...s, log: [{ id: (s.log[0]?.id ?? 0) + 1, text, date: now(), tone, personId }, ...s.log] }));
 
 function InviteDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLKolDialogElement | null> }) {
-	const notice = useNotice();
 	const empty = { name: '', email: '', role: 'Sachbearbeitung', team: TEAMS[0] };
 	const [form, setForm] = useState(empty);
 	const [submitted, setSubmitted] = useState(false);
@@ -108,7 +106,6 @@ function InviteDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLKolDialogE
 						};
 						store.set((s) => ({ ...s, people: [person, ...s.people] }));
 						log(t('{{name}} wurde eingeladen', { name: person.name }), 'success', person.id);
-						notice.show({ type: 'success', label: t('Einladung gesendet'), description: person.email });
 						close();
 					},
 				}}
@@ -157,7 +154,6 @@ function InviteDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLKolDialogE
 }
 
 function PersonDrawer({ person, entries, onClose }: { person?: Person; entries: LogEntry[]; onClose: () => void }) {
-	const notice = useNotice();
 	const [role, setRole] = useState<string>(person?.role ?? 'Lesend');
 	useEffect(() => setRole(person?.role ?? 'Lesend'), [person]);
 	return (
@@ -193,7 +189,6 @@ function PersonDrawer({ person, entries, onClose }: { person?: Person; entries: 
 									onClick: () => {
 										store.set((s) => ({ ...s, people: s.people.map((p) => (p.id === person.id ? { ...p, role: role as Person['role'] } : p)) }));
 										log(t('{{name}}: Rolle geändert zu {{role}}', { name: person.name, role: ROLE_LABEL[role as Person['role']] }), 'info', person.id);
-										notice.show({ type: 'success', label: t('Rolle gespeichert') });
 									},
 								}}
 							/>
@@ -216,7 +211,6 @@ function PersonDrawer({ person, entries, onClose }: { person?: Person; entries: 
 }
 
 function PeopleView() {
-	const notice = useNotice();
 	const [state, setState] = store.use();
 	const [loading, setLoading] = useState(true);
 	const [query, setQuery] = useState('');
@@ -302,10 +296,6 @@ function PeopleView() {
 			active ? t('{{count}} Personen aktiviert', { count: selected.length }) : t('{{count}} Personen deaktiviert', { count: selected.length }),
 			active ? 'success' : 'warning',
 		);
-		notice.show({
-			type: active ? 'success' : 'warning',
-			label: active ? t('{{count}} Personen aktiviert', { count: selected.length }) : t('{{count}} Personen deaktiviert', { count: selected.length }),
-		});
 		setSelected([]);
 	};
 
@@ -313,7 +303,6 @@ function PeopleView() {
 		const count = selected.length;
 		setState((s) => ({ ...s, people: s.people.filter((p) => !selected.includes(p.id)) }));
 		log(t('{{count}} Personen entfernt', { count }), 'danger');
-		notice.show({ type: 'error', label: t('{{count}} Personen entfernt', { count }) });
 		setSelected([]);
 		void confirmRef.current?.closeModal();
 	};

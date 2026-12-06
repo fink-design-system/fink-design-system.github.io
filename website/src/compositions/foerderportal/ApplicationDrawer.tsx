@@ -1,5 +1,4 @@
 import { FinkButton, FinkDrawer, FinkStack, FinkStatus } from '@fink-ui/react';
-import { useNotice } from '../../site/notice';
 import { t } from '../../i18n';
 import { PROGRAMS, STATUS, dateDe, euro, type Application, type Status } from './data';
 import { applicationsStore } from './store';
@@ -31,17 +30,8 @@ const transitions: Array<{ to: Status; label: string; icon: string; variant: str
 	{ to: 'abgelehnt', label: t('Ablehnen'), icon: 'codicon codicon-close', variant: 'danger', note: t('Abgelehnt'), allowed: ['pruefung', 'rueckfrage'] },
 ];
 
-const toastType: Record<Status, 'default' | 'error' | 'info' | 'success' | 'warning'> = {
-	neu: 'info',
-	pruefung: 'info',
-	rueckfrage: 'warning',
-	bewilligt: 'success',
-	abgelehnt: 'error',
-};
-
 /** Detailansicht eines Antrags im seitlichen Drawer mit Statusaktionen. */
 export function ApplicationDrawer({ application, onClose }: Props) {
-	const notice = useNotice();
 	const open = Boolean(application);
 
 	return (
@@ -111,11 +101,6 @@ export function ApplicationDrawer({ application, onClose }: Props) {
 										_on={{
 											onClick: () => {
 												applicationsStore.setStatus(application.id, transition.to, transition.note);
-												notice.show({
-													type: toastType[transition.to],
-													label: `${application.id}: ${STATUS[transition.to].label}`,
-													description: transition.note,
-												});
 											},
 										}}
 									/>

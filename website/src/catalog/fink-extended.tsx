@@ -17,7 +17,6 @@ import {
 	FinkTaskList,
 	FinkTimeline,
 } from '@fink-ui/react';
-import { useNotice } from '../site/notice';
 import { useState } from 'react';
 import { t } from '../i18n';
 import type { CatalogEntry } from './types';
@@ -141,15 +140,10 @@ function BottomNavDemo() {
 }
 
 function ConsentDemo() {
-	const notice = useNotice();
 	const [key, setKey] = useState(0);
 	return (
 		<FinkStack _gap="3">
-			<FinkConsentBanner
-				key={key}
-				_position="inline"
-				onFinkConsent={(event) => notice.show({ type: 'success', label: t('Auswahl gespeichert'), description: `Aktiv: ${event.detail.join(', ')}` })}
-			/>
+			<FinkConsentBanner key={key} _position="inline" />
 			<FinkButton _label={t('Banner erneut zeigen')} _icons="codicon codicon-refresh" _variant="tertiary" _on={{ onClick: () => setKey((k) => k + 1) }} />
 		</FinkStack>
 	);

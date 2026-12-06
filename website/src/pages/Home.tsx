@@ -143,7 +143,7 @@ createRoot(root).render(
 					<h2 id="teaser-title">{t('Alles zusammen: die Gesamtkomposition')}</h2>
 					<p>
 						{t(
-							'Eine interaktive Fachanwendung zur Antragsverwaltung – App Shell, Kennzahlen, filterbare Tabelle, Detail-Drawer, mehrstufiger Antragsdialog mit Validierung, Toasts und Dark Mode.',
+							'Eine interaktive Fachanwendung zur Antragsverwaltung – App Shell, Kennzahlen, filterbare Tabelle, Detail-Drawer, mehrstufiger Antragsdialog mit Validierung und Dark Mode.',
 						)}
 					</p>
 					<a className="teaser-link" href="#/compositions">
