@@ -179,7 +179,7 @@ export const headless: Record<string, string> = {
 	'Schritt 2 · Prüfungen (drei Läufe ohne Wiederholungen)': 'Step 2 · Checks (three runs without retries)',
 	'Schritt 3 · Auslieferung: was die Seite lädt': 'Step 3 · Delivery: what the page loads',
 	'Schritt 4 · Hochrechnung auf die Gesamtbibliothek (97 Komponenten)': 'Step 4 · Extrapolation to the whole library (97 components)',
-	'Schritt 6 · Tiefenblick: vier Features auf allen Basen': 'Step 6 · Closer look: four features on all bases',
+	'Schritt 7 · Tiefenblick: vier Features auf allen Basen': 'Step 7 · Closer look: four features on all bases',
 	Gesamtfazit: 'Overall verdict',
 	'(Tabelle)': '(table)',
 	Basis: 'Base',
@@ -346,8 +346,8 @@ export const headless: Record<string, string> = {
 	'Je Art der Mittelwert der Stichprobe (auf ganze Zeilen gerundet) mal die Zahl der Komponenten der Art. Die Spalte „KoliBri (echt gezählt)“ ist keine Schätzung: Jede der 47 eigenen Fink-Komponenten wurde einzeln gezählt (Tag 0.1.1), gemeinsame Helfer und deutsche Texte nach tatsächlichen Importen verteilt — sie steht als Gegenprobe zu den Schätzungen der anderen Spalten. „≥“ heißt: Es gibt offene Posten — Arten, für die diese Basis keinen Messwert hat. Nichts wird auf 0 oder pauschal weitergerechnet, was nicht gemessen wurde.':
 		"Per kind, the sample mean (rounded to whole lines) times the number of components of that kind. The column “KoliBri (actually counted)” is not an estimate: each of the 47 own Fink components was counted individually (tag 0.1.1), shared helpers and German texts distributed by actual imports — it serves as a cross-check of the other columns' estimates. “≥” means there are open items — kinds for which this base has no measured value. Nothing that was not measured is set to 0 or extrapolated across the board.",
 	'Jede Basis besteht jede laufende Prüfung in allen drei Läufen; zusammen': 'Every base passes every running check in all three runs; together',
-	'KB mehr auf einer vollen Seite, festes DOM und die kleinste Gemeinde. Die Headless-Basen kaufen Lade-Größe, tiefere Widget-Logik und freies DOM mit dem Aufwand, Gestaltung, Hochkontrastmodus und Anzeige-Bausteine selbst zu bauen und zu prüfen. Das Fink-Paket, wie es heute ausgeliefert wird, liegt':
-		'KB more on a full page, fixed DOM and the smallest community. The headless bases buy load size, deeper widget logic and a free DOM at the cost of building and testing styling, high-contrast mode and display building blocks themselves. The Fink package as shipped today is',
+	'KB mehr auf einer vollen Seite, festes DOM und die kleinste Gemeinde. Die Headless-Basen kaufen Lade-Größe, tiefere Widget-Logik und freies DOM mit dem Aufwand, Gestaltung, Hochkontrastmodus und Anzeige-Bausteine selbst zu bauen und auf Dauer zu testen und zu verantworten. Das Fink-Paket, wie es heute ausgeliefert wird, liegt':
+		'KB more on a full page, fixed DOM and the smallest community. The headless bases buy load size, deeper widget logic and a free DOM at the cost of building styling, high-contrast mode and display building blocks themselves and testing and owning them for good. The Fink package as shipped today is',
 	'KB über den Headless-Seiten — der größte Teil davon ist Paketierung (F1) und der React-Adapter (K1), nicht die Basis.':
 		'KB above the headless pages — most of it is packaging (F1) and the React adapter (K1), not the base.',
 	'Keine Datumswahl: Der Kalender ist der größte eigene Fink-Baustein (314 Zeilen samt Texten und Helfer). Drei der vier Headless-Basen liefern die Logik dafür fertig; nur Base UI nicht.':
@@ -537,4 +537,52 @@ export const headless: Record<string, string> = {
 	'„Kurze Wege beim Träger“ ist ein Selbstbeleg': '“Short routes to the owner” is self-evidence',
 	'„sideEffects“ in @public-ui/components auf Loader und globales CSS begrenzen, damit die Komponentenmodule tree-shakebar werden (alternativ Unterpfade je Komponente im Adapter).':
 		'Limit “sideEffects” in @public-ui/components to the loader and global CSS so that the component modules become tree-shakeable (alternatively per-component subpaths in the adapter).',
+	'Schritt 6 · Pflegeanteil: wer die eigenen Zeilen dauerhaft verantwortet': 'Step 6 · Maintenance share: who owns the custom lines for good',
+	'Zeilen zählen misst nur den Bau. Jede eigene Zeile bleibt danach bei Fink: Sie muss dauerhaft getestet, bei jedem Update der Basis erneut geprüft, bei Fehlern selbst behoben und gegenüber den Nutzenden verantwortet werden — für Richtigkeit und für Barrierefreiheit. Dieser Pflegeanteil endet nicht mit der Auslieferung, und er wächst mit jedem eigenen Baustein.':
+		'Counting lines measures only the build. Every custom line then stays with Fink: it has to be tested for good, checked again with every update of the base, fixed in-house when it breaks and answered for towards the users — for correctness and for accessibility. This maintenance share does not end with the release, and it grows with every custom building block.',
+	'Dauerhafte Aufgabe': 'Ongoing task',
+	'KoliBri-Weg': 'KoliBri route',
+	'Headless-Weg (jede Basis)': 'Headless route (each base)',
+	'Bausteine, die Fink selbst baut, testet und verantwortet': 'Building blocks Fink builds, tests and owns itself',
+	'{{anteil}} von {{alle}}': '{{anteil}} of {{alle}}',
+	'Eigener Code, dauerhaft zu pflegen (Modelle A bis C)': 'Custom code to maintain for good (models A to C)',
+	'{{zeilen}} Zeilen ({{mitOverrides}} mit Overrides)': '{{zeilen}} lines ({{mitOverrides}} with overrides)',
+	'{{min}} bis {{max}} Zeilen': '{{min}} to {{max}} lines',
+	'Gestaltung und Hochkontrastmodus prüfen': 'Checking styling and high-contrast mode',
+	'173 Zeilen Overrides auf einem Theme, das KoliBri pflegt': '173 lines of overrides on a theme maintained by KoliBri',
+	'vollständig eigen, in jedem Baustein': 'entirely in-house, in every building block',
+	'Tests, die die Basis selbst pflegt': 'Tests the base maintains itself',
+	'{{dateien}} Testdateien, rund {{unit}} Unit-Tests und {{e2e}} E2E-Prüfungen in {{komponenten}} Komponenten':
+		'{{dateien}} test files, about {{unit}} unit tests and {{e2e}} end-to-end tests in {{komponenten}} components',
+	'Verhalten der Basis; Gestaltung, Texte, Zusammenbau und Anzeige-Bausteine testet Fink':
+		'The base’s behaviour; Fink tests styling, texts, assembly and display building blocks',
+	'Barrierefreiheit (BITV) verantworten': 'Answering for accessibility (BITV)',
+	'für die eigenen Bausteine; die übernommenen im Prüfverfahren des Trägers (läuft, Nachweis je Komponente steht aus)':
+		'for its own building blocks; the adopted ones are in the maintainer’s audit process (ongoing, per-component evidence pending)',
+	'für alle Bausteine': 'for all building blocks',
+	'Brüche der Basis nachziehen': 'Following breaking changes of the base',
+	'ja — Beispiel: KoliBri 5.0.0-beta.5 hat den Toast entfernt; Fink streicht useToast() und 32 Aufrufe auf der Website':
+		'yes — example: KoliBri 5.0.0-beta.5 removed the toast; Fink drops useToast() and 32 calls on the website',
+	'ja — dazu die eigene Gestaltungsschicht, wenn sich Struktur oder Zustände der Basis ändern':
+		'yes — plus its own styling layer whenever the base’s structure or states change',
+	'Testzahlen von KoliBri: develop vom 06.12.2026, Unit-Tests aus dem Lauf vom selben Tag. Auch die Headless-Bibliotheken testen ihr Verhalten selbst; was dort fehlt, ist die Schicht darüber, und die trägt Fink. Ein Pflegeaufwand in Personentagen ist nicht gemessen: Er hängt an Team, Prüftiefe und Update-Takt.':
+		'KoliBri test figures: develop of 6 Dec 2026, unit tests from the run on the same day. The headless libraries test their own behaviour too; what is missing there is the layer on top, and Fink carries it. A maintenance effort in person-days is not measured: it depends on the team, the depth of testing and the update cadence.',
+	'Was KI daran ändert — und was nicht': 'What AI changes about this — and what it does not',
+	'Bauen ist billig geworden: Alle Nachbauten dieses Experiments sind KI-gestützt entstanden, mit Fink als Vorlage. Zeilen zu schreiben ist kein Engpass mehr — der Zeilenvergleich unterschätzt deshalb eher, was den Unterschied ausmacht.':
+		'Building has become cheap: all rebuilds in this experiment were made with AI support, using Fink as the template. Writing lines is no longer the bottleneck — so the line comparison rather understates what makes the difference.',
+	'Gewissheit entsteht dadurch nicht: Die Nachbauten haben bestanden, weil es eine geprüfte Vorlage gab, gegen die gemessen wurde. Ohne Vorlage muss ein Mensch festlegen, was richtig ist — fachlich, sprachlich und in der Bedienung.':
+		'That does not create certainty: the rebuilds passed because there was a tested template to measure them against. Without a template, a person has to decide what is correct — in substance, in wording and in interaction.',
+	'Automatische Prüfungen decken nur einen Teil ab: axe-core und Verhaltenstests finden technische Fehler. Ob ein Screenreader einen Ablauf verständlich ansagt, ob Fokus und Texte im echten Einsatz tragen, prüft ein Mensch — bei einer BITV-Prüfung gehören diese Prüfschritte dazu.':
+		'Automated checks cover only part of it: axe-core and behaviour tests find technical faults. Whether a screen reader announces a flow understandably, and whether focus and texts hold up in real use, is checked by a person — these steps are part of a BITV audit.',
+	'Verantwortung lässt sich nicht abgeben: Für Barrierefreiheit, Sicherheit und Fehlerbehebung steht das Team gerade, das den Code ausliefert — egal, wer oder was ihn geschrieben hat.':
+		'Responsibility cannot be handed off: the team that ships the code answers for accessibility, security and fixes — no matter who or what wrote it.',
+	'Wie viel Mensch einzuplanen ist:': 'How much human work to plan for:',
+	'Der menschliche Anteil hängt nicht an den getippten Zeilen, sondern an den Bausteinen, die jemand fachlich vorgeben, durchsehen, mit Hilfsmitteln prüfen und freigeben muss — einmal beim Bau und wieder bei jedem Update der Basis. Auf dem KoliBri-Weg sind das {{eigen}} Bausteine, auf jeder Headless-Basis {{alle}} — rund doppelt so viele. Freiheit bei DOM und Gestaltung ist auf den Headless-Basen echt; bezahlt wird sie mit dieser dauerhaften Verantwortung, nicht nur mit dem Schreiben.':
+		'The human share does not depend on the lines typed, but on the building blocks someone has to specify, review, test with assistive technology and approve — once when building and again with every update of the base. On the KoliBri route that is {{eigen}} building blocks, on every headless base {{alle}} — roughly twice as many. The freedom over DOM and styling on the headless bases is real; it is paid for with this lasting responsibility, not just with the writing.',
+	'Nachtrag nach dem Kreuzverhör, auf Hinweis des Auftraggebers; nicht von der Jury geprüft. Zahlen aus der Hochrechnung (Schritt 4 und 5) und aus dem KoliBri-Repository.':
+		'Added after the cross-examination at the client’s request; not reviewed by the jury. Figures from the projection (steps 4 and 5) and from the KoliBri repository.',
+	'Pflege: Jede eigene Zeile bleibt bei Fink — getestet, bei jedem Update geprüft, verantwortet. Auf KoliBri trägt Fink {{eigen}} von {{alle}} Bausteinen selbst, auf jeder Headless-Basis alle. KI macht das Schreiben billig, die Prüfung durch Menschen und die Verantwortung nicht.':
+		'Maintenance: every custom line stays with Fink — tested, checked with every update, owned. On KoliBri, Fink carries {{eigen}} of {{alle}} building blocks itself, on every headless base all of them. AI makes writing cheap, but not the human review or the responsibility.',
+	'Weniger dauerhafte Verantwortung: Für 50 Bausteine pflegt KoliBri Tests, Gestaltung und Barrierefreiheit. Fink testet und verantwortet {{eigen}} statt {{alle}} Bausteine (Schritt 6).':
+		'Less lasting responsibility: for 50 building blocks, KoliBri maintains tests, styling and accessibility. Fink tests and owns {{eigen}} instead of {{alle}} building blocks (step 6).',
 };

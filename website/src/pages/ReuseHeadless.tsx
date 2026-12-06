@@ -90,6 +90,14 @@ const alleModellWerte = (['A', 'B', 'C'] as const).flatMap((m) => HEADLESS.map((
 const mehrMin = Math.min(...HEADLESS.map((v) => modelle.C[v])) - modelle.kolibriMitOverrides;
 const mehrMax = Math.max(...alleModellWerte) - modelle.kolibri;
 const rundeHundert = (n: number) => Math.round(n / 100) * 100;
+
+/** Pflegeanteil: Bausteine, die Fink auf dem KoliBri-Weg selbst baut, gegen alle Bausteine der Bibliothek. */
+const alleBausteine = e.hochrechnung.arten.reduce((n, r) => n + r.n, 0);
+const eigeneBausteine = e.hochrechnung.arten.reduce((n, r) => n + r.eigen, 0);
+const eigenMin = Math.min(...alleModellWerte);
+const eigenMax = Math.max(...alleModellWerte);
+/** Tests, die KoliBri selbst pflegt (develop 3d7b217bc vom 06.12.2026; Unit-Tests aus dem Lauf vom selben Tag). */
+const KOLIBRI_TESTS = { dateien: 284, unit: 4830, e2e: 474, e2eKomponenten: 45 };
 const modellASpanne = [Math.min(...HEADLESS.map((v) => modelle.A[v])) - modelle.kolibri, Math.max(...HEADLESS.map((v) => modelle.A[v])) - modelle.kolibri];
 
 /** Volle Seite mit allen Bausteinen: Abstand von KoliBri pur (ein Theme, Web Components) zu den Headless-Basen. */
@@ -438,6 +446,12 @@ export function ReuseHeadless() {
 					</li>
 					<li>
 						{t(
+							'Pflege: Jede eigene Zeile bleibt bei Fink — getestet, bei jedem Update geprüft, verantwortet. Auf KoliBri trägt Fink {{eigen}} von {{alle}} Bausteinen selbst, auf jeder Headless-Basis alle. KI macht das Schreiben billig, die Prüfung durch Menschen und die Verantwortung nicht.',
+							{ eigen: zahl(eigeneBausteine), alle: zahl(alleBausteine) },
+						)}
+					</li>
+					<li>
+						{t(
 							'Lade-Größe: KoliBri ist schwerer, aber deutlich weniger als zuerst berichtet. Volle Seite mit allen Bausteinen, KoliBri mit genau einem Theme:',
 						)}{' '}
 						{kb(nachmessung['kolibri-wc'].alle)} {t('gegen')} {kb(Math.min(...alleHeadless))} {t('bis')} {kb(Math.max(...alleHeadless))}
@@ -754,8 +768,98 @@ export function ReuseHeadless() {
 				</p>
 			</section>
 
+			<section className="section" aria-labelledby="headless-pflege">
+				<h2 id="headless-pflege">{t('Schritt 6 · Pflegeanteil: wer die eigenen Zeilen dauerhaft verantwortet')}</h2>
+				<p className="section-intro">
+					{t(
+						'Zeilen zählen misst nur den Bau. Jede eigene Zeile bleibt danach bei Fink: Sie muss dauerhaft getestet, bei jedem Update der Basis erneut geprüft, bei Fehlern selbst behoben und gegenüber den Nutzenden verantwortet werden — für Richtigkeit und für Barrierefreiheit. Dieser Pflegeanteil endet nicht mit der Auslieferung, und er wächst mit jedem eigenen Baustein.',
+					)}
+				</p>
+				<Tabelle
+					id="headless-pflege"
+					kopf={[t('Dauerhafte Aufgabe'), t('KoliBri-Weg'), t('Headless-Weg (jede Basis)')]}
+					zeilen={[
+						[
+							t('Bausteine, die Fink selbst baut, testet und verantwortet'),
+							t('{{anteil}} von {{alle}}', { anteil: zahl(eigeneBausteine), alle: zahl(alleBausteine) }),
+							t('{{anteil}} von {{alle}}', { anteil: zahl(alleBausteine), alle: zahl(alleBausteine) }),
+						],
+						[
+							t('Eigener Code, dauerhaft zu pflegen (Modelle A bis C)'),
+							t('{{zeilen}} Zeilen ({{mitOverrides}} mit Overrides)', { zeilen: zahl(modelle.kolibri), mitOverrides: zahl(modelle.kolibriMitOverrides) }),
+							t('{{min}} bis {{max}} Zeilen', { min: zahl(eigenMin), max: zahl(eigenMax) }),
+						],
+						[
+							t('Gestaltung und Hochkontrastmodus prüfen'),
+							t('173 Zeilen Overrides auf einem Theme, das KoliBri pflegt'),
+							t('vollständig eigen, in jedem Baustein'),
+						],
+						[
+							t('Tests, die die Basis selbst pflegt'),
+							t('{{dateien}} Testdateien, rund {{unit}} Unit-Tests und {{e2e}} E2E-Prüfungen in {{komponenten}} Komponenten', {
+								dateien: zahl(KOLIBRI_TESTS.dateien),
+								unit: zahl(rundeHundert(KOLIBRI_TESTS.unit)),
+								e2e: zahl(KOLIBRI_TESTS.e2e),
+								komponenten: zahl(KOLIBRI_TESTS.e2eKomponenten),
+							}),
+							t('Verhalten der Basis; Gestaltung, Texte, Zusammenbau und Anzeige-Bausteine testet Fink'),
+						],
+						[
+							t('Barrierefreiheit (BITV) verantworten'),
+							t('für die eigenen Bausteine; die übernommenen im Prüfverfahren des Trägers (läuft, Nachweis je Komponente steht aus)'),
+							t('für alle Bausteine'),
+						],
+						[
+							t('Brüche der Basis nachziehen'),
+							t('ja — Beispiel: KoliBri 5.0.0-beta.5 hat den Toast entfernt; Fink streicht useToast() und 32 Aufrufe auf der Website'),
+							t('ja — dazu die eigene Gestaltungsschicht, wenn sich Struktur oder Zustände der Basis ändern'),
+						],
+					]}
+				/>
+				<p className="small muted">
+					{t(
+						'Testzahlen von KoliBri: develop vom 06.12.2026, Unit-Tests aus dem Lauf vom selben Tag. Auch die Headless-Bibliotheken testen ihr Verhalten selbst; was dort fehlt, ist die Schicht darüber, und die trägt Fink. Ein Pflegeaufwand in Personentagen ist nicht gemessen: Er hängt an Team, Prüftiefe und Update-Takt.',
+					)}
+				</p>
+				<h3>{t('Was KI daran ändert — und was nicht')}</h3>
+				<ul className="prose">
+					<li>
+						{t(
+							'Bauen ist billig geworden: Alle Nachbauten dieses Experiments sind KI-gestützt entstanden, mit Fink als Vorlage. Zeilen zu schreiben ist kein Engpass mehr — der Zeilenvergleich unterschätzt deshalb eher, was den Unterschied ausmacht.',
+						)}
+					</li>
+					<li>
+						{t(
+							'Gewissheit entsteht dadurch nicht: Die Nachbauten haben bestanden, weil es eine geprüfte Vorlage gab, gegen die gemessen wurde. Ohne Vorlage muss ein Mensch festlegen, was richtig ist — fachlich, sprachlich und in der Bedienung.',
+						)}
+					</li>
+					<li>
+						{t(
+							'Automatische Prüfungen decken nur einen Teil ab: axe-core und Verhaltenstests finden technische Fehler. Ob ein Screenreader einen Ablauf verständlich ansagt, ob Fokus und Texte im echten Einsatz tragen, prüft ein Mensch — bei einer BITV-Prüfung gehören diese Prüfschritte dazu.',
+						)}
+					</li>
+					<li>
+						{t(
+							'Verantwortung lässt sich nicht abgeben: Für Barrierefreiheit, Sicherheit und Fehlerbehebung steht das Team gerade, das den Code ausliefert — egal, wer oder was ihn geschrieben hat.',
+						)}
+					</li>
+				</ul>
+				<p className="section-intro">
+					<strong>{t('Wie viel Mensch einzuplanen ist:')}</strong>{' '}
+					{t(
+						'Der menschliche Anteil hängt nicht an den getippten Zeilen, sondern an den Bausteinen, die jemand fachlich vorgeben, durchsehen, mit Hilfsmitteln prüfen und freigeben muss — einmal beim Bau und wieder bei jedem Update der Basis. Auf dem KoliBri-Weg sind das {{eigen}} Bausteine, auf jeder Headless-Basis {{alle}} — rund doppelt so viele. Freiheit bei DOM und Gestaltung ist auf den Headless-Basen echt; bezahlt wird sie mit dieser dauerhaften Verantwortung, nicht nur mit dem Schreiben.',
+						{ eigen: zahl(eigeneBausteine), alle: zahl(alleBausteine) },
+					)}
+				</p>
+				<p className="small muted">
+					{t(
+						'Nachtrag nach dem Kreuzverhör, auf Hinweis des Auftraggebers; nicht von der Jury geprüft. Zahlen aus der Hochrechnung (Schritt 4 und 5) und aus dem KoliBri-Repository.',
+					)}
+				</p>
+			</section>
+
 			<section className="section" aria-labelledby="headless-tiefenblick">
-				<h2 id="headless-tiefenblick">{t('Schritt 6 · Tiefenblick: vier Features auf allen Basen')}</h2>
+				<h2 id="headless-tiefenblick">{t('Schritt 7 · Tiefenblick: vier Features auf allen Basen')}</h2>
 				<p className="section-intro">
 					{t(
 						'Zeilen messen Menge, nicht Mühe. Deshalb vier repräsentative Features im Detail: was jede Basis selbst liefert und welche Hürden der Nachbau tatsächlich nahm — die Stolpersteine sind die echten aus dem Experiment, von der Jury an den Nachbau-Quellen und Rohdaten nachgeprüft.',
@@ -832,6 +936,12 @@ export function ReuseHeadless() {
 					<li>
 						{t(
 							'Weniger eigener Code: 50 der 97 Bausteine kommen 1:1 von KoliBri; über alle Komponenten spart der KoliBri-Weg je nach Modell 2.900 bis 5.900 Zeilen.',
+						)}
+					</li>
+					<li>
+						{t(
+							'Weniger dauerhafte Verantwortung: Für 50 Bausteine pflegt KoliBri Tests, Gestaltung und Barrierefreiheit. Fink testet und verantwortet {{eigen}} statt {{alle}} Bausteine (Schritt 6).',
+							{ eigen: zahl(eigeneBausteine), alle: zahl(alleBausteine) },
 						)}
 					</li>
 					<li>
@@ -963,7 +1073,7 @@ export function ReuseHeadless() {
 					{rundeHundert(mehrMax).toLocaleString('de-DE')} {t('Zeilen eigenen Code und kostet dafür, mit einem Theme gemessen,')}{' '}
 					{abstandMin.toLocaleString('de-DE')} {t('bis')} {abstandMax.toLocaleString('de-DE')}{' '}
 					{t(
-						'KB mehr auf einer vollen Seite, festes DOM und die kleinste Gemeinde. Die Headless-Basen kaufen Lade-Größe, tiefere Widget-Logik und freies DOM mit dem Aufwand, Gestaltung, Hochkontrastmodus und Anzeige-Bausteine selbst zu bauen und zu prüfen. Das Fink-Paket, wie es heute ausgeliefert wird, liegt',
+						'KB mehr auf einer vollen Seite, festes DOM und die kleinste Gemeinde. Die Headless-Basen kaufen Lade-Größe, tiefere Widget-Logik und freies DOM mit dem Aufwand, Gestaltung, Hochkontrastmodus und Anzeige-Bausteine selbst zu bauen und auf Dauer zu testen und zu verantworten. Das Fink-Paket, wie es heute ausgeliefert wird, liegt',
 					)}{' '}
 					{abstandFinkMin.toLocaleString('de-DE')} {t('bis')} {abstandFinkMax.toLocaleString('de-DE')}{' '}
 					{t('KB über den Headless-Seiten — der größte Teil davon ist Paketierung (F1) und der React-Adapter (K1), nicht die Basis.')}
