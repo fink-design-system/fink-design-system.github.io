@@ -121,7 +121,7 @@ export const THEME_CATALOG: ThemeEntry[] = [
 		name: 'tegel',
 		label: 'Tegel (Scania)',
 		description:
-			'Stil-Nachbau des Tegel Design Systems von Scania (Quelle: scania-digital-design-system/tegel, color/_tokens.scss und _scania-color-primitives.scss). Die Schrift Scania Sans ist lizenziert und wird durch Inter ersetzt. Befund (23.11.2026): Tegel definiert nur Schatten-FARBEN (component/-shadow, base/hover/pressed/focus/dragged) und keine Motion-Dauern — komponierte Elevation- und Motion-Tokens fehlen im Export, daher keine Fink-Elevation für tegel.',
+			'Stil-Adaption des Tegel Design Systems von Scania: Komponenten nach @scania/tegel 1.68.1 nachgebildet (u. a. 56-px-Buttons mit 4-px-Radius, graue Eingabefelder mit Linie unten, Meldungen mit 4-px-Kante links, Tabellen mit grauem Kopf). Die Schrift Scania Sans ist lizenziert und wird durch Inter ersetzt; keine Logos oder Icons des Vorbilds, keine Verbindung zum Unternehmen.',
 		source: 'https://github.com/scania-digital-design-system/tegel',
 		brand: true,
 		load: () => import('./tegel'),
