@@ -1,0 +1,1 @@
+const i=r=>{if(Array.isArray(r))return r;if(typeof r!="string"||r.trim()==="")return[];try{const t=JSON.parse(r);return Array.isArray(t)?t:[]}catch{return[]}},n=r=>r<1024?`${r} B`:r<1048576?`${(r/1024).toLocaleString("de-DE",{maximumFractionDigits:0})} KB`:`${(r/1024/1024).toLocaleString("de-DE",{maximumFractionDigits:1})} MB`;export{n as f,i as p};

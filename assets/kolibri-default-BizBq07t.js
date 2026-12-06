@@ -1,0 +1,1 @@
+import{t as e}from"./catalog-BET4qSNh.js";import{e as o,k as r}from"./info-DTt110eo-XTRFyYoy-CDFtcf8r.js";import"./index-KQw2tIyE-C-8Oh2Hx.js";import"./preload-helper-PPVm8Dsz.js";const m=o({...e("default"),base:"kolibri",overrides:r});export{m as default};

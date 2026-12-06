@@ -1,0 +1,1 @@
+import{t as s}from"./catalog-BET4qSNh.js";import{e as m}from"./info-DTt110eo-XTRFyYoy-CDFtcf8r.js";import"./index-KQw2tIyE-C-8Oh2Hx.js";const c=(e,r,o)=>{const{label:t,description:i,source:n}=s(e);return m({name:e,label:t,description:i,source:n,brand:!0,base:"kolibri",tokens:r,overrides:o})};export{c as b};

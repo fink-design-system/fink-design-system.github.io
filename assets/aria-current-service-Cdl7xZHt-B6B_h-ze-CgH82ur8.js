@@ -1,0 +1,1 @@
+import{g as n}from"./theme-store-CjsKG5C0-Cht_av3C-o7ZtQ4b4.js";const r=n("location",()=>({subscribers:[]})),i=s=>{r.current=s,r.subscribers.forEach(e=>{e(s)})},c=(s,e=!0)=>(e&&typeof r.current=="string"&&s(r.current),r.subscribers.push(s),()=>{const t=r.subscribers.indexOf(s);t>=0&&r.subscribers.splice(t,1)});export{c as o,i as s};

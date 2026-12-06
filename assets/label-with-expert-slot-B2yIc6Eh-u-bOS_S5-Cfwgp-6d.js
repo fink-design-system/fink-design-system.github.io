@@ -1,0 +1,1 @@
+import{c as t,n as a}from"./base-web-component-Dic8KncB-CS3IWv5G-Bg82gpLb.js";import{a as e}from"./validators-93oPVoHR-Uak5GhYk-CfLkvs2u.js";import{l}from"./label-hints-oKej89YG-C9AD4wmq-BZO4cZ2u.js";const s=t("label","",a,e,{hints:l});export{s as l};
