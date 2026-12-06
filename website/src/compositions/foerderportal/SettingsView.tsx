@@ -1,5 +1,6 @@
 import { FinkButton, FinkInputRadio, FinkPageHeader, FinkPanel, FinkStack, useFink, type FinkColorScheme, type FinkThemeName } from '@fink-ui/react';
 import { t } from '../../i18n';
+import { useThemeChoice } from '../../themes';
 import { applicationsStore } from './store';
 
 const SCHEME_OPTIONS = [
@@ -10,7 +11,8 @@ const SCHEME_OPTIONS = [
 
 /** Einstellungen: Farbschema, Theme und Demo-Daten. */
 export function SettingsView() {
-	const { colorScheme, setColorScheme, theme, setTheme, themes } = useFink();
+	const { colorScheme, setColorScheme } = useFink();
+	const { theme, select, options: themes } = useThemeChoice();
 	const themeOptions = themes.map((item) => ({ label: item.label, value: item.name }));
 	return (
 		<>
@@ -31,7 +33,7 @@ export function SettingsView() {
 							_orientation="horizontal"
 							_options={themeOptions}
 							_value={theme}
-							_on={{ onChange: (_e, value) => setTheme(value as FinkThemeName) }}
+							_on={{ onChange: (_e, value) => void select(value as FinkThemeName) }}
 						/>
 					</FinkStack>
 				</FinkPanel>

@@ -1,5 +1,6 @@
-import { FinkMenu, useFink, type FinkThemeInfo, type FinkThemeName } from '@fink-ui/react';
+import { FinkMenu, type FinkThemeInfo, type FinkThemeName } from '@fink-ui/react';
 import { t } from '../i18n';
+import { useThemeChoice } from '../themes';
 import { useCompact } from './useMediaQuery';
 
 const toItem = (item: FinkThemeInfo, active: FinkThemeName) => ({
@@ -10,12 +11,12 @@ const toItem = (item: FinkThemeInfo, active: FinkThemeName) => ({
 });
 
 /**
- * Wählt das Theme der gesamten Seite: Fink, KoliBri-Default oder eine Marken-Nachbildung
- * (Porsche, Telekom, Siemens iX). Der Wechsel montiert die Oberfläche neu; die Wahl bleibt gespeichert.
- * Auf schmalen Viewports blendet sich der Kopf-Umschalter aus (hideOnCompact).
+ * Wählt das Theme der gesamten Seite: Fink, KoliBri-Default, eine Stil-Adaption oder ein amtliches KoliBri-Theme. Außer
+ * Fink ist jedes Theme ein eigenes Modul, das erst bei Auswahl geladen wird. Der Wechsel montiert die Oberfläche neu;
+ * die Wahl bleibt gespeichert. Auf schmalen Viewports blendet sich der Kopf-Umschalter aus (hideOnCompact).
  */
 export function ThemeSwitcher({ hideOnCompact = true }: { hideOnCompact?: boolean }) {
-	const { theme, setTheme, themes } = useFink();
+	const { theme, select, options: themes } = useThemeChoice();
 	// Im Kopf ist auf Smartphones kein Platz für ein weiteres Symbol (WCAG 1.4.10); dort wählt man das
 	// Theme auf der Seite „Theming“ oder in den Einstellungen der Kompositionen.
 	const compact = useCompact();
@@ -34,7 +35,7 @@ export function ThemeSwitcher({ hideOnCompact = true }: { hideOnCompact?: boolea
 				{ type: 'heading', label: t('Nachbildungen auf Fink-Basis') },
 				...themes.filter((item) => item.brand).map((item) => toItem(item, theme)),
 			]}
-			onFinkSelect={(event) => setTheme(event.detail as FinkThemeName)}
+			onFinkSelect={(event) => void select(event.detail as FinkThemeName)}
 		/>
 	);
 }

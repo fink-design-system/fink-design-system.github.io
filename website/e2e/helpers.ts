@@ -38,6 +38,9 @@ export async function waitForApp(page: Page) {
 	await page.waitForFunction(
 		() => {
 			if (document.querySelector('.boot')) return false;
+			// Bereiche, die noch Theme-Module nachladen (Theming-Vergleich), tragen data-loading. Nicht aria-busy:
+			// fink-skeleton meldet aria-busy dauerhaft.
+			if (document.querySelector('[data-loading]')) return false;
 			const root = document.getElementById('root');
 			if (!root || !root.children.length) return false;
 			const pending: Element[] = [];

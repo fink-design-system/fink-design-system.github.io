@@ -6,12 +6,14 @@ import { FinkProvider } from '@fink-ui/react';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
-import { showcaseThemes } from './themes';
+import { preloadStoredTheme } from './themes';
+
+// Nur Fink ist in der Bibliothek eingebaut; ein gespeichertes anderes Theme wird vor dem ersten Rendern als Modul geladen.
+await preloadStoredTheme();
 
 createRoot(document.getElementById('root')!).render(
 	<StrictMode>
 		<FinkProvider
-			themes={showcaseThemes}
 			defaultColorScheme="light"
 			defaultLanguage={language}
 			onLanguageChange={(lng) => void i18n.changeLanguage(lng)}

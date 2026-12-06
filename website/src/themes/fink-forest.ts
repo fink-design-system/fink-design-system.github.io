@@ -1,14 +1,13 @@
 import { defineFinkTheme } from '@fink-ui/react';
+import { themeInfo } from './catalog';
 
 /**
  * Demo für ein abgeleitetes Theme: übernimmt Tokens und Overrides von Fink und ändert nur Grüntöne,
  * Fokus und Radius. Erscheint im Theme-Umschalter und im Vergleich auf der Seite „Theming“.
  */
-export const finkForest = defineFinkTheme({
-	name: 'fink-forest',
-	label: 'Fink Forest (abgeleitet)',
+export default defineFinkTheme({
+	...themeInfo('fink-forest'),
 	extends: 'fink',
-	description: 'Eigenes Theme, abgeleitet von Fink mit defineFinkTheme.',
 	tokens: {
 		color: {
 			primary: { light: '#1d6b3c', dark: '#8fdcae' },
@@ -19,6 +18,3 @@ export const finkForest = defineFinkTheme({
 		radius: { md: '6px', lg: '10px' },
 	},
 });
-
-/** Eigene Themes der Website, angemeldet im FinkProvider. */
-export const showcaseThemes = [finkForest];
