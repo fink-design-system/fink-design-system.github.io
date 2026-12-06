@@ -1,0 +1,1 @@
+import{g as t}from"./theme-store-CjsKG5C0-Cht_av3C-o7ZtQ4b4.js";const o=t("tooltips",()=>({open:0})),a=()=>{o.open++},p=()=>{o.open=Math.max(0,o.open-1)},s=e=>{o.open>0&&e.preventDefault()},l=()=>o.open>0;export{a,s as h,l as i,p as t};

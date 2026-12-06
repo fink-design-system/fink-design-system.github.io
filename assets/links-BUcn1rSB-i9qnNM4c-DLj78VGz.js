@@ -1,0 +1,1 @@
+import{c as i,C as o,D as t}from"./base-web-component-Dic8KncB-CS3IWv5G-Bg82gpLb.js";function l(n){return i("links",[],r=>t(r),r=>r.every(e=>typeof e=="object"&&e!==null&&(typeof e._href=="string"||typeof e._label=="string")),{hints:(r,e)=>o(n,e.length)})}export{l as c};

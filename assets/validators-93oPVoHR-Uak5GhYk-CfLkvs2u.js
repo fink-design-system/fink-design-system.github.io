@@ -1,0 +1,1 @@
+import{i as a,y as i}from"./base-web-component-Dic8KncB-CS3IWv5G-Bg82gpLb.js";const t=/^[a-zA-Z][a-zA-Z0-9_-]{0,60}$/,l=s=>typeof s=="string"&&t.test(s),e=i,n=s=>s===""||a(s),c=s=>s===""||e(s);export{n as a,e as b,c,l as i};

@@ -1,0 +1,1 @@
+const a=/^#((\d|[a-f]){8}|(\d|[a-f]){6}|(\d|[a-f]){3,4})$/i,r=s=>{if(!a.test(s))return[];let e=s.slice(1);e.length<=4&&(e=[...e].map(t=>t+t).join(""));const n=t=>parseInt(e.slice(t,t+2),16);return[n(0),n(2),n(4),e.length===8?n(6)/255:1]};export{r as p};
