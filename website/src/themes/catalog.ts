@@ -40,7 +40,7 @@ export const THEME_CATALOG: ThemeEntry[] = [
 		name: 'db',
 		label: 'DB UX Design System',
 		description:
-			'Stil-Adaption des DB UX Design System, Generation 3 (Token-Quelle: @db-ux/db-theme 7.3.1 und @db-ux/core-foundations 6.4.1, build/styles). Keine Schriften, Logos oder Icons des Vorbilds; keine Verbindung zum Unternehmen.',
+			'Stil-Adaption des DB UX Design System, Generation 3: Farben, Maße und Komponentenformen nach @db-ux/core-components 6.6.0 und @db-ux/db-theme 7.3.1 nachgebildet (u. a. eckige 40-px-Bedienelemente, Auswahl in Textfarbe, Tabs mit rotem Balken, Akkordeon als Liste). Keine Schriften, Logos oder Icons des Vorbilds; keine Verbindung zum Unternehmen.',
 		source: 'https://design-system.deutschebahn.com',
 		brand: true,
 		load: () => import('./db'),
