@@ -16,9 +16,9 @@
 			"$description": "grey-100 / grey-900"
 		},
 		"success": {
-			"light": "#1DAB8B",
+			"light": "#006E56",
 			"dark": "#1DAB8B",
-			"$description": "positive; Dark-Variante nicht definiert"
+			"$description": "hell: positive #1DAB8B abgedunkelt, weil es als Textfarbe nur 2,9:1 auf Weiß erreicht (abgeleitet, 6,2:1); dunkel: positive"
 		},
 		"warning": {
 			"light": "#F1C21B",
@@ -26,9 +26,9 @@
 			"$description": "warning; Dark-Variante nicht definiert"
 		},
 		"danger": {
-			"light": "#FF2340",
+			"light": "#D1001B",
 			"dark": "#FF2340",
-			"$description": "negative; Dark-Variante nicht definiert"
+			"$description": "hell: Danger-Button-Fläche aus @scania/tegel (weißer Text 5,5:1; negative #FF2340 trägt nur 3,8:1); dunkel: negative"
 		},
 		"info": {
 			"light": "#2A6ECF",
