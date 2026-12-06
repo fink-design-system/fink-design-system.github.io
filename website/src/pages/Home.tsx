@@ -11,7 +11,7 @@ const layers = [
 		name: '@fink-ui/react',
 		pkg: t('Framework-Schicht'),
 		text: t(
-			'FinkProvider, useFink, useToast und generierte React-Wrapper: eigene Komponenten und alle KoliBri-Komponenten als Fink* (FinkButton). Dazu @fink-ui/vue und @fink-ui/angular.',
+			'FinkProvider, useFink und generierte React-Wrapper: eigene Komponenten und alle KoliBri-Komponenten als Fink* (FinkButton). Dazu @fink-ui/vue und @fink-ui/angular.',
 		),
 		color: 'var(--fink-color-info)',
 	},
@@ -143,7 +143,7 @@ createRoot(root).render(
 					<h2 id="teaser-title">{t('Alles zusammen: die Gesamtkomposition')}</h2>
 					<p>
 						{t(
-							'Eine interaktive Fachanwendung zur Antragsverwaltung – App Shell, Kennzahlen, filterbare Tabelle, Detail-Drawer, mehrstufiger Antragsdialog mit Validierung, Toasts und Dark Mode.',
+							'Eine interaktive Fachanwendung zur Antragsverwaltung – App Shell, Kennzahlen, filterbare Tabelle, Detail-Drawer, mehrstufiger Antragsdialog mit Validierung und Dark Mode.',
 						)}
 					</p>
 					<a className="teaser-link" href="#/compositions">

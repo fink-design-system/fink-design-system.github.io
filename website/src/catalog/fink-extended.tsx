@@ -16,7 +16,6 @@ import {
 	FinkSummaryList,
 	FinkTaskList,
 	FinkTimeline,
-	useToast,
 } from '@fink-ui/react';
 import { useState } from 'react';
 import { t } from '../i18n';
@@ -141,15 +140,10 @@ function BottomNavDemo() {
 }
 
 function ConsentDemo() {
-	const toast = useToast();
 	const [key, setKey] = useState(0);
 	return (
 		<FinkStack _gap="3">
-			<FinkConsentBanner
-				key={key}
-				_position="inline"
-				onFinkConsent={(event) => toast.show({ type: 'success', label: t('Auswahl gespeichert'), description: `Aktiv: ${event.detail.join(', ')}` })}
-			/>
+			<FinkConsentBanner key={key} _position="inline" />
 			<FinkButton _label={t('Banner erneut zeigen')} _icons="codicon codicon-refresh" _variant="tertiary" _on={{ onClick: () => setKey((k) => k + 1) }} />
 		</FinkStack>
 	);

@@ -96,7 +96,7 @@ export function Reuse() {
 			<section className="section" aria-labelledby="rules">
 				<h2 id="rules">{t('Regeln')}</h2>
 				<ol className="prose">
-					<li>Gibt es eine KoliBri-Komponente für die Aufgabe, wird sie direkt verwendet (z. B. Alerts, Dialoge, Tabellen, Tabs, Formularfelder, Toasts).</li>
+					<li>Gibt es eine KoliBri-Komponente für die Aufgabe, wird sie direkt verwendet (z. B. Alerts, Dialoge, Tabellen, Tabs, Formularfelder).</li>
 					<li>{t('Fehlt nur Optik, wird das Fink-Theme erweitert – keine neue Komponente.')}</li>
 					<li>Eine Fink-Komponente entsteht nur für eine Lücke (Muster oder Komposition) und nutzt intern so viele KoliBri-Bausteine wie möglich.</li>
 					<li>{t('Jede Fink-Komponente dokumentiert, worauf sie aufbaut und warum es sie gibt.')}</li>

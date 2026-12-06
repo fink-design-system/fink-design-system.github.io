@@ -30,7 +30,7 @@ export function PatternsIndex() {
 					_label={t('Patterns durchsuchen')}
 					_type="search"
 					_icons="codicon codicon-search"
-					_placeholder={t('z. B. Tabelle, Upload, Snackbar, Autocomplete')}
+					_placeholder={t('z. B. Tabelle, Upload, Banner, Autocomplete')}
 					_value={query}
 					_on={{ onInput: (_e, v) => setQuery(String(v ?? '')) }}
 				/>

@@ -1,4 +1,4 @@
-import { FinkButton, FinkEmptyState, FinkInputText, FinkPageHeader, FinkPanel, FinkSingleSelect, FinkStatus, FinkToolbar, useToast } from '@fink-ui/react';
+import { FinkButton, FinkEmptyState, FinkInputText, FinkPageHeader, FinkPanel, FinkSingleSelect, FinkStatus, FinkToolbar } from '@fink-ui/react';
 import { useMemo, useState } from 'react';
 import { t } from '../../i18n';
 import { ApplicationsTable } from './ApplicationsTable';
@@ -17,7 +17,6 @@ const programOptions = [
 ];
 
 export function ApplicationsView({ applications, onNew, onOpen }: Props) {
-	const toast = useToast();
 	const [query, setQuery] = useState('');
 	const [status, setStatus] = useState('all');
 	const [program, setProgram] = useState('all');
@@ -50,7 +49,6 @@ export function ApplicationsView({ applications, onNew, onOpen }: Props) {
 		link.download = 'antraege.csv';
 		link.click();
 		URL.revokeObjectURL(url);
-		toast.show({ type: 'success', label: t('Export erstellt'), description: `${filtered.length} Anträge als CSV heruntergeladen.` });
 	};
 
 	return (
