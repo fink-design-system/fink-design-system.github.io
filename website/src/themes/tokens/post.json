@@ -1,14 +1,14 @@
 {
 	"color": {
 		"primary": {
-			"light": "#FFCC00",
-			"dark": "#FFCC00",
-			"$description": "postyellow; eine Dark-Variante ist im Token-Export nicht definiert"
+			"light": "#050400",
+			"dark": "#ffffff",
+			"$description": "Komponentenfarbe der Post-Komponenten v10 (.btn-primary, Pagination aktiv, Tabs): sandgrey.100 / white. Postgelb #FFCC00 bleibt der Marke vorbehalten und trägt keinen Text."
 		},
 		"primary-variant": {
-			"light": "#FFCC00",
-			"dark": "#FFCC00",
-			"$description": "keine dokumentierte Hover-Stufe; KoliBri-Hover bleibt auf der Markenfarbe"
+			"light": "#504f4b",
+			"dark": "#cdccc8",
+			"$description": "Hover der Post-Buttons (.btn-primary:hover, gemessen)"
 		},
 		"secondary": {
 			"light": "#F0EFED",
@@ -16,9 +16,9 @@
 			"$description": "sandgrey.006 / sandgrey.080"
 		},
 		"success": {
-			"light": "#107800",
+			"light": "#0F7000",
 			"dark": "#55E543",
-			"$description": "notification green / night"
+			"$description": "notification green (hell minimal abgedunkelt, damit Text auf getönter Fläche 4,5:1 erreicht) / night"
 		},
 		"warning": {
 			"light": "#D93D00",
@@ -80,9 +80,9 @@
 			"$description": "Kante statt Schatten im Dark Mode"
 		},
 		"visited": {
-			"light": "#0050A1",
-			"dark": "#D6EDFF",
-			"$description": "Post dokumentiert keine Visited-Stufe; Links folgen Info"
+			"light": "#050400",
+			"dark": "#ffffff",
+			"$description": "Post-Links bleiben auch besucht in Textfarbe"
 		},
 		"shadow": {
 			"light": "rgb(0 0 0 / 0.2)",
