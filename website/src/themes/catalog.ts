@@ -76,8 +76,8 @@ export const THEME_CATALOG: ThemeEntry[] = [
 		name: 'kern',
 		label: 'KERN UX',
 		description:
-			'Stil-Nachbau von KERN UX (Design-System Schleswig-Holstein, Quelle: @kern-ux/native 2.3.0, dist/kern.css Fallback-Werte). Die Schrift Fira Sans ist frei verfügbar und bleibt erhalten. KoliBri liefert zudem das fertige Paket @public-ui/theme-kern.',
-		source: 'https://www.npmjs.com/package/@kern-ux/native',
+			'Offizielles KoliBri-Theme für KERN UX (Design-System Schleswig-Holstein; Styling 1:1 aus @public-ui/theme-kern, KERN_V2). Mit der freien Schrift Fira Sans.',
+		source: 'https://www.npmjs.com/package/@public-ui/theme-kern',
 		brand: true,
 		load: () => import('./kern'),
 	},
