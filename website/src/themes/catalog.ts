@@ -94,7 +94,7 @@ export const THEME_CATALOG: ThemeEntry[] = [
 		name: 'post',
 		label: 'Swiss Post Design System',
 		description:
-			'Stil-Nachbau des Swiss Post Design Systems (Quelle: swisspost/design-system, packages/tokens Tokens-Studio-Export). Die Schweizerische Post arbeitet mit Postgelb als Markenkern. Die Schrift Swiss Post Sans ist lizenziert und wird durch Inter ersetzt. (Befund PR F: Post tokenisiert Radius/Space nicht — core kennt nur eine Roh-Dimensionsskala ohne semantische Radius-/Space-Tokens; die Fink-Defaults bleiben) Motion: im Post-Token-System nicht definiert (core kennt keine Motion-Gruppe).',
+			'Stil-Adaption des Swiss Post Design Systems: Komponenten nach @swisspost/design-system-styles und -components 10.10.0 nachgebildet (u. a. schwarze Pill-Buttons, 64-px-Felder mit schwebendem Label, Meldungen mit 2-px-Rahmen, runde Pagination). Postgelb bleibt wie im Original der Marke vorbehalten. Die Schrift Swiss Post Sans ist lizenziert und wird ersetzt; keine Logos oder Icons des Vorbilds, keine Verbindung zum Unternehmen.',
 		source: 'https://github.com/swisspost/design-system',
 		brand: true,
 		load: () => import('./post'),
