@@ -14,8 +14,8 @@
 		"test:a11y:report": "playwright show-report"
 	},
 	"dependencies": {
-		"@fink-ui/components": "0.1.7",
-		"@fink-ui/react": "0.1.7",
+		"@fink-ui/components": "0.1.8",
+		"@fink-ui/react": "0.1.8",
 		"@public-ui/theme-bwst": "5.0.0-beta.5",
 		"@public-ui/theme-desy": "5.0.0-beta.5",
 		"i18next": "26.3.4",
