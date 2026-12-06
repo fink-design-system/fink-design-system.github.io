@@ -47,7 +47,6 @@ for (const info of Object.values(reuse))
 		const tag = b.split(' ')[0];
 		if (kolibriTags.includes(tag)) note(tag, 'Fink-Komponenten');
 	}
-note('fink-toast-container', 'Kompositionen');
 
 export const kolibriUsage = kolibriTags.map((tag) => ({ tag, areas: [...(usage.get(tag) ?? [])].sort() }));
 export const usedCount = kolibriUsage.filter((u) => u.areas.length > 0).length;

@@ -17,7 +17,6 @@ import {
 	FinkTabs,
 	FinkTextarea,
 	tokens,
-	useToast,
 } from '@fink-ui/react';
 import { useRef, useState } from 'react';
 import { locale, t } from '../i18n';
@@ -40,31 +39,6 @@ function DialogDemo() {
 				</FinkStack>
 			</FinkDialog>
 		</>
-	);
-}
-
-function ToastDemo() {
-	const toast = useToast();
-	return (
-		<FinkStack _direction="row" _gap="2">
-			<FinkButton
-				_label={t('Erfolg')}
-				_on={{ onClick: () => toast.show({ type: 'success', label: t('Gespeichert'), description: t('Der Entwurf wurde gesichert.') }) }}
-			/>
-			<FinkButton
-				_label={t('Info')}
-				_on={{ onClick: () => toast.show({ type: 'info', label: t('Hinweis'), description: t('Neue Rückfrage im Postfach.') }) }}
-			/>
-			<FinkButton
-				_label={t('Warnung')}
-				_on={{ onClick: () => toast.show({ type: 'warning', label: t('Frist läuft ab'), description: t('Noch 2 Tage bis zur Abgabe.') }) }}
-			/>
-			<FinkButton
-				_label={t('Fehler')}
-				_variant="danger"
-				_on={{ onClick: () => toast.show({ type: 'error', label: t('Upload fehlgeschlagen'), description: t('Die Datei ist größer als 10 MB.') }) }}
-			/>
-		</FinkStack>
 	);
 }
 
@@ -346,25 +320,6 @@ export const kolibriEntries: CatalogEntry[] = [
 
 <FinkButton _label="Dialog öffnen" _on={{ onClick: () => ref.current?.openModal() }} />
 <FinkDialog ref={ref} _label="Antrag zurückziehen?" _variant="card">…</FinkDialog>`,
-			},
-		],
-	},
-	{
-		id: 'fink-toast',
-		name: 'Toast',
-		tag: 'fink-toast-container',
-		layer: 'kolibri',
-		category: 'Feedback',
-		icon: 'codicon codicon-bell',
-		summary: t('Kurzmeldungen über den KoliBri-ToasterService, in Fink als Hook useToast().'),
-		docsUrl: `${DOCS}/toast`,
-		demos: [
-			{
-				title: t('Toasts auslösen'),
-				render: () => <ToastDemo />,
-				code: `const toast = useToast();
-
-toast.show({ type: 'success', label: 'Gespeichert', description: 'Der Entwurf wurde gesichert.' });`,
 			},
 		],
 	},

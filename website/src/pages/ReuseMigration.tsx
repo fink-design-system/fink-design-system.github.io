@@ -9,7 +9,7 @@ const kolibriGroups = [
 		group: 'Formular',
 		tags: 'fink-form, fink-input-checkbox, fink-input-color, fink-input-date, fink-input-email, fink-input-file, fink-input-number, fink-input-password, fink-input-radio, fink-input-range, fink-input-text, fink-textarea, fink-select, fink-single-select, fink-combobox',
 	},
-	{ group: 'Rückmeldung', tags: 'fink-alert, fink-badge, fink-progress, fink-meter, fink-spin, fink-toast-container' },
+	{ group: 'Rückmeldung', tags: 'fink-alert, fink-badge, fink-progress, fink-meter, fink-spin' },
 	{ group: 'Navigation', tags: 'fink-nav, fink-breadcrumb, fink-pagination, fink-skip-nav, fink-tabs, fink-tree, fink-tree-item' },
 	{
 		group: 'Inhalt',

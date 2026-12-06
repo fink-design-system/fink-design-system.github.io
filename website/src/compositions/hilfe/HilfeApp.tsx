@@ -27,7 +27,6 @@ import {
 	FinkTimeline,
 	FinkTree,
 	FinkTreeItem,
-	useToast,
 } from '@fink-ui/react';
 import { useMemo, useState } from 'react';
 import { ILLUSTRATION } from '../../catalog/kolibri-more';
@@ -235,7 +234,6 @@ function ArticleList() {
 }
 
 function ArticleDetail({ id }: { id: string }) {
-	const toast = useToast();
 	const article = articles.find((a) => a.id === id);
 	if (!article) {
 		return (
@@ -297,12 +295,7 @@ function ArticleDetail({ id }: { id: string }) {
 				</FinkStack>
 			</FinkGrid>
 			<FinkStack _gap="4" style={{ marginTop: 'var(--fink-space-6)' }}>
-				<FinkRating
-					_label={t('Wie hilfreich war dieser Artikel?')}
-					onFinkChange={(e) =>
-						toast.show({ type: 'success', label: t('Danke für Ihre Bewertung'), description: t('{{count}} von 5 Sternen', { count: e.detail }) })
-					}
-				/>
+				<FinkRating _label={t('Wie hilfreich war dieser Artikel?')} />
 				<FinkFeedback />
 			</FinkStack>
 		</>

@@ -40,7 +40,6 @@ import {
 	FinkTree,
 	FinkTreeItem,
 	FinkVersion,
-	useToast,
 } from '@fink-ui/react';
 import { useState, type ReactNode } from 'react';
 import { t } from '../i18n';
@@ -118,7 +117,6 @@ function SpinDemo() {
 }
 
 function ToolbarDemo() {
-	const toast = useToast();
 	return (
 		<FinkToolbar
 			_label={t('Tabellenaktionen')}
@@ -127,7 +125,6 @@ function ToolbarDemo() {
 					type: 'button',
 					_label: t('Exportieren'),
 					_icons: 'codicon codicon-export',
-					_on: { onClick: () => toast.show({ type: 'success', label: t('Export erstellt') }) },
 				},
 				{ type: 'button', _label: t('Drucken'), _icons: 'codicon codicon-file-pdf' },
 				{ type: 'hr' },

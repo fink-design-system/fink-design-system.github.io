@@ -25,7 +25,6 @@ import {
 	FinkTaskList,
 	FinkTextarea,
 	FinkTimeline,
-	useToast,
 	type FinkTask,
 } from '@fink-ui/react';
 import { useState } from 'react';
@@ -395,7 +394,6 @@ function DocsPage({ draft, back }: { draft: Draft; back: () => void }) {
 }
 
 function CheckPage({ draft, go }: { draft: Draft; go: (p: Page) => void }) {
-	const toast = useToast();
 	const [sending, setSending] = useState(false);
 	const [touched, setTouched] = useState(false);
 	const p = draft.person;
@@ -455,7 +453,6 @@ function CheckPage({ draft, go }: { draft: Draft; go: (p: Page) => void }) {
 								window.setTimeout(() => {
 									const reference = `DM-2026-${String(Math.floor(Math.random() * 9000) + 1000)}`;
 									store.set((d) => ({ ...d, submitted: reference }));
-									toast.show({ type: 'success', label: t('Antrag eingereicht'), description: `Vorgangsnummer ${reference}` });
 								}, 1200);
 							},
 						}}

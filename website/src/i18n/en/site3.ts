@@ -31,6 +31,7 @@ export const site3: Record<string, string> = {
 	teilweise: 'partial',
 	fehlt: 'missing',
 	'_variant="switch"': '_variant="switch"',
+	'bewusst nicht unterstützt': 'deliberately not supported',
 	'nur an KoliBri-Bedienelementen (_hideLabel)': 'only on KoliBri controls (_hideLabel)',
 	'nur Sparkline': 'sparkline only',
 
@@ -99,8 +100,6 @@ export const site3: Record<string, string> = {
 	'Scannen Sie den QR-Code mit Ihrer App und geben Sie den angezeigten Code ein. Demo-Code: 123456':
 		'Scan the QR code with your app and enter the code shown. Demo code: 123456',
 	'Der Code ist nicht korrekt. Bitte prüfen Sie die App.': 'The code is not correct. Please check the app.',
-	'Zwei-Faktor-Anmeldung aktiv': 'Two-factor sign-in active',
-	'Zwei-Faktor-Anmeldung deaktiviert': 'Two-factor sign-in turned off',
 
 	// List
 	'Ein- oder zweizeilige Listeneinträge mit Icon oder Avatar, Zusatzinfo und Zähler; statisch, als Links oder auswählbar. Vorbild: MUI List, Vuetify v-list, Material 3 Lists.':
@@ -311,7 +310,6 @@ export const site3: Record<string, string> = {
 	'Hier starten Sie einen neuen Antrag – der Assistent führt Schritt für Schritt.': 'Start a new application here – the wizard guides you step by step.',
 	'Rückfragen im Blick': 'Keep track of queries',
 	'Neue Nachrichten und Rückfragen landen im Postfach.': 'New messages and queries arrive in the inbox.',
-	'Tour abgeschlossen': 'Tour completed',
 	'Sehr lange Listen, von denen nur die sichtbaren Zeilen gerendert werden; Gesamtlänge per aria-setsize. Vorbild: Vuetify v-virtual-scroll, Ant List (virtual).':
 		'Very long lists that only render the visible rows; total length via aria-setsize. Inspired by Vuetify v-virtual-scroll, Ant List (virtual).',
 	'Erst ab mehreren Tausend Einträgen nötig; darunter Paginierung bevorzugen.': 'Only needed from several thousand items; below that prefer pagination.',
@@ -337,7 +335,6 @@ export const site3: Record<string, string> = {
 	'QR-Code': 'QR code',
 	'Entwurf wirklich löschen?': 'Really delete the draft?',
 	'Der Entwurf kann danach nicht wiederhergestellt werden.': 'The draft cannot be restored afterwards.',
-	'Entwurf gelöscht': 'Draft deleted',
 	Archivieren: 'Archive',
 	'Antrag archivieren?': 'Archive the application?',
 	Archiviert: 'Archived',
