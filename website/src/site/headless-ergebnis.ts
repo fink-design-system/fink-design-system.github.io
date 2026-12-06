@@ -1,7 +1,8 @@
 /**
  * Messwerte des Headless-Vergleichs, erzeugt aus dem Experiment experiments/basis-vergleich
- * (scripts/stichprobe-website.mjs, Quellen: results/stichprobe.json und results/hochrechnung.json).
- * Stand 2026-12-05, Fink-Quellen am Tag v0.1.1. Nicht von Hand bearbeiten.
+ * (scripts/stichprobe-website.mjs, Quellen: results/stichprobe.json, hochrechnung.json, modelle.json, kolibri-pur.json,
+ * adapter-probe.json, overrides.json und sterne.json).
+ * Stand 2026-12-06, Fink-Quellen am Tag v0.1.8. Nicht von Hand bearbeiten.
  */
 
 export interface HeadlessErgebnis {
@@ -27,17 +28,30 @@ export interface HeadlessErgebnis {
 		summen: Record<string, number>;
 		offen: Record<string, string[]>;
 	};
+	modelle: {
+		kolibri: number;
+		finkOverrides: number;
+		kolibriMitOverrides: number;
+		anzeigeAdoptiertA: number;
+		A: Record<string, number>;
+		B: Record<string, number>;
+		C: Record<string, number>;
+	};
+	overrides: { zeilen: number; eintraege: number };
+	kolibriPur: { react: Record<string, number>; wc: Record<string, number> };
+	adapterProbe: { import: string; kb: number; klassen: number }[];
+	sterne: Record<string, number>;
 }
 
 export const headlessErgebnis: HeadlessErgebnis = {
-	stand: '2026-12-05',
-	finkTag: 'v0.1.1',
+	stand: '2026-12-06',
+	finkTag: 'v0.1.8',
 	versionen: {
-		fink: 'Fink 0.1.1 (KoliBri 5.0.0-beta.3)',
-		'react-aria': 'React Aria 1.22.1',
-		lion: 'Lion 0.27.0',
+		fink: 'Fink 0.1.8 (KoliBri 5.0.0-beta.6)',
+		'react-aria': 'React Aria 1.23.0',
+		lion: 'Lion 0.28.0',
 		ark: 'Ark UI 5.40.1',
-		'base-ui': 'Base UI 1.0.0-rc.0',
+		'base-ui': 'Base UI 1.9.0',
 	},
 	code: {
 		'input-text': {
@@ -75,199 +89,200 @@ export const headlessErgebnis: HeadlessErgebnis = {
 			ark: 228,
 		},
 		paar: {
+			fink: 615,
 			'react-aria': 458,
 			lion: 477,
 		},
 	},
 	geladen: {
 		'stichprobe/leer-fink': {
-			gesamt: 514,
-			ohneSchriften: 514,
+			gesamt: 310,
+			ohneSchriften: 310,
 			schriften: 0,
 		},
 		'stichprobe/leer-react-aria': {
-			gesamt: 66,
-			ohneSchriften: 66,
+			gesamt: 71,
+			ohneSchriften: 71,
 			schriften: 0,
 		},
 		'stichprobe/leer-lion': {
-			gesamt: 12,
-			ohneSchriften: 12,
+			gesamt: 8,
+			ohneSchriften: 8,
 			schriften: 0,
 		},
 		'stichprobe/leer-ark': {
-			gesamt: 66,
-			ohneSchriften: 66,
+			gesamt: 71,
+			ohneSchriften: 71,
 			schriften: 0,
 		},
 		'stichprobe/leer-base-ui': {
-			gesamt: 65,
-			ohneSchriften: 65,
+			gesamt: 70,
+			ohneSchriften: 70,
 			schriften: 0,
 		},
 		'stichprobe/input-text-fink': {
-			gesamt: 738,
-			ohneSchriften: 738,
+			gesamt: 466,
+			ohneSchriften: 466,
 			schriften: 0,
 		},
 		'stichprobe/input-text-react-aria': {
-			gesamt: 166,
-			ohneSchriften: 166,
+			gesamt: 172,
+			ohneSchriften: 172,
 			schriften: 0,
 		},
 		'stichprobe/input-text-lion': {
-			gesamt: 57,
-			ohneSchriften: 57,
+			gesamt: 53,
+			ohneSchriften: 53,
 			schriften: 0,
 		},
 		'stichprobe/input-text-ark': {
-			gesamt: 128,
-			ohneSchriften: 128,
+			gesamt: 133,
+			ohneSchriften: 133,
 			schriften: 0,
 		},
 		'stichprobe/input-text-base-ui': {
-			gesamt: 100,
-			ohneSchriften: 100,
+			gesamt: 104,
+			ohneSchriften: 104,
 			schriften: 0,
 		},
 		'stichprobe/dialog-fink': {
-			gesamt: 729,
-			ohneSchriften: 729,
+			gesamt: 457,
+			ohneSchriften: 457,
 			schriften: 0,
 		},
 		'stichprobe/dialog-react-aria': {
-			gesamt: 166,
-			ohneSchriften: 166,
+			gesamt: 172,
+			ohneSchriften: 172,
 			schriften: 0,
 		},
 		'stichprobe/dialog-lion': {
-			gesamt: 56,
-			ohneSchriften: 56,
+			gesamt: 53,
+			ohneSchriften: 53,
 			schriften: 0,
 		},
 		'stichprobe/dialog-ark': {
-			gesamt: 128,
-			ohneSchriften: 128,
+			gesamt: 133,
+			ohneSchriften: 133,
 			schriften: 0,
 		},
 		'stichprobe/dialog-base-ui': {
-			gesamt: 100,
-			ohneSchriften: 100,
+			gesamt: 104,
+			ohneSchriften: 104,
 			schriften: 0,
 		},
 		'stichprobe/tabs-fink': {
-			gesamt: 719,
-			ohneSchriften: 719,
+			gesamt: 446,
+			ohneSchriften: 446,
 			schriften: 0,
 		},
 		'stichprobe/tabs-react-aria': {
-			gesamt: 166,
-			ohneSchriften: 166,
+			gesamt: 172,
+			ohneSchriften: 172,
 			schriften: 0,
 		},
 		'stichprobe/tabs-lion': {
-			gesamt: 56,
-			ohneSchriften: 56,
+			gesamt: 53,
+			ohneSchriften: 53,
 			schriften: 0,
 		},
 		'stichprobe/tabs-ark': {
-			gesamt: 128,
-			ohneSchriften: 128,
+			gesamt: 133,
+			ohneSchriften: 133,
 			schriften: 0,
 		},
 		'stichprobe/tabs-base-ui': {
-			gesamt: 100,
-			ohneSchriften: 100,
+			gesamt: 104,
+			ohneSchriften: 104,
 			schriften: 0,
 		},
 		'stichprobe/table-stateful-fink': {
-			gesamt: 766,
-			ohneSchriften: 762,
+			gesamt: 494,
+			ohneSchriften: 489,
 			schriften: 5,
 		},
 		'stichprobe/table-stateful-react-aria': {
-			gesamt: 166,
-			ohneSchriften: 166,
+			gesamt: 172,
+			ohneSchriften: 172,
 			schriften: 0,
 		},
 		'stichprobe/table-stateful-lion': {
-			gesamt: 56,
-			ohneSchriften: 56,
+			gesamt: 53,
+			ohneSchriften: 53,
 			schriften: 0,
 		},
 		'stichprobe/table-stateful-ark': {
-			gesamt: 128,
-			ohneSchriften: 128,
+			gesamt: 133,
+			ohneSchriften: 133,
 			schriften: 0,
 		},
 		'stichprobe/table-stateful-base-ui': {
-			gesamt: 100,
-			ohneSchriften: 100,
+			gesamt: 104,
+			ohneSchriften: 104,
 			schriften: 0,
 		},
 		'stichprobe/calendar-fink': {
-			gesamt: 791,
-			ohneSchriften: 719,
+			gesamt: 519,
+			ohneSchriften: 447,
 			schriften: 72,
 		},
 		'stichprobe/calendar-react-aria': {
-			gesamt: 166,
-			ohneSchriften: 166,
+			gesamt: 172,
+			ohneSchriften: 172,
 			schriften: 0,
 		},
 		'stichprobe/calendar-lion': {
-			gesamt: 57,
-			ohneSchriften: 57,
+			gesamt: 53,
+			ohneSchriften: 53,
 			schriften: 0,
 		},
 		'stichprobe/calendar-ark': {
-			gesamt: 128,
-			ohneSchriften: 128,
+			gesamt: 133,
+			ohneSchriften: 133,
 			schriften: 0,
 		},
 		'stichprobe/calendar-base-ui': {
-			gesamt: 100,
-			ohneSchriften: 100,
+			gesamt: 104,
+			ohneSchriften: 104,
 			schriften: 0,
 		},
 		'stichprobe/alle-fink': {
-			gesamt: 868,
-			ohneSchriften: 791,
+			gesamt: 595,
+			ohneSchriften: 519,
 			schriften: 76,
 		},
 		'stichprobe/alle-react-aria': {
-			gesamt: 166,
-			ohneSchriften: 166,
+			gesamt: 172,
+			ohneSchriften: 172,
 			schriften: 0,
 		},
 		'stichprobe/alle-lion': {
-			gesamt: 57,
-			ohneSchriften: 57,
+			gesamt: 53,
+			ohneSchriften: 53,
 			schriften: 0,
 		},
 		'stichprobe/alle-ark': {
-			gesamt: 129,
-			ohneSchriften: 129,
+			gesamt: 133,
+			ohneSchriften: 133,
 			schriften: 0,
 		},
 		'stichprobe/alle-base-ui': {
-			gesamt: 100,
-			ohneSchriften: 100,
+			gesamt: 104,
+			ohneSchriften: 104,
 			schriften: 0,
 		},
 		kolibri: {
-			gesamt: 651,
-			ohneSchriften: 579,
+			gesamt: 447,
+			ohneSchriften: 375,
 			schriften: 72,
 		},
 		'react-aria': {
-			gesamt: 162,
-			ohneSchriften: 162,
+			gesamt: 168,
+			ohneSchriften: 168,
 			schriften: 0,
 		},
 		lion: {
-			gesamt: 73,
-			ohneSchriften: 73,
+			gesamt: 69,
+			ohneSchriften: 69,
 			schriften: 0,
 		},
 	},
@@ -321,7 +336,7 @@ export const headlessErgebnis: HeadlessErgebnis = {
 				n: 18,
 				adoptiert: 14,
 				eigen: 4,
-				fink: 476,
+				fink: 477,
 				'react-aria': 1548,
 				lion: 1584,
 				ark: 1404,
@@ -393,7 +408,7 @@ export const headlessErgebnis: HeadlessErgebnis = {
 				n: 37,
 				adoptiert: 15,
 				eigen: 22,
-				fink: 2857,
+				fink: 2863,
 				'react-aria': null,
 				lion: null,
 				ark: null,
@@ -401,7 +416,7 @@ export const headlessErgebnis: HeadlessErgebnis = {
 			},
 		],
 		summen: {
-			fink: 7535,
+			fink: 7542,
 			'react-aria': 6423,
 			lion: 7145,
 			ark: 4398,
@@ -414,5 +429,75 @@ export const headlessErgebnis: HeadlessErgebnis = {
 			ark: ['Zusammengesetzte Eingaben (10)', 'Anzeige, Status und Layout (37)'],
 			'base-ui': ['Zusammengesetzte Eingaben (10)', 'Datumswahl (2)', 'Anzeige, Status und Layout (37)'],
 		},
+	},
+	modelle: {
+		kolibri: 7542,
+		finkOverrides: 178,
+		kolibriMitOverrides: 7720,
+		anzeigeAdoptiertA: 1952,
+		A: {
+			'react-aria': 11238,
+			lion: 11960,
+			ark: 11553,
+			'base-ui': 11417,
+		},
+		B: {
+			'react-aria': 13061,
+			lion: 13463,
+			ark: 13159,
+			'base-ui': 13015,
+		},
+		C: {
+			'react-aria': 10576,
+			lion: 11328,
+			ark: 10771,
+			'base-ui': 10635,
+		},
+	},
+	overrides: {
+		zeilen: 178,
+		eintraege: 14,
+	},
+	kolibriPur: {
+		react: {
+			leer: 196,
+			'input-text': 349,
+			dialog: 340,
+			tabs: 331,
+			'table-stateful': 371,
+			alle: 398,
+		},
+		wc: {
+			leer: 130,
+			'input-text': 177,
+			dialog: 169,
+			tabs: 160,
+			'table-stateful': 200,
+			alle: 227,
+		},
+	},
+	adapterProbe: [
+		{
+			import: "KolBadge aus '@public-ui/react-v19'",
+			kb: 56,
+			klassen: 2,
+		},
+		{
+			import: "FinkBadge aus '@fink-ui/react'",
+			kb: 56,
+			klassen: 2,
+		},
+		{
+			import: "kol-badge direkt aus '@public-ui/components/dist/components'",
+			kb: 37,
+			klassen: 2,
+		},
+	],
+	sterne: {
+		fink: 292,
+		'react-aria': 16111,
+		lion: 1980,
+		ark: 5499,
+		'base-ui': 11584,
 	},
 } as const;

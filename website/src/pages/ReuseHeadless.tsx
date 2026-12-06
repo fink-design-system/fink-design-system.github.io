@@ -1,20 +1,18 @@
 import type { ReactNode } from 'react';
 import { FinkGrid, FinkPageHeader, FinkStatCard } from '@fink-ui/react';
 import { t } from '../i18n';
-import { BarList } from '../site/BarList';
 import { headlessErgebnis } from '../site/headless-ergebnis';
-import { adapterProbe, modelle, nachmessung, SEITEN, sterne, type Seite } from '../site/headless-nachmessung';
 
 /**
  * Report „Headless-Vergleich“ — Leitfrage: Welche Basis trägt ein Design System wie Fink? KoliBri gegen vier
- * Headless-Bibliotheken, geprüft von einer Fachjury in drei Runden (Protokoll: berichte/headless-jury). Zahlen der
- * Stichprobe aus headless-ergebnis.ts, Zahlen der Nachmessung und der Modelle aus headless-nachmessung.ts.
+ * Headless-Bibliotheken, alle in der neuesten Fassung und in einem Messlauf erhoben. Alle Zahlen kommen aus
+ * headless-ergebnis.ts, das das Experiment experiments/basis-vergleich erzeugt.
  */
 
 const e = headlessErgebnis;
 
 const VARIANTEN = [
-	// Die Spalte „KoliBri“ ist die Realität: Fink auf KoliBri (npm 0.1.1), die Referenz und Vorgabe.
+	// Die Spalte „KoliBri“ ist die Realität: Fink auf KoliBri (npm 0.1.8), die Referenz und Vorgabe.
 	{ id: 'fink', name: 'KoliBri', pruefName: 'Fink' },
 	{ id: 'react-aria', name: 'React Aria', pruefName: 'React Aria' },
 	{ id: 'lion', name: 'Lion', pruefName: 'Lion' },
@@ -31,6 +29,9 @@ const KOMPONENTEN = [
 	{ id: 'table-stateful', titel: 'Sortierbare Tabelle' },
 	{ id: 'calendar', titel: 'Monatskalender' },
 ] as const;
+
+const SEITEN = ['leer', 'input-text', 'dialog', 'tabs', 'table-stateful', 'alle'] as const;
+type Seite = (typeof SEITEN)[number];
 
 const zahl = (n: number | null | undefined) => (typeof n === 'number' ? n.toLocaleString('de-DE') : '–');
 const kb = (n: number | null | undefined) => (typeof n === 'number' ? `${n.toLocaleString('de-DE')} KB` : '–');
@@ -61,6 +62,7 @@ const gleichVergleich = HEADLESS.map((v) => {
 });
 
 /** Der Kalender als einziger direkt gemessener Fall mit weniger Code auf einer alternativen Basis. */
+const kalenderFink = e.code.calendar?.fink ?? 0;
 const kalenderWerte = ['react-aria', 'lion', 'ark'].map((v) => e.code.calendar?.[v] ?? 0);
 const kalenderMin = Math.min(...kalenderWerte);
 const kalenderMax = Math.max(...kalenderWerte);
@@ -68,49 +70,37 @@ const andereBausteine = KOMPONENTEN.filter((k) => k.id !== 'calendar').flatMap((
 const andereMin = Math.min(...andereBausteine);
 const andereMax = Math.max(...andereBausteine);
 
+/** Bestand: alle Bausteine, davon 1:1 von KoliBri übernommen und eigene Fink-Bausteine. */
+const alleBausteine = e.hochrechnung.arten.reduce((n, r) => n + r.n, 0);
+const uebernommen = e.hochrechnung.arten.reduce((n, r) => n + r.adoptiert, 0);
+const eigeneBausteine = e.hochrechnung.arten.reduce((n, r) => n + r.eigen, 0);
+
 /** Gesamtgröße je Basis nach Modell A (Modell des Berichts): Verhaltensarten plus Anzeige-Schicht. */
+const m = e.modelle;
 const ruheZeile = e.hochrechnung.arten.find((r) => r.art === 'ruhe')!;
 const anzeigeKolibri = ruheZeile.fink;
-const anzeigeHeadless = anzeigeKolibri + Math.round((anzeigeKolibri * ruheZeile.adoptiert) / ruheZeile.eigen);
-const eingabeZeile = e.hochrechnung.arten.find((r) => r.art === 'eingabe')!;
-const eingabeSchätzung = Math.round((eingabeZeile['react-aria']! + eingabeZeile.lion!) / 2);
-const datumZeile = e.hochrechnung.arten.find((r) => r.art === 'datum')!;
+const anzeigeHeadless = anzeigeKolibri + m.anzeigeAdoptiertA;
 const gesamtZeilen = [
-	{ id: 'fink', verhalten: e.hochrechnung.summen.fink - anzeigeKolibri, anzeige: anzeigeKolibri, gesamt: e.hochrechnung.summen.fink },
-	...HEADLESS.map((v) => {
-		const eingabeFehlt = typeof eingabeZeile[v] !== 'number';
-		const datumFehlt = typeof datumZeile[v] !== 'number';
-		const verhalten = e.hochrechnung.summen[v] + (eingabeFehlt ? eingabeSchätzung : 0) + (datumFehlt ? datumZeile.fink : 0);
-		return { id: v, verhalten, anzeige: anzeigeHeadless, gesamt: verhalten + anzeigeHeadless };
-	}),
+	{ id: 'fink', verhalten: m.kolibri - anzeigeKolibri, anzeige: anzeigeKolibri, gesamt: m.kolibri },
+	...HEADLESS.map((v) => ({ id: v, verhalten: m.A[v] - anzeigeHeadless, anzeige: anzeigeHeadless, gesamt: m.A[v] })),
 ];
 
 /** Spanne des Mehraufwands über alle drei Modelle; die Untergrenze rechnet die Fink-Overrides der KoliBri-Seite zu. */
-const alleModellWerte = (['A', 'B', 'C'] as const).flatMap((m) => HEADLESS.map((v) => modelle[m][v]));
-const mehrMin = Math.min(...HEADLESS.map((v) => modelle.C[v])) - modelle.kolibriMitOverrides;
-const mehrMax = Math.max(...alleModellWerte) - modelle.kolibri;
+const alleModellWerte = (['A', 'B', 'C'] as const).flatMap((k) => HEADLESS.map((v) => m[k][v]));
+const mehrMin = Math.min(...HEADLESS.map((v) => m.C[v])) - m.kolibriMitOverrides;
+const mehrMax = Math.max(...alleModellWerte) - m.kolibri;
 const rundeHundert = (n: number) => Math.round(n / 100) * 100;
-
-/** Pflegeanteil: Bausteine, die Fink auf dem KoliBri-Weg selbst baut, gegen alle Bausteine der Bibliothek. */
-const alleBausteine = e.hochrechnung.arten.reduce((n, r) => n + r.n, 0);
-const eigeneBausteine = e.hochrechnung.arten.reduce((n, r) => n + r.eigen, 0);
 const eigenMin = Math.min(...alleModellWerte);
 const eigenMax = Math.max(...alleModellWerte);
-const modellASpanne = [Math.min(...HEADLESS.map((v) => modelle.A[v])) - modelle.kolibri, Math.max(...HEADLESS.map((v) => modelle.A[v])) - modelle.kolibri];
+const modellASpanne = [Math.min(...HEADLESS.map((v) => m.A[v])) - m.kolibri, Math.max(...HEADLESS.map((v) => m.A[v])) - m.kolibri];
 
-/** Volle Seite mit allen Bausteinen: Abstand von KoliBri pur (ein Theme, Web Components) zu den Headless-Basen. */
-const alleHeadless = HEADLESS.map((v) => nachmessung[v].alle);
-const abstandMin = nachmessung['kolibri-wc'].alle - Math.max(...alleHeadless);
-const abstandMax = nachmessung['kolibri-wc'].alle - Math.min(...alleHeadless);
-const abstandFinkMin = e.geladen['stichprobe/alle-fink'].ohneSchriften - Math.max(...alleHeadless);
-const abstandFinkMax = e.geladen['stichprobe/alle-fink'].ohneSchriften - Math.min(...alleHeadless);
-
-/** Spalten der Auslieferungstabelle: ursprüngliche Messung (Fink, Headless) und Nachmessung (KoliBri pur). */
+/** Auslieferung: Fink und Headless aus dem Stichproben-Build, KoliBri pur aus dem eigenen Build ohne Fink. */
+const geladen = (s: Seite, v: string) => e.geladen[`stichprobe/${s}-${v}`]?.ohneSchriften;
 const LADE_SPALTEN: { id: string; name: string; wert: (s: Seite) => number | undefined }[] = [
-	{ id: 'fink-paket', name: 'Fink 0.1.1 wie ausgeliefert (alle Themes)', wert: (s) => e.geladen[`stichprobe/${s}-fink`]?.ohneSchriften },
-	{ id: 'kolibri-react', name: 'KoliBri, ein Theme, React-Adapter', wert: (s) => nachmessung['kolibri-react'][s] },
-	{ id: 'kolibri-wc', name: 'KoliBri, ein Theme, Web Components', wert: (s) => nachmessung['kolibri-wc'][s] },
-	...HEADLESS.map((v) => ({ id: v, name: nameVon(v), wert: (s: Seite) => e.geladen[`stichprobe/${s}-${v}`]?.ohneSchriften })),
+	{ id: 'fink', name: 'Fink 0.1.8 (React-Adapter)', wert: (s) => geladen(s, 'fink') },
+	{ id: 'kolibri-react', name: 'KoliBri pur, React-Adapter', wert: (s) => e.kolibriPur.react[s] },
+	{ id: 'kolibri-wc', name: 'KoliBri pur, Web Components', wert: (s) => e.kolibriPur.wc[s] },
+	...HEADLESS.map((v) => ({ id: v, name: nameVon(v), wert: (s: Seite) => geladen(s, v) })),
 ];
 const SEITEN_TITEL: Record<Seite, string> = {
 	leer: 'Leere Seite (Grundlast)',
@@ -120,6 +110,21 @@ const SEITEN_TITEL: Record<Seite, string> = {
 	'table-stateful': 'Sortierbare Tabelle',
 	alle: 'Alle Bausteine',
 };
+const alleHeadless = HEADLESS.map((v) => geladen('alle', v) ?? 0);
+const headlessAlleMin = Math.min(...alleHeadless);
+const headlessAlleMax = Math.max(...alleHeadless);
+const kolibriWcAlle = e.kolibriPur.wc.alle;
+const kolibriReactAlle = e.kolibriPur.react.alle;
+const finkAlle = geladen('alle', 'fink') ?? 0;
+const finkLeer = geladen('leer', 'fink') ?? 0;
+const abstandMin = kolibriWcAlle - headlessAlleMax;
+const abstandMax = kolibriWcAlle - headlessAlleMin;
+const finkSchichtLeer = finkLeer - e.kolibriPur.react.leer;
+const finkSchichtAlle = finkAlle - kolibriReactAlle;
+const adapterAufschlag = kolibriReactAlle - kolibriWcAlle;
+const finkSchriften = e.geladen['stichprobe/alle-fink']?.schriften ?? 0;
+const sterne = e.sterne;
+const einzelImport = e.adapterProbe.find((p) => p.import.includes('@fink-ui/react'));
 
 /** Was jede Basis für ein Design System mitbringt, bevor der erste Baustein gebaut wird. */
 const basisRows = [
@@ -176,140 +181,72 @@ const basisRows = [
 	{
 		merkmal: 'Gemeinde (GitHub-Sterne)',
 		zellen: {
-			fink: `${sterne.fink.toLocaleString('de-DE')} (20.11.2026)`,
-			'react-aria': `${sterne['react-aria'].toLocaleString('de-DE')} (Adobe)`,
-			lion: `${sterne.lion.toLocaleString('de-DE')} (ING)`,
-			ark: `${sterne.ark.toLocaleString('de-DE')} (Chakra-Team)`,
-			'base-ui': `${sterne['base-ui'].toLocaleString('de-DE')} (MUI-Umfeld)`,
-		},
-	},
-	{
-		merkmal: 'Neuere Fassung seit der Messung',
-		zellen: {
-			fink: 'Fink 0.1.6 (KoliBri 5.0.0-beta.3)',
-			'react-aria': '1.23.0',
-			lion: '0.28.0',
-			ark: '–',
-			'base-ui': '@base-ui/react 1.9.0 (stabil seit 11.12.2025), weiterhin ohne Datumswahl und Tabelle',
+			fink: `${zahl(sterne.fink)} (ITZBund)`,
+			'react-aria': `${zahl(sterne['react-aria'])} (Adobe)`,
+			lion: `${zahl(sterne.lion)} (ING)`,
+			ark: `${zahl(sterne.ark)} (Chakra-Team)`,
+			'base-ui': `${zahl(sterne['base-ui'])} (MUI-Umfeld)`,
 		},
 	},
 ] as const;
 
-/** Vorgängermessung November 2026: zwei Kompositionen, drei Basen (Seite inklusive Verdrahtung gezählt). */
-const pageGzipRows = [
-	{ label: 'KoliBri 4.5.0', value: 1927, tone: 'warning' },
-	{ label: 'KoliBri 4.6.0', value: 250, tone: 'neutral' },
-	{ label: 'KoliBri 4.7.0-rc.1', value: 196, tone: 'success' },
-	{ label: 'React Aria 1.22.1', value: 155, tone: 'neutral' },
-	{ label: 'Lion 0.27.0', value: 68, tone: 'neutral' },
-] as const;
-
-const bibliothekRows = [
-	{ anteil: 'Eigener Code', kolibri46: '158 KB', kolibri47: '158 KB', lion: '159 KB', reactAria: '322 KB' },
-	{ anteil: 'Basis-CSS (Layout, Hochkontrast)', kolibri46: '35 KB', kolibri47: '35 KB', lion: '–', reactAria: '–' },
-	{ anteil: 'Abhängigkeiten', kolibri46: '136 KB', kolibri47: '1 KB', lion: '43 KB', reactAria: '3 KB' },
-	{ anteil: 'Laufzeit', kolibri46: '92 KB (Stencil)', kolibri47: '92 KB (Stencil)', lion: '19 KB (Lit)', reactAria: '188 KB (React)' },
-	{ anteil: 'Summe', kolibri46: '421 KB', kolibri47: '286 KB', lion: '221 KB', reactAria: '325 KB (+188 KB React)' },
-];
-
-const paarRows = [
-	{ merkmal: 'Prüfungen bestanden (von 17)', kolibri: '16, eine nicht simulierbar', reactAria: '16, eine nicht simulierbar', lion: '17' },
-	{ merkmal: 'Eigener Code (Zeilen)', kolibri: '592', reactAria: '455', lion: '472' },
-	{ merkmal: 'davon Gestaltung (CSS)', kolibri: '175', reactAria: '225', lion: '269' },
-	{ merkmal: 'Hochkontrastmodus (Zeilen CSS)', kolibri: 'in KoliBri enthalten', reactAria: '23', lion: '36' },
-];
-
-/** Die Fachjury (KI-Rollen, offen benannt). */
-const JURY = [
-	{ kuerzel: 'J1', rolle: 'Messmethodik und Statistik (Vorsitz)', sicht: 'Zählregeln, Hochrechnung, Reproduzierbarkeit' },
-	{ kuerzel: 'J2', rolle: 'Staff-Frontend-Engineer, Headless-Praxis', sicht: 'React Aria, Ark UI und Base UI im Produktivbetrieb' },
-	{ kuerzel: 'J3', rolle: 'Web-Components- und Build-Architektur', sicht: 'Stencil, Lit und Lion, Bundling, Tree-Shaking' },
-	{ kuerzel: 'J4', rolle: 'Barrierefreiheit (BITV-Prüfpraxis)', sicht: 'WCAG und EN 301 549, Prüfaussagen, Hilfsmittel' },
-	{ kuerzel: 'J5', rolle: 'Produktverantwortung öffentliche Verwaltung', sicht: 'Betrieb, Governance, Beschaffung, Wartung' },
-] as const;
-
-/** Urteile je Runde (Kurzfassung; Belege im Protokoll). */
-const RUNDEN = [
-	{
-		titel: 'Runde 1 · Fakten, Daten und Darstellung',
-		urteile: [
-			['Prüfungstabelle zeigte für jede Basis die Summe aller Basen (251 statt 53, Kachel 1.255 statt 251)', 'begründet — Rechenfehler behoben'],
-			['„KoliBri lädt 514 KB“ rechnete KoliBri die Fink-Paketierung mit allen Themes zu', 'begründet — Nachmessung mit genau einem Theme'],
-			['Ein einzelner Import aus dem React-Adapter lädt alle 63 Komponentenklassen', 'begründet — neue Schwäche, Fix gemessen'],
-			['Ark UI als „React only“, Gemeinde ohne Zahlen, Base UI als veraltete RC', 'begründet — korrigiert'],
-			['Tiefenblick: React-Aria-Tabelle „Prüfstandsgrenze“ und FieldError ohne aria-Merkmale', 'begründet — widersprach den Rohdaten'],
-			['„Keine Headless-Basis liefert einen Anzeige-Baustein“', 'teilweise begründet — Verhalten für 2 bis 4 von 15, ungestaltet'],
-			['Einheiten gemischt, Kalender 314 gegen 302, Rundung, Lion-Fußnote', 'begründet oder teilweise begründet — präzisiert'],
-		],
-		einigung:
-			'Uneins nur bei den 514 KB: Sie sind die Realität für Fink-Nutzer, aber kein Maß der Basis. Konsens: beide Zahlen getrennt ausweisen; die Bündelung aller Themes ist ein Hebel für Fink, keine Schwäche von KoliBri.',
-	},
-	{
-		titel: 'Runde 2 · Methodik und Modell',
-		urteile: [
-			['Zirkularität: Die Vorgabe ist KoliBris Verhalten, „53 von 53“ ist kein Qualitätsbeleg', 'begründet — offen benannt'],
-			['Hochrechnung rechnet eigene Fink-Komponenten zum Preis eines einfachen Vertreters hoch', 'begründet — drei Modelle, Spanne statt Punktwert'],
-			['KoliBri-Spalte zählt 0 Zeilen Gestaltung, Fink hat 173 Zeilen Theme-Overrides', 'teilweise begründet — ausgewiesen, ändert das Ergebnis nicht'],
-			['Lade-Fazit verglich nur leere Seiten', 'begründet — volle Seiten im Fazit'],
-			['„Kurze Wege beim Träger“ ist ein Selbstbeleg', 'begründet — aus den Stärken gestrichen'],
-			['Screenreader-Tests von React Aria fehlten, KoliBri-Prüfverfahren als abgeschlossen gelesen', 'begründet — beidseitig benannt'],
-			['Codezeilen sind kein Aufwand in Stunden', 'unbegründet — im Bericht bereits benannt'],
-		],
-		einigung:
-			'Uneins beim Modell: Modell B gilt als zu KoliBri-freundlich (Ark UI liefert viele Fink-Eigenkomponenten fertig), Modell A als zu Headless-freundlich (der Dialog ist der einfachste Vertreter seiner Art). Konsens: Kein Modell ist das richtige; der Bericht nennt die Spanne über alle drei. Die Richtung ist in allen Modellen gleich.',
-	},
-	{
-		titel: 'Runde 3 · Gesamturteil und Optimierungsplan',
-		urteile: [
-			['„KoliBri ist nach diesen Messwerten die beste Basis“ ist zu stark', 'begründet — auf Finks Anforderungsprofil eingegrenzt'],
-			['Framework-Argument: Lion und Ark UI sind ebenfalls framework-übergreifend', 'teilweise begründet — präzisiert'],
-			['Zahlen in Kurzfassung, Fazit und Grenzen nach den Korrekturen nicht mehr deckungsgleich', 'begründet — angeglichen'],
-			['Optimierungshebel ohne Reihenfolge, Messwert und Adressat', 'begründet — Optimierungsplan neu'],
-			['input-file-Befund stammt aus KoliBri 4.x', 'teilweise begründet — mit Prüfvermerk'],
-		],
-		einigung:
-			'Uneins beim Gesamturteil: Für ein reines React-Produkt mit eigenem Design-Team sind React Aria oder Ark UI schneller. Konsens: Das Urteil gilt für Finks Profil (vier Framework-Welten, BITV-Pflicht, breites gestaltetes Set) und ist an die Lade-Hebel K1 und F1 gebunden.',
-	},
-] as const;
-
-/** Optimierungsplan, nach gemessener Wirkung sortiert. */
+/** Optimierungsplan, nach gemessener Wirkung sortiert; nur offene Hebel. */
 const PLAN = [
+	{
+		prio: 'F1',
+		an: 'Fink',
+		hebel:
+			'Die Fink-Schicht über KoliBri verschlanken: Tokens und Icon-Schriften nur laden, wenn sie gebraucht werden, Theme-Verwaltung und React-Adapter prüfen.',
+		wirkung: t(
+			'Fink lädt {{leer}} KB mehr als KoliBri pur mit demselben Adapter (volle Seite: {{alle}} KB). Die größten Posten der leeren Seite: das Stylesheet mit Tokens und Icon-Schriften (28 KB, bei KoliBri pur 1 KB) und die Theme-Verwaltung (23 KB).',
+			{ leer: zahl(finkSchichtLeer), alle: zahl(finkSchichtAlle) },
+		),
+		status: 'gemessen',
+	},
 	{
 		prio: 'K1',
 		an: 'KoliBri',
-		hebel:
-			'„sideEffects“ in @public-ui/components auf Loader und globales CSS begrenzen, damit die Komponentenmodule tree-shakebar werden (alternativ Unterpfade je Komponente im Adapter).',
-		wirkung:
-			'Ein Import aus dem React-Adapter lädt heute 182 KB und alle 63 Komponentenklassen, mit Fix 55 KB und 2 Klassen. Volle Seiten: −70 KB (KoliBri mit Adapter), −105 KB (Fink). Laufzeitprobe ohne Fehler.',
-		status: 'gemessen',
+		hebel: 'Theme-Stile je Komponente nachladen statt das ganze Theme beim Registrieren.',
+		wirkung: t(
+			'Das Default-Theme wiegt allein 86 KB gzip und lädt vollständig mit der leeren Seite — zwei Drittel der {{leer}} KB von KoliBri pur. Nachladen beschränkt das auf die genutzten Bausteine.',
+			{ leer: zahl(e.kolibriPur.wc.leer) },
+		),
+		status: 'gemessen (Theme), Wirkung geschätzt',
 	},
 	{
 		prio: 'K2',
 		an: 'KoliBri',
-		hebel: 'Theme-Stile je Komponente nachladen statt das ganze Theme beim Registrieren.',
-		wirkung: 'Das Default-Theme bringt die Stile aller rund 47 Komponenten vorab (93 KB gzip auf der leeren Seite). Erwartet −60 bis −75 KB je Seite.',
-		status: 'geschätzt',
+		hebel: 'Datumswahl als Kernbaustein: Kalender-Raster mit Markierungen, Sperrtagen und Grenzen in kol-input-date.',
+		wirkung: t('Größter Eigenbaustein von Fink ({{fink}} Zeilen); React Aria, Lion und Ark UI liefern die Logik ({{min}} bis {{max}} Zeilen Nachbau).', {
+			fink: zahl(kalenderFink),
+			min: zahl(kalenderMin),
+			max: zahl(kalenderMax),
+		}),
+		status: 'gemessen',
 	},
 	{
 		prio: 'K3',
 		an: 'KoliBri',
-		hebel: 'Datumswahl als Kernbaustein: Kalender-Raster mit Markierungen, Sperrtagen und Grenzen in kol-input-date.',
-		wirkung: 'Größter Eigenbaustein von Fink (314 Zeilen); React Aria, Lion und Ark UI liefern die Logik (195 bis 228 Zeilen Nachbau).',
-		status: 'gemessen',
+		hebel: 'Bedien-Bausteine aufnehmen, die Ark UI fertig mitbringt: Tag-Eingabe, Einmalcode, Segment-Auswahl, Splitter, Stepper, Tour, Bewertung, Karussell.',
+		wirkung: t('Finks zusammengesetzte Eingaben kosten {{zeilen}} eigene Zeilen in sechs Komponenten; die Issues #11658 bis #11662 sind offen.', {
+			zeilen: zahl(e.hochrechnung.arten.find((r) => r.art === 'eingabe')?.fink),
+		}),
+		status: 'gemessen (Zeilen)',
 	},
 	{
 		prio: 'K4',
 		an: 'KoliBri',
-		hebel: 'Bedien-Bausteine aufnehmen, die Ark UI fertig mitbringt: Tag-Eingabe, Einmalcode, Segment-Auswahl, Splitter, Stepper, Tour, Bewertung, Karussell.',
-		wirkung: 'Finks zusammengesetzte Eingaben kosten 1.117 eigene Zeilen in sechs Komponenten; Issues #11658 bis #11662 liegen vor.',
-		status: 'gemessen (Zeilen)',
+		hebel: 'kol-input-file mit Drop-Zone und Dateiliste.',
+		wirkung: 'Finks Datei-Upload legt 153 Zeilen Logik und 146 Zeilen CSS um fink-input-file (Fink 0.1.8).',
+		status: 'gemessen',
 	},
 	{
 		prio: 'K5',
 		an: 'KoliBri',
-		hebel: 'kol-input-file mit Drop-Zone und Dateiliste.',
-		wirkung: '144 von 175 CSS-Zeilen des Fink-Bausteins, gemessen mit KoliBri 4.x; in 5.0 erneut zu prüfen.',
-		status: 'Prüfvermerk',
+		hebel: 'Farbübergänge im Default-Theme verkürzen und prefers-reduced-motion beachten.',
+		wirkung:
+			'Das Theme blendet Hintergrund, Text und Rahmen gleichzeitig über 0,5 s. Nach einem Klick auf einen Sekundärbutton misst axe im Zwischenzustand 1,2:1; eingeschwungen ist der Kontrast einwandfrei.',
+		status: 'gemessen',
 	},
 	{
 		prio: 'K6',
@@ -322,7 +259,7 @@ const PLAN = [
 		prio: 'K7',
 		an: 'KoliBri',
 		hebel: 'Ökosystem stärken: Beispiele, Starter, Rezepte, Sichtbarkeit.',
-		wirkung: `${sterne.fink.toLocaleString('de-DE')} Sterne gegen ${sterne.lion.toLocaleString('de-DE')} bis ${sterne['react-aria'].toLocaleString('de-DE')}.`,
+		wirkung: t('{{kolibri}} Sterne gegen {{min}} bis {{max}}.', { kolibri: zahl(sterne.fink), min: zahl(sterne.lion), max: zahl(sterne['react-aria']) }),
 		status: 'Prozess',
 	},
 	{
@@ -333,18 +270,10 @@ const PLAN = [
 		status: 'Idee',
 	},
 	{
-		prio: 'F1',
-		an: 'Fink',
-		hebel: 'Themes als getrennte Pakete; der Kern registriert nur das Fink-Theme.',
-		wirkung:
-			'Der Kernchunk bündelt drei KoliBri-Themes (rund 166 KB gzip) und 14 Marken-Themes. Leere Seite 542 KB gegen 197 KB mit einem Theme: −345 KB sind Paketierung, nicht Basis.',
-		status: 'gemessen',
-	},
-	{
 		prio: 'F2',
 		an: 'Fink',
-		hebel: 'Laufzeit-Farbauflösung im fink-chip (37 Zeilen) auf _variant umstellen.',
-		wirkung: 'Seit KoliBri 4 entbehrlich.',
+		hebel: 'Laufzeit-Farbauflösung (utils/resolve-color.ts, 53 Zeilen, genutzt von Chip, Avatar-Gruppe und Status) auf _variant umstellen.',
+		wirkung: 'Seit KoliBri 4 lassen sich Badge-Varianten über _variant und Theme-Klassen anlegen.',
 		status: 'Aufräumen',
 	},
 ] as const;
@@ -396,7 +325,8 @@ export function ReuseHeadless() {
 			<FinkPageHeader
 				_heading={t('Headless-Vergleich')}
 				_description={t(
-					'Welche Basis trägt ein Design System wie Fink? KoliBri wird gegen vier Headless-Bibliotheken gestellt — React Aria, Lion, Ark UI und Base UI. Fünf Komponenten aus fünf interaktiven Arten werden je Basis als Baustein mit denselben Eigenschaften nachgebaut, in denselben Fink-Tokens, mit demselben Prüfstand und drei Messläufen ohne Wiederholungen. Eine Fachjury hat den Bericht in drei Runden kreuzverhört; die Befunde sind behoben, die Lade-Größe von KoliBri ist mit genau einem Theme nachgemessen.',
+					'Welche Basis trägt ein Design System wie Fink? KoliBri wird gegen vier Headless-Bibliotheken gestellt — React Aria, Lion, Ark UI und Base UI, jede in ihrer neuesten Fassung. Fünf Komponenten aus fünf interaktiven Arten werden je Basis als Baustein mit denselben Eigenschaften nachgebaut, in denselben Fink-Tokens, mit demselben Prüfstand und drei Messläufen ohne Wiederholungen. Alle Zahlen stammen aus einem Messlauf vom {{stand}} mit Fink {{fink}}.',
+					{ stand: e.stand, fink: e.finkTag.replace(/^v/, '') },
 				)}
 			/>
 			<FinkGrid _min="9.5rem">
@@ -450,14 +380,14 @@ export function ReuseHeadless() {
 					</li>
 					<li>
 						{t(
-							'Lade-Größe: KoliBri ist schwerer, aber deutlich weniger als zuerst berichtet. Volle Seite mit allen Bausteinen, KoliBri mit genau einem Theme:',
-						)}{' '}
-						{kb(nachmessung['kolibri-wc'].alle)} {t('gegen')} {kb(Math.min(...alleHeadless))} {t('bis')} {kb(Math.max(...alleHeadless))}
-						{t('. Die früher genannten 514 KB Grundlast sind das Fink-Paket, das alle Themes bündelt — ein Hebel für Fink, keine Eigenschaft von KoliBri.')}
+							'Lade-Größe: KoliBri ist schwerer. Volle Seite mit allen Bausteinen, KoliBri mit genau einem Theme als Web Components: {{kolibri}} gegen {{min}} bis {{max}} auf den Headless-Basen. Fink 0.1.8 lädt auf derselben Seite {{fink}}; {{schicht}} davon sind die Fink-Schicht über KoliBri, der Rest der React-Adapter-Weg.',
+							{ kolibri: kb(kolibriWcAlle), min: kb(headlessAlleMin), max: kb(headlessAlleMax), fink: kb(finkAlle), schicht: kb(finkSchichtAlle) },
+						)}
 					</li>
 					<li>
 						{t(
-							'Neu entdeckt: Ein einziger Import aus KoliBris React-Adapter lädt alle 63 Komponenten (182 KB). Mit einer Zeile in der package.json von KoliBri sind es 55 KB — der wirksamste einzelne Optimierungshebel.',
+							'Tree-Shaking greift: Ein einzelner Import aus dem React-Adapter von Fink oder KoliBri lädt {{kb}} und {{klassen}} Komponentenklassen, nicht die ganze Bibliothek.',
+							{ kb: kb(einzelImport?.kb), klassen: zahl(einzelImport?.klassen) },
 						)}
 					</li>
 				</ul>
@@ -494,7 +424,15 @@ export function ReuseHeadless() {
 				</ul>
 				<p className="section-intro">
 					{t(
-						'Die Spielregeln: Die Vorgabe ist das Verhalten der Fink-Komponente. Alle Nachbauten übernehmen dieselben deutschen Texte und dieselbe Tastaturbedienung und stehen in den Fink-Tokens. Gezählt wird der Baustein (Logik, Gestaltung, interne Bedienwörter), nicht die anwendende Seite; der Code wird erst nach einheitlicher Formatierung gezählt, und der Fink-Code am selben Tag wie die geladenen Pakete (0.1.1).',
+						'Die Spielregeln: Die Vorgabe ist das Verhalten der Fink-Komponente. Alle Nachbauten übernehmen dieselben deutschen Texte und dieselbe Tastaturbedienung und stehen in den Fink-Tokens. Gezählt wird der Baustein (Logik, Gestaltung, interne Bedienwörter), nicht die anwendende Seite und keine Tests; der Code wird erst nach einheitlicher Formatierung gezählt, und der Fink-Code am selben Tag wie die geladenen Pakete ({{tag}}).',
+						{ tag: e.finkTag },
+					)}
+				</p>
+				<p className="section-intro">
+					<strong>{t('Versionen:')}</strong>{' '}
+					{t(
+						'Alle Basen laufen in ihrer neuesten Fassung vom {{stand}}: Fink 0.1.8, React Aria 1.23.0, Lion 0.28.0, Ark UI 5.40.1, Base UI 1.9.0 (Paket @base-ui/react), dazu React 19.3.1. Fink 0.1.8 ist gegen KoliBri 5.0.0-beta.5 veröffentlicht; im Experiment laufen alle KoliBri-Seiten einheitlich mit 5.0.0-beta.6, deren einzige Änderung eine CSS-Korrektur an der Auswahlliste ist (#11773). Fink registriert nur das eigene Theme; gemessen wird also mit genau einem Theme.',
+						{ stand: e.stand },
 					)}
 				</p>
 				<p className="section-intro">
@@ -505,7 +443,7 @@ export function ReuseHeadless() {
 				<p className="section-intro">
 					<strong>{t('Offen benannt:')}</strong>{' '}
 					{t(
-						'Die Vorgabe ist KoliBris Verhalten, also besteht KoliBri seine eigene Vorgabe zwangsläufig. Unabhängig von KoliBri sind nur axe-core, Reflow und Konsolenfehler. Die Nachbauten bilden nur den geprüften Ausschnitt nach — die Tabelle etwa ohne Blättern, Auswahl und Spalteneinstellungen —, was die Headless-Werte eher drückt. Fink und dieser Bericht entstehen im Umfeld des KoliBri-Teams; die Jury hat Aussagen zugunsten von KoliBri deshalb besonders streng geprüft.',
+						'Die Vorgabe ist KoliBris Verhalten, also besteht KoliBri seine eigene Vorgabe zwangsläufig. Unabhängig von KoliBri sind nur axe-core, Reflow und Konsolenfehler. Die Nachbauten bilden nur den geprüften Ausschnitt nach — die Tabelle etwa ohne Blättern, Auswahl und Spalteneinstellungen —, was die Headless-Werte eher drückt. Fink und dieser Bericht entstehen im Umfeld des KoliBri-Teams; jede Aussage zugunsten von KoliBri ist deshalb an Rohdaten des Experiments belegt.',
 					)}
 				</p>
 			</section>
@@ -527,7 +465,8 @@ export function ReuseHeadless() {
 				/>
 				<p className="small muted">
 					{t(
-						'Sterne: Variantenauswahl des Experiments vom 05.12.2026, KoliBri vom 20.11.2026. Paketinhalte von Base UI 1.9.0, React Aria 1.22.1, Ark UI 5.40.1 und Lion 0.27.0 von der Jury geprüft. Weitere Headless-Bibliotheken (Radix, Reka UI, Ariakit, Headless UI, Angular CDK) sind als Kandidaten geprüft, aber nicht gemessen; die Auswahl ist im Experiment dokumentiert (VARIANTEN-AUSWAHL.md).',
+						'Sterne: GitHub, Stand {{stand}} (KoliBri: public-ui/kolibri, React Aria: adobe/react-spectrum). Base UI 1.9.0 ist auf Kalender und Tabelle geprüft: Beides fehlt weiterhin. Weitere Headless-Bibliotheken (Radix, Reka UI, Ariakit, Headless UI, Angular CDK) sind als Kandidaten geprüft, aber nicht gemessen; die Auswahl ist im Experiment dokumentiert (VARIANTEN-AUSWAHL.md).',
+						{ stand: e.stand },
 					)}
 				</p>
 			</section>
@@ -537,7 +476,7 @@ export function ReuseHeadless() {
 				<p className="section-intro">
 					<strong>{t('Was wäre, wenn Fink mit alternativen Headless-Bibliotheken umgesetzt worden wäre?')}</strong>{' '}
 					{t(
-						'Genau das misst der Rest dieser Seite: Jede Spalte ist Fink auf dieser Basis — die KoliBri-Spalte ist die Realität (Fink 0.1.1), die anderen vier Spalten sind die Nachbauten mit denselben fünf Komponenten, derselben Vorgabe und denselben Prüfungen.',
+						'Genau das misst der Rest dieser Seite: Jede Spalte ist Fink auf dieser Basis — die KoliBri-Spalte ist die Realität (Fink 0.1.8), die anderen vier Spalten sind die Nachbauten mit denselben fünf Komponenten, derselben Vorgabe und denselben Prüfungen.',
 					)}
 				</p>
 				<Tabelle
@@ -550,7 +489,8 @@ export function ReuseHeadless() {
 				/>
 				<p className="small muted">
 					{t(
-						'Zeilen ohne Leerzeilen und Kommentare, erst nach einheitlicher Formatierung gezählt. Die KoliBri-Spalte zählt bei den vier 1:1-Bausteinen 0 (die Basis liefert sie, registriert unter dem Fink-Präfix) und beim Kalender die eigenen Quellen samt deutscher Texte und des ganzen Helfers utils/shared.ts (314); die Hochrechnung verteilt den Helfer nach tatsächlichen Importen und zählt deshalb 302. Ganz ohne Gestaltung ist die KoliBri-Spalte nicht: Fink legt 173 Zeilen Theme-Overrides über das Default-Theme von KoliBri (13 Theme-Einträge, Fink 0.1.6); sie stehen in Schritt 5. Der Bindestrich bei Tag-Eingabe/Datei-Upload: Diese frühere Prüfseite wurde nur auf KoliBri, React Aria und Lion gebaut. Kein Baustein: Base UI liefert keine Datumswahl; ein Nachbau wäre eine Neuentwicklung und kein Messwert.',
+						'Zeilen ohne Tests, ohne Leerzeilen und Kommentare, erst nach einheitlicher Formatierung gezählt. Die KoliBri-Spalte zählt bei den vier 1:1-Bausteinen 0 (die Basis liefert sie, registriert unter dem Fink-Präfix) und beim Kalender die eigenen Quellen samt deutscher Texte und des ganzen Helfers utils/shared.ts ({{kalender}}); die Hochrechnung verteilt den Helfer nach tatsächlichen Importen und zählt deshalb weniger. Ganz ohne Gestaltung ist die KoliBri-Spalte nicht: Fink legt {{overrides}} Zeilen Theme-Overrides über das Default-Theme von KoliBri ({{eintraege}} Theme-Einträge); sie stehen in Schritt 5. Tag-Eingabe und Datei-Upload sind eine zusätzliche Prüfseite, nur auf KoliBri, React Aria und Lion gebaut; die KoliBri-Spalte zählt dort Tag-Eingabe, Chip, Datei-Upload und die genutzten Helfer samt Texten. Kein Baustein: Base UI liefert keine Datumswahl; ein Nachbau wäre eine Neuentwicklung und kein Messwert.',
+						{ kalender: zahl(kalenderFink), overrides: zahl(e.overrides.zeilen), eintraege: zahl(e.overrides.eintraege) },
 					)}
 				</p>
 			</section>
@@ -580,6 +520,11 @@ export function ReuseHeadless() {
 					<li>
 						{t(
 							'KoliBris 53 von 53 belegen keinen Vorsprung: Die Vorgabe ist KoliBris eigenes Verhalten. Belegt ist, dass die Headless-Basen dieses Verhalten vollständig erreichen.',
+						)}
+					</li>
+					<li>
+						{t(
+							'Übergänge: axe prüft den eingeschwungenen Zustand. Direkt nach einem Klick blendet KoliBris Default-Theme den Sekundärbutton 0,5 s lang über die Primärfarbe zurück; in diesem Zwischenzustand misst axe am Auslöser des Fink-Dialogs einen Kontrast von 1,2:1. Der Prüfstand wartet deshalb vor jeder axe-Prüfung 600 ms, für alle Basen gleich. Der Übergang steht als Hebel K5 im Optimierungsplan.',
 						)}
 					</li>
 				</ul>
@@ -619,7 +564,7 @@ export function ReuseHeadless() {
 				<h2 id="headless-auslieferung">{t('Schritt 3 · Auslieferung: was die Seite lädt')}</h2>
 				<p className="section-intro">
 					{t(
-						'Gemessen wird die ganze Seite, gzip, ohne Schriften. Die erste Spalte ist Fink 0.1.1, wie es ausgeliefert wird: Das Paket registriert drei vollständige KoliBri-Themes und 14 Marken-Themes im Kern. Ein Vergleich der Basen darf aber nur ein Theme laden — üblicherweise ist jedes Theme ein eigenes Paket. Die Jury hat KoliBri deshalb nachgemessen: KoliBri 5.0.0-beta.3 mit genau einem Theme (@public-ui/theme-default), dieselben Tokens, dieselbe Methode, einmal mit KoliBris React-Adapter und einmal als reine Web Components.',
+						'Gemessen wird die ganze Seite in Chromium, gzip, ohne Schriften. Fink 0.1.8 registriert nur das Fink-Theme und wird über seinen React-Adapter eingebunden. Daneben steht KoliBri pur als Referenz: KoliBri 5.0.0-beta.6 mit genau einem Theme (@public-ui/theme-default), denselben Tokens und derselben Methode, einmal mit KoliBris React-Adapter und einmal als reine Web Components, in einem eigenen Build ohne Fink.',
 					)}
 				</p>
 				<Tabelle
@@ -629,34 +574,51 @@ export function ReuseHeadless() {
 				/>
 				<p className="small muted">
 					{t(
-						'Fink und Headless-Spalten: Messung vom 05.12.2026; die Nachmessung reproduziert die Headless-Werte exakt, die Fink-Seiten liegen 28 bis 35 KB höher. Die Fink-Seiten laden zusätzlich Schriften (bis 76 KB). React-Aria- und Base-UI-Seiten tragen die React-Laufzeit (59 KB gzip), die KoliBri-Web-Components- und Lion-Seiten keine. Lions Bibliothek lädt erst mit dem ersten Baustein; die Stichprobenseiten nutzen nur einen Teil davon (+45 KB). Zur Einordnung der Fink-Spalte: Der Kernchunk des Fink-Pakets enthält die Themes default, bwst und desy-v11 (zusammen rund 166 KB gzip) und 14 Marken-Themes.',
+						'Die Fink-Seiten laden zusätzlich Schriften (bis {{schriften}}). Alle React-Seiten — Fink, KoliBri mit Adapter, React Aria, Ark UI, Base UI — tragen die React-Laufzeit (rund 67 KB gzip), KoliBri als Web Components und Lion keine. Das Default-Theme von KoliBri wiegt allein 86 KB gzip, zwei Drittel der leeren Web-Components-Seite. Lions Bibliothek lädt erst mit dem ersten Baustein.',
+						{ schriften: kb(finkSchriften) },
 					)}
 				</p>
+				<h3 id="headless-schichten">{t('Woher der Abstand kommt')}</h3>
+				<ul className="prose">
+					<li>
+						{t(
+							'KoliBri selbst: Als Web Components lädt die volle Seite {{kolibri}} gegen {{min}} bis {{max}} auf den Headless-Basen. Den größten Teil der Grundlast trägt das Theme.',
+							{ kolibri: kb(kolibriWcAlle), min: kb(headlessAlleMin), max: kb(headlessAlleMax) },
+						)}
+					</li>
+					<li>
+						{t(
+							'Der React-Weg: KoliBri mit React-Adapter lädt {{aufschlag}} mehr als als Web Components — vor allem die React-Laufzeit, die die Headless-Basen für React ebenso tragen.',
+							{ aufschlag: kb(adapterAufschlag) },
+						)}
+					</li>
+					<li>
+						{t(
+							'Die Fink-Schicht: Fink 0.1.8 lädt {{leer}} (leer) und {{alle}} (volle Seite) mehr als KoliBri pur mit demselben Adapter — Fink-Theme mit Tokens und Overrides, Icon-Schriften, Theme-Verwaltung und Fink-Adapter.',
+							{ leer: kb(finkSchichtLeer), alle: kb(finkSchichtAlle) },
+						)}
+					</li>
+				</ul>
 				<h3 id="headless-adapter">{t('Was ein einzelner Import aus dem React-Adapter lädt')}</h3>
 				<p className="section-intro">
 					{t(
-						'Der Sprung von 197 KB (leer) auf über 400 KB beim ersten Baustein hat eine einfache Ursache: @public-ui/components erklärt in seiner package.json „sideEffects: true“. Der React-Adapter importiert alle Komponentenmodule statisch; weil das Paket Seiteneffekte behauptet, darf der Bundler keines verwerfen. Die Probe baut jeweils nur einen Import:',
+						'@public-ui/components und @fink-ui/components erklären Seiteneffekte nur für Loader, Einstiegsmodule und globales CSS. Der Bundler darf deshalb Komponentenmodule verwerfen, die eine Seite nicht nutzt. Die Probe baut jeweils nur einen Import und zählt, was statisch mitkommt:',
 					)}
 				</p>
 				<Tabelle
 					id="headless-adapter"
-					kopf={[t('Import'), t('heute'), t('Komponentenklassen heute'), t('Komponentenmodule seiteneffektfrei'), t('Komponentenklassen danach')]}
-					zeilen={adapterProbe.map((p) => [<code key="i">{p.import}</code>, kb(p.heute), zahl(p.klassenHeute), kb(p.mitK1), zahl(p.klassenMitK1)])}
+					kopf={[t('Import'), t('geladen (gzip)'), t('Komponentenklassen')]}
+					zeilen={e.adapterProbe.map((p) => [<code key="i">{p.import}</code>, kb(p.kb), zahl(p.klassen)])}
 				/>
-				<p className="small muted">
-					{t('Volle Seiten mit Fix: KoliBri mit Adapter')} {kb(nachmessung['kolibri-react'].alle)} → {kb(nachmessung['kolibri-react-k1'].alle)}
-					{t(', Fink')} {kb(nachmessung['fink-paket'].alle)} → {kb(nachmessung['fink-paket-k1'].alle)}
-					{t(
-						'. Eine Laufzeitprobe rendert kol-input-text und kol-badge mit dem Fix ohne Konsolenfehler. Die Vue- und Angular-Adapter sind gleich gebaut, aber nicht gemessen.',
-					)}
-				</p>
+				<p className="small muted">{t('Die Vue- und Angular-Adapter sind gleich gebaut, aber nicht gemessen.')}</p>
 			</section>
 
 			<section className="section" aria-labelledby="headless-stichprobe">
 				<h2 id="headless-stichprobe">{t('Schritt 4 · Hochrechnung auf die Gesamtbibliothek (97 Komponenten)')}</h2>
 				<p className="section-intro">
 					{t(
-						'Je Art der Mittelwert der Stichprobe (auf ganze Zeilen gerundet) mal die Zahl der Komponenten der Art. Die Spalte „KoliBri (echt gezählt)“ ist keine Schätzung: Jede der 47 eigenen Fink-Komponenten wurde einzeln gezählt (Tag 0.1.1), gemeinsame Helfer und deutsche Texte nach tatsächlichen Importen verteilt — sie steht als Gegenprobe zu den Schätzungen der anderen Spalten. „≥“ heißt: Es gibt offene Posten — Arten, für die diese Basis keinen Messwert hat. Nichts wird auf 0 oder pauschal weitergerechnet, was nicht gemessen wurde.',
+						'Je Art der Mittelwert der Stichprobe (auf ganze Zeilen gerundet) mal die Zahl der Komponenten der Art. Die Spalte „KoliBri (echt gezählt)“ ist keine Schätzung: Jede der {{eigen}} eigenen Fink-Komponenten wurde einzeln gezählt (Tag {{tag}}, ohne Tests), gemeinsame Helfer und deutsche Texte nach tatsächlichen Importen verteilt — sie steht als Gegenprobe zu den Schätzungen der anderen Spalten. „≥“ heißt: Es gibt offene Posten — Arten, für die diese Basis keinen Messwert hat. Nichts wird auf 0 oder pauschal weitergerechnet, was nicht gemessen wurde.',
+						{ eigen: zahl(eigeneBausteine), tag: e.finkTag },
 					)}
 				</p>
 				<Tabelle
@@ -672,8 +634,8 @@ export function ReuseHeadless() {
 						]),
 						[
 							<strong key="s">{t('Summe')}</strong>,
-							zahl(97),
-							zahl(50),
+							zahl(alleBausteine),
+							zahl(uebernommen),
 							<strong key="f">{zahl(e.hochrechnung.summen.fink)}</strong>,
 							...HEADLESS.map((v) => {
 								const { summe, offen } = summeMitOffen(v);
@@ -704,7 +666,7 @@ export function ReuseHeadless() {
 				</ul>
 				<p className="section-intro">
 					{t('Der einzige direkt gemessene Fall mit weniger Code auf einer alternativen Basis ist der Kalender:')} {zahl(kalenderMin)} {t('bis')}{' '}
-					{zahl(kalenderMax)} {t('Zeilen auf React Aria, Lion und Ark UI gegen')} {zahl(e.code.calendar?.fink ?? 0)}{' '}
+					{zahl(kalenderMax)} {t('Zeilen auf React Aria, Lion und Ark UI gegen')} {zahl(kalenderFink)}{' '}
 					{t(
 						'auf KoliBri, weil diese Basen die Kalender-Logik mitliefern. Bei den anderen vier Bausteinen liefert KoliBri den Baustein selbst; der alternative Weg kostet dort',
 					)}{' '}
@@ -724,7 +686,8 @@ export function ReuseHeadless() {
 				<h2 id="headless-gesamt">{t('Schritt 5 · Gesamtbild: eigener Code in drei Modellen')}</h2>
 				<p className="section-intro">
 					{t(
-						'Die Hochrechnung lässt die größten Arten offen. Diese Rechnung vervollständigt sie: offene Zusammengesetzte Eingaben wie auf React Aria und Lion, offene Datumswahl wie der Eigenbau auf KoliBri, die 22 eigenen Anzeige-Bausteine wie auf KoliBri gezählt. Die Basis-Bibliothek selbst ist nicht eingerechnet. Modell A ist das Modell des Berichts: die 15 übernommenen Anzeige-Bausteine zum Mittel der eigenen (1.948 Zeilen).',
+						'Die Hochrechnung lässt die größten Arten offen. Diese Rechnung vervollständigt sie: offene Zusammengesetzte Eingaben wie auf React Aria und Lion, offene Datumswahl wie der Eigenbau auf KoliBri, die 22 eigenen Anzeige-Bausteine wie auf KoliBri gezählt. Die Basis-Bibliothek selbst ist nicht eingerechnet. Modell A ist das Modell des Berichts: die 15 übernommenen Anzeige-Bausteine zum Mittel der eigenen ({{zeilen}} Zeilen).',
+						{ zeilen: zahl(m.anzeigeAdoptiertA) },
 					)}
 				</p>
 				<Tabelle
@@ -735,33 +698,29 @@ export function ReuseHeadless() {
 				<h3 id="headless-modelle">{t('Sensitivität: drei Modelle')}</h3>
 				<p className="section-intro">
 					{t(
-						'Die Jury hat Modell A angefochten: Es rechnet die eigenen Fink-Komponenten auf der Headless-Seite zum Preis eines einfachen Vertreters (Tour zum Preis eines Dialogs, Transfer-Liste zum Preis einer Tabelle). Modell B rechnet einheitlich — eigene Komponenten kosten auf jeder Basis so viel wie auf KoliBri. Modell C ist Headless-freundlich — die 15 übernommenen Anzeige-Bausteine kosten nur so viel wie ein Pflichtfeld.',
+						'Modell A hat eine Schwäche: Es rechnet die eigenen Fink-Komponenten auf der Headless-Seite zum Preis eines einfachen Vertreters (Tour zum Preis eines Dialogs, Transfer-Liste zum Preis einer Tabelle). Modell B rechnet einheitlich — eigene Komponenten kosten auf jeder Basis so viel wie auf KoliBri. Modell C ist Headless-freundlich — die 15 übernommenen Anzeige-Bausteine kosten nur so viel wie ein Pflichtfeld.',
 					)}
 				</p>
 				<Tabelle
 					id="headless-modelle"
 					kopf={[t('Basis'), t('Modell A (Bericht)'), t('Modell B (einheitlich)'), t('Modell C (Headless-freundlich)')]}
 					zeilen={[
-						[
-							t('KoliBri'),
-							zahl(modelle.kolibri),
-							zahl(modelle.kolibri),
-							`${zahl(modelle.kolibri)} (${zahl(modelle.kolibriMitOverrides)} ${t('mit Overrides')})`,
-						],
-						...HEADLESS.map((v) => [t(nameVon(v)), zahl(modelle.A[v]), zahl(modelle.B[v]), zahl(modelle.C[v])]),
+						[t('KoliBri'), zahl(m.kolibri), zahl(m.kolibri), `${zahl(m.kolibri)} (${zahl(m.kolibriMitOverrides)} ${t('mit Overrides')})`],
+						...HEADLESS.map((v) => [t(nameVon(v)), zahl(m.A[v]), zahl(m.B[v]), zahl(m.C[v])]),
 					]}
 				/>
 				<p className="small muted">
 					{t('Mehraufwand der Headless-Basen: Modell A')} {zahl(modellASpanne[0])} {t('bis')} {zahl(modellASpanne[1])}
 					{t(' Zeilen; über alle Modelle')} {zahl(mehrMin)} {t('bis')} {zahl(mehrMax)}{' '}
 					{t(
-						'Zeilen (Untergrenze mit den 173 Zeilen Fink-Overrides auf der KoliBri-Seite). Gegen Modell B spricht, dass Ark UI viele Fink-Eigenkomponenten fertig mitbringt (Tour, Stepper, Inhaltsverzeichnis, Karussell, Bewertung, PIN- und Tag-Eingabe, Datei-Upload, Segment-Auswahl, Splitter); gegen Modell A, dass der Dialog der einfachste Vertreter seiner Art ist. Die Richtung ist in allen drei Modellen gleich.',
+						'Zeilen (Untergrenze mit den {{overrides}} Zeilen Fink-Overrides auf der KoliBri-Seite). Gegen Modell B spricht, dass Ark UI viele Fink-Eigenkomponenten fertig mitbringt (Tour, Stepper, Inhaltsverzeichnis, Karussell, Bewertung, PIN- und Tag-Eingabe, Datei-Upload, Segment-Auswahl, Splitter); gegen Modell A, dass der Dialog der einfachste Vertreter seiner Art ist. Die Richtung ist in allen drei Modellen gleich.',
+						{ overrides: zahl(m.finkOverrides) },
 					)}
 				</p>
 				<p className="section-intro">
 					<strong>{t('Ist KoliBri die bessere Basis für Fink?')}</strong>{' '}
 					{t(
-						'Beim eigenen Code ja, in allen drei Modellen. Das gilt für Finks Anforderungsprofil — vier Framework-Welten, BITV-Pflicht, ein breites gestaltetes Set — und es ist an die Lade-Hebel im Optimierungsplan gebunden. Für ein reines React-Produkt mit eigenem Design-Team ist das Urteil ausdrücklich nicht gefällt. Der Unterschied liegt darin, wer welche Arbeit übernimmt: KoliBri übernimmt Gestaltung und Barrierefreiheits-Ränder, die Headless-Basen die tiefere Widget-Logik.',
+						'Beim eigenen Code ja, in allen drei Modellen. Das gilt für Finks Anforderungsprofil — vier Framework-Welten, BITV-Pflicht, ein breites gestaltetes Set. Für ein reines React-Produkt mit eigenem Design-Team ist das Urteil ausdrücklich nicht gefällt. Der Unterschied liegt darin, wer welche Arbeit übernimmt: KoliBri übernimmt Gestaltung und Barrierefreiheits-Ränder, die Headless-Basen die tiefere Widget-Logik.',
 					)}
 				</p>
 			</section>
@@ -784,12 +743,12 @@ export function ReuseHeadless() {
 						],
 						[
 							t('Eigener Code, dauerhaft zu pflegen (Modelle A bis C)'),
-							t('{{zeilen}} Zeilen ({{mitOverrides}} mit Overrides)', { zeilen: zahl(modelle.kolibri), mitOverrides: zahl(modelle.kolibriMitOverrides) }),
+							t('{{zeilen}} Zeilen ({{mitOverrides}} mit Overrides)', { zeilen: zahl(m.kolibri), mitOverrides: zahl(m.kolibriMitOverrides) }),
 							t('{{min}} bis {{max}} Zeilen', { min: zahl(eigenMin), max: zahl(eigenMax) }),
 						],
 						[
 							t('Gestaltung und Hochkontrastmodus prüfen'),
-							t('173 Zeilen Overrides auf einem Theme, das KoliBri pflegt'),
+							t('{{zeilen}} Zeilen Overrides auf einem Theme, das KoliBri pflegt', { zeilen: zahl(m.finkOverrides) }),
 							t('vollständig eigen, in jedem Baustein'),
 						],
 						[
@@ -839,23 +798,22 @@ export function ReuseHeadless() {
 						{ eigen: zahl(eigeneBausteine), alle: zahl(alleBausteine) },
 					)}
 				</p>
-				<p className="small muted">
-					{t(
-						'Nachtrag nach dem Kreuzverhör, auf Hinweis des Auftraggebers; nicht von der Jury geprüft. Zahlen aus der Hochrechnung (Schritt 4 und 5) und aus dem KoliBri-Repository.',
-					)}
-				</p>
 			</section>
 
 			<section className="section" aria-labelledby="headless-tiefenblick">
 				<h2 id="headless-tiefenblick">{t('Schritt 7 · Tiefenblick: vier Features auf allen Basen')}</h2>
 				<p className="section-intro">
 					{t(
-						'Zeilen messen Menge, nicht Mühe. Deshalb vier repräsentative Features im Detail: was jede Basis selbst liefert und welche Hürden der Nachbau tatsächlich nahm — die Stolpersteine sind die echten aus dem Experiment, von der Jury an den Nachbau-Quellen und Rohdaten nachgeprüft.',
+						'Zeilen messen Menge, nicht Mühe. Deshalb vier repräsentative Features im Detail: was jede Basis selbst liefert und welche Hürden der Nachbau tatsächlich nahm. Die Stolpersteine sind die echten aus dem Experiment; mit den aktuellen Versionen bestehen die Nachbauten unverändert alle Prüfungen.',
 					)}
 				</p>
 				<h3>{t('Datumswahl mit Markierungen, gesperrten Wochenenden und Grenzen')}</h3>
 				<ul className="prose">
-					<li>{t('KoliBri: liefert nichts; Fink baute die Monatsansicht komplett selbst (314 Zeilen) — der größte eigene Baustein der Stichprobe.')}</li>
+					<li>
+						{t('KoliBri: liefert nichts; Fink baute die Monatsansicht komplett selbst ({{zeilen}} Zeilen) — der größte eigene Baustein der Stichprobe.', {
+							zeilen: zahl(kalenderFink),
+						})}
+					</li>
 					<li>
 						{t(
 							'React Aria: Logik fertig (Fokusführung, Sprachen, Grenzen). Hürden: Tastatur-Handler am Raster werden gefiltert — Pos1 und Ende mussten außerhalb abgefangen werden; Beschreibungen an Zellen ebenfalls, die Markierungserklärung braucht einen Umweg. 205 Zeilen.',
@@ -871,7 +829,7 @@ export function ReuseHeadless() {
 							'Ark UI: Kalender fast fertig. Hürden: Kalenderdaten statt JavaScript-Datum (ohne die stürzt die Komponente ab), der Inhaltsbereich trägt die application-Rolle und braucht das Content-Element für die Fokusfalle, der Dokument-Fokus muss nach Pos1 und Ende manuell gesetzt werden. 228 Zeilen.',
 						)}
 					</li>
-					<li>{t('Base UI: keine Datumswahl, auch nicht in 1.9.0 — die Monatsansicht wäre ein kompletter Eigenbau wie auf KoliBri.')}</li>
+					<li>{t('Base UI: keine Datumswahl in 1.9.0 — die Monatsansicht wäre ein kompletter Eigenbau wie auf KoliBri.')}</li>
 				</ul>
 				<h3>{t('Modaler Dialog mit Fokusfalle und Escape')}</h3>
 				<ul className="prose">
@@ -895,7 +853,7 @@ export function ReuseHeadless() {
 					</li>
 					<li>{t('Lion: keine Tabelle — kompletter Eigenbau mit aria-sort und Sortier-Ereignis. 131 Zeilen.')}</li>
 					<li>{t('Ark UI: keine Tabelle — Eigenbau. 132 Zeilen.')}</li>
-					<li>{t('Base UI: keine Tabelle, auch nicht in 1.9.0 — Eigenbau. 132 Zeilen.')}</li>
+					<li>{t('Base UI: keine Tabelle in 1.9.0 — Eigenbau. 132 Zeilen.')}</li>
 				</ul>
 				<h3>{t('Pflichtfeld mit Fehlermeldung als Alert')}</h3>
 				<ul className="prose">
@@ -918,12 +876,13 @@ export function ReuseHeadless() {
 
 			<section className="section" aria-labelledby="headless-kolibri">
 				<h2 id="headless-kolibri">{t('Stärken und Schwächen von KoliBri')}</h2>
-				<p className="section-intro">{t('Gegenüber den vier Headless-Basen, je mit Beleg aus Messung und Nachmessung:')}</p>
+				<p className="section-intro">{t('Gegenüber den vier Headless-Basen, je mit Beleg aus der Messung:')}</p>
 				<h3>{t('Das spricht für KoliBri')}</h3>
 				<ul className="prose">
 					<li>
 						{t(
-							'Weniger eigener Code: 50 der 97 Bausteine kommen 1:1 von KoliBri; über alle Komponenten spart der KoliBri-Weg je nach Modell 2.900 bis 5.900 Zeilen.',
+							'Weniger eigener Code: {{uebernommen}} der {{alle}} Bausteine kommen 1:1 von KoliBri; über alle Komponenten spart der KoliBri-Weg je nach Modell {{min}} bis {{max}} Zeilen.',
+							{ uebernommen: zahl(uebernommen), alle: zahl(alleBausteine), min: zahl(rundeHundert(mehrMin)), max: zahl(rundeHundert(mehrMax)) },
 						)}
 					</li>
 					<li>
@@ -932,11 +891,7 @@ export function ReuseHeadless() {
 							{ eigen: zahl(eigeneBausteine), alle: zahl(alleBausteine) },
 						)}
 					</li>
-					<li>
-						{t(
-							'Gestaltung, Layout und Hochkontrastmodus sind fertig in jeder Komponente. Keine Headless-Basis liefert Gestaltung; in der Vorgängermessung kostete allein der Hochkontrastmodus die Nachbauten 23 bis 36 Zeilen CSS je Baustein.',
-						)}
-					</li>
+					<li>{t('Gestaltung, Layout und Hochkontrastmodus sind fertig in jeder Komponente. Keine Headless-Basis liefert Gestaltung.')}</li>
 					<li>
 						{t(
 							'Gestaltete Anzeige-Bausteine: Alert, Badge, Card und 12 weitere sind einfach da. Headless-Basen liefern für höchstens vier davon ungestaltetes Verhalten.',
@@ -946,6 +901,12 @@ export function ReuseHeadless() {
 						{t(
 							'Vier Framework-Welten mit einem gestalteten Set: Web Components laufen in Angular, Vue, React und reinem HTML. Lion ist ebenfalls framework-übergreifend (ohne Gestaltung), Ark UI deckt React, Vue, Solid und Svelte ab (ohne Angular); React Aria und Base UI binden an React.',
 						)}
+					</li>
+					<li>
+						{t('Tree-shakebar: Ein einzelner Import lädt {{kb}} und {{klassen}} Komponentenklassen; ungenutzte Komponenten verwirft der Bundler.', {
+							kb: kb(einzelImport?.kb),
+							klassen: zahl(einzelImport?.klassen),
+						})}
 					</li>
 					<li>
 						{t(
@@ -960,19 +921,15 @@ export function ReuseHeadless() {
 				<h3>{t('Das spricht gegen KoliBri')}</h3>
 				<ul className="prose">
 					<li>
-						{t('Lade-Größe: Mit genau einem Theme lädt eine volle Seite mit allen Bausteinen')} {kb(nachmessung['kolibri-wc'].alle)}{' '}
-						{t('als Web Components, gegen')} {kb(Math.min(...alleHeadless))} {t('bis')} {kb(Math.max(...alleHeadless))}{' '}
-						{t('auf den Headless-Basen. Allein die leere Seite trägt 139 KB: das ganze Theme (93 KB gzip) und den Kern (36 KB).')}
+						{t(
+							'Lade-Größe: Mit genau einem Theme lädt eine volle Seite mit allen Bausteinen {{kolibri}} als Web Components, gegen {{min}} bis {{max}} auf den Headless-Basen. Die leere Seite trägt {{leer}}, davon 86 KB Theme.',
+							{ kolibri: kb(kolibriWcAlle), min: kb(headlessAlleMin), max: kb(headlessAlleMax), leer: kb(e.kolibriPur.wc.leer) },
+						)}
 					</li>
 					<li>
 						{t(
-							'React-Adapter lädt alles: Ein einziger Import aus @public-ui/react-v19 lädt alle 63 Komponenten (182 KB gzip); eine volle Seite mit Adapter wiegt',
-						)}{' '}
-						{kb(nachmessung['kolibri-react'].alle)}. {t('Ursache ist „sideEffects: true“ in @public-ui/components.')}
-					</li>
-					<li>
-						{t(
-							'Keine Datumswahl: Der Kalender ist der größte eigene Fink-Baustein (314 Zeilen samt Texten und Helfer). Drei der vier Headless-Basen liefern die Logik dafür fertig; nur Base UI nicht.',
+							'Keine Datumswahl: Der Kalender ist der größte eigene Fink-Baustein ({{zeilen}} Zeilen samt Texten und Helfer). Drei der vier Headless-Basen liefern die Logik dafür fertig; nur Base UI nicht.',
+							{ zeilen: zahl(kalenderFink) },
 						)}
 					</li>
 					<li>
@@ -986,9 +943,15 @@ export function ReuseHeadless() {
 						)}
 					</li>
 					<li>
-						{t('Kleinste Gemeinde im Vergleich:')} {sterne.fink.toLocaleString('de-DE')} {t('GitHub-Sterne gegen')} {sterne.lion.toLocaleString('de-DE')}{' '}
-						{t('(Lion),')} {sterne.ark.toLocaleString('de-DE')} {t('(Ark UI),')} {sterne['base-ui'].toLocaleString('de-DE')} {t('(Base UI) und')}{' '}
-						{sterne['react-aria'].toLocaleString('de-DE')} {t('(React Aria); weniger Beispiele und community-gepflegte Lösungen.')}
+						{t(
+							'Langsame Farbübergänge: Das Default-Theme blendet Farben über 0,5 s; im Zwischenzustand nach einem Klick fällt der Kontrast eines Sekundärbuttons kurz auf 1,2:1.',
+						)}
+					</li>
+					<li>
+						{t(
+							'Kleinste Gemeinde im Vergleich: {{kolibri}} GitHub-Sterne gegen {{lion}} (Lion), {{ark}} (Ark UI), {{base}} (Base UI) und {{aria}} (React Aria); weniger Beispiele und community-gepflegte Lösungen.',
+							{ kolibri: zahl(sterne.fink), lion: zahl(sterne.lion), ark: zahl(sterne.ark), base: zahl(sterne['base-ui']), aria: zahl(sterne['react-aria']) },
+						)}
 					</li>
 					<li>
 						{t(
@@ -1001,43 +964,13 @@ export function ReuseHeadless() {
 						)}
 					</li>
 				</ul>
-				<p className="small muted">
-					{t(
-						'Gestrichen nach Runde 2: „Kurze Wege beim Träger“. Meldung und Umsetzung der Korrekturen stammten von derselben Person; das belegt keine Reaktionszeit auf Meldungen von außen.',
-					)}
-				</p>
-			</section>
-
-			<section className="section" aria-labelledby="headless-jury">
-				<h2 id="headless-jury">{t('Kreuzverhör durch die Fachjury')}</h2>
-				<p className="section-intro">
-					{t(
-						'Fünf Fachrollen haben den Bericht in drei Runden kreuzverhört. Jedes Urteil musste einstimmig fallen; jeder Befund wurde vor dem Urteil am Code, an den Rohdaten oder mit einer eigenen Nachmessung belegt und danach im Bericht behoben. Offen benannt: Die Jurorinnen und Juroren sind KI-Rollen, keine Menschen. Das vollständige Protokoll mit Belegen, Nachmessung und Proben liegt im Repository (berichte/headless-jury).',
-					)}
-				</p>
-				<Tabelle id="headless-jury" kopf={[t('Kürzel'), t('Rolle'), t('Sicht')]} zeilen={JURY.map((j) => [j.kuerzel, t(j.rolle), t(j.sicht)])} />
-				{RUNDEN.map((runde) => (
-					<div key={runde.titel}>
-						<h3>{t(runde.titel)}</h3>
-						<ul className="prose">
-							{runde.urteile.map(([einwand, urteil]) => (
-								<li key={einwand}>
-									{t(einwand)}: <strong>{t(urteil)}</strong>
-								</li>
-							))}
-						</ul>
-						<p className="small muted">
-							<strong>{t('Einigung:')}</strong> {t(runde.einigung)}
-						</p>
-					</div>
-				))}
 			</section>
 
 			<section className="section" aria-labelledby="headless-potenziale">
-				<h2 id="headless-potenziale">{t('Optimierungsplan für KoliBri')}</h2>
+				<h2 id="headless-potenziale">{t('Optimierungsplan')}</h2>
 				<p className="section-intro">
 					{t(
-						'Nach gemessener Wirkung sortiert und dem richtigen Adressaten zugeordnet: K für KoliBri, F für Fink. „Gemessen“ heißt in der Nachmessung belegt, „geschätzt“ aus Paketinhalten abgeleitet.',
+						'Die offenen Hebel, nach gemessener Wirkung sortiert und dem richtigen Adressaten zugeordnet: F für Fink, K für KoliBri. „Gemessen“ heißt in diesem Messlauf belegt, „geschätzt“ aus Paketinhalten abgeleitet.',
 					)}
 				</p>
 				<Tabelle
@@ -1046,29 +979,40 @@ export function ReuseHeadless() {
 					zeilen={PLAN.map((p) => [p.prio, t(p.an), t(p.hebel), t(p.wirkung), t(p.status)])}
 				/>
 				<p className="section-intro">
-					<strong>{t('Erwartetes Bild:')}</strong> {t('Eine volle Fink-Seite mit allen Bausteinen lädt heute')} {kb(nachmessung['fink-paket'].alle)}{' '}
-					{t('(Nachmessung). Mit einem Theme (F1) sind es')} {kb(nachmessung['kolibri-react'].alle)}
-					{t(', zusätzlich mit K1')} {kb(nachmessung['kolibri-react-k1'].alle)}
-					{t(', mit K2 geschätzt 325 bis 340 KB. Ohne React-Adapter, als Web Components, sind es schon heute')} {kb(nachmessung['kolibri-wc'].alle)}.{' '}
-					{t('Zum Vergleich: React Aria')} {kb(nachmessung['react-aria'].alle)}, {t('Ark UI')} {kb(nachmessung.ark.alle)}.
+					<strong>{t('Erwartetes Bild:')}</strong>{' '}
+					{t(
+						'Eine volle Fink-Seite mit allen Bausteinen lädt heute {{fink}}. KoliBri pur lädt mit demselben React-Adapter {{react}}, als Web Components {{wc}}. F1 zielt auf den Abstand zwischen Fink und KoliBri pur, K1 auf das Theme, das jede KoliBri-Seite vorab lädt. Zum Vergleich: React Aria {{aria}}, Ark UI {{ark}}, Base UI {{base}}, Lion {{lion}}.',
+						{
+							fink: kb(finkAlle),
+							react: kb(kolibriReactAlle),
+							wc: kb(kolibriWcAlle),
+							aria: kb(geladen('alle', 'react-aria')),
+							ark: kb(geladen('alle', 'ark')),
+							base: kb(geladen('alle', 'base-ui')),
+							lion: kb(geladen('alle', 'lion')),
+						},
+					)}
 				</p>
 			</section>
 
 			<section className="section" aria-labelledby="headless-empfehlung">
 				<h2 id="headless-empfehlung">{t('Gesamtfazit')}</h2>
 				<p className="section-intro">
-					{t('Die Waage in einem Bild: KoliBri spart')} {rundeHundert(mehrMin).toLocaleString('de-DE')} {t('bis')}{' '}
-					{rundeHundert(mehrMax).toLocaleString('de-DE')} {t('Zeilen eigenen Code und kostet dafür, mit einem Theme gemessen,')}{' '}
-					{abstandMin.toLocaleString('de-DE')} {t('bis')} {abstandMax.toLocaleString('de-DE')}{' '}
 					{t(
-						'KB mehr auf einer vollen Seite, festes DOM und die kleinste Gemeinde. Die Headless-Basen kaufen Lade-Größe, tiefere Widget-Logik und freies DOM mit dem Aufwand, Gestaltung, Hochkontrastmodus und Anzeige-Bausteine selbst zu bauen und auf Dauer zu pflegen und zu verantworten. Das Fink-Paket, wie es heute ausgeliefert wird, liegt',
-					)}{' '}
-					{abstandFinkMin.toLocaleString('de-DE')} {t('bis')} {abstandFinkMax.toLocaleString('de-DE')}{' '}
-					{t('KB über den Headless-Seiten — der größte Teil davon ist Paketierung (F1) und der React-Adapter (K1), nicht die Basis.')}
+						'Die Waage in einem Bild: KoliBri spart {{min}} bis {{max}} Zeilen eigenen Code und kostet dafür, mit einem Theme als Web Components gemessen, {{kbMin}} bis {{kbMax}} KB mehr auf einer vollen Seite, festes DOM und die kleinste Gemeinde. Die Headless-Basen kaufen Lade-Größe, tiefere Widget-Logik und freies DOM mit dem Aufwand, Gestaltung, Hochkontrastmodus und Anzeige-Bausteine selbst zu bauen und auf Dauer zu pflegen und zu verantworten. Fink 0.1.8 lädt auf derselben Seite {{fink}}; davon sind {{schicht}} die Fink-Schicht über KoliBri — der größte offene Hebel liegt bei Fink selbst.',
+						{
+							min: zahl(rundeHundert(mehrMin)),
+							max: zahl(rundeHundert(mehrMax)),
+							kbMin: zahl(abstandMin),
+							kbMax: zahl(abstandMax),
+							fink: kb(finkAlle),
+							schicht: kb(finkSchichtAlle),
+						},
+					)}
 				</p>
 				<p>
 					{t(
-						'Wie die Umsetzung auf den anderen Basen gewesen wäre: Auf React Aria am schnellsten bei Kalender und Tabelle, aber nur für React und ohne jede Gestaltung. Auf Ark UI mit den meisten fertigen Bausteinen für Finks Eigenkomponenten, aber ohne Tabelle und ohne Angular. Auf Lion framework-übergreifend und am leichtesten, aber ohne Tabelle und mit Nacharbeit im Schatten-DOM. Auf Base UI, auch in 1.9, ohne Datumswahl und Tabelle. In jedem Fall wären Gestaltung, Hochkontrastmodus und die gestalteten Anzeige-Bausteine Eigenarbeit gewesen.',
+						'Wie die Umsetzung auf den anderen Basen gewesen wäre: Auf React Aria am schnellsten bei Kalender und Tabelle, aber nur für React und ohne jede Gestaltung. Auf Ark UI mit den meisten fertigen Bausteinen für Finks Eigenkomponenten, aber ohne Tabelle und ohne Angular. Auf Lion framework-übergreifend und am leichtesten, aber ohne Tabelle und mit Nacharbeit im Schatten-DOM. Auf Base UI ohne Datumswahl und Tabelle. In jedem Fall wären Gestaltung, Hochkontrastmodus und die gestalteten Anzeige-Bausteine Eigenarbeit gewesen.',
 					)}
 				</p>
 				<ul className="prose">
@@ -1084,10 +1028,10 @@ export function ReuseHeadless() {
 					</li>
 					<li>{t('Breites Set für React, Vue, Solid oder Svelte: Ark UI. Tour, Splitter, PIN- und Tag-Eingabe inklusive, keine Tabelle.')}</li>
 					<li>{t('Web Components mit Formular-Fokus und kleiner Lade-Größe: Lion. Robust in allen Frameworks, schmaler im Set.')}</li>
-					<li>{t('Grundbausteine in React: Base UI. Datumswahl und Tabelle fehlen auch in 1.9.')}</li>
+					<li>{t('Grundbausteine in React: Base UI. Datumswahl und Tabelle fehlen.')}</li>
 					<li>
 						{t(
-							'Für Fink bleibt KoliBri die tragfähigere Basis — unter der Bedingung, dass F1 (ein Theme je Paket) und K1 (tree-shakebare Komponentenmodule) umgesetzt werden; sonst zahlen Fink-Nutzer ein Mehrfaches der nötigen Lade-Größe.',
+							'Für Fink bleibt KoliBri die tragfähigere Basis. Der Preis ist die Lade-Größe; die größten offenen Hebel sind die Fink-Schicht (F1) und das Nachladen der Theme-Stile (K1).',
 						)}
 					</li>
 				</ul>
@@ -1098,68 +1042,11 @@ export function ReuseHeadless() {
 				</p>
 			</section>
 
-			<section className="section" aria-labelledby="headless-vorgaenger">
-				<h2 id="headless-vorgaenger">{t('Vorgängermessung: zwei Kompositionen, drei Basen (November 2026)')}</h2>
-				<p className="section-intro">
-					{t(
-						'Der erste Stand des Vergleichs: Tag-Eingabe und Datei-Upload auf KoliBri, React Aria und Lion, damals noch mit der anwendenden Seite im Zählwert. Er bleibt dokumentiert, wird aber nicht weitergeführt — der jetzige Prüfstand zählt nur noch den Baustein.',
-					)}
-				</p>
-				<Tabelle
-					id="headless-vorgaenger"
-					kopf={[t('Merkmal'), t('KoliBri'), t('React Aria'), t('Lion')]}
-					zeilen={paarRows.map((row) => [t(row.merkmal), t(row.kolibri), t(row.reactAria), t(row.lion)])}
-				/>
-				<ul className="prose">
-					<li>
-						{t(
-							'Warum nur Lion 17 von 17 ausführt: Die beiden Lücken treffen je eine andere Variante — die native Vorschlagsliste (datalist) geht im headless Chromium nicht auf, und die Dropzone von React Aria prüft dataTransfer.effectAllowed, das bei synthetischen Ereignissen immer „none“ ist. Die 17 von 17 sind eine Feststellung zum Prüfstand, keine bessere Funktionalität.',
-						)}
-					</li>
-					<li>
-						{t(
-							'Zwei KoliBri-Lücken kosteten Anpassungsarbeit: 37 Zeilen Farbauflösung, weil kol-badge Farben nur über vordefinierte Paletten annahm — seit Version 4 entbehrlich — und 144 von 175 CSS-Zeilen um kol-input-file, das die Dateiliste nicht mitbringt. Lions input-file liefert genau diese Bedien-UI mit.',
-						)}
-					</li>
-					<li>
-						{t(
-							'Headless verlagert Arbeit ins eigene CSS: 50 bis 94 Zeilen Gestaltung mehr als KoliBri, dazu der Hochkontrastmodus (23 und 36 Zeilen), den KoliBri in jeder Komponente mitbringt.',
-						)}
-					</li>
-				</ul>
-				<h3>{t('Die ganze Seite damals, gzip je Antwort')}</h3>
-				<BarList unit="KB" rows={[...pageGzipRows]} />
-				<p className="small muted">
-					{t(
-						'Diese Werte sind KoliBri pur mit dem Default-Theme, nicht das Fink-Paket: KoliBri ist von 4.5.0 auf 4.7.0-rc.1 um rund den Faktor zehn leichter geworden. Dass eine Fink-Seite heute dennoch über 800 KB lädt, liegt an der Paketierung von Fink (alle Themes) und am React-Adapter — siehe Schritt 3.',
-					)}
-				</p>
-				<h3 id="headless-bibliothek">{t('Bibliothek gegen Bibliothek')}</h3>
-				<p className="section-intro">
-					{t('Minifiziert (nicht gzip), ohne Theme, ohne Fink und ohne Framework-Wrapper: Nur so sind die Bibliotheken selbst vergleichbar.')}
-				</p>
-				<Tabelle
-					id="headless-bibliothek"
-					kopf={[t('Anteil'), 'KoliBri 4.6.0', 'KoliBri 4.7.0-rc.1', 'Lion 0.27.0', 'React Aria 1.22.1']}
-					zeilen={bibliothekRows.map((row) => [t(row.anteil), row.kolibri46, row.kolibri47, row.lion, row.reactAria])}
-				/>
-				<ul className="prose">
-					<li>
-						{t(
-							'KoliBris eigener Code ist etwa so groß wie Lions Bibliothek und halb so groß wie React Aria. Mit 4.7 liegt KoliBri insgesamt zwischen beiden. Der Abstand zu Lion ist das Basis-CSS, das Lion nicht mitliefert, und die größere Laufzeit von Stencil.',
-						)}
-					</li>
-					<li>
-						{t('React Aria ist eine React-Bibliothek: Die React-Laufzeit (188 KB minifiziert) kommt hinzu und ist für Anwendungen ohne React kein Gewinn.')}
-					</li>
-				</ul>
-			</section>
-
 			<section className="section" aria-labelledby="headless-pruefstaende">
 				<h2 id="headless-pruefstaende">{t('Die Prüfstände selber ansehen')}</h2>
 				<p className="section-intro">
 					{t(
-						'Alle fünf Basen liegen als startbare Seiten im Experiment (experiments/basis-vergleich). Jede Seite zeigt die Komponenten in den Fink-Tokens mit dem Ereignisprotokoll des Prüfstands. Die Seiten der Nachmessung (KoliBri mit einem Theme, mit Adapter und als Web Components) und die Proben liegen in berichte/headless-jury/nachmessung.',
+						'Alle fünf Basen liegen als startbare Seiten im Experiment (experiments/basis-vergleich). Jede Seite zeigt die Komponenten in den Fink-Tokens mit dem Ereignisprotokoll des Prüfstands. Die Referenzseiten von KoliBri pur liegen unter ein-theme/ (React-Adapter) und ein-theme-wc/ (Web Components).',
 					)}
 				</p>
 				<Tabelle
@@ -1202,17 +1089,16 @@ node node_modules/vite/bin/vite.js preview --config vite.stichprobe.config.ts --
 					</li>
 					<li>
 						{t(
-							'Die Hochrechnung hängt am Modell: 2.900 bis 5.900 Zeilen Mehraufwand über drei Modelle. Offene Posten: Zusammengesetzte Eingaben (Ark UI, Base UI), Datumswahl (Base UI), gestaltete Anzeige-Bausteine (alle Headless-Basen).',
+							'Die Hochrechnung hängt am Modell: {{min}} bis {{max}} Zeilen Mehraufwand über drei Modelle. Offene Posten: Zusammengesetzte Eingaben (Ark UI, Base UI), Datumswahl (Base UI), gestaltete Anzeige-Bausteine (alle Headless-Basen).',
+							{ min: zahl(rundeHundert(mehrMin)), max: zahl(rundeHundert(mehrMax)) },
 						)}
 					</li>
 					<li>
-						{t(
-							'Gemessen mit den Versionen vom 05.12.2026; Base UI noch als 1.0.0-rc.0 unter altem Paketnamen. Inzwischen erschienen Base UI 1.9.0, React Aria 1.23.0 und Lion 0.28.0; die Paketinhalte ändern die Aussagen nicht, gemessen sind sie nicht.',
-						)}
+						{t('Fink 0.1.8 ist gegen KoliBri 5.0.0-beta.5 veröffentlicht, gemessen ist es mit 5.0.0-beta.6; der Unterschied ist eine CSS-Korrektur (#11773).')}
 					</li>
 					<li>
 						{t(
-							'Die Nachmessung „KoliBri mit einem Theme“ misst geladene Bytes und dass die Komponenten rendern; die Verhaltensprüfungen sind dort nicht erneut gelaufen. Die Fink-Seiten luden in der Nachmessung 28 bis 35 KB mehr als in der Erstmessung.',
+							'Die Referenz „KoliBri pur“ misst geladene Bytes und dass die Komponenten rendern; die Verhaltensprüfungen laufen auf den Fink-Seiten, nicht auf KoliBri pur.',
 						)}
 					</li>
 					<li>
@@ -1225,17 +1111,19 @@ node node_modules/vite/bin/vite.js preview --config vite.stichprobe.config.ts --
 					<li>{t('Pflege, Updates und BITV-Prüfungen über Jahre sind nicht erfasst.')}</li>
 					<li>
 						{t(
-							'Fink und dieser Bericht entstehen im Umfeld des KoliBri-Teams. Das Kreuzverhör stammt von fünf KI-Rollen; alle Befunde sind am Code, an den Rohdaten oder durch Nachmessung belegt (berichte/headless-jury).',
+							'Fink und dieser Bericht entstehen im Umfeld des KoliBri-Teams. Methode und Modelle sind dieselben wie im Vorgängerbericht, den eine Fachjury aus fünf KI-Rollen kreuzverhört hat; dieser Messstand ist nicht erneut kreuzverhört.',
 						)}
 					</li>
-					<li>{t('Nächster Schritt: TanStack Table als Spezialist für die Tabelle; Verhaltensprüfungen für KoliBri mit einem Theme.')}</li>
+					<li>{t('Nächster Schritt: TanStack Table als Spezialist für die Tabelle; Verhaltensprüfungen für KoliBri pur.')}</li>
 				</ul>
 			</section>
 
 			<p className="small muted">
-				{t('Quelle: experiments/basis-vergleich (STICHPROBE.md, REVIEW.md) und berichte/headless-jury, Messstand')} {e.stand}
-				{t(', Fink-Quellen am Tag')} {e.finkTag}.{' '}
-				{t('Anbieterdaten: Design-System-Landschaft europäischer Peers (docs/design-system-landschaft.md), Stand 20.11.2026.')}
+				{t('Quelle: experiments/basis-vergleich (STICHPROBE.md, results/), Messstand {{stand}}, Fink-Quellen am Tag {{tag}}.', {
+					stand: e.stand,
+					tag: e.finkTag,
+				})}{' '}
+				{t('Frühere Messstände und das Protokoll der Fachjury liegen zur Orientierung in berichte/headless-jury; sie sind nicht Teil dieses Berichts.')}
 			</p>
 		</div>
 	);
