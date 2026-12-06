@@ -209,7 +209,7 @@ export function ThemingContent() {
 				<div className="theme-select">
 					<PageThemeSelect />
 				</div>
-				<div className="compare" aria-busy={loading}>
+				<div className="compare" aria-busy={loading} data-loading={loading || undefined}>
 					{themes.map((theme) => (
 						<ThemeScope key={theme.name} theme={theme.name}>
 							<h3>
