@@ -30,7 +30,7 @@ for (const v of fuer('input-text')) {
 			await expect(fehler(page)).toHaveCount(1);
 			await expect(fehler(page)).toContainText(PFLICHT);
 			await expect(feld(page)).toHaveAttribute('aria-invalid', 'true');
-			await expect(feld(page)).toHaveAccessibleDescription(new RegExp(PFLICHT.replace(/[.]/g, '\\.')));
+			await expect(feld(page)).toHaveAccessibleDescription(new RegExp(PFLICHT.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 		});
 
 		test('Die Eingabe hebt den Fehler auf und meldet den Wert', async ({ page }) => {
