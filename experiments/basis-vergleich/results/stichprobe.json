@@ -1,0 +1,5073 @@
+{
+	"stand": "2026-12-06",
+	"finkTag": "v0.1.8",
+	"code": {
+		"input-text": {
+			"fink": null,
+			"react-aria": {
+				"logic": 40,
+				"style": 46,
+				"files": [
+					{
+						"file": "src/stichprobe/input-text/react-aria.tsx",
+						"logic": 40,
+						"style": 0
+					},
+					{
+						"file": "src/stichprobe/input-text/react-aria.css",
+						"logic": 0,
+						"style": 46
+					}
+				],
+				"total": 86
+			},
+			"lion": {
+				"logic": 45,
+				"style": 43,
+				"files": [
+					{
+						"file": "src/stichprobe/input-text/lion.ts",
+						"logic": 45,
+						"style": 43
+					}
+				],
+				"total": 88
+			},
+			"ark": {
+				"logic": 32,
+				"style": 46,
+				"files": [
+					{
+						"file": "src/stichprobe/input-text/ark.tsx",
+						"logic": 32,
+						"style": 0
+					},
+					{
+						"file": "src/stichprobe/input-text/ark.css",
+						"logic": 0,
+						"style": 46
+					}
+				],
+				"total": 78
+			},
+			"base-ui": {
+				"logic": 32,
+				"style": 46,
+				"files": [
+					{
+						"file": "src/stichprobe/input-text/base-ui.tsx",
+						"logic": 32,
+						"style": 0
+					},
+					{
+						"file": "src/stichprobe/input-text/base-ui.css",
+						"logic": 0,
+						"style": 46
+					}
+				],
+				"total": 78
+			}
+		},
+		"dialog": {
+			"fink": null,
+			"react-aria": {
+				"logic": 19,
+				"style": 18,
+				"files": [
+					{
+						"file": "src/stichprobe/dialog/react-aria.tsx",
+						"logic": 19,
+						"style": 0
+					},
+					{
+						"file": "src/stichprobe/dialog/react-aria.css",
+						"logic": 0,
+						"style": 18
+					}
+				],
+				"total": 37
+			},
+			"lion": {
+				"logic": 35,
+				"style": 15,
+				"files": [
+					{
+						"file": "src/stichprobe/dialog/lion.ts",
+						"logic": 35,
+						"style": 15
+					}
+				],
+				"total": 50
+			},
+			"ark": {
+				"logic": 20,
+				"style": 26,
+				"files": [
+					{
+						"file": "src/stichprobe/dialog/ark.tsx",
+						"logic": 20,
+						"style": 0
+					},
+					{
+						"file": "src/stichprobe/dialog/ark.css",
+						"logic": 0,
+						"style": 26
+					}
+				],
+				"total": 46
+			},
+			"base-ui": {
+				"logic": 22,
+				"style": 26,
+				"files": [
+					{
+						"file": "src/stichprobe/dialog/base-ui.tsx",
+						"logic": 22,
+						"style": 0
+					},
+					{
+						"file": "src/stichprobe/dialog/base-ui.css",
+						"logic": 0,
+						"style": 26
+					}
+				],
+				"total": 48
+			}
+		},
+		"tabs": {
+			"fink": null,
+			"react-aria": {
+				"logic": 26,
+				"style": 51,
+				"files": [
+					{
+						"file": "src/stichprobe/tabs/react-aria.tsx",
+						"logic": 26,
+						"style": 0
+					},
+					{
+						"file": "src/stichprobe/tabs/react-aria.css",
+						"logic": 0,
+						"style": 51
+					}
+				],
+				"total": 77
+			},
+			"lion": {
+				"logic": 44,
+				"style": 52,
+				"files": [
+					{
+						"file": "src/stichprobe/tabs/lion.ts",
+						"logic": 44,
+						"style": 52
+					}
+				],
+				"total": 96
+			},
+			"ark": {
+				"logic": 26,
+				"style": 52,
+				"files": [
+					{
+						"file": "src/stichprobe/tabs/ark.tsx",
+						"logic": 26,
+						"style": 0
+					},
+					{
+						"file": "src/stichprobe/tabs/ark.css",
+						"logic": 0,
+						"style": 52
+					}
+				],
+				"total": 78
+			},
+			"base-ui": {
+				"logic": 26,
+				"style": 52,
+				"files": [
+					{
+						"file": "src/stichprobe/tabs/base-ui.tsx",
+						"logic": 26,
+						"style": 0
+					},
+					{
+						"file": "src/stichprobe/tabs/base-ui.css",
+						"logic": 0,
+						"style": 52
+					}
+				],
+				"total": 78
+			}
+		},
+		"table-stateful": {
+			"fink": null,
+			"react-aria": {
+				"logic": 59,
+				"style": 43,
+				"files": [
+					{
+						"file": "src/stichprobe/table-stateful/react-aria.tsx",
+						"logic": 59,
+						"style": 0
+					},
+					{
+						"file": "src/stichprobe/table-stateful/react-aria.css",
+						"logic": 0,
+						"style": 43
+					}
+				],
+				"total": 102
+			},
+			"lion": {
+				"logic": 63,
+				"style": 68,
+				"files": [
+					{
+						"file": "src/stichprobe/table-stateful/lion.ts",
+						"logic": 63,
+						"style": 68
+					}
+				],
+				"total": 131
+			},
+			"ark": {
+				"logic": 63,
+				"style": 69,
+				"files": [
+					{
+						"file": "src/stichprobe/table-stateful/ark.tsx",
+						"logic": 63,
+						"style": 0
+					},
+					{
+						"file": "src/stichprobe/table-stateful/ark.css",
+						"logic": 0,
+						"style": 69
+					}
+				],
+				"total": 132
+			},
+			"base-ui": {
+				"logic": 63,
+				"style": 69,
+				"files": [
+					{
+						"file": "src/stichprobe/table-stateful/base-ui.tsx",
+						"logic": 63,
+						"style": 0
+					},
+					{
+						"file": "src/stichprobe/table-stateful/base-ui.css",
+						"logic": 0,
+						"style": 69
+					}
+				],
+				"total": 132
+			}
+		},
+		"calendar": {
+			"fink": {
+				"logic": 197,
+				"style": 117,
+				"files": [
+					{
+						"file": "fink@v0.1.8:components/calendar/calendar.tsx",
+						"logic": 181,
+						"style": 0
+					},
+					{
+						"file": "fink@v0.1.8:components/calendar/calendar.css",
+						"logic": 0,
+						"style": 117
+					},
+					{
+						"file": "fink@v0.1.8:utils/shared.ts",
+						"logic": 15,
+						"style": 0
+					},
+					{
+						"file": "fink@v0.1.8:i18n/locales.ts (deutsche Texte)",
+						"logic": 1,
+						"style": 0
+					}
+				],
+				"total": 314
+			},
+			"react-aria": {
+				"logic": 89,
+				"style": 116,
+				"files": [
+					{
+						"file": "src/stichprobe/calendar/react-aria.tsx",
+						"logic": 84,
+						"style": 0
+					},
+					{
+						"file": "src/stichprobe/calendar/react-aria.css",
+						"logic": 0,
+						"style": 116
+					},
+					{
+						"file": "src/stichprobe/calendar/texte.ts",
+						"logic": 5,
+						"style": 0
+					}
+				],
+				"total": 205
+			},
+			"lion": {
+				"logic": 55,
+				"style": 140,
+				"files": [
+					{
+						"file": "src/stichprobe/calendar/lion.ts",
+						"logic": 55,
+						"style": 140
+					}
+				],
+				"total": 195
+			},
+			"ark": {
+				"logic": 112,
+				"style": 116,
+				"files": [
+					{
+						"file": "src/stichprobe/calendar/ark.tsx",
+						"logic": 107,
+						"style": 0
+					},
+					{
+						"file": "src/stichprobe/calendar/ark.css",
+						"logic": 0,
+						"style": 116
+					},
+					{
+						"file": "src/stichprobe/calendar/texte.ts",
+						"logic": 5,
+						"style": 0
+					}
+				],
+				"total": 228
+			}
+		},
+		"paar": {
+			"fink": {
+				"logic": 438,
+				"style": 177,
+				"files": [
+					{
+						"file": "fink@v0.1.8:components/tag-input/tag-input.tsx",
+						"logic": 119,
+						"style": 0
+					},
+					{
+						"file": "fink@v0.1.8:components/tag-input/tag-input.css",
+						"logic": 0,
+						"style": 27
+					},
+					{
+						"file": "fink@v0.1.8:components/chip/chip.tsx",
+						"logic": 75,
+						"style": 0
+					},
+					{
+						"file": "fink@v0.1.8:components/chip/chip.css",
+						"logic": 0,
+						"style": 4
+					},
+					{
+						"file": "fink@v0.1.8:components/file-upload/file-upload.tsx",
+						"logic": 153,
+						"style": 0
+					},
+					{
+						"file": "fink@v0.1.8:components/file-upload/file-upload.css",
+						"logic": 0,
+						"style": 146
+					},
+					{
+						"file": "fink@v0.1.8:utils/resolve-color.ts",
+						"logic": 53,
+						"style": 0
+					},
+					{
+						"file": "fink@v0.1.8:utils/shared.ts",
+						"logic": 15,
+						"style": 0
+					},
+					{
+						"file": "fink@v0.1.8:i18n/locales.ts (deutsche Texte)",
+						"logic": 23,
+						"style": 0
+					}
+				],
+				"total": 615
+			},
+			"react-aria": {
+				"logic": 233,
+				"style": 225,
+				"files": [
+					{
+						"file": "src/react-aria/TagInput.tsx",
+						"logic": 108,
+						"style": 0
+					},
+					{
+						"file": "src/react-aria/FileUpload.tsx",
+						"logic": 94,
+						"style": 0
+					},
+					{
+						"file": "src/react-aria/styles.css",
+						"logic": 0,
+						"style": 225
+					},
+					{
+						"file": "src/shared/texts.ts",
+						"logic": 31,
+						"style": 0
+					}
+				],
+				"total": 458
+			},
+			"lion": {
+				"logic": 208,
+				"style": 269,
+				"files": [
+					{
+						"file": "src/lion/tag-input.ts",
+						"logic": 120,
+						"style": 121
+					},
+					{
+						"file": "src/lion/file-upload.ts",
+						"logic": 57,
+						"style": 103
+					},
+					{
+						"file": "src/lion/styles.css",
+						"logic": 0,
+						"style": 45
+					},
+					{
+						"file": "src/shared/texts.ts",
+						"logic": 31,
+						"style": 0
+					}
+				],
+				"total": 477
+			}
+		}
+	},
+	"geladen": {
+		"stichprobe/leer-fink": {
+			"variante": "fink",
+			"leer": true,
+			"paar": false,
+			"alle": false,
+			"anfragen": 24,
+			"gzip": 317817,
+			"skripte": 287728,
+			"styles": 30089,
+			"schriften": 0
+		},
+		"stichprobe/leer-react-aria": {
+			"variante": "react-aria",
+			"leer": true,
+			"paar": false,
+			"alle": false,
+			"anfragen": 7,
+			"gzip": 72873,
+			"skripte": 71368,
+			"styles": 1505,
+			"schriften": 0
+		},
+		"stichprobe/leer-lion": {
+			"variante": "lion",
+			"leer": true,
+			"paar": false,
+			"alle": false,
+			"anfragen": 5,
+			"gzip": 8171,
+			"skripte": 6666,
+			"styles": 1505,
+			"schriften": 0
+		},
+		"stichprobe/leer-ark": {
+			"variante": "ark",
+			"leer": true,
+			"paar": false,
+			"alle": false,
+			"anfragen": 6,
+			"gzip": 72524,
+			"skripte": 71019,
+			"styles": 1505,
+			"schriften": 0
+		},
+		"stichprobe/leer-base-ui": {
+			"variante": "base-ui",
+			"leer": true,
+			"paar": false,
+			"alle": false,
+			"anfragen": 5,
+			"gzip": 71255,
+			"skripte": 69750,
+			"styles": 1505,
+			"schriften": 0
+		},
+		"stichprobe/input-text-fink": {
+			"variante": "fink",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 69,
+			"gzip": 476825,
+			"skripte": 446736,
+			"styles": 30089,
+			"schriften": 0
+		},
+		"stichprobe/input-text-react-aria": {
+			"variante": "react-aria",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 15,
+			"gzip": 176115,
+			"skripte": 173380,
+			"styles": 2735,
+			"schriften": 0
+		},
+		"stichprobe/input-text-lion": {
+			"variante": "lion",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 11,
+			"gzip": 54314,
+			"skripte": 52809,
+			"styles": 1505,
+			"schriften": 0
+		},
+		"stichprobe/input-text-ark": {
+			"variante": "ark",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 13,
+			"gzip": 136239,
+			"skripte": 133347,
+			"styles": 2892,
+			"schriften": 0
+		},
+		"stichprobe/input-text-base-ui": {
+			"variante": "base-ui",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 12,
+			"gzip": 106027,
+			"skripte": 103512,
+			"styles": 2515,
+			"schriften": 0
+		},
+		"stichprobe/dialog-fink": {
+			"variante": "fink",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 61,
+			"gzip": 467920,
+			"skripte": 437831,
+			"styles": 30089,
+			"schriften": 0
+		},
+		"stichprobe/dialog-react-aria": {
+			"variante": "react-aria",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 15,
+			"gzip": 176111,
+			"skripte": 173376,
+			"styles": 2735,
+			"schriften": 0
+		},
+		"stichprobe/dialog-lion": {
+			"variante": "lion",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 10,
+			"gzip": 54183,
+			"skripte": 52678,
+			"styles": 1505,
+			"schriften": 0
+		},
+		"stichprobe/dialog-ark": {
+			"variante": "ark",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 13,
+			"gzip": 136237,
+			"skripte": 133345,
+			"styles": 2892,
+			"schriften": 0
+		},
+		"stichprobe/dialog-base-ui": {
+			"variante": "base-ui",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 12,
+			"gzip": 106025,
+			"skripte": 103510,
+			"styles": 2515,
+			"schriften": 0
+		},
+		"stichprobe/tabs-fink": {
+			"variante": "fink",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 49,
+			"gzip": 457215,
+			"skripte": 427126,
+			"styles": 30089,
+			"schriften": 0
+		},
+		"stichprobe/tabs-react-aria": {
+			"variante": "react-aria",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 15,
+			"gzip": 176110,
+			"skripte": 173375,
+			"styles": 2735,
+			"schriften": 0
+		},
+		"stichprobe/tabs-lion": {
+			"variante": "lion",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 10,
+			"gzip": 54182,
+			"skripte": 52677,
+			"styles": 1505,
+			"schriften": 0
+		},
+		"stichprobe/tabs-ark": {
+			"variante": "ark",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 13,
+			"gzip": 136234,
+			"skripte": 133342,
+			"styles": 2892,
+			"schriften": 0
+		},
+		"stichprobe/tabs-base-ui": {
+			"variante": "base-ui",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 12,
+			"gzip": 106022,
+			"skripte": 103507,
+			"styles": 2515,
+			"schriften": 0
+		},
+		"stichprobe/table-stateful-fink": {
+			"variante": "fink",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 80,
+			"gzip": 505566,
+			"skripte": 470762,
+			"styles": 30089,
+			"schriften": 4715
+		},
+		"stichprobe/table-stateful-react-aria": {
+			"variante": "react-aria",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 15,
+			"gzip": 176117,
+			"skripte": 173382,
+			"styles": 2735,
+			"schriften": 0
+		},
+		"stichprobe/table-stateful-lion": {
+			"variante": "lion",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 10,
+			"gzip": 54190,
+			"skripte": 52685,
+			"styles": 1505,
+			"schriften": 0
+		},
+		"stichprobe/table-stateful-ark": {
+			"variante": "ark",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 13,
+			"gzip": 136243,
+			"skripte": 133351,
+			"styles": 2892,
+			"schriften": 0
+		},
+		"stichprobe/table-stateful-base-ui": {
+			"variante": "base-ui",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 12,
+			"gzip": 106031,
+			"skripte": 103516,
+			"styles": 2515,
+			"schriften": 0
+		},
+		"stichprobe/calendar-fink": {
+			"variante": "fink",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 50,
+			"gzip": 531325,
+			"skripte": 427847,
+			"styles": 30089,
+			"schriften": 73389
+		},
+		"stichprobe/calendar-react-aria": {
+			"variante": "react-aria",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 15,
+			"gzip": 176114,
+			"skripte": 173379,
+			"styles": 2735,
+			"schriften": 0
+		},
+		"stichprobe/calendar-lion": {
+			"variante": "lion",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 11,
+			"gzip": 54420,
+			"skripte": 52915,
+			"styles": 1505,
+			"schriften": 0
+		},
+		"stichprobe/calendar-ark": {
+			"variante": "ark",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 13,
+			"gzip": 136239,
+			"skripte": 133347,
+			"styles": 2892,
+			"schriften": 0
+		},
+		"stichprobe/calendar-base-ui": {
+			"variante": "base-ui",
+			"leer": false,
+			"paar": false,
+			"alle": false,
+			"anfragen": 13,
+			"gzip": 106184,
+			"skripte": 103669,
+			"styles": 2515,
+			"schriften": 0
+		},
+		"stichprobe/alle-fink": {
+			"variante": "fink",
+			"leer": false,
+			"paar": false,
+			"alle": true,
+			"anfragen": 98,
+			"gzip": 609272,
+			"skripte": 501079,
+			"styles": 30089,
+			"schriften": 78104
+		},
+		"stichprobe/alle-react-aria": {
+			"variante": "react-aria",
+			"leer": false,
+			"paar": false,
+			"alle": true,
+			"anfragen": 15,
+			"gzip": 176296,
+			"skripte": 173561,
+			"styles": 2735,
+			"schriften": 0
+		},
+		"stichprobe/alle-lion": {
+			"variante": "lion",
+			"leer": false,
+			"paar": false,
+			"alle": true,
+			"anfragen": 12,
+			"gzip": 54706,
+			"skripte": 53201,
+			"styles": 1505,
+			"schriften": 0
+		},
+		"stichprobe/alle-ark": {
+			"variante": "ark",
+			"leer": false,
+			"paar": false,
+			"alle": true,
+			"anfragen": 13,
+			"gzip": 136424,
+			"skripte": 133532,
+			"styles": 2892,
+			"schriften": 0
+		},
+		"stichprobe/alle-base-ui": {
+			"variante": "base-ui",
+			"leer": false,
+			"paar": false,
+			"alle": true,
+			"anfragen": 12,
+			"gzip": 106211,
+			"skripte": 103696,
+			"styles": 2515,
+			"schriften": 0
+		},
+		"kolibri": {
+			"variante": "fink",
+			"leer": false,
+			"paar": true,
+			"alle": false,
+			"anfragen": 74,
+			"gzip": 457527,
+			"skripte": 354049,
+			"styles": 30089,
+			"schriften": 73389
+		},
+		"react-aria": {
+			"variante": "react-aria",
+			"leer": false,
+			"paar": true,
+			"alle": false,
+			"anfragen": 12,
+			"gzip": 172050,
+			"skripte": 169422,
+			"styles": 2628,
+			"schriften": 0
+		},
+		"lion": {
+			"variante": "lion",
+			"leer": false,
+			"paar": true,
+			"alle": false,
+			"anfragen": 13,
+			"gzip": 71126,
+			"skripte": 69196,
+			"styles": 1930,
+			"schriften": 0
+		}
+	},
+	"pruefungen": {
+		"Fink": {
+			"kategorien": {
+				"bestanden": 53,
+				"schwankend": 0,
+				"fehlgeschlagen": 0,
+				"abweichung": 0,
+				"baustein-fehlt": 0,
+				"pruefstand-grenze": 0
+			},
+			"details": [
+				{
+					"komponente": "calendar",
+					"test": "Aufbau: Raster mit sieben Wochentagen, Monatstitel, Monatsknöpfen und Legende",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Das gewählte Datum ist ausgewählt und der Einstieg per Tab",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Markierte Tage tragen ihre Erklärung im Namen oder in der Beschreibung",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Pfeiltasten bewegen den Fokus, ohne zu wählen",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Pos1 und Ende führen an den Wochenanfang und das Wochenende",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Bild auf und Bild ab wechseln den Monat",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Enter wählt das fokussierte Datum und meldet es",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Gesperrte Tage sind nicht wählbar, weder per Klick noch per Enter",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Die Monatsknöpfe blättern",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Keine axe-Funde (geladen, nach der Wahl, nach dem Monatswechsel)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Öffnen: ein modaler, benannter Dialog mit dem Inhalt der Anwendung",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Der Fokus wandert beim Öffnen in den Dialog",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Die Tab-Taste führt nicht aus dem Dialog hinaus",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Escape schließt den Dialog und gibt den Fokus zurück",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Ein Klick neben den Dialog schließt ihn nicht",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Abbrechen schließt den Dialog",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Zurückziehen meldet die Auswahl und schließt den Dialog",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Keine axe-Funde (geschlossen und offen)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Beschriftung, Hinweis und Pflicht sind verknüpft",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Ein leeres Feld meldet nach dem Verlassen den Fehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Die Eingabe hebt den Fehler auf und meldet den Wert",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Keine axe-Funde (geladen, Fehler, nach der Eingabe)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Aufbau: Tabelle mit Beschriftung und Sortierknopf je Spalte",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Drei Klicks: aufsteigend, absteigend, unsortiert",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Eine andere Spalte setzt die vorige Sortierung zurück",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Tastatur: Enter und Leertaste am Sortierknopf",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Keine axe-Funde (nach zwei Sortierungen)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Aufbau: Liste mit vier Reitern, der erste ist gewählt",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Ein Klick wählt den Reiter und zeigt seinen Inhalt",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Pfeil rechts wählt den nächsten freien Reiter",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Pfeil links wählt den vorigen Reiter",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Der deaktivierte Reiter wird übersprungen und ist nicht wählbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Keine axe-Funde (nach Klick und Pfeiltaste)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				}
+			]
+		},
+		"React Aria": {
+			"kategorien": {
+				"bestanden": 53,
+				"schwankend": 0,
+				"fehlgeschlagen": 0,
+				"abweichung": 0,
+				"baustein-fehlt": 0,
+				"pruefstand-grenze": 0
+			},
+			"details": [
+				{
+					"komponente": "calendar",
+					"test": "Aufbau: Raster mit sieben Wochentagen, Monatstitel, Monatsknöpfen und Legende",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Das gewählte Datum ist ausgewählt und der Einstieg per Tab",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Markierte Tage tragen ihre Erklärung im Namen oder in der Beschreibung",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Pfeiltasten bewegen den Fokus, ohne zu wählen",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Pos1 und Ende führen an den Wochenanfang und das Wochenende",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Bild auf und Bild ab wechseln den Monat",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Enter wählt das fokussierte Datum und meldet es",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Gesperrte Tage sind nicht wählbar, weder per Klick noch per Enter",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Die Monatsknöpfe blättern",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Keine axe-Funde (geladen, nach der Wahl, nach dem Monatswechsel)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Öffnen: ein modaler, benannter Dialog mit dem Inhalt der Anwendung",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Der Fokus wandert beim Öffnen in den Dialog",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Die Tab-Taste führt nicht aus dem Dialog hinaus",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Escape schließt den Dialog und gibt den Fokus zurück",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Ein Klick neben den Dialog schließt ihn nicht",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Abbrechen schließt den Dialog",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Zurückziehen meldet die Auswahl und schließt den Dialog",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Keine axe-Funde (geschlossen und offen)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Beschriftung, Hinweis und Pflicht sind verknüpft",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Ein leeres Feld meldet nach dem Verlassen den Fehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Die Eingabe hebt den Fehler auf und meldet den Wert",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Keine axe-Funde (geladen, Fehler, nach der Eingabe)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Aufbau: Tabelle mit Beschriftung und Sortierknopf je Spalte",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Drei Klicks: aufsteigend, absteigend, unsortiert",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Eine andere Spalte setzt die vorige Sortierung zurück",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Tastatur: Enter und Leertaste am Sortierknopf",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Keine axe-Funde (nach zwei Sortierungen)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Aufbau: Liste mit vier Reitern, der erste ist gewählt",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Ein Klick wählt den Reiter und zeigt seinen Inhalt",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Pfeil rechts wählt den nächsten freien Reiter",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Pfeil links wählt den vorigen Reiter",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Der deaktivierte Reiter wird übersprungen und ist nicht wählbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Keine axe-Funde (nach Klick und Pfeiltaste)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				}
+			]
+		},
+		"Lion": {
+			"kategorien": {
+				"bestanden": 53,
+				"schwankend": 0,
+				"fehlgeschlagen": 0,
+				"abweichung": 0,
+				"baustein-fehlt": 0,
+				"pruefstand-grenze": 0
+			},
+			"details": [
+				{
+					"komponente": "calendar",
+					"test": "Aufbau: Raster mit sieben Wochentagen, Monatstitel, Monatsknöpfen und Legende",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Das gewählte Datum ist ausgewählt und der Einstieg per Tab",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Markierte Tage tragen ihre Erklärung im Namen oder in der Beschreibung",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Pfeiltasten bewegen den Fokus, ohne zu wählen",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Pos1 und Ende führen an den Wochenanfang und das Wochenende",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Bild auf und Bild ab wechseln den Monat",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Enter wählt das fokussierte Datum und meldet es",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Gesperrte Tage sind nicht wählbar, weder per Klick noch per Enter",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Die Monatsknöpfe blättern",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Keine axe-Funde (geladen, nach der Wahl, nach dem Monatswechsel)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Öffnen: ein modaler, benannter Dialog mit dem Inhalt der Anwendung",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Der Fokus wandert beim Öffnen in den Dialog",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Die Tab-Taste führt nicht aus dem Dialog hinaus",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Escape schließt den Dialog und gibt den Fokus zurück",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Ein Klick neben den Dialog schließt ihn nicht",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Abbrechen schließt den Dialog",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Zurückziehen meldet die Auswahl und schließt den Dialog",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Keine axe-Funde (geschlossen und offen)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Beschriftung, Hinweis und Pflicht sind verknüpft",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Ein leeres Feld meldet nach dem Verlassen den Fehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Die Eingabe hebt den Fehler auf und meldet den Wert",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Keine axe-Funde (geladen, Fehler, nach der Eingabe)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Aufbau: Tabelle mit Beschriftung und Sortierknopf je Spalte",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Drei Klicks: aufsteigend, absteigend, unsortiert",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Eine andere Spalte setzt die vorige Sortierung zurück",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Tastatur: Enter und Leertaste am Sortierknopf",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Keine axe-Funde (nach zwei Sortierungen)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Aufbau: Liste mit vier Reitern, der erste ist gewählt",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Ein Klick wählt den Reiter und zeigt seinen Inhalt",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Pfeil rechts wählt den nächsten freien Reiter",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Pfeil links wählt den vorigen Reiter",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Der deaktivierte Reiter wird übersprungen und ist nicht wählbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Keine axe-Funde (nach Klick und Pfeiltaste)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				}
+			]
+		},
+		"Ark UI": {
+			"kategorien": {
+				"bestanden": 53,
+				"schwankend": 0,
+				"fehlgeschlagen": 0,
+				"abweichung": 0,
+				"baustein-fehlt": 0,
+				"pruefstand-grenze": 0
+			},
+			"details": [
+				{
+					"komponente": "calendar",
+					"test": "Aufbau: Raster mit sieben Wochentagen, Monatstitel, Monatsknöpfen und Legende",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Das gewählte Datum ist ausgewählt und der Einstieg per Tab",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Markierte Tage tragen ihre Erklärung im Namen oder in der Beschreibung",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Pfeiltasten bewegen den Fokus, ohne zu wählen",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Pos1 und Ende führen an den Wochenanfang und das Wochenende",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Bild auf und Bild ab wechseln den Monat",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Enter wählt das fokussierte Datum und meldet es",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Gesperrte Tage sind nicht wählbar, weder per Klick noch per Enter",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Die Monatsknöpfe blättern",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Keine axe-Funde (geladen, nach der Wahl, nach dem Monatswechsel)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Öffnen: ein modaler, benannter Dialog mit dem Inhalt der Anwendung",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Der Fokus wandert beim Öffnen in den Dialog",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Die Tab-Taste führt nicht aus dem Dialog hinaus",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Escape schließt den Dialog und gibt den Fokus zurück",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Ein Klick neben den Dialog schließt ihn nicht",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Abbrechen schließt den Dialog",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Zurückziehen meldet die Auswahl und schließt den Dialog",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Keine axe-Funde (geschlossen und offen)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Beschriftung, Hinweis und Pflicht sind verknüpft",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Ein leeres Feld meldet nach dem Verlassen den Fehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Die Eingabe hebt den Fehler auf und meldet den Wert",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Keine axe-Funde (geladen, Fehler, nach der Eingabe)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Aufbau: Tabelle mit Beschriftung und Sortierknopf je Spalte",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Drei Klicks: aufsteigend, absteigend, unsortiert",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Eine andere Spalte setzt die vorige Sortierung zurück",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Tastatur: Enter und Leertaste am Sortierknopf",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Keine axe-Funde (nach zwei Sortierungen)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Aufbau: Liste mit vier Reitern, der erste ist gewählt",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Ein Klick wählt den Reiter und zeigt seinen Inhalt",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Pfeil rechts wählt den nächsten freien Reiter",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Pfeil links wählt den vorigen Reiter",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Der deaktivierte Reiter wird übersprungen und ist nicht wählbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Keine axe-Funde (nach Klick und Pfeiltaste)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				}
+			]
+		},
+		"Base UI": {
+			"kategorien": {
+				"bestanden": 39,
+				"schwankend": 0,
+				"fehlgeschlagen": 0,
+				"abweichung": 0,
+				"baustein-fehlt": 14,
+				"pruefstand-grenze": 0
+			},
+			"details": [
+				{
+					"komponente": "calendar",
+					"test": "Aufbau: Raster mit sieben Wochentagen, Monatstitel, Monatsknöpfen und Legende",
+					"runs": [],
+					"grund": "baustein-fehlt",
+					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"kategorie": "baustein-fehlt"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Das gewählte Datum ist ausgewählt und der Einstieg per Tab",
+					"runs": [],
+					"grund": "baustein-fehlt",
+					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"kategorie": "baustein-fehlt"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Markierte Tage tragen ihre Erklärung im Namen oder in der Beschreibung",
+					"runs": [],
+					"grund": "baustein-fehlt",
+					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"kategorie": "baustein-fehlt"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Pfeiltasten bewegen den Fokus, ohne zu wählen",
+					"runs": [],
+					"grund": "baustein-fehlt",
+					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"kategorie": "baustein-fehlt"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Pos1 und Ende führen an den Wochenanfang und das Wochenende",
+					"runs": [],
+					"grund": "baustein-fehlt",
+					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"kategorie": "baustein-fehlt"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Bild auf und Bild ab wechseln den Monat",
+					"runs": [],
+					"grund": "baustein-fehlt",
+					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"kategorie": "baustein-fehlt"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Enter wählt das fokussierte Datum und meldet es",
+					"runs": [],
+					"grund": "baustein-fehlt",
+					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"kategorie": "baustein-fehlt"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Gesperrte Tage sind nicht wählbar, weder per Klick noch per Enter",
+					"runs": [],
+					"grund": "baustein-fehlt",
+					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"kategorie": "baustein-fehlt"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Die Monatsknöpfe blättern",
+					"runs": [],
+					"grund": "baustein-fehlt",
+					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"kategorie": "baustein-fehlt"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [],
+					"grund": "baustein-fehlt",
+					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"kategorie": "baustein-fehlt"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Keine axe-Funde (geladen, nach der Wahl, nach dem Monatswechsel)",
+					"runs": [],
+					"grund": "baustein-fehlt",
+					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"kategorie": "baustein-fehlt"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Alle Texte deutsch",
+					"runs": [],
+					"grund": "baustein-fehlt",
+					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"kategorie": "baustein-fehlt"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [],
+					"grund": "baustein-fehlt",
+					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"kategorie": "baustein-fehlt"
+				},
+				{
+					"komponente": "calendar",
+					"test": "Keine Konsolenfehler",
+					"runs": [],
+					"grund": "baustein-fehlt",
+					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"kategorie": "baustein-fehlt"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Öffnen: ein modaler, benannter Dialog mit dem Inhalt der Anwendung",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Der Fokus wandert beim Öffnen in den Dialog",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Die Tab-Taste führt nicht aus dem Dialog hinaus",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Escape schließt den Dialog und gibt den Fokus zurück",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Ein Klick neben den Dialog schließt ihn nicht",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Abbrechen schließt den Dialog",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Zurückziehen meldet die Auswahl und schließt den Dialog",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Keine axe-Funde (geschlossen und offen)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "dialog",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Beschriftung, Hinweis und Pflicht sind verknüpft",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Ein leeres Feld meldet nach dem Verlassen den Fehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Die Eingabe hebt den Fehler auf und meldet den Wert",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Keine axe-Funde (geladen, Fehler, nach der Eingabe)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "input-text",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Aufbau: Tabelle mit Beschriftung und Sortierknopf je Spalte",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Drei Klicks: aufsteigend, absteigend, unsortiert",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Eine andere Spalte setzt die vorige Sortierung zurück",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Tastatur: Enter und Leertaste am Sortierknopf",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Keine axe-Funde (nach zwei Sortierungen)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "table-stateful",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Aufbau: Liste mit vier Reitern, der erste ist gewählt",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Ein Klick wählt den Reiter und zeigt seinen Inhalt",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Pfeil rechts wählt den nächsten freien Reiter",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Pfeil links wählt den vorigen Reiter",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Der deaktivierte Reiter wird übersprungen und ist nicht wählbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Fokus ist im Hochkontrastmodus sichtbar",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Keine axe-Funde (nach Klick und Pfeiltaste)",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Alle Texte deutsch",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Kein seitliches Scrollen bei 320 Pixeln",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				},
+				{
+					"komponente": "tabs",
+					"test": "Keine Konsolenfehler",
+					"runs": [
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						},
+						{
+							"status": "passed"
+						}
+					],
+					"kategorie": "bestanden"
+				}
+			]
+		}
+	}
+}

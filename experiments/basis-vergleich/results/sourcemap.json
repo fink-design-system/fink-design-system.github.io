@@ -1,0 +1,1349 @@
+{
+	"stand": "2026-11-28",
+	"loaded": {
+		"kolibri": {
+			"name": "Fink 0.1.1 (KoliBri 5.0.0-beta.3)",
+			"groups": {
+				"other": {
+					"bytes": 45352,
+					"gzip": 19488.338094521416,
+					"items": {
+						"[unmapped]": {
+							"bytes": 45352,
+							"gzip": 19488.338094521416
+						}
+					}
+				},
+				"variant code": {
+					"bytes": 1220,
+					"gzip": 781.2211150142184,
+					"items": {
+						"kolibri/main.tsx": {
+							"bytes": 820,
+							"gzip": 448.788682581786
+						},
+						"shared/config.ts": {
+							"bytes": 400,
+							"gzip": 332.43243243243245
+						}
+					}
+				},
+				"React": {
+					"bytes": 192327,
+					"gzip": 60306.52476121721,
+					"items": {
+						"react": {
+							"bytes": 8241,
+							"gzip": 2584.0681264574973
+						},
+						"scheduler": {
+							"bytes": 3738,
+							"gzip": 1172.096427217343
+						},
+						"react-dom": {
+							"bytes": 180348,
+							"gzip": 56550.36020754237
+						}
+					}
+				},
+				"KoliBri core": {
+					"bytes": 99045,
+					"gzip": 35456.93210000156,
+					"items": {
+						"index-D1fZ9xFt.js": {
+							"bytes": 76852,
+							"gzip": 27585.922922768616
+						},
+						"shared-state-Dn94ivRg.js": {
+							"bytes": 162,
+							"gzip": 58.149683983351316
+						},
+						"theme-store-DroJsU6S.js": {
+							"bytes": 50,
+							"gzip": 17.94743332819485
+						},
+						"i18n-TlIXBsgS.js": {
+							"bytes": 7187,
+							"gzip": 2579.764066594728
+						},
+						"component-names-DzmdvSkQ.js": {
+							"bytes": 1919,
+							"gzip": 688.8224911361183
+						},
+						"bootstrap-Cz7Iq2I2.js": {
+							"bytes": 1030,
+							"gzip": 369.71712656081394
+						},
+						"aria-current-service-4eUMzpeO.js": {
+							"bytes": 204,
+							"gzip": 73.225527979035
+						},
+						"bem-registry-CrZZQahR.js": {
+							"bytes": 520,
+							"gzip": 186.65330661322645
+						},
+						"events-DdfMb1U7.js": {
+							"bytes": 830,
+							"gzip": 297.92739324803455
+						},
+						"tooltip-open-tracking-CxHWKk8f.js": {
+							"bytes": 135,
+							"gzip": 48.4580699861261
+						},
+						"index": {
+							"bytes": 9368,
+							"gzip": 3362.6311083705873
+						},
+						"@stencil/react-output-target": {
+							"bytes": 788,
+							"gzip": 187.71296943273938
+						}
+					}
+				},
+				"Lit": {
+					"bytes": 1219,
+					"gzip": 290.3833879930321,
+					"items": {
+						"@lit/react": {
+							"bytes": 1219,
+							"gzip": 290.3833879930321
+						}
+					}
+				},
+				"Fink core": {
+					"bytes": 3264141,
+					"gzip": 420213.2209038424,
+					"items": {
+						"p-Ds-2xh8j.js": {
+							"bytes": 15858,
+							"gzip": 3777.604402619773
+						},
+						"p-KQw2tIyE.js": {
+							"bytes": 52914,
+							"gzip": 12604.878254522806
+						},
+						"p-DY84WS8v.js": {
+							"bytes": 448,
+							"gzip": 106.72006383993305
+						},
+						"p-BNxwDdo8.js": {
+							"bytes": 1397,
+							"gzip": 332.78555621514835
+						},
+						"p-0q_cDiSu.js": {
+							"bytes": 324,
+							"gzip": 77.18147474138014
+						},
+						"p-CTRwSsSD.js": {
+							"bytes": 1709,
+							"gzip": 407.1084578179589
+						},
+						"p-B-BbokvN.js": {
+							"bytes": 104,
+							"gzip": 24.77430053427017
+						},
+						"p-BZrfikC0.js": {
+							"bytes": 1349,
+							"gzip": 321.35126366086985
+						},
+						"index-CA3z5eXZ.js": {
+							"bytes": 27713,
+							"gzip": 6601.636449098358
+						},
+						"app-globals-BnjNNhX0.js": {
+							"bytes": 680,
+							"gzip": 161.98581118561268
+						},
+						"loader.js": {
+							"bytes": 6789,
+							"gzip": 1617.237753145771
+						},
+						"index.js": {
+							"bytes": 309,
+							"gzip": 73.60825831816811
+						},
+						"index-KQw2tIyE.js": {
+							"bytes": 53114,
+							"gzip": 12652.521140165634
+						},
+						"info-tuXhkPMr-D_FS6tGD.js": {
+							"bytes": 188822,
+							"gzip": 44980.12476424964
+						},
+						"aria-current-service-4eUMzpeO-CHrorN4F.js": {
+							"bytes": 271,
+							"gzip": 203.08515815085158
+						},
+						"bootstrap-Cz7Iq2I2-28vHQDC1.js": {
+							"bytes": 1098,
+							"gzip": 627.6521739130435
+						},
+						"i18n-TlIXBsgS-Ckx7Yn0p.js": {
+							"bytes": 7191,
+							"gzip": 2566.73971291866
+						},
+						"index-CUP9kM-6.js": {
+							"bytes": 10363,
+							"gzip": 2845.6197650434938
+						},
+						"component-names-DzmdvSkQ-BKy7HO6i.js": {
+							"bytes": 1852,
+							"gzip": 829.8835443037975
+						},
+						"events-DdfMb1U7-GmWu51Sq.js": {
+							"bytes": 850,
+							"gzip": 464.6784232365145
+						},
+						"tooltip-open-tracking-CxHWKk8f-z31IQ8je.js": {
+							"bytes": 173,
+							"gzip": 143.2484076433121
+						},
+						"bem-registry-CrZZQahR-C4GlllGk.js": {
+							"bytes": 11232,
+							"gzip": 2530.2639915522705
+						},
+						"index-BCmY273s.js": {
+							"bytes": 40385,
+							"gzip": 4517.322324772933
+						},
+						"theme-store-DroJsU6S-CNdF9au3.js": {
+							"bytes": 78891,
+							"gzip": 30202.488994825882
+						},
+						"index-CwRQlPpM.js": {
+							"bytes": 2661421,
+							"gzip": 249226.36185157372
+						},
+						"devtools-B6h2bVMJ-Dxl5yOJw.js": {
+							"bytes": 1850,
+							"gzip": 1007.2410632447296
+						},
+						"dev.utils-BgFDROtc-DvTVGlRQ.js": {
+							"bytes": 1536,
+							"gzip": 950.2144112478031
+						},
+						"tslib.es6-QNbPBOk5-QNbPBOk5.js": {
+							"bytes": 678,
+							"gzip": 397.85733512786004
+						},
+						"i18n-Uze_l4Ts--j4pwklR.js": {
+							"bytes": 111,
+							"gzip": 98.37792642140468
+						},
+						"component-DP_p5few-C6hyGiFP.js": {
+							"bytes": 2245,
+							"gzip": 1165.405096373734
+						},
+						"component-0npqUhj2-BlizGX2j.js": {
+							"bytes": 1844,
+							"gzip": 1018.7755819060167
+						},
+						"props-from-config-DqFgiUwD-BlPibITX.js": {
+							"bytes": 18569,
+							"gzip": 6519.576097353598
+						},
+						"validators-yh10eyXe-w-ZzOFvZ.js": {
+							"bytes": 147,
+							"gzip": 124.21929824561404
+						},
+						"component-BZjDp_Lf-olnyMgml.js": {
+							"bytes": 311,
+							"gzip": 221.17701863354037
+						},
+						"disabled-BZIZZ6wy-DS3OHEVQ.js": {
+							"bytes": 43,
+							"gzip": 40.9957627118644
+						},
+						"id-CkUYl2hO-DuOZaeSd.js": {
+							"bytes": 37,
+							"gzip": 35.64840182648402
+						},
+						"component-CjdTbGlP-BvyA2axC.js": {
+							"bytes": 3290,
+							"gzip": 1625.0632911392404
+						},
+						"label-with-expert-slot-C1i0atAL-BSAWLh3g.js": {
+							"bytes": 52,
+							"gzip": 41.76377952755905
+						},
+						"label-hints-DiRb_zIZ-CJOam2km.js": {
+							"bytes": 312,
+							"gzip": 236.50661625708884
+						},
+						"item-cArH2C6l-Dq9QqqKe.js": {
+							"bytes": 1043,
+							"gzip": 593.2660550458716
+						},
+						"controller-DYkXzFqc-CsswmJRF.js": {
+							"bytes": 1481,
+							"gzip": 763.8296382730456
+						},
+						"element-interaction-B3GEli6r-CDhfO5hL.js": {
+							"bytes": 1221,
+							"gzip": 666.9327731092436
+						},
+						"element-focus-C0L8NWU8-By17plAH.js": {
+							"bytes": 2068,
+							"gzip": 1050.077298978232
+						},
+						"base-web-component-B3wi5eWH-BZD2AOtl.js": {
+							"bytes": 950,
+							"gzip": 450.95986038394415
+						},
+						"label-lang-segment-BSVexfSR-JER-6d7V.js": {
+							"bytes": 56,
+							"gzip": 46.836363636363636
+						},
+						"aria-labelledby-C4wUnR-v-BgQ7JKmg.js": {
+							"bytes": 489,
+							"gzip": 346.7745098039216
+						},
+						"resolve-props-Dpl38Wpe-BuuvHExk.js": {
+							"bytes": 1170,
+							"gzip": 594.1508379888269
+						},
+						"behavior-D9BHiFnH-Ci8duFrL.js": {
+							"bytes": 4121,
+							"gzip": 1712.2336716681377
+						},
+						"api-Ba9FNPRn-rdj2hyjm.js": {
+							"bytes": 10930,
+							"gzip": 4027.400161681487
+						},
+						"behavior-DDo87iUM-BWYM0j39.js": {
+							"bytes": 21956,
+							"gzip": 8381.884385855526
+						},
+						"item-uC3h4pj3-OLJaTUoW.js": {
+							"bytes": 2109,
+							"gzip": 1078.684260131951
+						},
+						"component-DFhRTaqb-BuoAY7Hj.js": {
+							"bytes": 2744,
+							"gzip": 1161.7910447761194
+						},
+						"component-Cvd5HXbX-CgWiDYTV.js": {
+							"bytes": 1755,
+							"gzip": 899.7567567567568
+						},
+						"input-DwlolkOG-B7TsHjhS.js": {
+							"bytes": 634,
+							"gzip": 377.2208293153327
+						},
+						"Heading-foerLIu9-BVbFegTw.js": {
+							"bytes": 960,
+							"gzip": 459.1304347826087
+						},
+						"input-container-DC3x4oGg-CsTswiL3.js": {
+							"bytes": 1722,
+							"gzip": 899.8449408672799
+						},
+						"spell-check-DlQ_d2GL-BAXGFxfw.js": {
+							"bytes": 49,
+							"gzip": 45.800000000000004
+						},
+						"suggestions-CotfxJG1-DR28Ni66.js": {
+							"bytes": 384,
+							"gzip": 280.21621621621625
+						},
+						"suggestions-qW9OdwO3-90-3oW4g.js": {
+							"bytes": 226,
+							"gzip": 168.48745519713262
+						},
+						"placeholder-BTFnryTd-BtHUd-ck.js": {
+							"bytes": 45,
+							"gzip": 41.82572614107884
+						},
+						"read-only-DRmmHb2G-BTfvM1cR.js": {
+							"bytes": 43,
+							"gzip": 40.641350210970465
+						},
+						"required-D4CdAA4s-DyfM1WRr.js": {
+							"bytes": 43,
+							"gzip": 40.44915254237288
+						},
+						"base-web-component-BpL_hXcg-B9B0wAg_.js": {
+							"bytes": 5236,
+							"gzip": 1799.056875
+						},
+						"value-string-DwEIOG1f-B_-iiGJO.js": {
+							"bytes": 44,
+							"gzip": 41.44398340248962
+						},
+						"smart-button-BYEk3DzS-CvOWdBHD.js": {
+							"bytes": 197,
+							"gzip": 160.46365914786966
+						},
+						"access-and-short-key-BTEwnScd-CfAYtZGM.js": {
+							"bytes": 114,
+							"gzip": 107.40495867768595
+						},
+						"multiple-CuU2AuEM-BqD17udD.js": {
+							"bytes": 43,
+							"gzip": 40.631355932203384
+						},
+						"behavior-XAV9GSxI-BRejClDx.js": {
+							"bytes": 3501,
+							"gzip": 1243.1021822849807
+						},
+						"color-CnVBqZd5-D3QulmT5.js": {
+							"bytes": 930,
+							"gzip": 432.84991568296795
+						},
+						"component-BCKsZOoB-Cv8r2Vr8.js": {
+							"bytes": 586,
+							"gzip": 356.7741273100616
+						},
+						"contrast-BHjNzQvB-Du_hfUqT.js": {
+							"bytes": 1009,
+							"gzip": 523.6161449752883
+						}
+					}
+				},
+				"Fink components": {
+					"bytes": 154960,
+					"gzip": 36913.70779606256,
+					"items": {
+						"fink-app-shell": {
+							"bytes": 8547,
+							"gzip": 2036.0187179462228
+						},
+						"fink-avatar-group": {
+							"bytes": 2215,
+							"gzip": 527.6449584943118
+						},
+						"fink-back-to-top": {
+							"bytes": 1881,
+							"gzip": 448.0813394707903
+						},
+						"fink-bar-chart": {
+							"bytes": 3280,
+							"gzip": 781.343324542367
+						},
+						"fink-bottom-nav": {
+							"bytes": 2919,
+							"gzip": 695.3479159570638
+						},
+						"fink-calendar": {
+							"bytes": 6745,
+							"gzip": 1606.7563183043492
+						},
+						"fink-carousel": {
+							"bytes": 5508,
+							"gzip": 1312.0850706034626
+						},
+						"fink-code-block": {
+							"bytes": 7618,
+							"gzip": 1814.71751413529
+						},
+						"fink-consent-banner": {
+							"bytes": 4748,
+							"gzip": 1131.042105160719
+						},
+						"fink-divider": {
+							"bytes": 1901,
+							"gzip": 452.84562803507305
+						},
+						"fink-empty-state": {
+							"bytes": 1672,
+							"gzip": 398.2945239740358
+						},
+						"fink-fab": {
+							"bytes": 2817,
+							"gzip": 671.0500442792219
+						},
+						"fink-feedback": {
+							"bytes": 2905,
+							"gzip": 692.0129139620659
+						},
+						"fink-file-upload": {
+							"bytes": 6904,
+							"gzip": 1644.6324123903967
+						},
+						"fink-footer": {
+							"bytes": 2568,
+							"gzip": 611.7346516539019
+						},
+						"fink-grid": {
+							"bytes": 544,
+							"gzip": 129.58864894849015
+						},
+						"fink-image-list": {
+							"bytes": 5083,
+							"gzip": 1210.8439386124546
+						},
+						"fink-infinite-scroll": {
+							"bytes": 2360,
+							"gzip": 562.1860505853616
+						},
+						"fink-kbd": {
+							"bytes": 999,
+							"gzip": 237.9762137859221
+						},
+						"fink-list": {
+							"bytes": 4419,
+							"gzip": 1052.6695582782681
+						},
+						"fink-logo": {
+							"bytes": 2580,
+							"gzip": 614.5932247924716
+						},
+						"fink-menu": {
+							"bytes": 5064,
+							"gzip": 1206.3178644763861
+						},
+						"fink-otp-input": {
+							"bytes": 3726,
+							"gzip": 887.5869595258717
+						},
+						"fink-page-header": {
+							"bytes": 1946,
+							"gzip": 463.5652773047091
+						},
+						"fink-panel": {
+							"bytes": 2094,
+							"gzip": 498.8210126804013
+						},
+						"fink-popconfirm": {
+							"bytes": 2818,
+							"gzip": 671.288258707436
+						},
+						"fink-range-slider": {
+							"bytes": 5177,
+							"gzip": 1233.2360948645835
+						},
+						"fink-rating": {
+							"bytes": 2683,
+							"gzip": 639.1293108985276
+						},
+						"fink-result": {
+							"bytes": 3720,
+							"gzip": 886.1576729565869
+						},
+						"fink-segmented": {
+							"bytes": 2915,
+							"gzip": 694.3950582442071
+						},
+						"fink-selection-bar": {
+							"bytes": 2016,
+							"gzip": 480.2402872796987
+						},
+						"fink-skeleton": {
+							"bytes": 1613,
+							"gzip": 384.23987270940177
+						},
+						"fink-sparkline": {
+							"bytes": 2552,
+							"gzip": 607.9232208024757
+						},
+						"fink-splitter": {
+							"bytes": 3595,
+							"gzip": 856.3808694298199
+						},
+						"fink-stack": {
+							"bytes": 737,
+							"gzip": 175.5640335938184
+						},
+						"fink-stat-card": {
+							"bytes": 4176,
+							"gzip": 994.783452222233
+						},
+						"fink-stepper": {
+							"bytes": 3383,
+							"gzip": 805.879410648423
+						},
+						"fink-summary-list": {
+							"bytes": 1835,
+							"gzip": 437.1234757729401
+						},
+						"fink-tag-input": {
+							"bytes": 3265,
+							"gzip": 777.7701081191549
+						},
+						"fink-task-list": {
+							"bytes": 2922,
+							"gzip": 696.0625592417061
+						},
+						"fink-timeline": {
+							"bytes": 2196,
+							"gzip": 523.1188843582432
+						},
+						"fink-toc": {
+							"bytes": 3288,
+							"gzip": 783.2490399680801
+						},
+						"fink-tour": {
+							"bytes": 4984,
+							"gzip": 1187.260710219255
+						},
+						"fink-transfer-list": {
+							"bytes": 6364,
+							"gzip": 1515.9966211547633
+						},
+						"fink-virtual-list": {
+							"bytes": 3678,
+							"gzip": 876.1526669715931
+						}
+					}
+				},
+				"Fink React layer": {
+					"bytes": 2422,
+					"gzip": 576.955345134638,
+					"items": {
+						"index.mjs": {
+							"bytes": 2422,
+							"gzip": 576.955345134638
+						}
+					}
+				},
+				"KoliBri components": {
+					"bytes": 56134,
+					"gzip": 16519.661727593175,
+					"items": {
+						"kol-input-text": {
+							"bytes": 19900,
+							"gzip": 5730.590977046873
+						},
+						"kol-icon": {
+							"bytes": 2718,
+							"gzip": 1087.5260947810439
+						},
+						"kol-badge": {
+							"bytes": 12371,
+							"gzip": 3780.908903133903
+						},
+						"kol-input-file": {
+							"bytes": 21145,
+							"gzip": 5920.635752631356
+						}
+					}
+				}
+			}
+		},
+		"react-aria": {
+			"name": "React Aria",
+			"groups": {
+				"other": {
+					"bytes": 1369,
+					"gzip": 655.038728754176,
+					"items": {
+						"[unmapped]": {
+							"bytes": 1369,
+							"gzip": 655.038728754176
+						}
+					}
+				},
+				"variant code": {
+					"bytes": 6220,
+					"gzip": 2304.35516809771,
+					"items": {
+						"shared/config.ts": {
+							"bytes": 400,
+							"gzip": 332.43243243243245
+						},
+						"shared/texts.ts": {
+							"bytes": 1208,
+							"gzip": 684.6298960831335
+						},
+						"react-aria/FileUpload.tsx": {
+							"bytes": 1844,
+							"gzip": 514.6938413246907
+						},
+						"react-aria/TagInput.tsx": {
+							"bytes": 2072,
+							"gzip": 578.3327761522554
+						},
+						"react-aria/main.tsx": {
+							"bytes": 696,
+							"gzip": 194.26622210519776
+						}
+					}
+				},
+				"React": {
+					"bytes": 192327,
+					"gzip": 60306.52476121721,
+					"items": {
+						"react": {
+							"bytes": 8241,
+							"gzip": 2584.0681264574973
+						},
+						"scheduler": {
+							"bytes": 3738,
+							"gzip": 1172.096427217343
+						},
+						"react-dom": {
+							"bytes": 180348,
+							"gzip": 56550.36020754237
+						}
+					}
+				},
+				"React Aria library": {
+					"bytes": 333105,
+					"gzip": 92975.64642866656,
+					"items": {
+						"react-aria": {
+							"bytes": 279230,
+							"gzip": 77938.15689430227
+						},
+						"clsx": {
+							"bytes": 362,
+							"gzip": 101.04076494551953
+						},
+						"react-aria-components": {
+							"bytes": 30382,
+							"gzip": 8480.167183908216
+						},
+						"react-stately": {
+							"bytes": 20514,
+							"gzip": 5725.829425669578
+						},
+						"@internationalized/string": {
+							"bytes": 1810,
+							"gzip": 505.20382472759763
+						},
+						"use-sync-external-store": {
+							"bytes": 807,
+							"gzip": 225.24833511335433
+						}
+					}
+				}
+			}
+		},
+		"lion": {
+			"name": "Lion",
+			"groups": {
+				"variant code": {
+					"bytes": 12320,
+					"gzip": 3822.900476421055,
+					"items": {
+						"shared/config.ts": {
+							"bytes": 400,
+							"gzip": 332.43243243243245
+						},
+						"shared/texts.ts": {
+							"bytes": 1208,
+							"gzip": 684.6298960831335
+						},
+						"lion/tag-input.ts": {
+							"bytes": 5720,
+							"gzip": 1498.2630886873972
+						},
+						"lion/file-upload.ts": {
+							"bytes": 4213,
+							"gzip": 1103.5283903216791
+						},
+						"lion/main.ts": {
+							"bytes": 779,
+							"gzip": 204.04666889641302
+						}
+					}
+				},
+				"other": {
+					"bytes": 4360,
+					"gzip": 1883.1578782617578,
+					"items": {
+						"[unmapped]": {
+							"bytes": 4360,
+							"gzip": 1883.1578782617578
+						}
+					}
+				},
+				"Lit": {
+					"bytes": 19547,
+					"gzip": 5120.025978072124,
+					"items": {
+						"@lit/reactive-element": {
+							"bytes": 7336,
+							"gzip": 1921.5486046522283
+						},
+						"lit-html": {
+							"bytes": 11456,
+							"gzip": 3000.717123077417
+						},
+						"lit-element": {
+							"bytes": 755,
+							"gzip": 197.76025034247988
+						}
+					}
+				},
+				"Lion dependencies": {
+					"bytes": 44157,
+					"gzip": 13811.383408223544,
+					"items": {
+						"@open-wc/dedupe-mixin": {
+							"bytes": 197,
+							"gzip": 51.60101896353448
+						},
+						"@bundled-es-modules/message-format": {
+							"bytes": 22032,
+							"gzip": 5770.932232510619
+						},
+						"singleton-manager": {
+							"bytes": 663,
+							"gzip": 173.66231255240285
+						},
+						"@open-wc/scoped-elements": {
+							"bytes": 949,
+							"gzip": 248.5754669867727
+						},
+						"@popperjs/core": {
+							"bytes": 20316,
+							"gzip": 7566.612377210217
+						}
+					}
+				},
+				"Lion library": {
+					"bytes": 163372,
+					"gzip": 43175.17405958142,
+					"items": {
+						"core": {
+							"bytes": 8249,
+							"gzip": 2160.6944438081014
+						},
+						"form-core": {
+							"bytes": 52352,
+							"gzip": 13802.403715176211
+						},
+						"localize": {
+							"bytes": 8981,
+							"gzip": 2352.430209703062
+						},
+						"listbox": {
+							"bytes": 12946,
+							"gzip": 3390.9989416340986
+						},
+						"overlays": {
+							"bytes": 37076,
+							"gzip": 9711.468929401037
+						},
+						"combobox": {
+							"bytes": 16955,
+							"gzip": 4512.574180276321
+						},
+						"exports": {
+							"bytes": 122,
+							"gzip": 31.955960982493437
+						},
+						"button": {
+							"bytes": 3997,
+							"gzip": 1046.9506233362808
+						},
+						"input-file": {
+							"bytes": 22694,
+							"gzip": 6165.697055263829
+						}
+					}
+				}
+			}
+		}
+	},
+	"theme": [
+		{
+			"components": [
+				"(shared)"
+			],
+			"total": 188885,
+			"icons": 171674,
+			"styling": 17211,
+			"stylingGzip": 4876,
+			"pruned": 19559,
+			"prunedGzip": 5368
+		},
+		{
+			"components": [
+				"kol-table-stateful"
+			],
+			"total": 70566,
+			"icons": 0,
+			"styling": 70566,
+			"stylingGzip": 8414,
+			"pruned": 70566,
+			"prunedGzip": 8414
+		},
+		{
+			"components": [
+				"kol-table-stateless"
+			],
+			"total": 70435,
+			"icons": 0,
+			"styling": 70435,
+			"stylingGzip": 8398,
+			"pruned": 70435,
+			"prunedGzip": 8398
+		},
+		{
+			"components": [
+				"kol-input-checkbox"
+			],
+			"total": 52105,
+			"icons": 0,
+			"styling": 52105,
+			"stylingGzip": 5024,
+			"pruned": 52105,
+			"prunedGzip": 5024
+		},
+		{
+			"components": [
+				"kol-single-select"
+			],
+			"total": 34188,
+			"icons": 0,
+			"styling": 34188,
+			"stylingGzip": 4220,
+			"pruned": 34188,
+			"prunedGzip": 4220
+		},
+		{
+			"components": [
+				"kol-combobox"
+			],
+			"total": 34158,
+			"icons": 0,
+			"styling": 34158,
+			"stylingGzip": 4220,
+			"pruned": 34158,
+			"prunedGzip": 4220
+		},
+		{
+			"components": [
+				"kol-input-file"
+			],
+			"total": 33561,
+			"icons": 0,
+			"styling": 33561,
+			"stylingGzip": 4189,
+			"pruned": 33561,
+			"prunedGzip": 4189
+		},
+		{
+			"components": [
+				"kol-pagination"
+			],
+			"total": 32270,
+			"icons": 0,
+			"styling": 32270,
+			"stylingGzip": 4529,
+			"pruned": 32270,
+			"prunedGzip": 4529
+		},
+		{
+			"components": [
+				"kol-input-radio"
+			],
+			"total": 31769,
+			"icons": 0,
+			"styling": 31769,
+			"stylingGzip": 3837,
+			"pruned": 31769,
+			"prunedGzip": 3837
+		},
+		{
+			"components": [
+				"kol-select"
+			],
+			"total": 29430,
+			"icons": 0,
+			"styling": 29430,
+			"stylingGzip": 4276,
+			"pruned": 29430,
+			"prunedGzip": 4276
+		},
+		{
+			"components": [
+				"kol-textarea"
+			],
+			"total": 26674,
+			"icons": 0,
+			"styling": 26674,
+			"stylingGzip": 3876,
+			"pruned": 26674,
+			"prunedGzip": 3876
+		},
+		{
+			"components": [
+				"kol-input-number"
+			],
+			"total": 26579,
+			"icons": 0,
+			"styling": 26579,
+			"stylingGzip": 3897,
+			"pruned": 26579,
+			"prunedGzip": 3897
+		},
+		{
+			"components": [
+				"kol-input-date"
+			],
+			"total": 26125,
+			"icons": 0,
+			"styling": 26125,
+			"stylingGzip": 3849,
+			"pruned": 26125,
+			"prunedGzip": 3849
+		},
+		{
+			"components": [
+				"kol-input-email"
+			],
+			"total": 25990,
+			"icons": 0,
+			"styling": 25990,
+			"stylingGzip": 3812,
+			"pruned": 25990,
+			"prunedGzip": 3812
+		},
+		{
+			"components": [
+				"kol-input-password"
+			],
+			"total": 25990,
+			"icons": 0,
+			"styling": 25990,
+			"stylingGzip": 3812,
+			"pruned": 25990,
+			"prunedGzip": 3812
+		},
+		{
+			"components": [
+				"kol-input-text"
+			],
+			"total": 25990,
+			"icons": 0,
+			"styling": 25990,
+			"stylingGzip": 3812,
+			"pruned": 25990,
+			"prunedGzip": 3812
+		},
+		{
+			"components": [
+				"kol-input-range"
+			],
+			"total": 25761,
+			"icons": 0,
+			"styling": 25761,
+			"stylingGzip": 3800,
+			"pruned": 25761,
+			"prunedGzip": 3800
+		},
+		{
+			"components": [
+				"kol-input-color"
+			],
+			"total": 24554,
+			"icons": 0,
+			"styling": 24554,
+			"stylingGzip": 3657,
+			"pruned": 24554,
+			"prunedGzip": 3657
+		},
+		{
+			"components": [
+				"kol-toolbar"
+			],
+			"total": 14637,
+			"icons": 0,
+			"styling": 14637,
+			"stylingGzip": 1953,
+			"pruned": 14637,
+			"prunedGzip": 1953
+		},
+		{
+			"components": [
+				"kol-form"
+			],
+			"total": 12880,
+			"icons": 0,
+			"styling": 12880,
+			"stylingGzip": 2792,
+			"pruned": 12880,
+			"prunedGzip": 2792
+		},
+		{
+			"components": [
+				"kol-drawer"
+			],
+			"total": 12313,
+			"icons": 0,
+			"styling": 12313,
+			"stylingGzip": 2607,
+			"pruned": 12313,
+			"prunedGzip": 2607
+		},
+		{
+			"components": [
+				"kol-toast-container"
+			],
+			"total": 11999,
+			"icons": 0,
+			"styling": 11999,
+			"stylingGzip": 2646,
+			"pruned": 11999,
+			"prunedGzip": 2646
+		},
+		{
+			"components": [
+				"kol-alert"
+			],
+			"total": 11701,
+			"icons": 0,
+			"styling": 11701,
+			"stylingGzip": 2606,
+			"pruned": 11701,
+			"prunedGzip": 2606
+		},
+		{
+			"components": [
+				"kol-nav"
+			],
+			"total": 11016,
+			"icons": 0,
+			"styling": 11016,
+			"stylingGzip": 2047,
+			"pruned": 11016,
+			"prunedGzip": 2047
+		},
+		{
+			"components": [
+				"kol-dialog",
+				"kol-modal"
+			],
+			"total": 11005,
+			"icons": 0,
+			"styling": 11005,
+			"stylingGzip": 2579,
+			"pruned": 11005,
+			"prunedGzip": 2579
+		},
+		{
+			"components": [
+				"kol-card"
+			],
+			"total": 9755,
+			"icons": 0,
+			"styling": 9755,
+			"stylingGzip": 2193,
+			"pruned": 9755,
+			"prunedGzip": 2193
+		},
+		{
+			"components": [
+				"kol-split-button"
+			],
+			"total": 9419,
+			"icons": 0,
+			"styling": 9419,
+			"stylingGzip": 1776,
+			"pruned": 9419,
+			"prunedGzip": 1776
+		},
+		{
+			"components": [
+				"kol-popover-button"
+			],
+			"total": 7502,
+			"icons": 0,
+			"styling": 7502,
+			"stylingGzip": 1628,
+			"pruned": 7502,
+			"prunedGzip": 1628
+		},
+		{
+			"components": [
+				"kol-button"
+			],
+			"total": 6961,
+			"icons": 0,
+			"styling": 6961,
+			"stylingGzip": 1539,
+			"pruned": 6961,
+			"prunedGzip": 1539
+		},
+		{
+			"components": [
+				"kol-link-button"
+			],
+			"total": 6835,
+			"icons": 0,
+			"styling": 6835,
+			"stylingGzip": 1543,
+			"pruned": 6835,
+			"prunedGzip": 1543
+		},
+		{
+			"components": [
+				"kol-accordion"
+			],
+			"total": 3625,
+			"icons": 0,
+			"styling": 3625,
+			"stylingGzip": 1453,
+			"pruned": 3625,
+			"prunedGzip": 1453
+		},
+		{
+			"components": [
+				"kol-tabs"
+			],
+			"total": 3218,
+			"icons": 0,
+			"styling": 3218,
+			"stylingGzip": 1017,
+			"pruned": 3218,
+			"prunedGzip": 1017
+		},
+		{
+			"components": [
+				"kol-version"
+			],
+			"total": 2390,
+			"icons": 0,
+			"styling": 2390,
+			"stylingGzip": 883,
+			"pruned": 2390,
+			"prunedGzip": 883
+		},
+		{
+			"components": [
+				"kol-badge"
+			],
+			"total": 2289,
+			"icons": 0,
+			"styling": 2289,
+			"stylingGzip": 858,
+			"pruned": 2289,
+			"prunedGzip": 858
+		},
+		{
+			"components": [
+				"kol-button-link"
+			],
+			"total": 2022,
+			"icons": 0,
+			"styling": 2022,
+			"stylingGzip": 664,
+			"pruned": 2022,
+			"prunedGzip": 664
+		},
+		{
+			"components": [
+				"kol-details"
+			],
+			"total": 1892,
+			"icons": 0,
+			"styling": 1892,
+			"stylingGzip": 762,
+			"pruned": 1892,
+			"prunedGzip": 762
+		},
+		{
+			"components": [
+				"kol-tree-item"
+			],
+			"total": 1879,
+			"icons": 0,
+			"styling": 1879,
+			"stylingGzip": 745,
+			"pruned": 1879,
+			"prunedGzip": 745
+		},
+		{
+			"components": [
+				"kol-meter"
+			],
+			"total": 1812,
+			"icons": 0,
+			"styling": 1812,
+			"stylingGzip": 716,
+			"pruned": 1812,
+			"prunedGzip": 716
+		},
+		{
+			"components": [
+				"kol-breadcrumb"
+			],
+			"total": 1691,
+			"icons": 0,
+			"styling": 1691,
+			"stylingGzip": 654,
+			"pruned": 1691,
+			"prunedGzip": 654
+		},
+		{
+			"components": [
+				"kol-progress"
+			],
+			"total": 1641,
+			"icons": 0,
+			"styling": 1641,
+			"stylingGzip": 642,
+			"pruned": 1641,
+			"prunedGzip": 642
+		},
+		{
+			"components": [
+				"kol-link"
+			],
+			"total": 1405,
+			"icons": 0,
+			"styling": 1405,
+			"stylingGzip": 604,
+			"pruned": 1405,
+			"prunedGzip": 604
+		},
+		{
+			"components": [
+				"kol-heading"
+			],
+			"total": 1148,
+			"icons": 0,
+			"styling": 1148,
+			"stylingGzip": 491,
+			"pruned": 1148,
+			"prunedGzip": 491
+		},
+		{
+			"components": [
+				"kol-skip-nav"
+			],
+			"total": 1113,
+			"icons": 0,
+			"styling": 1113,
+			"stylingGzip": 537,
+			"pruned": 1113,
+			"prunedGzip": 537
+		},
+		{
+			"components": [
+				"kol-tree"
+			],
+			"total": 785,
+			"icons": 0,
+			"styling": 785,
+			"stylingGzip": 439,
+			"pruned": 785,
+			"prunedGzip": 439
+		},
+		{
+			"components": [
+				"kol-abbr"
+			],
+			"total": 681,
+			"icons": 0,
+			"styling": 681,
+			"stylingGzip": 420,
+			"pruned": 681,
+			"prunedGzip": 420
+		},
+		{
+			"components": [
+				"kol-quote"
+			],
+			"total": 648,
+			"icons": 0,
+			"styling": 648,
+			"stylingGzip": 409,
+			"pruned": 648,
+			"prunedGzip": 409
+		}
+	]
+}

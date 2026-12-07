@@ -1,0 +1,55 @@
+/* Pflichtfeld auf Ark UI: Gestaltung aus den Fink-Tokens. */
+.sp-field {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--fink-space-1);
+	font-family: var(--fink-font-family);
+	color: var(--fink-color-text);
+}
+
+.sp-label {
+	font-weight: var(--fink-font-weight-medium);
+}
+
+.sp-hint {
+	color: var(--fink-color-subtle);
+	font-size: var(--fink-type-scale-sm);
+}
+
+.sp-input {
+	width: 100%;
+	box-sizing: border-box; /* sonst kommen Innenabstand und Rand obendrauf: 314 px im 288 px schmalen Raster, seitliches Scrollen bei 320 px */
+	min-height: 44px;
+	padding: var(--fink-space-2) var(--fink-space-3);
+	border: var(--fink-border-width) solid var(--fink-color-subtle);
+	border-radius: var(--fink-radius-sm);
+	background: var(--fink-color-light);
+	color: var(--fink-color-text);
+	font: inherit;
+}
+
+.sp-input[aria-invalid='true'] {
+	border-color: var(--fink-color-danger);
+	border-width: 2px;
+}
+
+.sp-input:focus-visible {
+	outline: 3px solid var(--fink-color-primary);
+	outline-offset: 2px;
+}
+
+.sp-error {
+	display: block;
+	color: var(--fink-color-danger);
+	font-weight: var(--fink-font-weight-bold);
+}
+
+@media (forced-colors: active) {
+	.sp-input {
+		border-color: ButtonBorder;
+	}
+
+	.sp-input:focus-visible {
+		outline-color: Highlight;
+	}
+}

@@ -1,0 +1,10 @@
+{
+ "stand": "2026-12-06",
+ "versionen": { "fink": "0.1.8", "kolibri": "5.0.0-beta.6" },
+ "methode": "vite build je Einstieg, statisch erreichbare Chunks (ohne dynamische Imports), gzip; probe/statisch.cjs",
+ "proben": [
+  { "import": "KolBadge aus '@public-ui/react-v19'", "kb": 56, "klassen": 2 },
+  { "import": "FinkBadge aus '@fink-ui/react'", "kb": 56, "klassen": 2 },
+  { "import": "kol-badge direkt aus '@public-ui/components/dist/components'", "kb": 37, "klassen": 2 }
+ ]
+}

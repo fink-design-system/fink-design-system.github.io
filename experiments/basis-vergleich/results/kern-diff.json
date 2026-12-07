@@ -1,0 +1,1052 @@
+{
+	"stand": "2026-11-28",
+	"frage": "Warum lädt die Integrationsseite auf 5.0.0-beta.4 anders als auf 4.0.3?",
+	"versionen": {
+		"4.0.3": {
+			"gruppen": {
+				"other": {
+					"bytes": 9320,
+					"gzip": 2464.193990781836,
+					"eintraege": {
+						"[unmapped]": {
+							"bytes": 8552,
+							"gzip": 2366.4835493862915
+						},
+						"kolibri-core/main.ts": {
+							"bytes": 768,
+							"gzip": 97.71044139554479
+						}
+					}
+				},
+				"KoliBri core": {
+					"bytes": 277813,
+					"gzip": 78174.56951544055,
+					"eintraege": {
+						"common-B-m-0Sa1.js": {
+							"bytes": 33467,
+							"gzip": 4257.910601802992
+						},
+						"browser-CU41g6rf.js": {
+							"bytes": 505,
+							"gzip": 64.24970430306004
+						},
+						"bem-B-RhdwG0.js": {
+							"bytes": 57,
+							"gzip": 7.251946822325589
+						},
+						"component-names-B_kYyA8u.js": {
+							"bytes": 1833,
+							"gzip": 233.2073425495229
+						},
+						"i18n-B0tfVPMa.js": {
+							"bytes": 6717,
+							"gzip": 854.5846807993156
+						},
+						"bootstrap-BhCzUA0r.js": {
+							"bytes": 402,
+							"gzip": 51.14530916798047
+						},
+						"bem-yGcgGOmY.js": {
+							"bytes": 97,
+							"gzip": 12.341032311676882
+						},
+						"events-DHTi_wtD.js": {
+							"bytes": 600,
+							"gzip": 76.33628234026936
+						},
+						"index": {
+							"bytes": 8822,
+							"gzip": 1122.3978046764273
+						},
+						"index-DaPYvxfp.js": {
+							"bytes": 41692,
+							"gzip": 5304.353805550851
+						},
+						"app-globals-37xjUd6p.js": {
+							"bytes": 291,
+							"gzip": 37.023096935030644
+						},
+						"loader": {
+							"bytes": 35594,
+							"gzip": 4528.522722699246
+						},
+						"devtools-DynTXFEP.js": {
+							"bytes": 1844,
+							"gzip": 993.5988565983802
+						},
+						"dev.utils-DC4cDFnB.js": {
+							"bytes": 1305,
+							"gzip": 801
+						},
+						"tslib.es6-CxX45GIN.js": {
+							"bytes": 347,
+							"gzip": 246.25806451612902
+						},
+						"Alert-BgN7dY9a.js": {
+							"bytes": 1893,
+							"gzip": 928.338688085676
+						},
+						"clsx-COFh-Vc8.js": {
+							"bytes": 346,
+							"gzip": 219.6272040302267
+						},
+						"i18n-0_cE4ov3.js": {
+							"bytes": 111,
+							"gzip": 107.51569506726457
+						},
+						"Heading-3bp_rXJz.js": {
+							"bytes": 949,
+							"gzip": 446.05473501303214
+						},
+						"color-DZ0Ata5E.js": {
+							"bytes": 3051,
+							"gzip": 1292.3116598937168
+						},
+						"Icon-BEIqs1jk.js": {
+							"bytes": 138,
+							"gzip": 119.82716049382715
+						},
+						"reuse-CX4AQDkS.js": {
+							"bytes": 59,
+							"gzip": 68.03603603603604
+						},
+						"icons-C3vHAMd1.js": {
+							"bytes": 1155,
+							"gzip": 592.2847168347556
+						},
+						"Span-8IeR7CmV.js": {
+							"bytes": 1255,
+							"gzip": 628.5850144092219
+						},
+						"InternalUnderlinedBadgeText-c3GixNBU.js": {
+							"bytes": 352,
+							"gzip": 240.4688644688645
+						},
+						"isObject-DvSELytj.js": {
+							"bytes": 781,
+							"gzip": 423.19736842105266
+						},
+						"markdown-OkxVnUil.js": {
+							"bytes": 134150,
+							"gzip": 54518.14112161367
+						}
+					}
+				},
+				"KoliBri theme": {
+					"bytes": 554552,
+					"gzip": 70554.06340726843,
+					"eintraege": {
+						"theme-default": {
+							"bytes": 554552,
+							"gzip": 70554.06340726843
+						}
+					}
+				},
+				"KoliBri components": {
+					"bytes": 8929,
+					"gzip": 3291.1851239669422,
+					"eintraege": {
+						"kol-badge": {
+							"bytes": 8929,
+							"gzip": 3291.1851239669422
+						}
+					}
+				}
+			},
+			"skripteGzip": 154474,
+			"theme": {
+				"datei": "/Users/moppitz/Workspace/fink/fds-analysen-wt/experiments/basis-vergleich/.kolibri/4.0/node_modules/@public-ui/theme-default/dist/index.mjs",
+				"stile": {
+					"GLOBAL": {
+						"bytes": 2632,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 2602
+					},
+					"KOL-ABBR": {
+						"bytes": 197,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 167
+					},
+					"KOL-ACCORDION": {
+						"bytes": 1715,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 1685
+					},
+					"KOL-ALERT": {
+						"bytes": 7066,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 7036
+					},
+					"KOL-BADGE": {
+						"bytes": 1201,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 1171
+					},
+					"KOL-BREADCRUMB": {
+						"bytes": 965,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 935
+					},
+					"KOL-BUTTON": {
+						"bytes": 3869,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 3839
+					},
+					"KOL-BUTTON-LINK": {
+						"bytes": 1173,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 1143
+					},
+					"KOL-CARD": {
+						"bytes": 4922,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 4892
+					},
+					"KOL-COMBOBOX": {
+						"bytes": 24598,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 24568
+					},
+					"KOL-DETAILS": {
+						"bytes": 1252,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 1222
+					},
+					"KOL-DIALOG": {
+						"bytes": 5085,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 5055
+					},
+					"KOL-DRAWER": {
+						"bytes": 6657,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 6627
+					},
+					"KOL-FORM": {
+						"bytes": 7947,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 7917
+					},
+					"KOL-HEADING": {
+						"bytes": 664,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 634
+					},
+					"KOL-ICON": {
+						"bytes": 143919,
+						"icons": 139368,
+						"kommentar": 362,
+						"gestaltung": 4189
+					},
+					"KOL-INPUT-CHECKBOX": {
+						"bytes": 19586,
+						"icons": 0,
+						"kommentar": 63,
+						"gestaltung": 19523
+					},
+					"KOL-INPUT-COLOR": {
+						"bytes": 10964,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 10934
+					},
+					"KOL-INPUT-DATE": {
+						"bytes": 12396,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 12366
+					},
+					"KOL-INPUT-EMAIL": {
+						"bytes": 12230,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 12200
+					},
+					"KOL-INPUT-FILE": {
+						"bytes": 17007,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 16977
+					},
+					"KOL-INPUT-NUMBER": {
+						"bytes": 12780,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 12750
+					},
+					"KOL-INPUT-PASSWORD": {
+						"bytes": 12230,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 12200
+					},
+					"KOL-INPUT-RADIO": {
+						"bytes": 9696,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 9666
+					},
+					"KOL-INPUT-RANGE": {
+						"bytes": 11223,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 11193
+					},
+					"KOL-INPUT-TEXT": {
+						"bytes": 12230,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 12200
+					},
+					"KOL-LINK": {
+						"bytes": 623,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 593
+					},
+					"KOL-LINK-BUTTON": {
+						"bytes": 3819,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 3789
+					},
+					"KOL-NAV": {
+						"bytes": 4206,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 4176
+					},
+					"KOL-PAGINATION": {
+						"bytes": 15361,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 15331
+					},
+					"KOL-POPOVER-BUTTON": {
+						"bytes": 4041,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 4011
+					},
+					"KOL-PROGRESS": {
+						"bytes": 296,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 266
+					},
+					"KOL-SELECT": {
+						"bytes": 13324,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 13294
+					},
+					"KOL-SINGLE-SELECT": {
+						"bytes": 24603,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 24573
+					},
+					"KOL-SKIP-NAV": {
+						"bytes": 528,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 498
+					},
+					"KOL-SPLIT-BUTTON": {
+						"bytes": 5964,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 5934
+					},
+					"KOL-TABLE-STATEFUL": {
+						"bytes": 37940,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 37910
+					},
+					"KOL-TABLE-STATELESS": {
+						"bytes": 37809,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 37779
+					},
+					"KOL-TABS": {
+						"bytes": 2038,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 2008
+					},
+					"KOL-TEXTAREA": {
+						"bytes": 12898,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 12868
+					},
+					"KOL-TOAST-CONTAINER": {
+						"bytes": 7364,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 7334
+					},
+					"KOL-TOOLBAR": {
+						"bytes": 9192,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 9162
+					},
+					"KOL-TREE": {
+						"bytes": 301,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 271
+					},
+					"KOL-TREE-ITEM": {
+						"bytes": 984,
+						"icons": 0,
+						"kommentar": 30,
+						"gestaltung": 954
+					}
+				},
+				"komponenten": [
+					"KOL-ABBR",
+					"KOL-ACCORDION",
+					"KOL-ALERT",
+					"KOL-BADGE",
+					"KOL-BREADCRUMB",
+					"KOL-BUTTON",
+					"KOL-BUTTON-LINK",
+					"KOL-CARD",
+					"KOL-COMBOBOX",
+					"KOL-DETAILS",
+					"KOL-DIALOG",
+					"KOL-DRAWER",
+					"KOL-FORM",
+					"KOL-HEADING",
+					"KOL-ICON",
+					"KOL-INPUT-CHECKBOX",
+					"KOL-INPUT-COLOR",
+					"KOL-INPUT-DATE",
+					"KOL-INPUT-EMAIL",
+					"KOL-INPUT-FILE",
+					"KOL-INPUT-NUMBER",
+					"KOL-INPUT-PASSWORD",
+					"KOL-INPUT-RADIO",
+					"KOL-INPUT-RANGE",
+					"KOL-INPUT-TEXT",
+					"KOL-LINK",
+					"KOL-LINK-BUTTON",
+					"KOL-NAV",
+					"KOL-PAGINATION",
+					"KOL-POPOVER-BUTTON",
+					"KOL-PROGRESS",
+					"KOL-SELECT",
+					"KOL-SINGLE-SELECT",
+					"KOL-SKIP-NAV",
+					"KOL-SPLIT-BUTTON",
+					"KOL-TABLE-STATEFUL",
+					"KOL-TABLE-STATELESS",
+					"KOL-TABS",
+					"KOL-TEXTAREA",
+					"KOL-TOAST-CONTAINER",
+					"KOL-TOOLBAR",
+					"KOL-TREE",
+					"KOL-TREE-ITEM"
+				],
+				"iconSchluessel": [
+					"KOL-ICON"
+				],
+				"cssGesamt": 525495,
+				"cssIcons": 139368,
+				"cssKommentar": 1685,
+				"cssGestaltung": 384442,
+				"cssGzip": 38898,
+				"cssOhneKommentarGzip": 38525
+			}
+		},
+		"5.0.0-beta.4": {
+			"gruppen": {
+				"other": {
+					"bytes": 14576,
+					"gzip": 4544.621724144355,
+					"eintraege": {
+						"[unmapped]": {
+							"bytes": 14060,
+							"gzip": 4484.301963768048
+						},
+						"kolibri-core/main.ts": {
+							"bytes": 516,
+							"gzip": 60.31976037630643
+						}
+					}
+				},
+				"KoliBri core": {
+					"bytes": 199287,
+					"gzip": 42006.279317341476,
+					"eintraege": {
+						"index-CzCYTrwW.js": {
+							"bytes": 76732,
+							"gzip": 8969.87568448594
+						},
+						"shared-state-BgFRh8ZW.js": {
+							"bytes": 162,
+							"gzip": 18.937599187910156
+						},
+						"theme-store-Ch5ererp.js": {
+							"bytes": 50,
+							"gzip": 5.844938020959924
+						},
+						"i18n-DBTqDbzU.js": {
+							"bytes": 7187,
+							"gzip": 840.1513911327795
+						},
+						"component-names-B7HgEWZJ.js": {
+							"bytes": 1919,
+							"gzip": 224.32872124444188
+						},
+						"bootstrap-qd8oC-To.js": {
+							"bytes": 1030,
+							"gzip": 120.40572323177445
+						},
+						"aria-current-service-C4MnsI0G.js": {
+							"bytes": 204,
+							"gzip": 23.84734712551649
+						},
+						"bem-registry-BxyWzJsy.js": {
+							"bytes": 520,
+							"gzip": 60.787355417983214
+						},
+						"events-DYkZeV25.js": {
+							"bytes": 830,
+							"gzip": 97.02597114793474
+						},
+						"tooltip-open-tracking-CEgWTyty.js": {
+							"bytes": 135,
+							"gzip": 15.781332656591797
+						},
+						"index": {
+							"bytes": 8822,
+							"gzip": 1031.2808644181691
+						},
+						"app-globals-CpcCpvPJ.js": {
+							"bytes": 317,
+							"gzip": 37.056907052885926
+						},
+						"loader": {
+							"bytes": 40035,
+							"gzip": 4680.041873382611
+						},
+						"devtools-DB5NBtmH.js": {
+							"bytes": 1850,
+							"gzip": 992.5118483412322
+						},
+						"dev.utils-BlmTiUyR.js": {
+							"bytes": 1536,
+							"gzip": 938.4128494943486
+						},
+						"tslib.es6-QNbPBOk5.js": {
+							"bytes": 678,
+							"gzip": 400.88828337874656
+						},
+						"color-CdfRxPtI.js": {
+							"bytes": 930,
+							"gzip": 414.6965699208443
+						},
+						"validators-DoeqNBrr.js": {
+							"bytes": 152,
+							"gzip": 128.6153846153846
+						},
+						"props-from-config-CHPZYCJd.js": {
+							"bytes": 18574,
+							"gzip": 6490.343775014675
+						},
+						"label-with-expert-slot-B8m2uG_v.js": {
+							"bytes": 52,
+							"gzip": 41.38138138138138
+						},
+						"contrast-Bsx-Rsc1.js": {
+							"bytes": 1009,
+							"gzip": 509.20695504664974
+						},
+						"label-hints-t6EJVRCa.js": {
+							"bytes": 312,
+							"gzip": 234.3157894736842
+						},
+						"smart-button-CyiAb35c.js": {
+							"bytes": 197,
+							"gzip": 159.1153846153846
+						},
+						"component-BcdxGQwc.js": {
+							"bytes": 1844,
+							"gzip": 996.3205895900508
+						},
+						"component-CRNMGFKJ.js": {
+							"bytes": 311,
+							"gzip": 226.65129151291512
+						},
+						"component-Da_gx4b0.js": {
+							"bytes": 586,
+							"gzip": 346.9826187717265
+						},
+						"disabled-wNlFPKuX.js": {
+							"bytes": 43,
+							"gzip": 41.07462686567164
+						},
+						"component-BuG0QFfZ.js": {
+							"bytes": 3290,
+							"gzip": 1606.6379789006107
+						},
+						"component-CwoMMtVn.js": {
+							"bytes": 2245,
+							"gzip": 1140.9900480439258
+						},
+						"id-D3mnfwWQ.js": {
+							"bytes": 37,
+							"gzip": 35.629629629629626
+						},
+						"base-web-component-C9Hr4n9P.js": {
+							"bytes": 1080,
+							"gzip": 487.3489121676068
+						},
+						"label-lang-segment-Bd9QG6sK.js": {
+							"bytes": 56,
+							"gzip": 47.829181494661924
+						},
+						"resolve-props-Cgzx2dmt.js": {
+							"bytes": 1170,
+							"gzip": 569.2631578947369
+						},
+						"element-interaction-DzRhdE9d.js": {
+							"bytes": 1221,
+							"gzip": 658.2706389088298
+						},
+						"element-focus-DG0ckc6K.js": {
+							"bytes": 2068,
+							"gzip": 1046.1317689530686
+						},
+						"behavior-yEY-4rzt.js": {
+							"bytes": 22103,
+							"gzip": 8368.294944820222
+						}
+					}
+				},
+				"KoliBri theme": {
+					"bytes": 973364,
+					"gzip": 113785.04503667272,
+					"eintraege": {
+						"theme-default": {
+							"bytes": 973364,
+							"gzip": 113785.04503667272
+						}
+					}
+				},
+				"KoliBri components": {
+					"bytes": 12283,
+					"gzip": 3570.6923589022854,
+					"eintraege": {
+						"kol-badge": {
+							"bytes": 12283,
+							"gzip": 3570.6923589022854
+						}
+					}
+				}
+			},
+			"skripteGzip": 163892,
+			"theme": {
+				"datei": "/Users/moppitz/Workspace/fink/fds-analysen-wt/experiments/basis-vergleich/.kolibri/5.0-beta4/node_modules/@public-ui/theme-default/dist/index.mjs",
+				"stile": {
+					"GLOBAL": {
+						"bytes": 188885,
+						"icons": 170569,
+						"kommentar": 9077,
+						"gestaltung": 9239
+					},
+					"KOL-ABBR": {
+						"bytes": 681,
+						"icons": 0,
+						"kommentar": 494,
+						"gestaltung": 187
+					},
+					"KOL-ACCORDION": {
+						"bytes": 3625,
+						"icons": 0,
+						"kommentar": 1932,
+						"gestaltung": 1693
+					},
+					"KOL-ALERT": {
+						"bytes": 11701,
+						"icons": 0,
+						"kommentar": 2870,
+						"gestaltung": 8831
+					},
+					"KOL-BADGE": {
+						"bytes": 2289,
+						"icons": 0,
+						"kommentar": 981,
+						"gestaltung": 1308
+					},
+					"KOL-BREADCRUMB": {
+						"bytes": 1691,
+						"icons": 0,
+						"kommentar": 494,
+						"gestaltung": 1197
+					},
+					"KOL-BUTTON": {
+						"bytes": 6961,
+						"icons": 0,
+						"kommentar": 1624,
+						"gestaltung": 5337
+					},
+					"KOL-BUTTON-LINK": {
+						"bytes": 2022,
+						"icons": 0,
+						"kommentar": 494,
+						"gestaltung": 1528
+					},
+					"KOL-CARD": {
+						"bytes": 9755,
+						"icons": 0,
+						"kommentar": 2568,
+						"gestaltung": 7187
+					},
+					"KOL-COMBOBOX": {
+						"bytes": 34158,
+						"icons": 0,
+						"kommentar": 5275,
+						"gestaltung": 28883
+					},
+					"KOL-DETAILS": {
+						"bytes": 1892,
+						"icons": 0,
+						"kommentar": 584,
+						"gestaltung": 1308
+					},
+					"KOL-DIALOG": {
+						"bytes": 11005,
+						"icons": 0,
+						"kommentar": 3330,
+						"gestaltung": 7675
+					},
+					"KOL-DRAWER": {
+						"bytes": 12313,
+						"icons": 0,
+						"kommentar": 2862,
+						"gestaltung": 9451
+					},
+					"KOL-FORM": {
+						"bytes": 12880,
+						"icons": 0,
+						"kommentar": 2870,
+						"gestaltung": 10010
+					},
+					"KOL-HEADING": {
+						"bytes": 1148,
+						"icons": 0,
+						"kommentar": 494,
+						"gestaltung": 654
+					},
+					"KOL-INPUT-CHECKBOX": {
+						"bytes": 52105,
+						"icons": 0,
+						"kommentar": 6757,
+						"gestaltung": 45348
+					},
+					"KOL-INPUT-COLOR": {
+						"bytes": 24554,
+						"icons": 0,
+						"kommentar": 4145,
+						"gestaltung": 20409
+					},
+					"KOL-INPUT-DATE": {
+						"bytes": 26125,
+						"icons": 0,
+						"kommentar": 4145,
+						"gestaltung": 21980
+					},
+					"KOL-INPUT-EMAIL": {
+						"bytes": 25990,
+						"icons": 0,
+						"kommentar": 4145,
+						"gestaltung": 21845
+					},
+					"KOL-INPUT-FILE": {
+						"bytes": 33561,
+						"icons": 0,
+						"kommentar": 5468,
+						"gestaltung": 28093
+					},
+					"KOL-INPUT-NUMBER": {
+						"bytes": 26579,
+						"icons": 0,
+						"kommentar": 4145,
+						"gestaltung": 22434
+					},
+					"KOL-INPUT-PASSWORD": {
+						"bytes": 25990,
+						"icons": 0,
+						"kommentar": 4145,
+						"gestaltung": 21845
+					},
+					"KOL-INPUT-RADIO": {
+						"bytes": 31769,
+						"icons": 0,
+						"kommentar": 5275,
+						"gestaltung": 26494
+					},
+					"KOL-INPUT-RANGE": {
+						"bytes": 25761,
+						"icons": 0,
+						"kommentar": 4145,
+						"gestaltung": 21616
+					},
+					"KOL-INPUT-TEXT": {
+						"bytes": 25990,
+						"icons": 0,
+						"kommentar": 4145,
+						"gestaltung": 21845
+					},
+					"KOL-LINK": {
+						"bytes": 1405,
+						"icons": 0,
+						"kommentar": 494,
+						"gestaltung": 911
+					},
+					"KOL-LINK-BUTTON": {
+						"bytes": 6835,
+						"icons": 0,
+						"kommentar": 1624,
+						"gestaltung": 5211
+					},
+					"KOL-METER": {
+						"bytes": 1812,
+						"icons": 0,
+						"kommentar": 727,
+						"gestaltung": 1085
+					},
+					"KOL-MODAL": {
+						"bytes": 11005,
+						"icons": 0,
+						"kommentar": 3330,
+						"gestaltung": 7675
+					},
+					"KOL-NAV": {
+						"bytes": 11016,
+						"icons": 0,
+						"kommentar": 1863,
+						"gestaltung": 9153
+					},
+					"KOL-PAGINATION": {
+						"bytes": 32270,
+						"icons": 0,
+						"kommentar": 4840,
+						"gestaltung": 27430
+					},
+					"KOL-POPOVER-BUTTON": {
+						"bytes": 7502,
+						"icons": 0,
+						"kommentar": 1624,
+						"gestaltung": 5878
+					},
+					"KOL-PROGRESS": {
+						"bytes": 1641,
+						"icons": 0,
+						"kommentar": 668,
+						"gestaltung": 973
+					},
+					"KOL-QUOTE": {
+						"bytes": 648,
+						"icons": 0,
+						"kommentar": 494,
+						"gestaltung": 154
+					},
+					"KOL-SELECT": {
+						"bytes": 29430,
+						"icons": 0,
+						"kommentar": 4707,
+						"gestaltung": 24723
+					},
+					"KOL-SINGLE-SELECT": {
+						"bytes": 34188,
+						"icons": 0,
+						"kommentar": 5275,
+						"gestaltung": 28913
+					},
+					"KOL-SKIP-NAV": {
+						"bytes": 1113,
+						"icons": 0,
+						"kommentar": 494,
+						"gestaltung": 619
+					},
+					"KOL-SPLIT-BUTTON": {
+						"bytes": 9419,
+						"icons": 0,
+						"kommentar": 1624,
+						"gestaltung": 7795
+					},
+					"KOL-TABLE-STATEFUL": {
+						"bytes": 70435,
+						"icons": 0,
+						"kommentar": 11643,
+						"gestaltung": 58792
+					},
+					"KOL-TABLE-STATELESS": {
+						"bytes": 70435,
+						"icons": 0,
+						"kommentar": 11643,
+						"gestaltung": 58792
+					},
+					"KOL-TABS": {
+						"bytes": 3218,
+						"icons": 0,
+						"kommentar": 524,
+						"gestaltung": 2694
+					},
+					"KOL-TEXTAREA": {
+						"bytes": 26674,
+						"icons": 0,
+						"kommentar": 4145,
+						"gestaltung": 22529
+					},
+					"KOL-TOAST-CONTAINER": {
+						"bytes": 11999,
+						"icons": 0,
+						"kommentar": 2870,
+						"gestaltung": 9129
+					},
+					"KOL-TOOLBAR": {
+						"bytes": 14637,
+						"icons": 0,
+						"kommentar": 2754,
+						"gestaltung": 11883
+					},
+					"KOL-TREE": {
+						"bytes": 785,
+						"icons": 0,
+						"kommentar": 494,
+						"gestaltung": 291
+					},
+					"KOL-TREE-ITEM": {
+						"bytes": 1879,
+						"icons": 0,
+						"kommentar": 669,
+						"gestaltung": 1210
+					},
+					"KOL-VERSION": {
+						"bytes": 2390,
+						"icons": 0,
+						"kommentar": 1079,
+						"gestaltung": 1311
+					}
+				},
+				"komponenten": [
+					"KOL-ABBR",
+					"KOL-ACCORDION",
+					"KOL-ALERT",
+					"KOL-BADGE",
+					"KOL-BREADCRUMB",
+					"KOL-BUTTON",
+					"KOL-BUTTON-LINK",
+					"KOL-CARD",
+					"KOL-COMBOBOX",
+					"KOL-DETAILS",
+					"KOL-DIALOG",
+					"KOL-DRAWER",
+					"KOL-FORM",
+					"KOL-HEADING",
+					"KOL-INPUT-CHECKBOX",
+					"KOL-INPUT-COLOR",
+					"KOL-INPUT-DATE",
+					"KOL-INPUT-EMAIL",
+					"KOL-INPUT-FILE",
+					"KOL-INPUT-NUMBER",
+					"KOL-INPUT-PASSWORD",
+					"KOL-INPUT-RADIO",
+					"KOL-INPUT-RANGE",
+					"KOL-INPUT-TEXT",
+					"KOL-LINK",
+					"KOL-LINK-BUTTON",
+					"KOL-METER",
+					"KOL-MODAL",
+					"KOL-NAV",
+					"KOL-PAGINATION",
+					"KOL-POPOVER-BUTTON",
+					"KOL-PROGRESS",
+					"KOL-QUOTE",
+					"KOL-SELECT",
+					"KOL-SINGLE-SELECT",
+					"KOL-SKIP-NAV",
+					"KOL-SPLIT-BUTTON",
+					"KOL-TABLE-STATEFUL",
+					"KOL-TABLE-STATELESS",
+					"KOL-TABS",
+					"KOL-TEXTAREA",
+					"KOL-TOAST-CONTAINER",
+					"KOL-TOOLBAR",
+					"KOL-TREE",
+					"KOL-TREE-ITEM",
+					"KOL-VERSION"
+				],
+				"iconSchluessel": [
+					"GLOBAL"
+				],
+				"cssGesamt": 939161,
+				"cssIcons": 170569,
+				"cssKommentar": 142719,
+				"cssGestaltung": 625873,
+				"cssGzip": 80510,
+				"cssOhneKommentarGzip": 56851
+			}
+		}
+	},
+	"npm": {
+		"@public-ui/components": {
+			"4.0.3": {
+				"unpackedSize": 16843347,
+				"dependencies": [
+					"@floating-ui/dom",
+					"color-convert",
+					"color-rgba",
+					"lodash-es",
+					"markdown-it",
+					"rgba-convert",
+					"typed-bem",
+					"wcag-contrast"
+				]
+			},
+			"5.0.0-beta.4": {
+				"unpackedSize": 10294618,
+				"dependencies": [
+					"@floating-ui/dom",
+					"color-convert",
+					"color-rgba",
+					"lodash-es",
+					"rgba-convert",
+					"typed-bem",
+					"wcag-contrast"
+				]
+			}
+		},
+		"@public-ui/theme-default": {
+			"4.0.3": {
+				"unpackedSize": 3115421
+			},
+			"5.0.0-beta.4": {
+				"unpackedSize": 2709758
+			}
+		}
+	}
+}

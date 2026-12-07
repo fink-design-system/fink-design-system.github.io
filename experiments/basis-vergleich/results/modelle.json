@@ -1,0 +1,27 @@
+{
+	"stand": "2026-12-06",
+	"finkTag": "v0.1.8",
+	"kolibri": 7542,
+	"finkOverrides": 178,
+	"kolibriMitOverrides": 7720,
+	"anzeigeAdoptiertA": 1952,
+	"eingabeErsatz": 2340,
+	"A": {
+		"react-aria": 11238,
+		"lion": 11960,
+		"ark": 11553,
+		"base-ui": 11417
+	},
+	"B": {
+		"react-aria": 13061,
+		"lion": 13463,
+		"ark": 13159,
+		"base-ui": 13015
+	},
+	"C": {
+		"react-aria": 10576,
+		"lion": 11328,
+		"ark": 10771,
+		"base-ui": 10635
+	}
+}

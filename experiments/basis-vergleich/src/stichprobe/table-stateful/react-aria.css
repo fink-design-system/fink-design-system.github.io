@@ -1,0 +1,53 @@
+/* Sortierbare Tabelle auf React Aria: Gestaltung aus den Fink-Tokens; die Kopfzelle ist hier der Sortierknopf. */
+.sp-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-family: var(--fink-font-family);
+	color: var(--fink-color-text);
+	font-size: var(--fink-type-scale-sm);
+}
+
+.sp-table th,
+.sp-table td {
+	padding: var(--fink-space-2) var(--fink-space-3);
+	border: var(--fink-border-width) solid var(--fink-color-mute-variant);
+	text-align: left;
+}
+
+/* Bei 320 Pixeln enger polstern, sonst scrollt die Seite seitlich. */
+@media (max-width: 340px) {
+	.sp-table th,
+	.sp-table td {
+		padding: var(--fink-space-1) var(--fink-space-2);
+	}
+}
+
+.rechts {
+	text-align: right;
+}
+
+.sp-table th {
+	background: var(--fink-color-mute);
+	font-weight: var(--fink-font-weight-bold);
+	cursor: pointer;
+}
+
+.sp-table th:focus {
+	outline: 3px solid var(--fink-color-primary);
+	outline-offset: 2px;
+}
+
+.sp-table tbody tr:nth-child(even) td {
+	background: var(--fink-color-mute);
+}
+
+@media (forced-colors: active) {
+	.sp-table th,
+	.sp-table td {
+		border-color: CanvasText;
+	}
+
+	.sp-table th:focus {
+		outline-color: Highlight;
+	}
+}

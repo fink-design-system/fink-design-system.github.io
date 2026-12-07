@@ -1,0 +1,134 @@
+/* Monatskalender auf React Aria: Gestaltung aus den Fink-Tokens; der Tag ist ein div role=button in der Zelle. */
+.sp-calendar {
+	width: min(21rem, 100%);
+	font-family: var(--fink-font-family);
+	color: var(--fink-color-text);
+}
+
+.sp-calendar-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--fink-space-2);
+	margin-bottom: var(--fink-space-2);
+}
+
+.sp-calendar-title {
+	margin: 0;
+	font-size: 1.125rem;
+	font-weight: var(--fink-font-weight-bold);
+}
+
+.sp-calendar-nav {
+	min-height: 44px;
+	min-width: 44px;
+	padding: var(--fink-space-2);
+	border: var(--fink-border-width) solid var(--fink-color-mute-variant);
+	border-radius: var(--fink-radius-sm);
+	background: var(--fink-color-light);
+	color: var(--fink-color-text);
+	font: inherit;
+	cursor: pointer;
+}
+
+.sp-calendar-nav[data-focus-visible] {
+	outline: 3px solid var(--fink-color-primary);
+	outline-offset: 2px;
+}
+
+.sp-calendar table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.sp-calendar th {
+	padding: var(--fink-space-1);
+	font-size: var(--fink-type-scale-sm);
+	font-weight: var(--fink-font-weight-medium);
+	color: var(--fink-color-subtle);
+}
+
+.sp-calendar td {
+	padding: var(--fink-space-1) 0;
+	text-align: center;
+}
+
+.sp-day {
+	position: relative;
+	display: inline-grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	border: var(--fink-border-width) solid transparent;
+	box-sizing: border-box;
+	border-radius: var(--fink-radius-sm);
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+	user-select: none;
+}
+
+.sp-day:focus-visible {
+	outline: 3px solid var(--fink-color-primary);
+	outline-offset: 2px;
+}
+
+.sp-day--selected {
+	border-color: var(--fink-color-primary);
+	background: var(--fink-color-primary);
+	color: var(--fink-color-light);
+	font-weight: var(--fink-font-weight-bold);
+}
+
+.sp-day--disabled {
+	color: var(--fink-color-subtle);
+	text-decoration: line-through;
+	cursor: not-allowed;
+}
+
+.sp-day--marked::after {
+	content: '';
+	position: absolute;
+	bottom: 0.1rem;
+	left: 50%;
+	width: var(--fink-space-2);
+	height: var(--fink-space-2);
+	margin-left: calc(var(--fink-space-2) / -2);
+	border-radius: 50%;
+	background: var(--fink-color-primary);
+}
+
+.sp-legend {
+	display: flex;
+	align-items: center;
+	gap: var(--fink-space-2);
+	margin: var(--fink-space-3) 0 0;
+	color: var(--fink-color-subtle);
+	font-size: var(--fink-type-scale-sm);
+}
+
+.sp-marker {
+	display: inline-block;
+	width: var(--fink-space-2);
+	height: var(--fink-space-2);
+	border-radius: 50%;
+	background: var(--fink-color-primary);
+}
+
+@media (forced-colors: active) {
+	.sp-calendar-nav,
+	.sp-day {
+		border-color: CanvasText;
+	}
+
+	.sp-calendar-nav[data-focus-visible],
+	.sp-day:focus-visible {
+		outline-color: Highlight;
+	}
+
+	.sp-day--marked::after,
+	.sp-marker {
+		background: Highlight;
+	}
+}

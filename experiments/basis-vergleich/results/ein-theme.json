@@ -1,0 +1,284 @@
+{
+	"ein-theme/leer": {
+		"gesamt": 197,
+		"ohneSchriften": 197,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"ein-theme/input-text": {
+		"gesamt": 351,
+		"ohneSchriften": 351,
+		"schriften": 0,
+		"gerendert": [
+			"kol-input-text"
+		]
+	},
+	"ein-theme/dialog": {
+		"gesamt": 343,
+		"ohneSchriften": 343,
+		"schriften": 0,
+		"gerendert": [
+			"kol-button",
+			"kol-dialog"
+		]
+	},
+	"ein-theme/tabs": {
+		"gesamt": 333,
+		"ohneSchriften": 333,
+		"schriften": 0,
+		"gerendert": [
+			"kol-tabs"
+		]
+	},
+	"ein-theme/table-stateful": {
+		"gesamt": 373,
+		"ohneSchriften": 373,
+		"schriften": 0,
+		"gerendert": [
+			"kol-table-stateful"
+		]
+	},
+	"ein-theme/alle": {
+		"gesamt": 400,
+		"ohneSchriften": 400,
+		"schriften": 0,
+		"gerendert": [
+			"kol-input-text",
+			"kol-button",
+			"kol-dialog",
+			"kol-tabs",
+			"kol-table-stateful"
+		]
+	},
+	"ein-theme-wc/leer": {
+		"gesamt": 131,
+		"ohneSchriften": 131,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"ein-theme-wc/input-text": {
+		"gesamt": 179,
+		"ohneSchriften": 179,
+		"schriften": 0,
+		"gerendert": [
+			"kol-input-text"
+		]
+	},
+	"ein-theme-wc/dialog": {
+		"gesamt": 170,
+		"ohneSchriften": 170,
+		"schriften": 0,
+		"gerendert": [
+			"kol-button",
+			"kol-dialog"
+		]
+	},
+	"ein-theme-wc/tabs": {
+		"gesamt": 161,
+		"ohneSchriften": 161,
+		"schriften": 0,
+		"gerendert": [
+			"kol-tabs"
+		]
+	},
+	"ein-theme-wc/table-stateful": {
+		"gesamt": 201,
+		"ohneSchriften": 201,
+		"schriften": 0,
+		"gerendert": [
+			"kol-table-stateful"
+		]
+	},
+	"ein-theme-wc/alle": {
+		"gesamt": 228,
+		"ohneSchriften": 228,
+		"schriften": 0,
+		"gerendert": [
+			"kol-input-text",
+			"kol-button",
+			"kol-dialog",
+			"kol-tabs",
+			"kol-table-stateful"
+		]
+	},
+	"stichprobe/leer-fink": {
+		"gesamt": 335,
+		"ohneSchriften": 335,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/input-text-fink": {
+		"gesamt": 490,
+		"ohneSchriften": 490,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/dialog-fink": {
+		"gesamt": 482,
+		"ohneSchriften": 482,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/tabs-fink": {
+		"gesamt": 471,
+		"ohneSchriften": 471,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/table-stateful-fink": {
+		"gesamt": 518,
+		"ohneSchriften": 514,
+		"schriften": 5,
+		"gerendert": []
+	},
+	"stichprobe/alle-fink": {
+		"gesamt": 620,
+		"ohneSchriften": 543,
+		"schriften": 76,
+		"gerendert": []
+	},
+	"stichprobe/leer-react-aria": {
+		"gesamt": 71,
+		"ohneSchriften": 71,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/input-text-react-aria": {
+		"gesamt": 172,
+		"ohneSchriften": 172,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/dialog-react-aria": {
+		"gesamt": 172,
+		"ohneSchriften": 172,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/tabs-react-aria": {
+		"gesamt": 172,
+		"ohneSchriften": 172,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/table-stateful-react-aria": {
+		"gesamt": 172,
+		"ohneSchriften": 172,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/alle-react-aria": {
+		"gesamt": 172,
+		"ohneSchriften": 172,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/leer-lion": {
+		"gesamt": 8,
+		"ohneSchriften": 8,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/input-text-lion": {
+		"gesamt": 53,
+		"ohneSchriften": 53,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/dialog-lion": {
+		"gesamt": 53,
+		"ohneSchriften": 53,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/tabs-lion": {
+		"gesamt": 53,
+		"ohneSchriften": 53,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/table-stateful-lion": {
+		"gesamt": 53,
+		"ohneSchriften": 53,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/alle-lion": {
+		"gesamt": 53,
+		"ohneSchriften": 53,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/leer-ark": {
+		"gesamt": 71,
+		"ohneSchriften": 71,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/input-text-ark": {
+		"gesamt": 133,
+		"ohneSchriften": 133,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/dialog-ark": {
+		"gesamt": 133,
+		"ohneSchriften": 133,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/tabs-ark": {
+		"gesamt": 133,
+		"ohneSchriften": 133,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/table-stateful-ark": {
+		"gesamt": 133,
+		"ohneSchriften": 133,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/alle-ark": {
+		"gesamt": 133,
+		"ohneSchriften": 133,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/leer-base-ui": {
+		"gesamt": 70,
+		"ohneSchriften": 70,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/input-text-base-ui": {
+		"gesamt": 104,
+		"ohneSchriften": 104,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/dialog-base-ui": {
+		"gesamt": 104,
+		"ohneSchriften": 104,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/tabs-base-ui": {
+		"gesamt": 104,
+		"ohneSchriften": 104,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/table-stateful-base-ui": {
+		"gesamt": 104,
+		"ohneSchriften": 104,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"stichprobe/alle-base-ui": {
+		"gesamt": 104,
+		"ohneSchriften": 104,
+		"schriften": 0,
+		"gerendert": []
+	}
+}

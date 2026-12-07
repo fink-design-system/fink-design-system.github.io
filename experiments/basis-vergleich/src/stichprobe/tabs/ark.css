@@ -1,0 +1,60 @@
+/* Tabs auf Ark UI: Gestaltung aus den Fink-Tokens; Zustände kommen über aria-selected und data-disabled. */
+.sp-tablist {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--fink-space-1);
+	font-family: var(--fink-font-family);
+	color: var(--fink-color-text);
+}
+
+.sp-tab {
+	min-height: 44px;
+	padding: var(--fink-space-2) var(--fink-space-4);
+	border: var(--fink-border-width) solid var(--fink-color-mute-variant);
+	border-bottom: 0;
+	border-radius: var(--fink-radius-sm) var(--fink-radius-sm) 0 0;
+	background: var(--fink-color-mute);
+	color: var(--fink-color-text);
+	font: inherit;
+	font-weight: var(--fink-font-weight-medium);
+	cursor: pointer;
+}
+
+.sp-tab[aria-selected='true'] {
+	background: var(--fink-color-light);
+	border-color: var(--fink-color-primary);
+	color: var(--fink-color-primary);
+}
+
+.sp-tab[data-disabled],
+.sp-tab:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.sp-tab:focus-visible {
+	outline: 3px solid var(--fink-color-primary);
+	outline-offset: -3px;
+}
+
+.sp-panel {
+	margin: 0;
+	padding: var(--fink-space-4);
+	border: var(--fink-border-width) solid var(--fink-color-mute-variant);
+	border-radius: 0 var(--fink-radius-md) var(--fink-radius-md);
+	background: var(--fink-color-light);
+	font-family: var(--fink-font-family);
+	color: var(--fink-color-text);
+	font-size: var(--fink-type-scale-sm);
+}
+
+@media (forced-colors: active) {
+	.sp-tab,
+	.sp-panel {
+		border-color: CanvasText;
+	}
+
+	.sp-tab:focus-visible {
+		outline-color: Highlight;
+	}
+}

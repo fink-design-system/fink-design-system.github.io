@@ -1,0 +1,8 @@
+{
+	"stand": "2026-12-06",
+	"fink": "0.1.8",
+	"methode": "Export overrides aus @fink-ui/components/dist/esm/info-*.js, je Eintrag mit prettier (CSS) formatiert, ohne Leer- und Kommentarzeilen",
+	"zeilen": 178,
+	"eintraege": 14,
+	"je": { "KOL-INPUT-CHECKBOX": 37, "GLOBAL": 20, "KOL-TABLE-STATELESS": 19, "KOL-TABLE-STATEFUL": 19, "KOL-BUTTON": 19, "KOL-DRAWER": 12, "KOL-INPUT-FILE": 9, "KOL-CARD": 9, "KOL-BADGE": 8, "KOL-KOLIBRI": 6, "KOL-NAV": 5, "KOL-COMBOBOX": 5, "KOL-ALERT": 5, "KOL-MODAL": 5 }
+}

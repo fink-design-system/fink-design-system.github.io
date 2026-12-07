@@ -1,0 +1,6 @@
+{
+	"stand": "2026-12-06",
+	"quelle": "GitHub-Suche (search/repositories), stargazers_count",
+	"repos": { "fink": "public-ui/kolibri", "react-aria": "adobe/react-spectrum", "lion": "ing-bank/lion", "ark": "chakra-ui/ark", "base-ui": "mui/base-ui" },
+	"sterne": { "fink": 292, "react-aria": 16111, "lion": 1980, "ark": 5499, "base-ui": 11584 }
+}
