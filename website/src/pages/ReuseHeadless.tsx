@@ -7,6 +7,10 @@ import { headlessErgebnis } from '../site/headless-ergebnis';
  * Report „Headless-Vergleich“ — Leitfrage: Welche Basis trägt ein Design System wie Fink? KoliBri gegen vier
  * Headless-Bibliotheken, alle in der neuesten Fassung und in einem Messlauf erhoben. Alle Zahlen kommen aus
  * headless-ergebnis.ts, das das Experiment experiments/basis-vergleich erzeugt.
+ *
+ * Vorerst nicht veröffentlicht: Die Seite hat keine Route in App.tsx und keinen Link; der Stand liegt als
+ * experiments/basis-vergleich/HEADLESS-REPORT.md im Repository. Zum Veröffentlichen Route, Titel in App.tsx,
+ * Teaser in Reuse.tsx, den Eintrag in e2e/routes.ts und ...headless in i18n/en.ts wieder ergänzen.
  */
 
 const e = headlessErgebnis;

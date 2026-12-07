@@ -83,13 +83,6 @@ export function Reuse() {
 							{t('Report öffnen')}
 						</a>
 					</article>
-					<article className="catalog-card" aria-labelledby="report-headless">
-						<h3 id="report-headless">{t('Headless-Vergleich')}</h3>
-						<p>{t('Fink auf KoliBri gegen React Aria und Lion: Aufwand, Auslieferung und Empfehlung aus dem Experiment.')}</p>
-						<a className="teaser-link" href="#/reuse/headless">
-							{t('Report öffnen')}
-						</a>
-					</article>
 				</FinkGrid>
 			</section>
 

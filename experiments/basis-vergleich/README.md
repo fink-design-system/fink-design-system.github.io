@@ -1,9 +1,10 @@
 # Experiment: zwei Fink-Komponenten auf drei Basen
 
 > **Aktueller Messstand: 07.12.2026, Fink 0.1.8 (KoliBri 5.0.0-beta.6), React Aria 1.23.0, Lion 0.28.0,
-> Ark UI 5.40.1, Base UI 1.9.0.** Er steht in [STICHPROBE.md](STICHPROBE.md), in `results/` und im Bericht auf
-> der Website (Seite „Headless-Basen“, Daten in `website/src/site/headless-ergebnis.ts`, erzeugt mit
-> `scripts/stichprobe-website.mjs`). Die übrigen Berichte ([ERGEBNIS.md](ERGEBNIS.md), [PERF.md](PERF.md),
+> Ark UI 5.40.1, Base UI 1.9.0.** Er steht in [STICHPROBE.md](STICHPROBE.md), in `results/` und im Bericht
+> [HEADLESS-REPORT.md](HEADLESS-REPORT.md). Der Bericht ist vorerst nicht auf der Website veröffentlicht; die
+> Seite bleibt als `website/src/pages/ReuseHeadless.tsx` ohne Route und Verlinkung erhalten (Daten in
+> `website/src/site/headless-ergebnis.ts`, erzeugt mit `scripts/stichprobe-website.mjs`). Die übrigen Berichte ([ERGEBNIS.md](ERGEBNIS.md), [PERF.md](PERF.md),
 > [SOURCEMAP.md](SOURCEMAP.md), [VERLAUF.md](VERLAUF.md), [KERN-VERGLEICH.md](KERN-VERGLEICH.md)) sind ältere
 > Messstände (Fink 0.1.1 und früher) und nur noch Orientierung.
 >

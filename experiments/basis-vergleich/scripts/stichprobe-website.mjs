@@ -1,5 +1,5 @@
 /**
- * Überträgt die Messwerte in die Website (Reportseite /reuse/headless): erzeugt
+ * Überträgt die Messwerte in die Website (Reportseite ReuseHeadless.tsx, vorerst ohne Route): erzeugt
  * website/src/site/headless-ergebnis.ts aus results/stichprobe.json und results/hochrechnung.json.
  * Die Reportseite importiert dieses Modul und zeigt die Zahlen an — keine Handkopie mehr.
  *
