@@ -1,6 +1,6 @@
 # Experiment: zwei Fink-Komponenten auf drei Basen
 
-> **Aktueller Messstand: 06.12.2026, Fink 0.1.8 (KoliBri 5.0.0-beta.6), React Aria 1.23.0, Lion 0.28.0,
+> **Aktueller Messstand: 07.12.2026, Fink 0.1.8 (KoliBri 5.0.0-beta.6), React Aria 1.23.0, Lion 0.28.0,
 > Ark UI 5.40.1, Base UI 1.9.0.** Er steht in [STICHPROBE.md](STICHPROBE.md), in `results/` und im Bericht auf
 > der Website (Seite „Headless-Basen“, Daten in `website/src/site/headless-ergebnis.ts`, erzeugt mit
 > `scripts/stichprobe-website.mjs`). Die übrigen Berichte ([ERGEBNIS.md](ERGEBNIS.md), [PERF.md](PERF.md),
@@ -11,7 +11,15 @@
 > `pnpm install --ignore-workspace` im Experiment-Verzeichnis. Die gezählten Fink-Quellen liegen im privaten
 > Fink-Monorepo und sind hier nicht eingecheckt, nur die gezählten Werte. Die Stichprobe liest sie per
 > `git show` am Tag `FINK_TAG` (Vorgabe `v0.1.8`) aus einem Klon unter `FINK_REPO`, die älteren Skripte aus
-> `FINK_SRC`; Vorgabe ist jeweils ein Klon `github-private` neben diesem Repository.
+> `FINK_SRC`; Vorgabe ist jeweils ein Klon des privaten Repositorys `component-library` neben diesem Repository.
+>
+> Ablauf der Stichprobe: `pnpm stichprobe:build`, drei Prüfläufe `LAUF=1..3 pnpm stichprobe:test`, dann
+> `node scripts/je-seite-bauen.mjs` (jede Messseite als eigener Build nach `dist-je-seite`, damit keine Seite Code
+> einer anderen mitlädt), `pnpm stichprobe:messen`, `pnpm stichprobe:hochrechnung`, `node scripts/stichprobe-modelle.mjs`,
+> `NUR_KOLIBRI=1 node scripts/ein-theme-messen.mjs` und `node scripts/stichprobe-website.mjs`. Die Seiten von KoliBri
+> pur gibt es dreifach: `ein-theme/` (React-Adapter mit Lazy-Loader, wie empfohlen), `ein-theme-ce/` (React-Adapter
+> ohne Lazy-Loader) und `ein-theme-wc/` (Web Components). `results/paar-umfang.json` hält fest, wie viel der
+> Fink-Zeilen bei Tag-Eingabe und Datei-Upload über die gemeinsame Vorgabe hinausgeht.
 
 Frage: Wäre Fink mit einer Headless-Bibliothek besser umsetzbar gewesen als mit KoliBri?
 

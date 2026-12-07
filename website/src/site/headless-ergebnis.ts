@@ -1,8 +1,8 @@
 /**
  * Messwerte des Headless-Vergleichs, erzeugt aus dem Experiment experiments/basis-vergleich
  * (scripts/stichprobe-website.mjs, Quellen: results/stichprobe.json, hochrechnung.json, modelle.json, kolibri-pur.json,
- * adapter-probe.json, overrides.json und sterne.json).
- * Stand 2026-12-06, Fink-Quellen am Tag v0.1.8. Nicht von Hand bearbeiten.
+ * adapter-probe.json, overrides.json, sterne.json und paar-umfang.json).
+ * Stand 2026-12-07, Fink-Quellen am Tag v0.1.8. Nicht von Hand bearbeiten.
  */
 
 export interface HeadlessErgebnis {
@@ -38,13 +38,14 @@ export interface HeadlessErgebnis {
 		C: Record<string, number>;
 	};
 	overrides: { zeilen: number; eintraege: number };
-	kolibriPur: { react: Record<string, number>; wc: Record<string, number> };
+	kolibriPur: { react: Record<string, number>; reactOhneLoader: Record<string, number>; wc: Record<string, number> };
+	paarUmfang: { gezaehlt: number; gleicherUmfang: number; mehrumfang: { was: string; zeilen: number }[]; kolibriUmgehung: number };
 	adapterProbe: { import: string; kb: number; klassen: number }[];
 	sterne: Record<string, number>;
 }
 
 export const headlessErgebnis: HeadlessErgebnis = {
-	stand: '2026-12-06',
+	stand: '2026-12-07',
 	finkTag: 'v0.1.8',
 	versionen: {
 		fink: 'Fink 0.1.8 (KoliBri 5.0.0-beta.6)',
@@ -55,28 +56,28 @@ export const headlessErgebnis: HeadlessErgebnis = {
 	},
 	code: {
 		'input-text': {
-			fink: null,
+			fink: 0,
 			'react-aria': 86,
 			lion: 88,
 			ark: 78,
 			'base-ui': 78,
 		},
 		dialog: {
-			fink: null,
+			fink: 0,
 			'react-aria': 37,
 			lion: 50,
 			ark: 46,
 			'base-ui': 48,
 		},
 		tabs: {
-			fink: null,
+			fink: 0,
 			'react-aria': 77,
 			lion: 96,
 			ark: 78,
 			'base-ui': 78,
 		},
 		'table-stateful': {
-			fink: null,
+			fink: 0,
 			'react-aria': 102,
 			lion: 131,
 			ark: 132,
@@ -96,193 +97,193 @@ export const headlessErgebnis: HeadlessErgebnis = {
 	},
 	geladen: {
 		'stichprobe/leer-fink': {
-			gesamt: 310,
-			ohneSchriften: 310,
+			gesamt: 279,
+			ohneSchriften: 279,
 			schriften: 0,
 		},
 		'stichprobe/leer-react-aria': {
-			gesamt: 71,
-			ohneSchriften: 71,
-			schriften: 0,
-		},
-		'stichprobe/leer-lion': {
-			gesamt: 8,
-			ohneSchriften: 8,
-			schriften: 0,
-		},
-		'stichprobe/leer-ark': {
-			gesamt: 71,
-			ohneSchriften: 71,
-			schriften: 0,
-		},
-		'stichprobe/leer-base-ui': {
 			gesamt: 70,
 			ohneSchriften: 70,
 			schriften: 0,
 		},
+		'stichprobe/leer-lion': {
+			gesamt: 7,
+			ohneSchriften: 7,
+			schriften: 0,
+		},
+		'stichprobe/leer-ark': {
+			gesamt: 70,
+			ohneSchriften: 70,
+			schriften: 0,
+		},
+		'stichprobe/leer-base-ui': {
+			gesamt: 69,
+			ohneSchriften: 69,
+			schriften: 0,
+		},
 		'stichprobe/input-text-fink': {
-			gesamt: 466,
-			ohneSchriften: 466,
+			gesamt: 390,
+			ohneSchriften: 390,
 			schriften: 0,
 		},
 		'stichprobe/input-text-react-aria': {
-			gesamt: 172,
-			ohneSchriften: 172,
+			gesamt: 81,
+			ohneSchriften: 81,
 			schriften: 0,
 		},
 		'stichprobe/input-text-lion': {
-			gesamt: 53,
-			ohneSchriften: 53,
+			gesamt: 30,
+			ohneSchriften: 30,
 			schriften: 0,
 		},
 		'stichprobe/input-text-ark': {
-			gesamt: 133,
-			ohneSchriften: 133,
+			gesamt: 74,
+			ohneSchriften: 74,
 			schriften: 0,
 		},
 		'stichprobe/input-text-base-ui': {
-			gesamt: 104,
-			ohneSchriften: 104,
+			gesamt: 79,
+			ohneSchriften: 79,
 			schriften: 0,
 		},
 		'stichprobe/dialog-fink': {
-			gesamt: 457,
-			ohneSchriften: 457,
+			gesamt: 375,
+			ohneSchriften: 375,
 			schriften: 0,
 		},
 		'stichprobe/dialog-react-aria': {
-			gesamt: 172,
-			ohneSchriften: 172,
+			gesamt: 92,
+			ohneSchriften: 92,
 			schriften: 0,
 		},
 		'stichprobe/dialog-lion': {
-			gesamt: 53,
-			ohneSchriften: 53,
+			gesamt: 18,
+			ohneSchriften: 18,
 			schriften: 0,
 		},
 		'stichprobe/dialog-ark': {
-			gesamt: 133,
-			ohneSchriften: 133,
+			gesamt: 92,
+			ohneSchriften: 92,
 			schriften: 0,
 		},
 		'stichprobe/dialog-base-ui': {
-			gesamt: 104,
-			ohneSchriften: 104,
+			gesamt: 89,
+			ohneSchriften: 89,
 			schriften: 0,
 		},
 		'stichprobe/tabs-fink': {
-			gesamt: 446,
-			ohneSchriften: 446,
+			gesamt: 361,
+			ohneSchriften: 361,
 			schriften: 0,
 		},
 		'stichprobe/tabs-react-aria': {
-			gesamt: 172,
-			ohneSchriften: 172,
+			gesamt: 102,
+			ohneSchriften: 102,
 			schriften: 0,
 		},
 		'stichprobe/tabs-lion': {
-			gesamt: 53,
-			ohneSchriften: 53,
+			gesamt: 10,
+			ohneSchriften: 10,
 			schriften: 0,
 		},
 		'stichprobe/tabs-ark': {
-			gesamt: 133,
-			ohneSchriften: 133,
+			gesamt: 83,
+			ohneSchriften: 83,
 			schriften: 0,
 		},
 		'stichprobe/tabs-base-ui': {
-			gesamt: 104,
-			ohneSchriften: 104,
+			gesamt: 80,
+			ohneSchriften: 80,
 			schriften: 0,
 		},
 		'stichprobe/table-stateful-fink': {
-			gesamt: 494,
-			ohneSchriften: 489,
+			gesamt: 448,
+			ohneSchriften: 443,
 			schriften: 5,
 		},
 		'stichprobe/table-stateful-react-aria': {
-			gesamt: 172,
-			ohneSchriften: 172,
+			gesamt: 128,
+			ohneSchriften: 128,
 			schriften: 0,
 		},
 		'stichprobe/table-stateful-lion': {
-			gesamt: 53,
-			ohneSchriften: 53,
+			gesamt: 9,
+			ohneSchriften: 9,
 			schriften: 0,
 		},
 		'stichprobe/table-stateful-ark': {
-			gesamt: 133,
-			ohneSchriften: 133,
+			gesamt: 71,
+			ohneSchriften: 71,
 			schriften: 0,
 		},
 		'stichprobe/table-stateful-base-ui': {
-			gesamt: 104,
-			ohneSchriften: 104,
+			gesamt: 70,
+			ohneSchriften: 70,
 			schriften: 0,
 		},
 		'stichprobe/calendar-fink': {
-			gesamt: 519,
-			ohneSchriften: 447,
+			gesamt: 410,
+			ohneSchriften: 338,
 			schriften: 72,
 		},
 		'stichprobe/calendar-react-aria': {
-			gesamt: 172,
-			ohneSchriften: 172,
+			gesamt: 108,
+			ohneSchriften: 108,
 			schriften: 0,
 		},
 		'stichprobe/calendar-lion': {
-			gesamt: 53,
-			ohneSchriften: 53,
+			gesamt: 25,
+			ohneSchriften: 25,
 			schriften: 0,
 		},
 		'stichprobe/calendar-ark': {
-			gesamt: 133,
-			ohneSchriften: 133,
+			gesamt: 116,
+			ohneSchriften: 116,
 			schriften: 0,
 		},
 		'stichprobe/calendar-base-ui': {
-			gesamt: 104,
-			ohneSchriften: 104,
+			gesamt: 69,
+			ohneSchriften: 69,
 			schriften: 0,
 		},
 		'stichprobe/alle-fink': {
-			gesamt: 595,
-			ohneSchriften: 519,
-			schriften: 76,
+			gesamt: 493,
+			ohneSchriften: 488,
+			schriften: 5,
 		},
 		'stichprobe/alle-react-aria': {
-			gesamt: 172,
-			ohneSchriften: 172,
+			gesamt: 142,
+			ohneSchriften: 142,
 			schriften: 0,
 		},
 		'stichprobe/alle-lion': {
-			gesamt: 53,
-			ohneSchriften: 53,
+			gesamt: 44,
+			ohneSchriften: 44,
 			schriften: 0,
 		},
 		'stichprobe/alle-ark': {
-			gesamt: 133,
-			ohneSchriften: 133,
+			gesamt: 99,
+			ohneSchriften: 99,
 			schriften: 0,
 		},
 		'stichprobe/alle-base-ui': {
-			gesamt: 104,
-			ohneSchriften: 104,
+			gesamt: 102,
+			ohneSchriften: 102,
 			schriften: 0,
 		},
 		kolibri: {
-			gesamt: 447,
-			ohneSchriften: 375,
+			gesamt: 443,
+			ohneSchriften: 372,
 			schriften: 72,
 		},
 		'react-aria': {
-			gesamt: 168,
-			ohneSchriften: 168,
+			gesamt: 164,
+			ohneSchriften: 164,
 			schriften: 0,
 		},
 		lion: {
-			gesamt: 69,
-			ohneSchriften: 69,
+			gesamt: 67,
+			ohneSchriften: 67,
 			schriften: 0,
 		},
 	},
@@ -461,20 +462,47 @@ export const headlessErgebnis: HeadlessErgebnis = {
 	kolibriPur: {
 		react: {
 			leer: 196,
-			'input-text': 349,
-			dialog: 340,
-			tabs: 331,
-			'table-stateful': 371,
-			alle: 398,
+			'input-text': 305,
+			dialog: 290,
+			tabs: 277,
+			'table-stateful': 358,
+			alle: 400,
+		},
+		reactOhneLoader: {
+			leer: 166,
+			'input-text': 227,
+			dialog: 221,
+			tabs: 218,
+			'table-stateful': 258,
+			alle: 273,
 		},
 		wc: {
-			leer: 130,
+			leer: 129,
 			'input-text': 177,
 			dialog: 169,
 			tabs: 160,
 			'table-stateful': 200,
 			alle: 227,
 		},
+	},
+	paarUmfang: {
+		gezaehlt: 615,
+		gleicherUmfang: 546,
+		mehrumfang: [
+			{
+				was: 'Sprachwechsel zur Laufzeit (Tag-Eingabe, Datei-Upload, Chip)',
+				zeilen: 20,
+			},
+			{
+				was: 'Umschaltbarer Filter-Chip mit Anzahl und Icons (fink-chip kann mehr als die entfernbare Marke)',
+				zeilen: 24,
+			},
+			{
+				was: 'Farbhelfer, die das Paar nicht nutzt (Mischen, Kontrast, Tönung; gebraucht von Status und Avatar-Gruppe)',
+				zeilen: 25,
+			},
+		],
+		kolibriUmgehung: 28,
 	},
 	adapterProbe: [
 		{

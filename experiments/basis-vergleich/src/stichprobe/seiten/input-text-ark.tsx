@@ -1,4 +1,4 @@
-import { PflichtfeldDemo } from '../demos/ark';
+import { PflichtfeldDemo } from '../demos/ark/input-text';
 import { FELD } from '../input-text/vorgabe';
 import { arkSeite } from '../geruest-ark';
 

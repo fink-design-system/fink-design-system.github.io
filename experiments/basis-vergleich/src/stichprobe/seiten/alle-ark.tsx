@@ -1,7 +1,10 @@
-import { PflichtfeldDemo, DialogDemo, TabsDemo, TabelleDemo, KalenderDemo } from '../demos/ark';
+import { PflichtfeldDemo } from '../demos/ark/input-text';
+import { DialogDemo } from '../demos/ark/dialog';
+import { TabsDemo } from '../demos/ark/tabs';
+import { TabelleDemo } from '../demos/ark/table-stateful';
 import { arkSeite } from '../geruest-ark';
 
-/** Alle fünf Komponenten der Stichprobe auf einer Seite: misst, was eine Seite lädt, die alles zeigt. */
+/** Die vier Komponenten, die alle Basen und KoliBri pur haben (ohne Kalender) auf einer Seite: misst, was eine Seite lädt, die alles zeigt. */
 arkSeite(
 	'Alle Komponenten',
 	'',
@@ -21,10 +24,6 @@ arkSeite(
 		<section aria-labelledby="alle-sortierbare-tabelle">
 			<h2 id="alle-sortierbare-tabelle">Sortierbare Tabelle</h2>
 			<TabelleDemo />
-		</section>
-		<section aria-labelledby="alle-monatskalender">
-			<h2 id="alle-monatskalender">Monatskalender</h2>
-			<KalenderDemo />
 		</section>
 	</>,
 );

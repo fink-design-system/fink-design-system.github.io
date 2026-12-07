@@ -1,6 +1,6 @@
 # Stichprobe: fünf Komponenten auf fünf Basen
 
-Stand 2026-12-06, Fink-Quellen am Tag v0.1.8 (npm 0.1.8, KoliBri 5.0.0-beta.6). Erzeugt mit `pnpm stichprobe:messen`, nicht von Hand bearbeiten.
+Stand 2026-12-07, Fink-Quellen am Tag v0.1.8 (npm 0.1.8, KoliBri 5.0.0-beta.6). Erzeugt mit `pnpm stichprobe:messen`, nicht von Hand bearbeiten.
 
 ## Eigener Code je Komponente und Variante
 
@@ -21,14 +21,14 @@ Grundlast ist die leere Seite derselben Variante (Framework, Tokens, Prüfstand)
 
 | Seite | Fink | React Aria | Lion | Ark UI | Base UI |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Grundlast (leere Seite) | 310 KB + 0 KB Schriften | 71 KB + 0 KB Schriften | 8 KB + 0 KB Schriften | 71 KB + 0 KB Schriften | 70 KB + 0 KB Schriften |
-| Pflichtfeld | 155 KB | 101 KB | 45 KB | 62 KB | 34 KB |
-| Modaler Dialog | 147 KB | 101 KB | 45 KB | 62 KB | 34 KB |
-| Tabs | 136 KB | 101 KB | 45 KB | 62 KB | 34 KB |
-| Sortierbare Tabelle | 179 KB | 101 KB | 45 KB | 62 KB | 34 KB |
-| Monatskalender | 137 KB | 101 KB | 45 KB | 62 KB | 34 KB |
-| Alle fünf | 208 KB | 101 KB | 45 KB | 62 KB | 34 KB |
-| Tag-Eingabe und Datei-Upload | 65 KB | 97 KB | 61 KB | – | – |
+| Grundlast (leere Seite) | 279 KB + 0 KB Schriften | 70 KB + 0 KB Schriften | 7 KB + 0 KB Schriften | 70 KB + 0 KB Schriften | 69 KB + 0 KB Schriften |
+| Pflichtfeld | 111 KB | 11 KB | 23 KB | 4 KB | 9 KB |
+| Modaler Dialog | 96 KB | 22 KB | 11 KB | 22 KB | 20 KB |
+| Tabs | 82 KB | 32 KB | 3 KB | 13 KB | 11 KB |
+| Sortierbare Tabelle | 165 KB | 58 KB | 2 KB | 1 KB | 1 KB |
+| Monatskalender | 60 KB | 38 KB | 18 KB | 46 KB | 0 KB |
+| Alle fünf | 209 KB | 71 KB | 36 KB | 30 KB | 33 KB |
+| Tag-Eingabe und Datei-Upload | 93 KB | 94 KB | 59 KB | – | – |
 
 ## Prüfungen (drei Läufe ohne Retries)
 

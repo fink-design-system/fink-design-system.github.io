@@ -1,4 +1,4 @@
-import { KalenderDemo } from '../demos/react-aria';
+import { KalenderDemo } from '../demos/react-aria/calendar';
 import { KALENDER } from '../calendar/vorgabe';
 import { reactAriaSeite } from '../geruest-react-aria';
 

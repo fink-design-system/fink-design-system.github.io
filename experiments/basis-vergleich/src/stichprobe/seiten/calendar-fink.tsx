@@ -1,4 +1,4 @@
-import { KalenderDemo } from '../demos/fink';
+import { KalenderDemo } from '../demos/fink/calendar';
 import { KALENDER } from '../calendar/vorgabe';
 import { finkSeite } from '../geruest-fink';
 

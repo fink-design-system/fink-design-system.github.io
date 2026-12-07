@@ -1,4 +1,4 @@
-import { TabelleDemo } from '../demos/fink';
+import { TabelleDemo } from '../demos/fink/table-stateful';
 import { TABELLE } from '../table-stateful/vorgabe';
 import { finkSeite } from '../geruest-fink';
 

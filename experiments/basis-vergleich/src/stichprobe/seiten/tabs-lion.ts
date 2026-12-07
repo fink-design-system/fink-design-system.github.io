@@ -1,5 +1,5 @@
 import { html } from 'lit';
-import { TabsDemo } from '../demos/lion';
+import { TabsDemo } from '../demos/lion/tabs';
 import { REITER } from '../tabs/vorgabe';
 import { lionSeite } from '../geruest-lion';
 

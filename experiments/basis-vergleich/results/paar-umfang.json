@@ -1,0 +1,13 @@
+{
+	"stand": "2026-12-07",
+	"finkTag": "v0.1.8",
+	"methode": "Fink-Quellen des Paars (Tag-Eingabe, Chip, Datei-Upload, Farbauflösung) am Tag v0.1.8 mit einem lokalen Hilfsskript um Funktionen gekürzt, die keine andere Variante hat, dann wie alle Quellen gezählt (prettier, ohne Leerzeilen und Kommentare). Die Quellen bleiben im privaten Monorepo; hier stehen nur die Zahlen.",
+	"gezaehlt": 615,
+	"mehrumfang": [
+		{ "was": "Sprachwechsel zur Laufzeit (Tag-Eingabe, Datei-Upload, Chip)", "zeilen": 20 },
+		{ "was": "Umschaltbarer Filter-Chip mit Anzahl und Icons (fink-chip kann mehr als die entfernbare Marke)", "zeilen": 24 },
+		{ "was": "Farbhelfer, die das Paar nicht nutzt (Mischen, Kontrast, Tönung; gebraucht von Status und Avatar-Gruppe)", "zeilen": 25 }
+	],
+	"gleicherUmfang": 546,
+	"davonKolibriUmgehung": { "was": "Farbauflösung für kol-badge, das Farben selbst auswertet und keine CSS-Variablen annimmt", "zeilen": 28 }
+}

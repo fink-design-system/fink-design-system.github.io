@@ -1,7 +1,10 @@
-import { PflichtfeldDemo, DialogDemo, TabsDemo, TabelleDemo, KalenderDemo } from '../demos/fink';
+import { PflichtfeldDemo } from '../demos/fink/input-text';
+import { DialogDemo } from '../demos/fink/dialog';
+import { TabsDemo } from '../demos/fink/tabs';
+import { TabelleDemo } from '../demos/fink/table-stateful';
 import { finkSeite } from '../geruest-fink';
 
-/** Alle fünf Komponenten der Stichprobe auf einer Seite: misst, was eine Seite lädt, die alles zeigt. */
+/** Die vier Komponenten, die alle Basen und KoliBri pur haben (ohne Kalender) auf einer Seite: misst, was eine Seite lädt, die alles zeigt. */
 finkSeite(
 	'Alle Komponenten',
 	'',
@@ -21,10 +24,6 @@ finkSeite(
 		<section aria-labelledby="alle-sortierbare-tabelle">
 			<h2 id="alle-sortierbare-tabelle">Sortierbare Tabelle</h2>
 			<TabelleDemo />
-		</section>
-		<section aria-labelledby="alle-monatskalender">
-			<h2 id="alle-monatskalender">Monatskalender</h2>
-			<KalenderDemo />
 		</section>
 	</>,
 );

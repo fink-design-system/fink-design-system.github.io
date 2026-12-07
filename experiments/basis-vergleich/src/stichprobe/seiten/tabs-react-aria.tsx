@@ -1,4 +1,4 @@
-import { TabsDemo } from '../demos/react-aria';
+import { TabsDemo } from '../demos/react-aria/tabs';
 import { REITER } from '../tabs/vorgabe';
 import { reactAriaSeite } from '../geruest-react-aria';
 

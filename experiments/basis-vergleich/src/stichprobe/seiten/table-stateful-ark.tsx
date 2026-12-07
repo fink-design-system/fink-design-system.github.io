@@ -1,4 +1,4 @@
-import { TabelleDemo } from '../demos/ark';
+import { TabelleDemo } from '../demos/ark/table-stateful';
 import { TABELLE } from '../table-stateful/vorgabe';
 import { arkSeite } from '../geruest-ark';
 
