@@ -1,4 +1,4 @@
-import { TabsDemo } from '../demos/base-ui';
+import { TabsDemo } from '../demos/base-ui/tabs';
 import { REITER } from '../tabs/vorgabe';
 import { baseUiSeite } from '../geruest-base-ui';
 

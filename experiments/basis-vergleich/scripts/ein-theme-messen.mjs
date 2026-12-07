@@ -11,7 +11,7 @@ import { startPreview } from './server.mjs';
 const PORT = 4393;
 const VARIANTEN = ['fink', 'react-aria', 'lion', 'ark', 'base-ui'];
 const SEITEN = ['leer', 'input-text', 'dialog', 'tabs', 'table-stateful', 'alle'];
-const pfade = [...SEITEN.map((s) => `ein-theme/${s}`), ...SEITEN.map((s) => `ein-theme-wc/${s}`), ...VARIANTEN.flatMap((v) => SEITEN.map((s) => `stichprobe/${s}-${v}`))];
+const pfade = [...SEITEN.map((s) => `ein-theme/${s}`), ...SEITEN.map((s) => `ein-theme-wc/${s}`), ...SEITEN.map((s) => `ein-theme-ce/${s}`), ...VARIANTEN.flatMap((v) => SEITEN.map((s) => `stichprobe/${s}-${v}`))];
 
 async function messen(browser, url) {
 	const page = await browser.newPage();
@@ -33,7 +33,7 @@ async function messen(browser, url) {
 
 const SE = process.env.SE === '1';
 const NUR_KOLIBRI = process.env.NUR_KOLIBRI === '1';
-const server = startPreview(PORT, NUR_KOLIBRI ? 'dist-kolibri-pur' : SE ? 'dist-ein-theme-se' : 'dist-ein-theme');
+const server = startPreview(PORT, NUR_KOLIBRI ? 'dist-je-seite' : SE ? 'dist-ein-theme-se' : 'dist-ein-theme');
 await new Promise((r) => setTimeout(r, 3000));
 const browser = await chromium.launch();
 const out = {};

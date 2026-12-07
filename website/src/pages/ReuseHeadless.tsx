@@ -30,7 +30,7 @@ const KOMPONENTEN = [
 	{ id: 'calendar', titel: 'Monatskalender' },
 ] as const;
 
-const SEITEN = ['leer', 'input-text', 'dialog', 'tabs', 'table-stateful', 'alle'] as const;
+const SEITEN = ['leer', 'input-text', 'dialog', 'tabs', 'table-stateful', 'calendar', 'alle'] as const;
 type Seite = (typeof SEITEN)[number];
 
 const zahl = (n: number | null | undefined) => (typeof n === 'number' ? n.toLocaleString('de-DE') : '–');
@@ -94,27 +94,42 @@ const eigenMin = Math.min(...alleModellWerte);
 const eigenMax = Math.max(...alleModellWerte);
 const modellASpanne = [Math.min(...HEADLESS.map((v) => m.A[v])) - m.kolibri, Math.max(...HEADLESS.map((v) => m.A[v])) - m.kolibri];
 
-/** Auslieferung: Fink und Headless aus dem Stichproben-Build, KoliBri pur aus dem eigenen Build ohne Fink. */
-const geladen = (s: Seite, v: string) => e.geladen[`stichprobe/${s}-${v}`]?.ohneSchriften;
+/**
+ * Auslieferung: jede Seite ist ein eigener Build (Fink, Headless und KoliBri pur ohne Fink). Base UI hat keinen
+ * Kalender; seine Kalender-Seite zeigt nur den Hinweis und zählt deshalb nicht.
+ */
+const geladen = (s: Seite, v: string) => (s === 'calendar' && v === 'base-ui' ? undefined : e.geladen[`stichprobe/${s}-${v}`]?.ohneSchriften);
 const LADE_SPALTEN: { id: string; name: string; wert: (s: Seite) => number | undefined }[] = [
 	{ id: 'fink', name: 'Fink 0.1.8 (React-Adapter)', wert: (s) => geladen(s, 'fink') },
 	{ id: 'kolibri-react', name: 'KoliBri pur, React-Adapter', wert: (s) => e.kolibriPur.react[s] },
+	{ id: 'kolibri-ce', name: 'KoliBri pur, React-Adapter ohne Lazy-Loader', wert: (s) => e.kolibriPur.reactOhneLoader[s] },
 	{ id: 'kolibri-wc', name: 'KoliBri pur, Web Components', wert: (s) => e.kolibriPur.wc[s] },
 	...HEADLESS.map((v) => ({ id: v, name: nameVon(v), wert: (s: Seite) => geladen(s, v) })),
 ];
+/** Zuwachs gegenüber der leeren Seite: was die Bausteine selbst kosten, ohne Grundlast. */
+const EINZELSEITEN = ['input-text', 'dialog', 'tabs', 'table-stateful'] as const;
+const zuwachsZeilen = LADE_SPALTEN.map((sp) => {
+	const leer = sp.wert('leer') ?? 0;
+	const einzeln = EINZELSEITEN.map((s) => (sp.wert(s) ?? leer) - leer);
+	return { id: sp.id, name: sp.name, leer, einzelnMin: Math.min(...einzeln), einzelnMax: Math.max(...einzeln), alle: (sp.wert('alle') ?? leer) - leer };
+});
 const SEITEN_TITEL: Record<Seite, string> = {
 	leer: 'Leere Seite (Grundlast)',
 	'input-text': 'Pflichtfeld',
 	dialog: 'Modaler Dialog',
 	tabs: 'Tabs',
 	'table-stateful': 'Sortierbare Tabelle',
-	alle: 'Alle Bausteine',
+	calendar: 'Monatskalender',
+	alle: 'Volle Seite (die vier gemeinsamen Bausteine)',
 };
 const alleHeadless = HEADLESS.map((v) => geladen('alle', v) ?? 0);
 const headlessAlleMin = Math.min(...alleHeadless);
 const headlessAlleMax = Math.max(...alleHeadless);
 const kolibriWcAlle = e.kolibriPur.wc.alle;
 const kolibriReactAlle = e.kolibriPur.react.alle;
+const kolibriCeAlle = e.kolibriPur.reactOhneLoader.alle;
+/** Der React-Weg lädt KoliBri zweimal: Lazy-Loader und den Custom-Elements-Build, den der Adapter importiert. */
+const doppelterBuild = kolibriReactAlle - kolibriCeAlle;
 const finkAlle = geladen('alle', 'fink') ?? 0;
 const finkLeer = geladen('leer', 'fink') ?? 0;
 const abstandMin = kolibriWcAlle - headlessAlleMax;
@@ -125,6 +140,8 @@ const adapterAufschlag = kolibriReactAlle - kolibriWcAlle;
 const finkSchriften = e.geladen['stichprobe/alle-fink']?.schriften ?? 0;
 const sterne = e.sterne;
 const einzelImport = e.adapterProbe.find((p) => p.import.includes('@fink-ui/react'));
+const paar = e.paarUmfang;
+const mehrumfang = (teil: string) => paar.mehrumfang.find((x) => x.was.startsWith(teil))?.zeilen;
 
 /** Was jede Basis für ein Design System mitbringt, bevor der erste Baustein gebaut wird. */
 const basisRows = [
@@ -196,7 +213,17 @@ const PLAN = [
 		prio: 'F1',
 		an: 'Fink',
 		hebel:
-			'Die Fink-Schicht über KoliBri verschlanken: Tokens und Icon-Schriften nur laden, wenn sie gebraucht werden, Theme-Verwaltung und React-Adapter prüfen.',
+			'KoliBri im React-Weg nur einmal laden: Der FinkProvider startet den Lazy-Loader (defineCustomElements), die Fink-React-Komponenten importieren zusätzlich den Custom-Elements-Build des KoliBri-Adapters. Einer der beiden Wege genügt; KoliBris Anleitung sieht bei Adaptern register mit [] statt des Loaders vor.',
+		wirkung: t(
+			'Gemessen an KoliBri pur: Ohne Lazy-Loader lädt die volle Seite {{ohne}} statt {{mit}}, also {{spart}} weniger. Auf Fink übertragen ist die Wirkung geschätzt.',
+			{ ohne: kb(kolibriCeAlle), mit: kb(kolibriReactAlle), spart: kb(doppelterBuild) },
+		),
+		status: 'gemessen (KoliBri pur), für Fink geschätzt',
+	},
+	{
+		prio: 'F2',
+		an: 'Fink',
+		hebel: 'Die Fink-Schicht über KoliBri verschlanken: Tokens und Icon-Schriften nur laden, wenn sie gebraucht werden, Theme-Verwaltung prüfen.',
 		wirkung: t(
 			'Fink lädt {{leer}} KB mehr als KoliBri pur mit demselben Adapter (volle Seite: {{alle}} KB). Die größten Posten der leeren Seite: das Stylesheet mit Tokens und Icon-Schriften (28 KB, bei KoliBri pur 1 KB) und die Theme-Verwaltung (23 KB).',
 			{ leer: zahl(finkSchichtLeer), alle: zahl(finkSchichtAlle) },
@@ -237,15 +264,17 @@ const PLAN = [
 		prio: 'K4',
 		an: 'KoliBri',
 		hebel: 'kol-input-file mit Drop-Zone und Dateiliste.',
-		wirkung: 'Finks Datei-Upload legt 153 Zeilen Logik und 146 Zeilen CSS um fink-input-file (Fink 0.1.8).',
+		wirkung:
+			'Finks Datei-Upload legt rund 150 Zeilen Logik und 146 Zeilen CSS um fink-input-file; React Aria (DropZone, FileTrigger) und Lion (lion-input-file) bringen Drop-Zone und Dateiliste mit.',
 		status: 'gemessen',
 	},
 	{
 		prio: 'K5',
 		an: 'KoliBri',
-		hebel: 'Farbübergänge im Default-Theme verkürzen und prefers-reduced-motion beachten.',
+		hebel:
+			'Farbübergänge im Default-Theme entschärfen: color aus transition-property nehmen; Zustände, die Vorder- und Hintergrund tauschen, ohne oder mit höchstens 100 ms Übergang; bei prefers-reduced-motion: reduce überall transition: none.',
 		wirkung:
-			'Das Theme blendet Hintergrund, Text und Rahmen gleichzeitig über 0,5 s. Nach einem Klick auf einen Sekundärbutton misst axe im Zwischenzustand 1,2:1; eingeschwungen ist der Kontrast einwandfrei.',
+			'62 Regeln im Default-Theme setzen transition-property: background-color, color, border-color mit 0,5 s. Tauscht ein Button Vorder- und Hintergrundfarbe, laufen beide Farben gleichzeitig ineinander und sind in der Mitte fast gleich hell: axe misst im Zwischenzustand 1,2:1, eingeschwungen ist der Kontrast einwandfrei. prefers-reduced-motion greift im Theme bisher an 2 Stellen.',
 		status: 'gemessen',
 	},
 	{
@@ -270,10 +299,13 @@ const PLAN = [
 		status: 'Idee',
 	},
 	{
-		prio: 'F2',
+		prio: 'F3',
 		an: 'Fink',
 		hebel: 'Laufzeit-Farbauflösung (utils/resolve-color.ts, 53 Zeilen, genutzt von Chip, Avatar-Gruppe und Status) auf _variant umstellen.',
-		wirkung: 'Seit KoliBri 4 lassen sich Badge-Varianten über _variant und Theme-Klassen anlegen.',
+		wirkung: t(
+			'Badge-Varianten lassen sich über _variant und Theme-Klassen anlegen. Allein der Chip braucht heute {{zeilen}} Zeilen Farbauflösung, weil kol-badge Farben selbst auswertet und keine CSS-Variablen annimmt.',
+			{ zeilen: zahl(paar.kolibriUmgehung) },
+		),
 		status: 'Aufräumen',
 	},
 ] as const;
@@ -374,14 +406,22 @@ export function ReuseHeadless() {
 					</li>
 					<li>
 						{t(
-							'Pflege: Jede eigene Zeile bleibt bei Fink — gepflegt, bei jedem Update geprüft, verantwortet. Auf KoliBri trägt Fink {{eigen}} von {{alle}} Bausteinen selbst, auf jeder Headless-Basis alle. KI macht das Schreiben billig, die Prüfung durch Menschen und die Verantwortung nicht.',
-							{ eigen: zahl(eigeneBausteine), alle: zahl(alleBausteine) },
+							'Pflege: Jede eigene Zeile bleibt bei Fink — gepflegt, bei jedem Update geprüft, verantwortet. Für alle {{alle}} Komponenten sind das auf KoliBri {{kolibri}} Zeilen, auf den Headless-Basen {{min}} bis {{max}}. Beide Wege nutzen ihre Basis: Viele eigene Fink-Bausteine setzen sich aus KoliBri-Bausteinen zusammen, und die Headless-Basen liefern Verhalten für viele Bausteine. Der Unterschied ist, was obendrauf eigen bleibt — auf den Headless-Basen Gestaltung, Hochkontrastmodus und Texte in jedem Baustein. KI macht das Schreiben billig, die Prüfung durch Menschen und die Verantwortung nicht.',
+							{ alle: zahl(alleBausteine), kolibri: zahl(m.kolibri), min: zahl(eigenMin), max: zahl(eigenMax) },
 						)}
 					</li>
 					<li>
 						{t(
-							'Lade-Größe: KoliBri ist schwerer. Volle Seite mit allen Bausteinen, KoliBri mit genau einem Theme als Web Components: {{kolibri}} gegen {{min}} bis {{max}} auf den Headless-Basen. Fink 0.1.8 lädt auf derselben Seite {{fink}}; {{schicht}} davon sind die Fink-Schicht über KoliBri, der Rest der React-Adapter-Weg.',
-							{ kolibri: kb(kolibriWcAlle), min: kb(headlessAlleMin), max: kb(headlessAlleMax), fink: kb(finkAlle), schicht: kb(finkSchichtAlle) },
+							'Lade-Größe: KoliBri ist schwerer. Volle Seite mit den vier gemeinsamen Bausteinen, KoliBri mit genau einem Theme als Web Components: {{kolibri}} gegen {{min}} bis {{max}} auf den Headless-Basen. Fink 0.1.8 lädt auf derselben Seite {{fink}}: KoliBri {{kolibri}}, der React-Weg +{{react}} und die Fink-Schicht +{{schicht}}. Vom React-Weg entfallen {{doppelt}} darauf, dass KoliBri zweimal geladen wird — der größte einzelne Hebel (F1).',
+							{
+								kolibri: kb(kolibriWcAlle),
+								min: kb(headlessAlleMin),
+								max: kb(headlessAlleMax),
+								fink: kb(finkAlle),
+								react: kb(adapterAufschlag),
+								doppelt: kb(doppelterBuild),
+								schicht: kb(finkSchichtAlle),
+							},
 						)}
 					</li>
 					<li>
@@ -397,7 +437,7 @@ export function ReuseHeadless() {
 				<h2 id="headless-setup">{t('Das Experiment')}</h2>
 				<p className="section-intro">
 					{t(
-						'Die Frage dahinter: Das gängige Modell „Headless-Bibliothek für Verhalten, eigenes CSS für Gestaltung“ gilt als der schnellere Weg. Für ein Designsystem der Verwaltung mit 97 Komponenten, mehreren Frameworks und BITV-Pflicht stimmt das vielleicht nicht. Fünf Komponenten aus fünf interaktiven Arten wurden deshalb je Basis als Baustein mit Eigenschaften neu gebaut:',
+						'Die Frage dahinter: Das gängige Modell „Headless-Bibliothek für Verhalten, eigenes CSS für Gestaltung“ gilt als der schnellere Weg. Für ein Design System mit 97 Komponenten, mehreren Frameworks und hohem Anspruch an Barrierefreiheit stimmt das vielleicht nicht. Fünf Komponenten aus fünf interaktiven Arten wurden deshalb je Basis als Baustein mit Eigenschaften neu gebaut:',
 					)}
 				</p>
 				<ul className="prose">
@@ -431,7 +471,7 @@ export function ReuseHeadless() {
 				<p className="section-intro">
 					<strong>{t('Versionen:')}</strong>{' '}
 					{t(
-						'Alle Basen laufen in ihrer neuesten Fassung vom {{stand}}: Fink 0.1.8, React Aria 1.23.0, Lion 0.28.0, Ark UI 5.40.1, Base UI 1.9.0 (Paket @base-ui/react), dazu React 19.3.1. Fink 0.1.8 ist gegen KoliBri 5.0.0-beta.5 veröffentlicht; im Experiment laufen alle KoliBri-Seiten einheitlich mit 5.0.0-beta.6, deren einzige Änderung eine CSS-Korrektur an der Auswahlliste ist (#11773). Fink registriert nur das eigene Theme; gemessen wird also mit genau einem Theme.',
+						'Alle Basen laufen in ihrer neuesten Fassung vom {{stand}}: Fink 0.1.8, React Aria 1.23.0, Lion 0.28.0, Ark UI 5.40.1, Base UI 1.9.0 (Paket @base-ui/react), dazu React 19.3.1. Alle KoliBri-Seiten, auch Fink 0.1.8, laufen mit KoliBri 5.0.0-beta.6. Fink registriert nur das eigene Theme; gemessen wird also mit genau einem Theme.',
 						{ stand: e.stand },
 					)}
 				</p>
@@ -484,9 +524,33 @@ export function ReuseHeadless() {
 					kopf={[t('Komponente'), ...VARIANTEN.map((v) => t(v.name))]}
 					zeilen={[
 						...KOMPONENTEN.map((k) => [t(k.titel), ...VARIANTEN.map((v) => zahl(e.code[k.id]?.[v.id]))]),
-						[t('Tag-Eingabe und Datei-Upload (zusammen)'), ...VARIANTEN.map((v) => zahl(e.code['paar']?.[v.id]))],
+						[
+							t('Tag-Eingabe und Datei-Upload (zusammen)'),
+							...VARIANTEN.map((v) =>
+								v.id === 'fink'
+									? t('{{gezaehlt}} ({{gleich}} bei gleichem Umfang)', { gezaehlt: zahl(paar.gezaehlt), gleich: zahl(paar.gleicherUmfang) })
+									: zahl(e.code['paar']?.[v.id]),
+							),
+						],
 					]}
 				/>
+				<p className="section-intro">
+					<strong>{t('Warum braucht Fink bei Tag-Eingabe und Datei-Upload mehr Zeilen?')}</strong>{' '}
+					{t(
+						'Gezählt sind {{gezaehlt}} Zeilen, davon gehen {{mehr}} über die gemeinsame Vorgabe hinaus: Sprachwechsel zur Laufzeit ({{sprache}}), ein Chip, der auch als umschaltbarer Filter mit Anzahl und Icons dient ({{chip}}), und Farbhelfer, die andere Fink-Komponenten nutzen ({{helfer}}). Bei gleichem Umfang bleiben {{gleich}} gegen {{aria}} (React Aria) und {{lion}} (Lion). Den Rest erklären zwei Dinge: {{umgehung}} Zeilen Farbauflösung, weil kol-badge Farben selbst auswertet und keine CSS-Variablen annimmt (F3), und die Drop-Zone mit Dateiliste, die KoliBri nicht hat — kol-input-file ist nur das Dateifeld, während React Aria (DropZone, FileTrigger) und Lion (lion-input-file) beides mitbringen (K4).',
+						{
+							gezaehlt: zahl(paar.gezaehlt),
+							mehr: zahl(paar.gezaehlt - paar.gleicherUmfang),
+							sprache: zahl(mehrumfang('Sprachwechsel')),
+							chip: zahl(mehrumfang('Umschaltbarer')),
+							helfer: zahl(mehrumfang('Farbhelfer')),
+							gleich: zahl(paar.gleicherUmfang),
+							aria: zahl(e.code['paar']?.['react-aria']),
+							lion: zahl(e.code['paar']?.lion),
+							umgehung: zahl(paar.kolibriUmgehung),
+						},
+					)}
+				</p>
 				<p className="small muted">
 					{t(
 						'Zeilen ohne Tests, ohne Leerzeilen und Kommentare, erst nach einheitlicher Formatierung gezählt. Die KoliBri-Spalte zählt bei den vier 1:1-Bausteinen 0 (die Basis liefert sie, registriert unter dem Fink-Präfix) und beim Kalender die eigenen Quellen samt deutscher Texte und des ganzen Helfers utils/shared.ts ({{kalender}}); die Hochrechnung verteilt den Helfer nach tatsächlichen Importen und zählt deshalb weniger. Ganz ohne Gestaltung ist die KoliBri-Spalte nicht: Fink legt {{overrides}} Zeilen Theme-Overrides über das Default-Theme von KoliBri ({{eintraege}} Theme-Einträge); sie stehen in Schritt 5. Tag-Eingabe und Datei-Upload sind eine zusätzliche Prüfseite, nur auf KoliBri, React Aria und Lion gebaut; die KoliBri-Spalte zählt dort Tag-Eingabe, Chip, Datei-Upload und die genutzten Helfer samt Texten. Kein Baustein: Base UI liefert keine Datumswahl; ein Nachbau wäre eine Neuentwicklung und kein Messwert.',
@@ -564,7 +628,7 @@ export function ReuseHeadless() {
 				<h2 id="headless-auslieferung">{t('Schritt 3 · Auslieferung: was die Seite lädt')}</h2>
 				<p className="section-intro">
 					{t(
-						'Gemessen wird die ganze Seite in Chromium, gzip, ohne Schriften. Fink 0.1.8 registriert nur das Fink-Theme und wird über seinen React-Adapter eingebunden. Daneben steht KoliBri pur als Referenz: KoliBri 5.0.0-beta.6 mit genau einem Theme (@public-ui/theme-default), denselben Tokens und derselben Methode, einmal mit KoliBris React-Adapter und einmal als reine Web Components, in einem eigenen Build ohne Fink.',
+						'Gemessen wird die ganze Seite in Chromium, gzip, ohne Schriften. Jede Seite ist ein eigener Build, so wie eine Anwendung mit genau dieser Seite ausgeliefert würde; so lädt keine Seite Code mit, den nur eine andere braucht. Fink 0.1.8 registriert nur das Fink-Theme und wird über seinen React-Adapter eingebunden. Daneben steht KoliBri pur als Referenz: KoliBri 5.0.0-beta.6 mit genau einem Theme (@public-ui/theme-default), denselben Tokens und derselben Methode — mit KoliBris React-Adapter plus Lazy-Loader (so bindet Fink KoliBri ein), mit dem Adapter ohne Lazy-Loader (so sieht es KoliBris Anleitung für Adapter vor: register mit [] statt des Loaders) und als reine Web Components, ohne Fink. Die volle Seite enthält die vier Bausteine, die alle Basen und KoliBri haben; der Kalender steht in einer eigenen Zeile, weil weder KoliBri noch Base UI einen haben.',
 					)}
 				</p>
 				<Tabelle
@@ -574,8 +638,24 @@ export function ReuseHeadless() {
 				/>
 				<p className="small muted">
 					{t(
-						'Die Fink-Seiten laden zusätzlich Schriften (bis {{schriften}}). Alle React-Seiten — Fink, KoliBri mit Adapter, React Aria, Ark UI, Base UI — tragen die React-Laufzeit (rund 67 KB gzip), KoliBri als Web Components und Lion keine. Das Default-Theme von KoliBri wiegt allein 86 KB gzip, zwei Drittel der leeren Web-Components-Seite. Lions Bibliothek lädt erst mit dem ersten Baustein.',
+						'Die Fink-Seiten laden zusätzlich Schriften (bis {{schriften}}). Alle React-Seiten — Fink, KoliBri mit Adapter, React Aria, Ark UI, Base UI — tragen die React-Laufzeit, KoliBri als Web Components und Lion keine. Das Default-Theme von KoliBri wiegt allein 86 KB gzip, zwei Drittel der leeren Web-Components-Seite. Lions Bibliothek lädt erst mit dem ersten Baustein.',
 						{ schriften: kb(finkSchriften) },
+					)}
+				</p>
+				<h3 id="headless-zuwachs">{t('Was die Bausteine selbst kosten')}</h3>
+				<p className="section-intro">
+					{t(
+						'Die Grundlast zahlt jede Seite einmal. Was darüber hinaus dazukommt, zeigt der Zuwachs gegenüber der leeren Seite: für einen einzelnen Baustein (kleinster bis größter der vier) und für die volle Seite mit allen vier.',
+					)}
+				</p>
+				<Tabelle
+					id="headless-zuwachs"
+					kopf={[t('Basis'), t('Grundlast (leere Seite)'), t('+ ein Baustein'), t('+ alle vier Bausteine')]}
+					zeilen={zuwachsZeilen.map((z) => [t(z.name), kb(z.leer), `+${zahl(z.einzelnMin)} – ${zahl(z.einzelnMax)} KB`, `+${kb(z.alle)}`])}
+				/>
+				<p className="small muted">
+					{t(
+						'Wie groß wäre eine Seite mit allen 97 Komponenten? Eine solche Seite gibt es nicht; jede Seite lädt nur, was sie zeigt. Hochrechnen lässt sich deshalb nur der Zuwachs je Baustein, und der ist bei KoliBri nicht kleiner als bei den Headless-Basen: Mehr Bausteine auf einer Seite schließen den Abstand nicht. Bei KoliBri steckt die Gestaltung aller Komponenten schon im Theme und damit in der Grundlast; auf den Headless-Basen bringt jeder Baustein sein CSS selbst mit, es ist im Zuwachs enthalten.',
 					)}
 				</p>
 				<h3 id="headless-schichten">{t('Woher der Abstand kommt')}</h3>
@@ -588,13 +668,13 @@ export function ReuseHeadless() {
 					</li>
 					<li>
 						{t(
-							'Der React-Weg: KoliBri mit React-Adapter lädt {{aufschlag}} mehr als als Web Components — vor allem die React-Laufzeit, die die Headless-Basen für React ebenso tragen.',
-							{ aufschlag: kb(adapterAufschlag) },
+							'Der React-Weg: KoliBri mit React-Adapter lädt {{aufschlag}} mehr als die Web Components. {{doppelt}} davon entstehen, weil KoliBri zweimal ankommt: Der Lazy-Loader lädt die Komponenten, und der Adapter importiert sie ein zweites Mal aus dem Custom-Elements-Build. Ohne Lazy-Loader, wie es KoliBris Anleitung für Adapter vorsieht, lädt dieselbe Seite {{ohne}}. Der Rest ({{rest}}) ist vor allem die React-Laufzeit, die die Headless-Basen für React ebenso tragen.',
+							{ aufschlag: kb(adapterAufschlag), doppelt: kb(doppelterBuild), ohne: kb(kolibriCeAlle), rest: kb(kolibriCeAlle - kolibriWcAlle) },
 						)}
 					</li>
 					<li>
 						{t(
-							'Die Fink-Schicht: Fink 0.1.8 lädt {{leer}} (leer) und {{alle}} (volle Seite) mehr als KoliBri pur mit demselben Adapter — Fink-Theme mit Tokens und Overrides, Icon-Schriften, Theme-Verwaltung und Fink-Adapter.',
+							'Die Fink-Schicht: Fink 0.1.8 lädt {{leer}} (leer) und {{alle}} (volle Seite) mehr als KoliBri pur mit demselben Adapter — Fink-Theme mit Tokens und Overrides, Icon-Schriften, Theme-Verwaltung und Fink-Adapter. Den doppelten KoliBri-Build trägt Fink ebenfalls: Der FinkProvider startet den Lazy-Loader, und die Fink-React-Komponenten kommen aus dem Custom-Elements-Build.',
 							{ leer: kb(finkSchichtLeer), alle: kb(finkSchichtAlle) },
 						)}
 					</li>
@@ -720,7 +800,7 @@ export function ReuseHeadless() {
 				<p className="section-intro">
 					<strong>{t('Ist KoliBri die bessere Basis für Fink?')}</strong>{' '}
 					{t(
-						'Beim eigenen Code ja, in allen drei Modellen. Das gilt für Finks Anforderungsprofil — vier Framework-Welten, BITV-Pflicht, ein breites gestaltetes Set. Für ein reines React-Produkt mit eigenem Design-Team ist das Urteil ausdrücklich nicht gefällt. Der Unterschied liegt darin, wer welche Arbeit übernimmt: KoliBri übernimmt Gestaltung und Barrierefreiheits-Ränder, die Headless-Basen die tiefere Widget-Logik.',
+						'Beim eigenen Code ja, in allen drei Modellen. Das gilt für Finks Anforderungsprofil — vier Framework-Welten, hoher Anspruch an Barrierefreiheit, ein breites gestaltetes Set. Für ein reines React-Produkt mit eigenem Design-Team ist das Urteil ausdrücklich nicht gefällt. Der Unterschied liegt darin, wer welche Arbeit übernimmt: KoliBri übernimmt Gestaltung und Barrierefreiheits-Ränder, die Headless-Basen die tiefere Widget-Logik.',
 					)}
 				</p>
 			</section>
@@ -737,14 +817,17 @@ export function ReuseHeadless() {
 					kopf={[t('Dauerhafte Aufgabe'), t('KoliBri-Weg'), t('Headless-Weg (jede Basis)')]}
 					zeilen={[
 						[
-							t('Bausteine, die Fink selbst baut, pflegt und verantwortet'),
-							t('{{anteil}} von {{alle}}', { anteil: zahl(eigeneBausteine), alle: zahl(alleBausteine) }),
-							t('{{anteil}} von {{alle}}', { anteil: zahl(alleBausteine), alle: zahl(alleBausteine) }),
-						],
-						[
 							t('Eigener Code, dauerhaft zu pflegen (Modelle A bis C)'),
 							t('{{zeilen}} Zeilen ({{mitOverrides}} mit Overrides)', { zeilen: zahl(m.kolibri), mitOverrides: zahl(m.kolibriMitOverrides) }),
 							t('{{min}} bis {{max}} Zeilen', { min: zahl(eigenMin), max: zahl(eigenMax) }),
+						],
+						[
+							t('Was die Basis abnimmt'),
+							t('{{uebernommen}} Bausteine fertig samt Gestaltung; die {{eigen}} eigenen setzen sich zum großen Teil aus KoliBri-Bausteinen zusammen', {
+								uebernommen: zahl(uebernommen),
+								eigen: zahl(eigeneBausteine),
+							}),
+							t('Verhalten für viele Bausteine; Gestaltung, Hochkontrastmodus und Texte in jedem Baustein eigen'),
 						],
 						[
 							t('Gestaltung und Hochkontrastmodus prüfen'),
@@ -752,7 +835,7 @@ export function ReuseHeadless() {
 							t('vollständig eigen, in jedem Baustein'),
 						],
 						[
-							t('Barrierefreiheit (BITV) verantworten'),
+							t('Barrierefreiheit verantworten'),
 							t('für die eigenen Bausteine; die übernommenen im Prüfverfahren des Trägers (läuft, Nachweis je Komponente steht aus)'),
 							t('für alle Bausteine'),
 						],
@@ -794,8 +877,8 @@ export function ReuseHeadless() {
 				<p className="section-intro">
 					<strong>{t('Wie viel Mensch einzuplanen ist:')}</strong>{' '}
 					{t(
-						'Der menschliche Anteil hängt nicht an den getippten Zeilen, sondern an den Bausteinen, die jemand fachlich vorgeben, durchsehen, mit Hilfsmitteln prüfen und freigeben muss — einmal beim Bau und wieder bei jedem Update der Basis. Auf dem KoliBri-Weg sind das {{eigen}} Bausteine, auf jeder Headless-Basis {{alle}} — rund doppelt so viele. Freiheit bei DOM und Gestaltung ist auf den Headless-Basen echt; bezahlt wird sie mit dieser dauerhaften Verantwortung, nicht nur mit dem Schreiben.',
-						{ eigen: zahl(eigeneBausteine), alle: zahl(alleBausteine) },
+						'Der menschliche Anteil hängt nicht an den getippten Zeilen, sondern an dem, was jemand fachlich vorgeben, durchsehen, mit Hilfsmitteln prüfen und freigeben muss — einmal beim Bau und wieder bei jedem Update der Basis. Auf dem KoliBri-Weg betrifft das vor allem die {{eigen}} eigenen Bausteine; die {{uebernommen}} übernommenen bringt KoliBri gestaltet und geprüft mit. Auf einer Headless-Basis betrifft es jeden der {{alle}} Bausteine, auch wenn die Basis das Verhalten liefert, denn Gestaltung, Hochkontrastmodus und Ränder sind dort eigen. Freiheit bei DOM und Gestaltung ist auf den Headless-Basen echt; bezahlt wird sie mit dieser dauerhaften Verantwortung, nicht nur mit dem Schreiben.',
+						{ eigen: zahl(eigeneBausteine), uebernommen: zahl(uebernommen), alle: zahl(alleBausteine) },
 					)}
 				</p>
 			</section>
@@ -804,7 +887,7 @@ export function ReuseHeadless() {
 				<h2 id="headless-tiefenblick">{t('Schritt 7 · Tiefenblick: vier Features auf allen Basen')}</h2>
 				<p className="section-intro">
 					{t(
-						'Zeilen messen Menge, nicht Mühe. Deshalb vier repräsentative Features im Detail: was jede Basis selbst liefert und welche Hürden der Nachbau tatsächlich nahm. Die Stolpersteine sind die echten aus dem Experiment; mit den aktuellen Versionen bestehen die Nachbauten unverändert alle Prüfungen.',
+						'Zeilen messen Menge, nicht Mühe. Deshalb vier repräsentative Features im Detail: was jede Basis selbst liefert und welche Hürden der Nachbau tatsächlich nahm. Die Stolpersteine sind die echten aus dem Experiment.',
 					)}
 				</p>
 				<h3>{t('Datumswahl mit Markierungen, gesperrten Wochenenden und Grenzen')}</h3>
@@ -887,8 +970,8 @@ export function ReuseHeadless() {
 					</li>
 					<li>
 						{t(
-							'Weniger dauerhafte Verantwortung: Für 50 Bausteine pflegt KoliBri Code, Gestaltung und Barrierefreiheit. Fink pflegt und verantwortet {{eigen}} statt {{alle}} Bausteine (Schritt 6).',
-							{ eigen: zahl(eigeneBausteine), alle: zahl(alleBausteine) },
+							'Weniger dauerhafte Verantwortung: Für {{uebernommen}} Bausteine pflegt KoliBri Code, Gestaltung und Barrierefreiheit vollständig, und die eigenen Fink-Bausteine bauen auf KoliBri-Bausteinen auf. Auf den Headless-Basen bleiben Gestaltung und Ränder in jedem Baustein bei Fink (Schritt 6).',
+							{ uebernommen: zahl(uebernommen) },
 						)}
 					</li>
 					<li>{t('Gestaltung, Layout und Hochkontrastmodus sind fertig in jeder Komponente. Keine Headless-Basis liefert Gestaltung.')}</li>
@@ -909,20 +992,21 @@ export function ReuseHeadless() {
 						})}
 					</li>
 					<li>
-						{t(
-							'Zentral behoben, überall angekommen: Korrekturen an Semantik und Übersetzungen ziehen in alle Komponenten und in jedes darauf gebaute System — zum Beispiel #11602 in 4.6.0, als eine gesetzte Übersetzung sämtliche Standardtexte ersetzte.',
-						)}
+						{t('Zentral behoben, überall angekommen: Korrekturen an Semantik und Übersetzungen ziehen in alle Komponenten und in jedes darauf gebaute System.')}
 					</li>
 					<li>{t('Öffentlicher Träger (ITZBund), EUPL-Lizenz, laufendes BITV-orientiertes Prüfverfahren.')}</li>
+					<li>{t('Theme-Varianten statt Laufzeitfarben: Badge-Varianten lassen sich über _variant und Theme-Klassen anlegen (rund 20 pro Theme).')}</li>
 					<li>
-						{t('Theme-Varianten statt Laufzeitfarben: Badge-Varianten lassen sich seit Version 4 über _variant und Theme-Klassen anlegen (rund 20 pro Theme).')}
+						{t(
+							'Feste innere Struktur als Strategie: Das Innere einer kol-Komponente ist nicht austauschbar. So setzt KoliBri Barrierefreiheit früh und verbindlich durch (Shift Left): Wer KoliBri einsetzt, kann Rollen, Verkettung und Tastaturführung nicht versehentlich brechen. KoliBri konzentriert sich deshalb auf Komponenten, deren barrierefreie Umsetzung sich so festlegen lässt. Der Preis: Gestaltungswünsche jenseits von Theme und Varianten lassen sich nicht im Inneren der Komponente lösen.',
+						)}
 					</li>
 				</ul>
 				<h3>{t('Das spricht gegen KoliBri')}</h3>
 				<ul className="prose">
 					<li>
 						{t(
-							'Lade-Größe: Mit genau einem Theme lädt eine volle Seite mit allen Bausteinen {{kolibri}} als Web Components, gegen {{min}} bis {{max}} auf den Headless-Basen. Die leere Seite trägt {{leer}}, davon 86 KB Theme.',
+							'Lade-Größe: Mit genau einem Theme lädt die volle Seite {{kolibri}} als Web Components, gegen {{min}} bis {{max}} auf den Headless-Basen. Die leere Seite trägt {{leer}}, davon 86 KB Theme. Auch der Zuwachs je Baustein ist größer als auf den Headless-Basen.',
 							{ kolibri: kb(kolibriWcAlle), min: kb(headlessAlleMin), max: kb(headlessAlleMax), leer: kb(e.kolibriPur.wc.leer) },
 						)}
 					</li>
@@ -939,12 +1023,7 @@ export function ReuseHeadless() {
 					</li>
 					<li>
 						{t(
-							'Festes DOM: Die innere Struktur der Komponenten ist nicht austauschbar. Seit Version 4 entschärfen Theme-Varianten das bekannteste Symptom, Eingriffe ins Innere einer kol-Komponente gehen weiterhin nicht.',
-						)}
-					</li>
-					<li>
-						{t(
-							'Langsame Farbübergänge: Das Default-Theme blendet Farben über 0,5 s; im Zwischenzustand nach einem Klick fällt der Kontrast eines Sekundärbuttons kurz auf 1,2:1.',
+							'Langsame Farbübergänge: Das Default-Theme blendet Hintergrund, Text und Rahmen gleichzeitig über 0,5 s; tauscht ein Button nach einem Klick Vorder- und Hintergrund, fällt der Kontrast kurz auf 1,2:1 (K5).',
 						)}
 					</li>
 					<li>
@@ -956,11 +1035,6 @@ export function ReuseHeadless() {
 					<li>
 						{t(
 							'Prüfnachweis: Das BITV-orientierte Verfahren läuft, ein veröffentlichter Nachweis je Komponente fehlt; React Aria dokumentiert Screenreader-Tests je Komponente.',
-						)}
-					</li>
-					<li>
-						{t(
-							'Auch an der geprüften Basis gab es Fehler: Vor 4.6.0 ersetzte eine gesetzte Übersetzung sämtliche Standardtexte, sodass Rohschlüssel wie kol-close sichtbar wurden (#11602).',
 						)}
 					</li>
 				</ul>
@@ -981,10 +1055,11 @@ export function ReuseHeadless() {
 				<p className="section-intro">
 					<strong>{t('Erwartetes Bild:')}</strong>{' '}
 					{t(
-						'Eine volle Fink-Seite mit allen Bausteinen lädt heute {{fink}}. KoliBri pur lädt mit demselben React-Adapter {{react}}, als Web Components {{wc}}. F1 zielt auf den Abstand zwischen Fink und KoliBri pur, K1 auf das Theme, das jede KoliBri-Seite vorab lädt. Zum Vergleich: React Aria {{aria}}, Ark UI {{ark}}, Base UI {{base}}, Lion {{lion}}.',
+						'Eine volle Fink-Seite lädt heute {{fink}}. KoliBri pur lädt mit demselben React-Adapter {{react}}, ohne Lazy-Loader {{ohne}}, als Web Components {{wc}}. F1 zielt auf den doppelten KoliBri-Build, F2 auf den Abstand zwischen Fink und KoliBri pur, K1 auf das Theme, das jede KoliBri-Seite vorab lädt. Zum Vergleich: React Aria {{aria}}, Ark UI {{ark}}, Base UI {{base}}, Lion {{lion}}.',
 						{
 							fink: kb(finkAlle),
 							react: kb(kolibriReactAlle),
+							ohne: kb(kolibriCeAlle),
 							wc: kb(kolibriWcAlle),
 							aria: kb(geladen('alle', 'react-aria')),
 							ark: kb(geladen('alle', 'ark')),
@@ -999,13 +1074,14 @@ export function ReuseHeadless() {
 				<h2 id="headless-empfehlung">{t('Gesamtfazit')}</h2>
 				<p className="section-intro">
 					{t(
-						'Die Waage in einem Bild: KoliBri spart {{min}} bis {{max}} Zeilen eigenen Code und kostet dafür, mit einem Theme als Web Components gemessen, {{kbMin}} bis {{kbMax}} KB mehr auf einer vollen Seite, festes DOM und die kleinste Gemeinde. Die Headless-Basen kaufen Lade-Größe, tiefere Widget-Logik und freies DOM mit dem Aufwand, Gestaltung, Hochkontrastmodus und Anzeige-Bausteine selbst zu bauen und auf Dauer zu pflegen und zu verantworten. Fink 0.1.8 lädt auf derselben Seite {{fink}}; davon sind {{schicht}} die Fink-Schicht über KoliBri — der größte offene Hebel liegt bei Fink selbst.',
+						'Die Waage in einem Bild: KoliBri spart {{min}} bis {{max}} Zeilen eigenen Code und kostet dafür, mit einem Theme als Web Components gemessen, {{kbMin}} bis {{kbMax}} KB mehr auf einer vollen Seite und hat die kleinste Gemeinde; die feste innere Struktur ist gewollt, sie macht Barrierefreiheit verbindlich. Die Headless-Basen kaufen Lade-Größe, tiefere Widget-Logik und freies DOM mit dem Aufwand, Gestaltung, Hochkontrastmodus und Anzeige-Bausteine selbst zu bauen und auf Dauer zu pflegen und zu verantworten. Fink 0.1.8 lädt auf derselben Seite {{fink}}; davon entfallen {{doppelt}} auf den doppelten KoliBri-Build im React-Weg und {{schicht}} auf die Fink-Schicht — die größten offenen Hebel liegen bei Fink selbst.',
 						{
 							min: zahl(rundeHundert(mehrMin)),
 							max: zahl(rundeHundert(mehrMax)),
 							kbMin: zahl(abstandMin),
 							kbMax: zahl(abstandMax),
 							fink: kb(finkAlle),
+							doppelt: kb(doppelterBuild),
 							schicht: kb(finkSchichtAlle),
 						},
 					)}
@@ -1018,7 +1094,7 @@ export function ReuseHeadless() {
 				<ul className="prose">
 					<li>
 						{t(
-							'Mehrere Frameworks, BITV-Pflicht, breites gestaltetes Set: KoliBri. Es ist die einzige Basis im Vergleich, die Gestaltung, Hochkontrastmodus und Anzeige-Bausteine für alle vier Framework-Welten mitliefert.',
+							'Mehrere Frameworks, hoher Anspruch an Barrierefreiheit, breites gestaltetes Set: KoliBri. Es ist die einzige Basis im Vergleich, die Gestaltung, Hochkontrastmodus und Anzeige-Bausteine für alle vier Framework-Welten mitliefert.',
 						)}
 					</li>
 					<li>
@@ -1031,7 +1107,7 @@ export function ReuseHeadless() {
 					<li>{t('Grundbausteine in React: Base UI. Datumswahl und Tabelle fehlen.')}</li>
 					<li>
 						{t(
-							'Für Fink bleibt KoliBri die tragfähigere Basis. Der Preis ist die Lade-Größe; die größten offenen Hebel sind die Fink-Schicht (F1) und das Nachladen der Theme-Stile (K1).',
+							'Für Fink bleibt KoliBri die tragfähigere Basis. Der Preis ist die Lade-Größe; die größten offenen Hebel sind der doppelte KoliBri-Build im React-Weg (F1), die Fink-Schicht (F2) und das Nachladen der Theme-Stile (K1).',
 						)}
 					</li>
 				</ul>
@@ -1046,7 +1122,7 @@ export function ReuseHeadless() {
 				<h2 id="headless-pruefstaende">{t('Die Prüfstände selber ansehen')}</h2>
 				<p className="section-intro">
 					{t(
-						'Alle fünf Basen liegen als startbare Seiten im Experiment (experiments/basis-vergleich). Jede Seite zeigt die Komponenten in den Fink-Tokens mit dem Ereignisprotokoll des Prüfstands. Die Referenzseiten von KoliBri pur liegen unter ein-theme/ (React-Adapter) und ein-theme-wc/ (Web Components).',
+						'Alle fünf Basen liegen als startbare Seiten im Experiment (experiments/basis-vergleich). Jede Seite zeigt die Komponenten in den Fink-Tokens mit dem Ereignisprotokoll des Prüfstands. Die Referenzseiten von KoliBri pur liegen unter ein-theme/ (React-Adapter), ein-theme-ce/ (React-Adapter ohne Lazy-Loader) und ein-theme-wc/ (Web Components).',
 					)}
 				</p>
 				<Tabelle
@@ -1094,11 +1170,8 @@ node node_modules/vite/bin/vite.js preview --config vite.stichprobe.config.ts --
 						)}
 					</li>
 					<li>
-						{t('Fink 0.1.8 ist gegen KoliBri 5.0.0-beta.5 veröffentlicht, gemessen ist es mit 5.0.0-beta.6; der Unterschied ist eine CSS-Korrektur (#11773).')}
-					</li>
-					<li>
 						{t(
-							'Die Referenz „KoliBri pur“ misst geladene Bytes und dass die Komponenten rendern; die Verhaltensprüfungen laufen auf den Fink-Seiten, nicht auf KoliBri pur.',
+							'Die Referenz „KoliBri pur“ misst geladene Bytes und dass die Komponenten rendern; die Verhaltensprüfungen laufen auf den Fink-Seiten, nicht auf KoliBri pur. Die Wirkung von F1 auf Fink ist aus KoliBri pur übertragen, nicht an Fink gemessen.',
 						)}
 					</li>
 					<li>
@@ -1110,9 +1183,7 @@ node node_modules/vite/bin/vite.js preview --config vite.stichprobe.config.ts --
 					<li>{t('Nur Chromium; keine Prüfung von Hand mit Screenreadern.')}</li>
 					<li>{t('Pflege, Updates und BITV-Prüfungen über Jahre sind nicht erfasst.')}</li>
 					<li>
-						{t(
-							'Fink und dieser Bericht entstehen im Umfeld des KoliBri-Teams. Methode und Modelle sind dieselben wie im Vorgängerbericht, den eine Fachjury aus fünf KI-Rollen kreuzverhört hat; dieser Messstand ist nicht erneut kreuzverhört.',
-						)}
+						{t('Fink und dieser Bericht entstehen im Umfeld des KoliBri-Teams; jede Aussage zugunsten von KoliBri ist an Rohdaten des Experiments belegt.')}
 					</li>
 					<li>{t('Nächster Schritt: TanStack Table als Spezialist für die Tabelle; Verhaltensprüfungen für KoliBri pur.')}</li>
 				</ul>

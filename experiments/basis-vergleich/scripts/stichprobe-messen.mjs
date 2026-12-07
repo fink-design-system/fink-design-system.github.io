@@ -21,7 +21,7 @@ import { BESTAND, KOMPONENTEN, PAAR, SEITEN, VARIANTEN, ART_FOLGE } from '../sti
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
-const finkRepo = process.env.FINK_REPO ?? resolve(root, '../../../github-private');
+const finkRepo = process.env.FINK_REPO ?? resolve(root, '../../../component-library');
 const FINK_TAG = process.env.FINK_TAG ?? 'v0.1.8';
 const gitShow = promisify(execFile);
 
@@ -105,7 +105,8 @@ async function messen(browser, url) {
 }
 
 async function geladen() {
-	const server = startPreview(PORT, 'dist-stichprobe');
+	// Eigener Build je Seite (scripts/je-seite-bauen.mjs), damit keine Seite Code einer anderen mitlädt.
+	const server = startPreview(PORT, 'dist-je-seite');
 	await new Promise((r) => setTimeout(r, 3000));
 	const browser = await chromium.launch();
 	const out = {};

@@ -19,7 +19,7 @@ import { attribute, classify, loadedScripts } from './quellen.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
-const finkSrc = process.env.FINK_SRC ?? resolve(root, '../../../github-private/packages/components/src');
+const finkSrc = process.env.FINK_SRC ?? resolve(root, '../../../component-library/packages/components/src');
 const gz = (text) => gzipSync(text).length;
 const kb = (n) => (n / 1024).toLocaleString('de-DE', { maximumFractionDigits: n < 10240 ? 1 : 0 });
 

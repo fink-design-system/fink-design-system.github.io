@@ -11,15 +11,20 @@ import { SEITEN } from './stichprobe.manifest.mjs';
  *
  * NUR=<Teil des Seitenpfads> baut nur die Seiten, deren Pfad den Teil enthält (zum schnellen Iterieren,
  * zum Beispiel NUR=-fink). Für die Messung immer vollständig bauen.
+ *
+ * EINSTIEG=<Seitenpfad> und AUSGABE=<Ordner> bauen genau eine Seite in einen Ordner, ohne ihn zu leeren
+ * (scripts/je-seite-bauen.mjs). So bekommt jede Seite ihren eigenen Build: Was eine andere Seite aus einer
+ * Sammeldatei braucht, landet nicht mit auf dieser.
  */
 const nur = process.env.NUR ?? '';
-const seiten = SEITEN.filter((seite) => !nur || seite.pfad.includes(nur));
+const einstieg = process.env.EINSTIEG;
+const seiten = SEITEN.filter((seite) => (einstieg ? seite.pfad === einstieg : !nur || seite.pfad.includes(nur)));
 
 export default defineConfig({
 	plugins: [react()],
 	build: {
-		outDir: 'dist-stichprobe',
-		emptyOutDir: true,
+		outDir: process.env.AUSGABE ?? 'dist-stichprobe',
+		emptyOutDir: !einstieg,
 		sourcemap: process.env.SOURCEMAP === '1',
 		chunkSizeWarningLimit: 20000,
 		rollupOptions: {

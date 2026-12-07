@@ -1,7 +1,10 @@
-import { PflichtfeldDemo, DialogDemo, TabsDemo, TabelleDemo, KalenderDemo } from '../demos/react-aria';
+import { PflichtfeldDemo } from '../demos/react-aria/input-text';
+import { DialogDemo } from '../demos/react-aria/dialog';
+import { TabsDemo } from '../demos/react-aria/tabs';
+import { TabelleDemo } from '../demos/react-aria/table-stateful';
 import { reactAriaSeite } from '../geruest-react-aria';
 
-/** Alle fünf Komponenten der Stichprobe auf einer Seite: misst, was eine Seite lädt, die alles zeigt. */
+/** Die vier Komponenten, die alle Basen und KoliBri pur haben (ohne Kalender) auf einer Seite: misst, was eine Seite lädt, die alles zeigt. */
 reactAriaSeite(
 	'Alle Komponenten',
 	'',
@@ -21,10 +24,6 @@ reactAriaSeite(
 		<section aria-labelledby="alle-sortierbare-tabelle">
 			<h2 id="alle-sortierbare-tabelle">Sortierbare Tabelle</h2>
 			<TabelleDemo />
-		</section>
-		<section aria-labelledby="alle-monatskalender">
-			<h2 id="alle-monatskalender">Monatskalender</h2>
-			<KalenderDemo />
 		</section>
 	</>,
 );

@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BESTAND, ART_FOLGE, ARTEN } from '../stichprobe.manifest.mjs';
+import { BESTAND, ART_FOLGE, ARTEN, KOMPONENTEN } from '../stichprobe.manifest.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
@@ -23,6 +23,7 @@ const kolibriPurRoh = lies('kolibri-pur.json');
 const adapter = lies('adapter-probe.json');
 const overrides = lies('overrides.json');
 const sterne = lies('sterne.json');
+const paarUmfang = lies('paar-umfang.json');
 
 const VERSIONEN = {
 	fink: `Fink 0.1.8 (KoliBri 5.0.0-beta.6)`,
@@ -34,12 +35,16 @@ const VERSIONEN = {
 
 const kb = (n) => Math.round(n / 1024);
 
-/** Code-Zeilen je Komponente und Variante (null = kein Messwert). */
+/**
+ * Code-Zeilen je Komponente und Variante (null = kein Messwert). 1:1-Bausteine von KoliBri zählen auf der
+ * Fink-Seite 0: KoliBri liefert sie, Fink registriert sie nur unter seinem Präfix.
+ */
+const herkunft = Object.fromEntries(KOMPONENTEN.map((k) => [k.id, k.herkunft]));
 const code = {};
 for (const [id, varianten] of Object.entries(messung.code)) {
 	code[id] = {};
 	for (const [v, totals] of Object.entries(varianten)) {
-		code[id][v] = totals?.total ?? null;
+		code[id][v] = totals?.total ?? (v === 'fink' && herkunft[id] === '1:1' ? 0 : null);
 	}
 }
 
@@ -71,11 +76,15 @@ const arten = ART_FOLGE.map((art) => {
 	};
 });
 
-/** KoliBri pur mit genau einem Theme (eigener Build ohne Fink): React-Adapter und reine Web Components. */
-const kolibriPur = { react: {}, wc: {} };
+/**
+ * KoliBri pur mit genau einem Theme (eigener Build je Seite, ohne Fink): React-Adapter wie empfohlen (Lazy-Loader
+ * plus Adapter), React-Adapter ohne Lazy-Loader und reine Web Components.
+ */
+const kolibriPur = { react: {}, reactOhneLoader: {}, wc: {} };
+const PUR_ORDNER = { 'ein-theme': 'react', 'ein-theme-ce': 'reactOhneLoader', 'ein-theme-wc': 'wc' };
 for (const [pfad, w] of Object.entries(kolibriPurRoh)) {
 	const [ordner, seite] = pfad.split('/');
-	kolibriPur[ordner === 'ein-theme' ? 'react' : 'wc'][seite] = w.ohneSchriften;
+	kolibriPur[PUR_ORDNER[ordner]][seite] = w.ohneSchriften;
 }
 
 const ergebnis = {
@@ -93,6 +102,7 @@ const ergebnis = {
 	modelle: { kolibri: modelle.kolibri, finkOverrides: modelle.finkOverrides, kolibriMitOverrides: modelle.kolibriMitOverrides, anzeigeAdoptiertA: modelle.anzeigeAdoptiertA, A: modelle.A, B: modelle.B, C: modelle.C },
 	overrides: { zeilen: overrides.zeilen, eintraege: overrides.eintraege },
 	kolibriPur,
+	paarUmfang: { gezaehlt: paarUmfang.gezaehlt, gleicherUmfang: paarUmfang.gleicherUmfang, mehrumfang: paarUmfang.mehrumfang, kolibriUmgehung: paarUmfang.davonKolibriUmgehung.zeilen },
 	adapterProbe: adapter.proben,
 	sterne: sterne.sterne,
 };
@@ -100,7 +110,7 @@ const ergebnis = {
 const ts = `/**
  * Messwerte des Headless-Vergleichs, erzeugt aus dem Experiment experiments/basis-vergleich
  * (scripts/stichprobe-website.mjs, Quellen: results/stichprobe.json, hochrechnung.json, modelle.json, kolibri-pur.json,
- * adapter-probe.json, overrides.json und sterne.json).
+ * adapter-probe.json, overrides.json, sterne.json und paar-umfang.json).
  * Stand ${ergebnis.stand}, Fink-Quellen am Tag ${ergebnis.finkTag}. Nicht von Hand bearbeiten.
  */
 
@@ -118,7 +128,8 @@ export interface HeadlessErgebnis {
 	};
 	modelle: { kolibri: number; finkOverrides: number; kolibriMitOverrides: number; anzeigeAdoptiertA: number; A: Record<string, number>; B: Record<string, number>; C: Record<string, number> };
 	overrides: { zeilen: number; eintraege: number };
-	kolibriPur: { react: Record<string, number>; wc: Record<string, number> };
+	kolibriPur: { react: Record<string, number>; reactOhneLoader: Record<string, number>; wc: Record<string, number> };
+	paarUmfang: { gezaehlt: number; gleicherUmfang: number; mehrumfang: { was: string; zeilen: number }[]; kolibriUmgehung: number };
 	adapterProbe: { import: string; kb: number; klassen: number }[];
 	sterne: Record<string, number>;
 }

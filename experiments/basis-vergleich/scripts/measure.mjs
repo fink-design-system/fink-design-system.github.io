@@ -5,7 +5,7 @@
  *
  * Die Fink-Variante ist die veröffentlichte npm-Fassung (@fink-ui/react und @fink-ui/components 0.1.1, KoliBri
  * 5.0.0-beta.3 eingebündelt). Die gezählten Fink-Quellen liegen im privaten Monorepo; ihr Standort kommt über
- * FINK_SRC, standardmäßig das Nebenverzeichnis github-private.
+ * FINK_SRC, standardmäßig das Nebenverzeichnis component-library.
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -17,7 +17,7 @@ import { count, countLocales, paarDateien } from './zeilen.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
-const finkSrc = process.env.FINK_SRC ?? resolve(root, '../../../github-private/packages/components/src');
+const finkSrc = process.env.FINK_SRC ?? resolve(root, '../../../component-library/packages/components/src');
 
 /** Was jede Variante selbst schreiben musste. Bei Fink sind das die Quellen beider Komponenten. */
 const VARIANTS = paarDateien({ finkSrc, root });
