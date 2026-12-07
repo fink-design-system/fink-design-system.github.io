@@ -299,14 +299,14 @@ const PLAN = [
 		status: 'Idee',
 	},
 	{
-		prio: 'F3',
-		an: 'Fink',
-		hebel: 'Laufzeit-Farbauflösung (utils/resolve-color.ts, 53 Zeilen, genutzt von Chip, Avatar-Gruppe und Status) auf _variant umstellen.',
+		prio: 'K9',
+		an: 'KoliBri',
+		hebel: 'Badge-Farben aus dem Theme: kol-badge eine Variante (_variant) geben, deren Farben im Theme hinterlegt sind (Issue #9311).',
 		wirkung: t(
-			'Badge-Varianten lassen sich über _variant und Theme-Klassen anlegen. Allein der Chip braucht heute {{zeilen}} Zeilen Farbauflösung, weil kol-badge Farben selbst auswertet und keine CSS-Variablen annimmt.',
+			'kol-badge nimmt heute nur Hex-Werte oder Farbpaare an und setzt sie als Inline-Style; Theme-Farben und CSS-Variablen kommen nicht an. Fink löst seine Token-Farben deshalb zur Laufzeit auf (utils/resolve-color.ts, 53 Zeilen, genutzt von Chip, Avatar-Gruppe und Status), allein im Chip {{zeilen}} Zeilen. Mit Varianten fällt das weg.',
 			{ zeilen: zahl(paar.kolibriUmgehung) },
 		),
-		status: 'Aufräumen',
+		status: 'gemessen (Zeilen)',
 	},
 ] as const;
 
@@ -537,7 +537,7 @@ export function ReuseHeadless() {
 				<p className="section-intro">
 					<strong>{t('Warum braucht Fink bei Tag-Eingabe und Datei-Upload mehr Zeilen?')}</strong>{' '}
 					{t(
-						'Gezählt sind {{gezaehlt}} Zeilen, davon gehen {{mehr}} über die gemeinsame Vorgabe hinaus: Sprachwechsel zur Laufzeit ({{sprache}}), ein Chip, der auch als umschaltbarer Filter mit Anzahl und Icons dient ({{chip}}), und Farbhelfer, die andere Fink-Komponenten nutzen ({{helfer}}). Bei gleichem Umfang bleiben {{gleich}} gegen {{aria}} (React Aria) und {{lion}} (Lion). Den Rest erklären zwei Dinge: {{umgehung}} Zeilen Farbauflösung, weil kol-badge Farben selbst auswertet und keine CSS-Variablen annimmt (F3), und die Drop-Zone mit Dateiliste, die KoliBri nicht hat — kol-input-file ist nur das Dateifeld, während React Aria (DropZone, FileTrigger) und Lion (lion-input-file) beides mitbringen (K4).',
+						'Gezählt sind {{gezaehlt}} Zeilen, davon gehen {{mehr}} über die gemeinsame Vorgabe hinaus: Sprachwechsel zur Laufzeit ({{sprache}}), ein Chip, der auch als umschaltbarer Filter mit Anzahl und Icons dient ({{chip}}), und Farbhelfer, die andere Fink-Komponenten nutzen ({{helfer}}). Bei gleichem Umfang bleiben {{gleich}} gegen {{aria}} (React Aria) und {{lion}} (Lion). Den Rest erklären zwei Dinge: {{umgehung}} Zeilen Farbauflösung, weil kol-badge nur Hex-Werte annimmt und keine Farben aus dem Theme (K9), und die Drop-Zone mit Dateiliste, die KoliBri nicht hat — kol-input-file ist nur das Dateifeld, während React Aria (DropZone, FileTrigger) und Lion (lion-input-file) beides mitbringen (K4).',
 						{
 							gezaehlt: zahl(paar.gezaehlt),
 							mehr: zahl(paar.gezaehlt - paar.gleicherUmfang),
@@ -995,7 +995,6 @@ export function ReuseHeadless() {
 						{t('Zentral behoben, überall angekommen: Korrekturen an Semantik und Übersetzungen ziehen in alle Komponenten und in jedes darauf gebaute System.')}
 					</li>
 					<li>{t('Öffentlicher Träger (ITZBund), EUPL-Lizenz, laufendes BITV-orientiertes Prüfverfahren.')}</li>
-					<li>{t('Theme-Varianten statt Laufzeitfarben: Badge-Varianten lassen sich über _variant und Theme-Klassen anlegen (rund 20 pro Theme).')}</li>
 					<li>
 						{t(
 							'Feste innere Struktur als Strategie: Das Innere einer kol-Komponente ist nicht austauschbar. So setzt KoliBri Barrierefreiheit früh und verbindlich durch (Shift Left): Wer KoliBri einsetzt, kann Rollen, Verkettung und Tastaturführung nicht versehentlich brechen. KoliBri konzentriert sich deshalb auf Komponenten, deren barrierefreie Umsetzung sich so festlegen lässt. Der Preis: Gestaltungswünsche jenseits von Theme und Varianten lassen sich nicht im Inneren der Komponente lösen.',
