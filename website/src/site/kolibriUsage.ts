@@ -6,7 +6,12 @@ import { reuse } from '../catalog/reuse';
  * Ermittelt zur Build-Zeit, welche KoliBri-Komponenten die Showcase (Patterns, Kompositionen, Doku)
  * und die Fink-Komponenten tatsächlich verwenden.
  */
-const sources = import.meta.glob(['../**/*.tsx', '../**/*.ts', '!../i18n/**'], { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+// Der Headless-Report ist vorerst nicht veröffentlicht und zählt deshalb nicht mit.
+const sources = import.meta.glob(['../**/*.tsx', '../**/*.ts', '!../i18n/**', '!../pages/ReuseHeadless.tsx', '!../site/headless-ergebnis.ts'], {
+	query: '?raw',
+	import: 'default',
+	eager: true,
+}) as Record<string, string>;
 
 const toTag = (name: string) =>
 	`fink-${name

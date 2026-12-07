@@ -13,7 +13,6 @@ import { PatternDetail } from './pages/PatternDetail';
 import { PatternsIndex } from './pages/PatternsIndex';
 import { Reuse } from './pages/Reuse';
 import { ReuseComposition } from './pages/ReuseComposition';
-import { ReuseHeadless } from './pages/ReuseHeadless';
 import { ReuseMigration } from './pages/ReuseMigration';
 import { ReusePerformance } from './pages/ReusePerformance';
 import { navigate, useRoute } from './router';
@@ -53,7 +52,6 @@ function renderPage(route: string) {
 	if (route === '/reuse/composition') return <ReuseComposition />;
 	if (route === '/reuse/performance') return <ReusePerformance />;
 	if (route === '/reuse/migration') return <ReuseMigration />;
-	if (route === '/reuse/headless') return <ReuseHeadless />;
 	return <Home />;
 }
 
@@ -121,9 +119,7 @@ export function App() {
 						? t('Migration & Mapping')
 						: route === '/reuse/vergleich'
 							? t('Vergleich')
-							: route === '/reuse/headless'
-								? t('Headless-Vergleich')
-								: undefined;
+							: undefined;
 		document.title = `${reportTitle ?? page?.label ?? 'Start'} · Fink Design System`;
 		window.scrollTo({ top: 0 });
 	}, [route]);
