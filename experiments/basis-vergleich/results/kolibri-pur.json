@@ -1,0 +1,104 @@
+{
+	"ein-theme/leer": {
+		"gesamt": 196,
+		"ohneSchriften": 196,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"ein-theme/input-text": {
+		"gesamt": 349,
+		"ohneSchriften": 349,
+		"schriften": 0,
+		"gerendert": [
+			"kol-input-text"
+		]
+	},
+	"ein-theme/dialog": {
+		"gesamt": 340,
+		"ohneSchriften": 340,
+		"schriften": 0,
+		"gerendert": [
+			"kol-button",
+			"kol-dialog"
+		]
+	},
+	"ein-theme/tabs": {
+		"gesamt": 331,
+		"ohneSchriften": 331,
+		"schriften": 0,
+		"gerendert": [
+			"kol-tabs"
+		]
+	},
+	"ein-theme/table-stateful": {
+		"gesamt": 371,
+		"ohneSchriften": 371,
+		"schriften": 0,
+		"gerendert": [
+			"kol-table-stateful"
+		]
+	},
+	"ein-theme/alle": {
+		"gesamt": 398,
+		"ohneSchriften": 398,
+		"schriften": 0,
+		"gerendert": [
+			"kol-input-text",
+			"kol-button",
+			"kol-dialog",
+			"kol-tabs",
+			"kol-table-stateful"
+		]
+	},
+	"ein-theme-wc/leer": {
+		"gesamt": 130,
+		"ohneSchriften": 130,
+		"schriften": 0,
+		"gerendert": []
+	},
+	"ein-theme-wc/input-text": {
+		"gesamt": 177,
+		"ohneSchriften": 177,
+		"schriften": 0,
+		"gerendert": [
+			"kol-input-text"
+		]
+	},
+	"ein-theme-wc/dialog": {
+		"gesamt": 169,
+		"ohneSchriften": 169,
+		"schriften": 0,
+		"gerendert": [
+			"kol-button",
+			"kol-dialog"
+		]
+	},
+	"ein-theme-wc/tabs": {
+		"gesamt": 160,
+		"ohneSchriften": 160,
+		"schriften": 0,
+		"gerendert": [
+			"kol-tabs"
+		]
+	},
+	"ein-theme-wc/table-stateful": {
+		"gesamt": 200,
+		"ohneSchriften": 200,
+		"schriften": 0,
+		"gerendert": [
+			"kol-table-stateful"
+		]
+	},
+	"ein-theme-wc/alle": {
+		"gesamt": 227,
+		"ohneSchriften": 227,
+		"schriften": 0,
+		"gerendert": [
+			"kol-input-text",
+			"kol-button",
+			"kol-dialog",
+			"kol-tabs",
+			"kol-table-stateful"
+		]
+	}
+}

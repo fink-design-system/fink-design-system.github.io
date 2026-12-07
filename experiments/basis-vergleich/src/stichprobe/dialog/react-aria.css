@@ -1,0 +1,21 @@
+/* Modaler Dialog auf React Aria: Hintergrund und Fläche aus den Fink-Tokens. */
+.sp-modal {
+	background: rgb(0 0 0 / 0.4);
+}
+
+.sp-dialog {
+	max-width: 28rem;
+	margin: 18vh auto 0;
+	padding: var(--fink-space-5);
+	border-radius: var(--fink-radius-lg);
+	background: var(--fink-color-light);
+	box-shadow: var(--fink-elevation-3);
+	font-family: var(--fink-font-family);
+	color: var(--fink-color-text);
+}
+
+@media (forced-colors: active) {
+	.sp-dialog {
+		border: 2px solid CanvasText;
+	}
+}

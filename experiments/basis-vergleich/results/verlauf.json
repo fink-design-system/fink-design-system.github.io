@@ -1,0 +1,205 @@
+{
+	"stand": "2026-11-28",
+	"methode": "reale Seitenaufrufe im Chromium, Skripte/Stylesheets/Schriften je Antwort komprimiert: gzip und Brotli (nachgerechnet, Stufe 5); Integrationsseite kolibri-core.html auf Ausgabe geprüft",
+	"versionen": [
+		{
+			"key": "4.0",
+			"version": "4.0.3",
+			"dist": "dist-einzeln/kolibri-core-4.0",
+			"integration": {
+				"anfragen": 17,
+				"minifiziert": 850597,
+				"gzip": 154474,
+				"brotli": 132892,
+				"gezeichnet": "ja",
+				"konsolenfehler": 0
+			}
+		},
+		{
+			"key": "4.1",
+			"version": "4.1.4",
+			"dist": "dist-einzeln/kolibri-core-4.1",
+			"integration": {
+				"anfragen": 13,
+				"minifiziert": 6400445,
+				"gzip": 1002802,
+				"brotli": 134860,
+				"gezeichnet": "ja",
+				"konsolenfehler": 0
+			}
+		},
+		{
+			"key": "4.2",
+			"version": "4.2.1",
+			"dist": "dist-einzeln/kolibri-core-4.2",
+			"integration": {
+				"anfragen": 14,
+				"minifiziert": 7815665,
+				"gzip": 1221418,
+				"brotli": 140603,
+				"gezeichnet": "ja",
+				"konsolenfehler": 0
+			}
+		},
+		{
+			"key": "4.3",
+			"version": "4.3.0",
+			"dist": "dist-einzeln/kolibri-core-4.3",
+			"integration": {
+				"anfragen": 14,
+				"minifiziert": 7833415,
+				"gzip": 1224911,
+				"brotli": 142241,
+				"gezeichnet": "ja",
+				"konsolenfehler": 0
+			}
+		},
+		{
+			"key": "4.4",
+			"version": "4.4.0",
+			"dist": "dist-einzeln/kolibri-core-4.4",
+			"integration": {
+				"anfragen": 14,
+				"minifiziert": 13405153,
+				"gzip": 1873542,
+				"brotli": 174281,
+				"gezeichnet": "ja",
+				"konsolenfehler": 0
+			}
+		},
+		{
+			"key": "4.5",
+			"version": "4.5.0",
+			"dist": "dist-einzeln/kolibri-core-4.5",
+			"integration": {
+				"anfragen": 30,
+				"minifiziert": 13823590,
+				"gzip": 1987347,
+				"brotli": 203077,
+				"gezeichnet": "ja",
+				"konsolenfehler": 0
+			}
+		},
+		{
+			"key": "4.6",
+			"version": "4.6.0",
+			"dist": "dist-einzeln/kolibri-core-4.6",
+			"integration": {
+				"anfragen": 26,
+				"minifiziert": 1334986,
+				"gzip": 218383,
+				"brotli": 167500,
+				"gezeichnet": "ja",
+				"konsolenfehler": 0
+			}
+		},
+		{
+			"key": "4.7-rc0",
+			"version": "4.7.0-rc.0",
+			"dist": "dist-einzeln/kolibri-core-4.7-rc0",
+			"integration": {
+				"anfragen": 26,
+				"minifiziert": 1199275,
+				"gzip": 163500,
+				"brotli": 116788,
+				"gezeichnet": "ja",
+				"konsolenfehler": 0
+			}
+		},
+		{
+			"key": "4.7-rc1",
+			"version": "4.7.0-rc.1",
+			"dist": "dist-einzeln/kolibri-core-4.7-rc1",
+			"integration": {
+				"anfragen": 26,
+				"minifiziert": 1199444,
+				"gzip": 163282,
+				"brotli": 116427,
+				"gezeichnet": "ja",
+				"konsolenfehler": 0
+			}
+		},
+		{
+			"key": "4.7-rc2",
+			"version": "4.7.0-rc.2",
+			"dist": "dist-einzeln/kolibri-core-4.7-rc2",
+			"integration": {
+				"anfragen": 26,
+				"minifiziert": 1199444,
+				"gzip": 163294,
+				"brotli": 116494,
+				"gezeichnet": "ja",
+				"konsolenfehler": 0
+			}
+		},
+		{
+			"key": "4.7-rc3",
+			"version": "4.7.0-rc.3",
+			"dist": "dist-einzeln/kolibri-core-4.7-rc3",
+			"integration": {
+				"anfragen": 26,
+				"minifiziert": 1199549,
+				"gzip": 163296,
+				"brotli": 116552,
+				"gezeichnet": "ja",
+				"konsolenfehler": 0
+			}
+		},
+		{
+			"key": "5.0-beta2",
+			"version": "5.0.0-beta.2",
+			"dist": "dist-einzeln/kolibri-core-5.0-beta2",
+			"integration": {
+				"anfragen": 25,
+				"minifiziert": 1197821,
+				"gzip": 162950,
+				"brotli": 116316,
+				"gezeichnet": "ja",
+				"konsolenfehler": 0
+			}
+		},
+		{
+			"key": "5.0-beta3",
+			"version": "5.0.0-beta.3",
+			"dist": "dist-einzeln/kolibri-core-5.0-beta3",
+			"integration": {
+				"anfragen": 25,
+				"minifiziert": 1197988,
+				"gzip": 162693,
+				"brotli": 115836,
+				"gezeichnet": "ja",
+				"konsolenfehler": 0
+			}
+		},
+		{
+			"key": "5.0-beta4",
+			"version": "5.0.0-beta.4",
+			"dist": "dist-einzeln/kolibri-core-5.0-beta4",
+			"integration": {
+				"anfragen": 25,
+				"minifiziert": 1199485,
+				"gzip": 163892,
+				"brotli": 117156,
+				"gezeichnet": "ja",
+				"konsolenfehler": 0
+			}
+		}
+	],
+	"referenz": {
+		"fink": {
+			"name": "Fink 0.1.1 (KoliBri 5.0.0-beta.3)",
+			"gesamtGzip": 697358,
+			"requests": 71
+		},
+		"react-aria": {
+			"name": "React Aria",
+			"gesamtGzip": 162245,
+			"requests": 7
+		},
+		"lion": {
+			"name": "Lion",
+			"gesamtGzip": 73115,
+			"requests": 11
+		}
+	}
+}

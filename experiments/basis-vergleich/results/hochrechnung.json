@@ -1,0 +1,241 @@
+{
+	"stand": "2026-12-06",
+	"finkTag": "v0.1.8",
+	"arten": [
+		{
+			"art": "einfach",
+			"name": "Einfache Bedien- und Formularelemente",
+			"n": 18,
+			"fink": 477,
+			"varianten": {
+				"react-aria": {
+					"mittelwert": 86,
+					"werte": [
+						86
+					],
+					"schätzung": 1548
+				},
+				"lion": {
+					"mittelwert": 88,
+					"werte": [
+						88
+					],
+					"schätzung": 1584
+				},
+				"ark": {
+					"mittelwert": 78,
+					"werte": [
+						78
+					],
+					"schätzung": 1404
+				},
+				"base-ui": {
+					"mittelwert": 78,
+					"werte": [
+						78
+					],
+					"schätzung": 1404
+				}
+			}
+		},
+		{
+			"art": "eingabe",
+			"name": "Zusammengesetzte Eingaben",
+			"n": 10,
+			"fink": 1117,
+			"varianten": {
+				"react-aria": {
+					"mittelwert": 229,
+					"werte": [
+						229
+					],
+					"schätzung": 2290
+				},
+				"lion": {
+					"mittelwert": 239,
+					"werte": [
+						239
+					],
+					"schätzung": 2390
+				},
+				"ark": null,
+				"base-ui": null
+			}
+		},
+		{
+			"art": "overlay",
+			"name": "Überlagerungen",
+			"n": 9,
+			"fink": 806,
+			"varianten": {
+				"react-aria": {
+					"mittelwert": 37,
+					"werte": [
+						37
+					],
+					"schätzung": 333
+				},
+				"lion": {
+					"mittelwert": 50,
+					"werte": [
+						50
+					],
+					"schätzung": 450
+				},
+				"ark": {
+					"mittelwert": 46,
+					"werte": [
+						46
+					],
+					"schätzung": 414
+				},
+				"base-ui": {
+					"mittelwert": 48,
+					"werte": [
+						48
+					],
+					"schätzung": 432
+				}
+			}
+		},
+		{
+			"art": "struktur",
+			"name": "Navigation und Aufklapp-Struktur",
+			"n": 12,
+			"fink": 490,
+			"varianten": {
+				"react-aria": {
+					"mittelwert": 77,
+					"werte": [
+						77
+					],
+					"schätzung": 924
+				},
+				"lion": {
+					"mittelwert": 96,
+					"werte": [
+						96
+					],
+					"schätzung": 1152
+				},
+				"ark": {
+					"mittelwert": 78,
+					"werte": [
+						78
+					],
+					"schätzung": 936
+				},
+				"base-ui": {
+					"mittelwert": 78,
+					"werte": [
+						78
+					],
+					"schätzung": 936
+				}
+			}
+		},
+		{
+			"art": "sammlung",
+			"name": "Datensammlungen und Tabellen",
+			"n": 9,
+			"fink": 1487,
+			"varianten": {
+				"react-aria": {
+					"mittelwert": 102,
+					"werte": [
+						102
+					],
+					"schätzung": 918
+				},
+				"lion": {
+					"mittelwert": 131,
+					"werte": [
+						131
+					],
+					"schätzung": 1179
+				},
+				"ark": {
+					"mittelwert": 132,
+					"werte": [
+						132
+					],
+					"schätzung": 1188
+				},
+				"base-ui": {
+					"mittelwert": 132,
+					"werte": [
+						132
+					],
+					"schätzung": 1188
+				}
+			}
+		},
+		{
+			"art": "datum",
+			"name": "Datumswahl",
+			"n": 2,
+			"fink": 302,
+			"varianten": {
+				"react-aria": {
+					"mittelwert": 205,
+					"werte": [
+						205
+					],
+					"schätzung": 410
+				},
+				"lion": {
+					"mittelwert": 195,
+					"werte": [
+						195
+					],
+					"schätzung": 390
+				},
+				"ark": {
+					"mittelwert": 228,
+					"werte": [
+						228
+					],
+					"schätzung": 456
+				},
+				"base-ui": null
+			}
+		},
+		{
+			"art": "ruhe",
+			"name": "Anzeige, Status und Layout",
+			"n": 37,
+			"fink": 2863,
+			"varianten": {
+				"react-aria": null,
+				"lion": null,
+				"ark": null,
+				"base-ui": null
+			}
+		}
+	],
+	"summen": {
+		"fink": 7542,
+		"react-aria": 6423,
+		"lion": 7145,
+		"ark": 4398,
+		"base-ui": 3960
+	},
+	"offen": {
+		"fink": [],
+		"react-aria": [
+			"Anzeige, Status und Layout (37)"
+		],
+		"lion": [
+			"Anzeige, Status und Layout (37)"
+		],
+		"ark": [
+			"Zusammengesetzte Eingaben (10)",
+			"Anzeige, Status und Layout (37)"
+		],
+		"base-ui": [
+			"Zusammengesetzte Eingaben (10)",
+			"Datumswahl (2)",
+			"Anzeige, Status und Layout (37)"
+		]
+	}
+}

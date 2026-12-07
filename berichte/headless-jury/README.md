@@ -3,6 +3,8 @@
 > **Historisch.** Dieses Protokoll und die Nachmessungen in `nachmessung/` gehören zum Messstand vom 05.12.2026
 > (Fink 0.1.1 bis 0.1.7, KoliBri bis 5.0.0-beta.5). Der aktuelle Bericht unter `/reuse/headless` ist am 06.12.2026 mit
 > Fink 0.1.8, KoliBri 5.0.0-beta.6 und den neuesten Headless-Fassungen neu gemessen; dieser Ordner dient nur zur Orientierung.
+> Das Archiv-Repository, auf das sich die Commit- und Branch-Angaben unten beziehen, wird aufgelöst; das Experiment
+> liegt jetzt mit dem aktuellen Messstand unter `experiments/basis-vergleich` in diesem Repository.
 
 Stand 05.12.2026. Gegenstand ist die Reportseite `/reuse/headless` (Quellcode `website/src/pages/ReuseHeadless.tsx`,
 Messwerte `website/src/site/headless-ergebnis.ts`) und das Experiment dahinter (`experiments/basis-vergleich` im

@@ -1,0 +1,8 @@
+dist
+dist-*
+dist-einzeln
+analyse
+results/playwright.json
+.kolibri
+test-results
+playwright-report

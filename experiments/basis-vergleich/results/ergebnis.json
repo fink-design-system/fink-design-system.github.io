@@ -1,0 +1,362 @@
+{
+	"stand": "2026-11-28",
+	"code": {
+		"kolibri": {
+			"name": "Fink 0.1.1 (KoliBri 5.0.0-beta.3)",
+			"logic": 438,
+			"style": 177,
+			"files": [
+				{
+					"file": "packages/components/src/components/tag-input/tag-input.tsx",
+					"logic": 119,
+					"style": 0
+				},
+				{
+					"file": "packages/components/src/components/tag-input/tag-input.css",
+					"logic": 0,
+					"style": 27
+				},
+				{
+					"file": "packages/components/src/components/chip/chip.tsx",
+					"logic": 75,
+					"style": 0
+				},
+				{
+					"file": "packages/components/src/components/chip/chip.css",
+					"logic": 0,
+					"style": 4
+				},
+				{
+					"file": "packages/components/src/components/file-upload/file-upload.tsx",
+					"logic": 153,
+					"style": 0
+				},
+				{
+					"file": "packages/components/src/components/file-upload/file-upload.css",
+					"logic": 0,
+					"style": 146
+				},
+				{
+					"file": "packages/components/src/utils/resolve-color.ts",
+					"logic": 53,
+					"style": 0
+				},
+				{
+					"file": "packages/components/src/utils/shared.ts",
+					"logic": 15,
+					"style": 0
+				},
+				{
+					"file": "packages/components/src/i18n/locales.ts (deutsche Texte)",
+					"logic": 23,
+					"style": 0
+				}
+			],
+			"total": 615
+		},
+		"react-aria": {
+			"name": "React Aria",
+			"logic": 230,
+			"style": 225,
+			"files": [
+				{
+					"file": "experiments/basis-vergleich/src/react-aria/TagInput.tsx",
+					"logic": 104,
+					"style": 0
+				},
+				{
+					"file": "experiments/basis-vergleich/src/react-aria/FileUpload.tsx",
+					"logic": 94,
+					"style": 0
+				},
+				{
+					"file": "experiments/basis-vergleich/src/react-aria/styles.css",
+					"logic": 0,
+					"style": 225
+				},
+				{
+					"file": "experiments/basis-vergleich/src/shared/texts.ts",
+					"logic": 32,
+					"style": 0
+				}
+			],
+			"total": 455
+		},
+		"lion": {
+			"name": "Lion",
+			"logic": 203,
+			"style": 269,
+			"files": [
+				{
+					"file": "experiments/basis-vergleich/src/lion/tag-input.ts",
+					"logic": 117,
+					"style": 121
+				},
+				{
+					"file": "experiments/basis-vergleich/src/lion/file-upload.ts",
+					"logic": 54,
+					"style": 103
+				},
+				{
+					"file": "experiments/basis-vergleich/src/lion/styles.css",
+					"logic": 0,
+					"style": 45
+				},
+				{
+					"file": "experiments/basis-vergleich/src/shared/texts.ts",
+					"logic": 32,
+					"style": 0
+				}
+			],
+			"total": 472
+		}
+	},
+	"loaded": {
+		"kolibri": {
+			"requests": 71,
+			"scriptBytes": 3816752,
+			"scriptGzip": 590508,
+			"styleAndFontBytes": 310536,
+			"totalGzip": 697358,
+			"noBadge": {
+				"requests": 58,
+				"scriptBytes": 3763798,
+				"scriptGzip": 572400,
+				"styleAndFontBytes": 310536,
+				"totalGzip": 679250
+			}
+		},
+		"react-aria": {
+			"requests": 7,
+			"scriptBytes": 533016,
+			"scriptGzip": 156239,
+			"styleAndFontBytes": 60948,
+			"totalGzip": 162245
+		},
+		"lion": {
+			"requests": 11,
+			"scriptBytes": 243747,
+			"scriptGzip": 67807,
+			"styleAndFontBytes": 57426,
+			"totalGzip": 73115
+		}
+	},
+	"tests": {
+		"Fink 0.1.1 (KoliBri 5.0.0-beta.3)": [
+			{
+				"test": "Tag per Tastatur mit Enter übernehmen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Freie Eingabe mit Komma übernehmen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Vorschlag per Pfeiltaste wählen",
+				"status": "nicht simulierbar",
+				"note": "Nicht simulierbar: fink-tag-input nutzt die native Vorschlagsliste (datalist), die Chromium headless nicht öffnet."
+			},
+			{
+				"test": "Doppelten Eintrag mit Meldung abweisen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Rücktaste im leeren Feld entfernt den letzten Eintrag",
+				"status": "bestanden"
+			},
+			{
+				"test": "Eintrag per Tastatur über den Entfernen-Knopf löschen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Höchstzahl sperrt das Feld",
+				"status": "bestanden"
+			},
+			{
+				"test": "Gültige Datei über die Dateiauswahl hinzufügen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Zu große Datei mit Meldung abweisen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Falschen Dateityp mit Meldung abweisen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Datei über den Entfernen-Knopf löschen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Datei per Ziehen und Ablegen hinzufügen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Fokus ist im Hochkontrastmodus sichtbar",
+				"status": "bestanden"
+			},
+			{
+				"test": "Kein seitliches Scrollen bei 320 Pixeln",
+				"status": "bestanden"
+			},
+			{
+				"test": "Alle sichtbaren Texte auf Deutsch",
+				"status": "bestanden"
+			},
+			{
+				"test": "Keine axe-Funde nach Interaktion",
+				"status": "bestanden"
+			},
+			{
+				"test": "Keine Konsolenfehler",
+				"status": "bestanden"
+			},
+			{
+				"test": "Markdown in Badge-Beschriftung wird gerendert",
+				"status": "bestanden"
+			}
+		],
+		"React Aria": [
+			{
+				"test": "Tag per Tastatur mit Enter übernehmen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Freie Eingabe mit Komma übernehmen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Vorschlag per Pfeiltaste wählen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Doppelten Eintrag mit Meldung abweisen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Rücktaste im leeren Feld entfernt den letzten Eintrag",
+				"status": "bestanden"
+			},
+			{
+				"test": "Eintrag per Tastatur über den Entfernen-Knopf löschen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Höchstzahl sperrt das Feld",
+				"status": "bestanden"
+			},
+			{
+				"test": "Gültige Datei über die Dateiauswahl hinzufügen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Zu große Datei mit Meldung abweisen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Falschen Dateityp mit Meldung abweisen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Datei über den Entfernen-Knopf löschen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Datei per Ziehen und Ablegen hinzufügen",
+				"status": "nicht simulierbar",
+				"note": "Nicht simulierbar: React Aria prüft dataTransfer.effectAllowed, das bei synthetischen Ereignissen immer „none“ ist."
+			},
+			{
+				"test": "Fokus ist im Hochkontrastmodus sichtbar",
+				"status": "bestanden"
+			},
+			{
+				"test": "Kein seitliches Scrollen bei 320 Pixeln",
+				"status": "bestanden"
+			},
+			{
+				"test": "Alle sichtbaren Texte auf Deutsch",
+				"status": "bestanden"
+			},
+			{
+				"test": "Keine axe-Funde nach Interaktion",
+				"status": "bestanden"
+			},
+			{
+				"test": "Keine Konsolenfehler",
+				"status": "bestanden"
+			}
+		],
+		"Lion": [
+			{
+				"test": "Tag per Tastatur mit Enter übernehmen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Freie Eingabe mit Komma übernehmen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Vorschlag per Pfeiltaste wählen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Doppelten Eintrag mit Meldung abweisen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Rücktaste im leeren Feld entfernt den letzten Eintrag",
+				"status": "bestanden"
+			},
+			{
+				"test": "Eintrag per Tastatur über den Entfernen-Knopf löschen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Höchstzahl sperrt das Feld",
+				"status": "bestanden"
+			},
+			{
+				"test": "Gültige Datei über die Dateiauswahl hinzufügen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Zu große Datei mit Meldung abweisen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Falschen Dateityp mit Meldung abweisen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Datei über den Entfernen-Knopf löschen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Datei per Ziehen und Ablegen hinzufügen",
+				"status": "bestanden"
+			},
+			{
+				"test": "Fokus ist im Hochkontrastmodus sichtbar",
+				"status": "bestanden"
+			},
+			{
+				"test": "Kein seitliches Scrollen bei 320 Pixeln",
+				"status": "bestanden"
+			},
+			{
+				"test": "Alle sichtbaren Texte auf Deutsch",
+				"status": "bestanden"
+			},
+			{
+				"test": "Keine axe-Funde nach Interaktion",
+				"status": "bestanden"
+			},
+			{
+				"test": "Keine Konsolenfehler",
+				"status": "bestanden"
+			}
+		]
+	}
+}

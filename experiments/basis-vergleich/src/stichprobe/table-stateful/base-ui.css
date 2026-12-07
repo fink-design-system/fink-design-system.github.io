@@ -1,0 +1,82 @@
+/* Sortierbare Tabelle auf Base UI (Eigenbau): Gestaltung aus den Fink-Tokens. */
+.sp-scroll {
+	overflow-x: auto;
+}
+
+.sp-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-family: var(--fink-font-family);
+	color: var(--fink-color-text);
+	font-size: var(--fink-type-scale-sm);
+}
+
+.sp-table th,
+.sp-table td {
+	padding: var(--fink-space-2) var(--fink-space-3);
+	border: var(--fink-border-width) solid var(--fink-color-mute-variant);
+	text-align: left;
+}
+
+.rechts {
+	text-align: right;
+}
+
+.sp-table th {
+	background: var(--fink-color-mute);
+}
+
+.sp-table th button {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--fink-space-1);
+	padding: var(--fink-space-1) var(--fink-space-2);
+	border: var(--fink-border-width) solid transparent;
+	border-radius: var(--fink-radius-sm);
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-weight: var(--fink-font-weight-bold);
+	cursor: pointer;
+}
+
+.sp-table th button::after {
+	content: '';
+	width: var(--fink-space-2);
+	height: var(--fink-space-2);
+	border: solid var(--fink-color-subtle);
+	border-width: 0 2px 2px 0;
+	opacity: 0.6;
+}
+
+.sp-table th[aria-sort='ascending'] button::after {
+	transform: rotate(-135deg);
+	border-color: var(--fink-color-primary);
+	opacity: 1;
+}
+
+.sp-table th[aria-sort='descending'] button::after {
+	transform: rotate(45deg);
+	border-color: var(--fink-color-primary);
+	opacity: 1;
+}
+
+.sp-table th button:focus-visible {
+	outline: 3px solid var(--fink-color-primary);
+	outline-offset: 2px;
+}
+
+.sp-table tbody tr:nth-child(even) td {
+	background: var(--fink-color-mute);
+}
+
+@media (forced-colors: active) {
+	.sp-table th,
+	.sp-table td {
+		border-color: CanvasText;
+	}
+
+	.sp-table th button:focus-visible {
+		outline-color: Highlight;
+	}
+}
