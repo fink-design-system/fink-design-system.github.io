@@ -1,0 +1,1 @@
+import{v as e}from"./theme-store-CjsKG5C0-DKRQfUom-C7hlw-EU.js";var t=e(`location`,()=>({subscribers:[]})),n=e=>{t.current=e,t.subscribers.forEach(t=>{t(e)})},r=(e,n=!0)=>(n&&typeof t.current==`string`&&e(t.current),t.subscribers.push(e),()=>{let n=t.subscribers.indexOf(e);n>=0&&t.subscribers.splice(n,1)});export{n,r as t};

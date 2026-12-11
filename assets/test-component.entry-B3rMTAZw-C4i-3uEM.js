@@ -1,0 +1,1 @@
+import{w as e}from"./theme-store-CjsKG5C0-DKRQfUom-C7hlw-EU.js";var t=class{constructor(n){new.target===t&&e(this,n)}};export{t as test_component};

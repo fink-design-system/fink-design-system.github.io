@@ -1,0 +1,1 @@
+import{m as e,s as t}from"./info-CsA9wBs9-DUJLiivO-CSNXWyT3.js";import{n}from"./catalog-ChLCSoPj.js";var r=t({...n(`default`),base:`kolibri`,overrides:e});export{r as default};

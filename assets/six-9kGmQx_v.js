@@ -1,0 +1,47 @@
+import{t as e}from"./brand-BWBgfArs.js";import{A as t,D as n,E as r,O as i,c as a,r as o,u as s,x as c,y as l}from"./info-CsA9wBs9-DUJLiivO-CSNXWyT3.js";var u=e=>`
+@layer kol-theme-component {
+	${e}__text {
+		font-weight: var(--fink-font-weight-regular);
+		transition: background-color var(--fink-motion-duration-fast) var(--fink-motion-easing), box-shadow var(--fink-motion-duration-fast) var(--fink-motion-easing);
+	}
+	${e}--secondary,
+	${e}--normal {
+		--text-background-color: transparent;
+		--text-border-color: var(--fink-color-mute-variant);
+		--text-color: var(--fink-color-text);
+	}
+	/* #2196f3 trägt weißen Text nur mit 3,1:1 — Primär-Button schemaabhängig dunkel. */
+	${e}--primary {
+		--text-color: light-dark(var(--fink-color-ink), var(--fink-color-light));
+	}
+}`,d=l(r,s(o,n(`var(--fink-radius-md)`)),{GLOBAL:a,"KOL-INPUT-CHECKBOX":i(),"KOL-BUTTON":u(`.kol-button`),"KOL-LINK-BUTTON":u(`.kol-link`),"KOL-TABLE-STATELESS":c(`var(--fink-color-mute)`),"KOL-TABLE-STATEFUL":c(`var(--fink-color-mute)`),"KOL-ALERT":`
+@layer kol-theme-component {
+	:host {
+		--border-radius: var(--fink-radius-md);
+	}
+}
+${t}`,"KOL-CARD":`
+@layer kol-theme-component {
+	:host {
+		--border-radius: var(--fink-radius-lg);
+	}
+	.kol-card {
+		border-color: var(--fink-color-mute-variant);
+		box-shadow: none;
+	}
+}`,"KOL-BADGE":`
+@layer kol-theme-component {
+	:host {
+		--border-radius: var(--fink-radius-sm);
+	}
+}`,"KOL-MODAL":`
+@layer kol-theme-component {
+	:host {
+		--border-radius: var(--fink-radius-lg);
+	}
+}`,"KOL-DRAWER":`
+@layer kol-theme-component {
+	:host {
+		--border-radius: var(--fink-radius-lg);
+	}
+}`}),f=e(`six`,{color:{primary:{light:`#2196F3`,dark:`#2196F3`,$description:`action-500; eine Dark-Variante ist nicht definiert`},"primary-variant":{light:`#1F87E5`,dark:`#1F87E5`,$description:`action-600 als dunklere Stufe`},secondary:{light:`#F6F6F6`,dark:`#262626`,$description:`web-rock-100 / web-rock-900`},success:{light:`#58D200`,dark:`#58D200`,$description:`success-600; Dark-Variante nicht definiert`},warning:{light:`#F2B72C`,dark:`#F2B72C`,$description:`warning-700; Dark-Variante nicht definiert`},danger:{light:`#C52C0F`,dark:`#ffb3a8`,$description:`danger-800; im Dunkel abgeleitet aufgehellt (#ffb3a8) — Button-Text ist der dunkle light-Token`},info:{light:`#2196F3`,dark:`#2196F3`,$description:`keine Info-Stufe definiert; Action übernimmt`},text:{light:`#262626`,dark:`#FFFFFF`,$description:`web-rock-900 / Weiß`},subtle:{light:`#4d4d4d`,dark:`#C3C3C3`,$description:`web-rock-600 abgedunkelt (abgeleitet #4d4d4d), damit Sekundärtext auf clay-50 ≥4,5:1 erreicht`},ink:{light:`#000000`,dark:`#FFFFFF`},surface:{light:`#FFFFFF`,dark:`#262626`,$description:`Weiß / web-rock-900; ein Dark-Theme ist bei SIX nicht dokumentiert`},light:{light:`#FFFFFF`,dark:`#262626`,$description:`Weiß / web-rock-900`},overlay:{light:`#FFFFFF`,dark:`#262626`,$description:`Panels/Overlays nutzen web-rock-900 als dunkle Fläche`},mute:{light:`#EBE8E7`,dark:`#262626`,$description:`clay-50 / web-rock-900`},"mute-variant":{light:`#C3C3C3`,dark:`#7B7B7B`,$description:`Input-Border web-rock-400 / web-rock-600`},edge:{light:`transparent`,dark:`#7B7B7B`,$description:`Kante statt Schatten im Dark Mode`},visited:{light:`#1F87E5`,dark:`#1F87E5`,$description:`SIX dokumentiert keine Visited-Stufe; Links folgen Action`},shadow:{light:`rgb(0 0 0 / 0.14)`,dark:`transparent`,$description:`neutraler Schatten; SIX definiert Schatten nicht in dieser Quelle`},backdrop:{light:`rgb(38 38 38 / 0.35)`,dark:`rgb(0 0 0 / 0.6)`,$description:`aus dem Fink-Raster`},focus:{value:`#1F87E5`,$description:`--six-focus-ring-color: var(--six-color-action-600)`}},focus:{color:{value:`#1F87E5`,$description:`Ring-Pfad gespiegelt von color.focus (--six-focus-ring-color)`}},radius:{sm:{value:`0rem`,$description:`small/medium sind 0 – SIX arbeitet rahmenlos`},md:{value:`0rem`,$description:`small/medium sind 0`},lg:{value:`0.5rem`,$description:`large`},pill:{value:`9999px`,$description:`pill`}},font:{family:{value:`'Noto Sans', sans-serif`,$description:`frei verfügbar, im Original verankert (--six-font-family)`}}},d);export{f as default};

@@ -1,0 +1,1 @@
+import{z as e}from"./base-web-component-DjER0YVF-BVKCSmtr-Bc-0Br3K.js";import{o as t}from"./theme-store-CjsKG5C0-DKRQfUom-C7hlw-EU.js";var n=new Set;function r(r){let i=e(r);n.has(i)?t.warn(`There already is a nav element with the label "${i}"`):n.add(i)}function i(t){let r=e(t);n.delete(r)}export{i as n,r as t};

@@ -1,0 +1,1 @@
+var e=e=>{if(Array.isArray(e))return e;if(typeof e!=`string`||e.trim()===``)return[];try{let t=JSON.parse(e);return Array.isArray(t)?t:[]}catch{return[]}},t=e=>e<1024?`${e} B`:e<1048576?`${(e/1024).toLocaleString(`de-DE`,{maximumFractionDigits:0})} KB`:`${(e/1024/1024).toLocaleString(`de-DE`,{maximumFractionDigits:1})} MB`;export{e as n,t};
