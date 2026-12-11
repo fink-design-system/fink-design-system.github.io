@@ -79,7 +79,8 @@ const markdown = await page.evaluate(() => {
 		}
 		return s;
 	};
-	const zelle = (n) => inline(n).trim().replace(/\|/g, '\\|');
+	// Erst Backslashes, dann Tabellen-Trenner maskieren, sonst hebt ein Backslash vor „|“ die Maskierung auf.
+	const zelle = (n) => inline(n).trim().replace(/\\/g, '\\\\').replace(/\|/g, '\\|');
 	const bloecke = [];
 	const walk = (node) => {
 		for (const n of node.children) {
