@@ -11,16 +11,16 @@
 		"start": "vite"
 	},
 	"dependencies": {
-		"@fink-ui/react": "0.1.10",
+		"@fink-ui/react": "0.1.12",
 		"react": "19.3.1",
 		"react-dom": "19.3.1"
 	},
 	"devDependencies": {
 		"@types/react": "19.3.3",
 		"@types/react-dom": "19.3.0",
-		"@vitejs/plugin-react": "6.3.0",
-		"prettier": "3.10.1",
+		"@vitejs/plugin-react": "6.3.1",
+		"prettier": "3.10.2",
 		"typescript": "6.0.3",
-		"vite": "8.3.8"
+		"vite": "8.4.2"
 	}
 }

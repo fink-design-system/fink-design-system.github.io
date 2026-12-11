@@ -353,6 +353,10 @@ const selectField = `
 		width: 44px;
 		height: 44px;
 	}
+	/* Der Löschen-Button (KoliBri 5.0.0-beta.7) sitzt am Ende der Gruppe; links neben dem Chevron halten, sonst verdeckt ihn der Chevron. */
+	.kol-single-select__delete {
+		margin-inline-end: 44px;
+	}
 	.kol-custom-suggestions-toggle {
 		color: var(--scale-text);
 	}
