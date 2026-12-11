@@ -294,6 +294,32 @@ test.describe('Dokumentation', () => {
 		await expect(button(page, 'Navigation auf Symbole verkleinern')).toBeVisible();
 	});
 
+	for (const theme of ['post', 'telekom']) {
+		test(`Single-Select im Theme ${theme}: Chevron verdeckt den Löschen-Button nicht`, async ({ page, variant }) => {
+			// Post und Telekom setzen den Chevron absolut an den rechten Rand; der Löschen-Button (KoliBri 5.0.0-beta.7)
+			// muss links daneben bleiben. Gemessen in der ganzen Seite im jeweiligen Theme (Overrides sicher geladen).
+			await openRoute(page, '/components/fink-inputs', { ...variant, theme });
+			const rows = await page.evaluate(() => {
+				const out: { absolute: boolean; overlap: boolean }[] = [];
+				const walk = (root: Document | ShadowRoot) => {
+					root.querySelectorAll('*').forEach((el) => {
+						if (el.shadowRoot) walk(el.shadowRoot);
+						if (!el.classList.contains('kol-single-select__delete')) return;
+						const toggle = (el.getRootNode() as ShadowRoot).querySelector('.kol-custom-suggestions-toggle');
+						if (!toggle) return;
+						const a = el.getBoundingClientRect();
+						const b = toggle.getBoundingClientRect();
+						out.push({ absolute: getComputedStyle(toggle).position === 'absolute', overlap: a.right > b.left + 1 && a.left < b.right - 1 });
+					});
+				};
+				walk(document);
+				return out;
+			});
+			expect(rows.some((r) => r.absolute)).toBe(true);
+			expect(rows.filter((r) => r.overlap)).toEqual([]);
+		});
+	}
+
 	test('Sprunglink führt zum Hauptinhalt', async ({ page, variant }) => {
 		await openRoute(page, '/foundations', variant);
 		await page.keyboard.press('Tab');
