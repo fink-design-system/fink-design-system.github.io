@@ -11,7 +11,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
-import { startPreview } from './server.mjs';
+import { bereit, startPreview } from './server.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const RUNS = 15;
@@ -101,7 +101,7 @@ async function run(browser, v, types) {
 for (const v of VARIANTS) bauen(v);
 
 const servers = VARIANTS.map((v) => startPreview(v.port, v.dist));
-await new Promise((r) => setTimeout(r, 3500));
+await bereit(VARIANTS.map((v) => v.port));
 const browser = await chromium.launch();
 const raw = {};
 try {

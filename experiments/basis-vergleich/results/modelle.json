@@ -1,9 +1,9 @@
 {
-	"stand": "2026-12-07",
-	"finkTag": "v0.1.8",
+	"stand": "2026-12-11",
+	"finkTag": "v0.1.12",
 	"kolibri": 7542,
-	"finkOverrides": 178,
-	"kolibriMitOverrides": 7720,
+	"finkOverrides": 181,
+	"kolibriMitOverrides": 7723,
 	"anzeigeAdoptiertA": 1952,
 	"eingabeErsatz": 2340,
 	"A": {

@@ -1,8 +1,24 @@
 {
-	"stand": "2026-12-06",
-	"fink": "0.1.8",
+	"stand": "2026-12-11",
+	"fink": "0.1.12",
 	"methode": "Export overrides aus @fink-ui/components/dist/esm/info-*.js, je Eintrag mit prettier (CSS) formatiert, ohne Leer- und Kommentarzeilen",
-	"zeilen": 178,
+	"zeilen": 181,
 	"eintraege": 14,
-	"je": { "KOL-INPUT-CHECKBOX": 37, "GLOBAL": 20, "KOL-TABLE-STATELESS": 19, "KOL-TABLE-STATEFUL": 19, "KOL-BUTTON": 19, "KOL-DRAWER": 12, "KOL-INPUT-FILE": 9, "KOL-CARD": 9, "KOL-BADGE": 8, "KOL-KOLIBRI": 6, "KOL-NAV": 5, "KOL-COMBOBOX": 5, "KOL-ALERT": 5, "KOL-MODAL": 5 }
+	"je": {
+		"KOL-INPUT-CHECKBOX": 37,
+		"GLOBAL": 23,
+		"KOL-TABLE-STATELESS": 19,
+		"KOL-TABLE-STATEFUL": 19,
+		"KOL-BUTTON": 19,
+		"KOL-DRAWER": 12,
+		"KOL-INPUT-FILE": 9,
+		"KOL-CARD": 9,
+		"KOL-BADGE": 8,
+		"KOL-KOLIBRI": 6,
+		"KOL-NAV": 5,
+		"KOL-COMBOBOX": 5,
+		"KOL-ALERT": 5,
+		"KOL-MODAL": 5
+	},
+	"nachzaehlung": "11.12.2026: 0.1.8 und 0.1.12 mit derselben Zählung (probe/overrides-zaehlen.mjs, weicht in der Kommentarbehandlung um 1 Zeile vom Erstwert ab) verglichen: +3 Zeilen, nur in GLOBAL; auf den dokumentierten Wert 178 aufgeschlagen"
 }

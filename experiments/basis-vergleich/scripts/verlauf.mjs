@@ -26,7 +26,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 import { chromium } from '@playwright/test';
-import { startPreview } from './server.mjs';
+import { bereit, startPreview } from './server.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
@@ -300,7 +300,7 @@ if (nurAusgabe) {
 	mkdirSync(resolve(root, 'results'), { recursive: true });
 
 	const servers = Object.entries(ports).map(([dist, p]) => startPreview(p, dist));
-	await new Promise((r) => setTimeout(r, 3000));
+	await bereit(Object.values(ports));
 	const browser = await chromium.launch();
 	try {
 		for (const row of rows) {

@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { chromium } from '@playwright/test';
 import { pruneCss } from './kolibri-icon-prune.mjs';
-import { startPreview } from './server.mjs';
+import { bereit, startPreview } from './server.mjs';
 import { attribute, classify, loadedScripts } from './quellen.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -31,7 +31,7 @@ const VARIANTS = [
 
 async function analyse() {
 	const servers = [startPreview(4391)];
-	await new Promise((r) => setTimeout(r, 3000));
+	await bereit([4391]);
 	const browser = await chromium.launch();
 	const out = {};
 	try {

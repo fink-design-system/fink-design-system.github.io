@@ -1,6 +1,6 @@
 /**
  * Rahmen der Fink-Seiten der Stichprobe: die unveränderten npm-Pakete @fink-ui/react und
- * @fink-ui/components 0.1.8 (KoliBri 5.0.0-beta.6). Prüfstand, zählt nicht zum Aufwand.
+ * @fink-ui/components 0.1.12 (KoliBri 5.0.0-beta.7). Prüfstand, zählt nicht zum Aufwand.
  */
 import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';

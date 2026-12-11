@@ -25,36 +25,30 @@
     "stichprobe:hochrechnung": "node scripts/stichprobe-hochrechnung.mjs"
   },
   "dependencies": {
-    "@ark-ui/react": "5.40.1",
+    "@ark-ui/react": "5.40.3",
     "@base-ui/react": "1.9.0",
-    "@fink-ui/components": "0.1.8",
-    "@fink-ui/react": "0.1.8",
+    "@fink-ui/components": "0.1.12",
+    "@fink-ui/react": "0.1.12",
     "@internationalized/date": "3.12.4",
-    "@lion/ui": "0.28.0",
-    "@public-ui/components": "5.0.0-beta.6",
-    "@public-ui/react-v19": "5.0.0-beta.6",
-    "@public-ui/theme-default": "5.0.0-beta.6",
+    "@lion/ui": "0.28.1",
+    "@public-ui/components": "5.0.0-beta.7",
+    "@public-ui/react-v19": "5.0.0-beta.7",
+    "@public-ui/theme-default": "5.0.0-beta.7",
     "lit": "3.3.3",
     "react": "19.3.1",
     "react-aria-components": "1.23.0",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
-    "@playwright/test": "1.63.0",
-    "@types/react": "19.2.2",
-    "@types/react-dom": "19.2.2",
-    "@vitejs/plugin-react": "5.2.0",
-    "prettier": "3.10.1",
-    "rollup-plugin-visualizer": "7.1.1",
-    "source-map": "0.7.6",
-    "typescript": "5.9.3",
-    "vite": "7.3.8"
-  },
-  "pnpm": {
-    "overrides": {
-      "@public-ui/components": "5.0.0-beta.6",
-      "@public-ui/react-v19": "5.0.0-beta.6"
-    }
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "prettier": "3.10.2",
+    "rollup-plugin-visualizer": "7.3.0",
+    "source-map": "0.8.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
   }
 }

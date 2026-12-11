@@ -14,9 +14,14 @@ import { headlessErgebnis } from '../site/headless-ergebnis';
  */
 
 const e = headlessErgebnis;
+/** Fink- und KoliBri-Fassung des Messstands, aus den erzeugten Daten (z. B. „0.1.12“ und „5.0.0-beta.7“). */
+const finkVersion = e.finkTag.replace(/^v/, '');
+const kolibriVersion = e.versionen.fink.match(/KoliBri ([^)]+)\)/)?.[1] ?? '';
+/** Default-Theme allein, gzip: Probe probe/h-theme-default.ts mit probe/statisch.cjs (Vite 7.3.8), KoliBri 5.0.0-beta.7, 11.12.2026. */
+const THEME_KB = 59;
 
 const VARIANTEN = [
-	// Die Spalte „KoliBri“ ist die Realität: Fink auf KoliBri (npm 0.1.8), die Referenz und Vorgabe.
+	// Die Spalte „KoliBri“ ist die Realität: Fink auf KoliBri (npm-Fassung aus e.versionen), die Referenz und Vorgabe.
 	{ id: 'fink', name: 'KoliBri', pruefName: 'Fink' },
 	{ id: 'react-aria', name: 'React Aria', pruefName: 'React Aria' },
 	{ id: 'lion', name: 'Lion', pruefName: 'Lion' },
@@ -104,7 +109,7 @@ const modellASpanne = [Math.min(...HEADLESS.map((v) => m.A[v])) - m.kolibri, Mat
  */
 const geladen = (s: Seite, v: string) => (s === 'calendar' && v === 'base-ui' ? undefined : e.geladen[`stichprobe/${s}-${v}`]?.ohneSchriften);
 const LADE_SPALTEN: { id: string; name: string; wert: (s: Seite) => number | undefined }[] = [
-	{ id: 'fink', name: 'Fink 0.1.8 (React-Adapter)', wert: (s) => geladen(s, 'fink') },
+	{ id: 'fink', name: `Fink ${finkVersion} (React-Adapter)`, wert: (s) => geladen(s, 'fink') },
 	{ id: 'kolibri-react', name: 'KoliBri pur, React-Adapter', wert: (s) => e.kolibriPur.react[s] },
 	{ id: 'kolibri-ce', name: 'KoliBri pur, React-Adapter ohne Lazy-Loader', wert: (s) => e.kolibriPur.reactOhneLoader[s] },
 	{ id: 'kolibri-wc', name: 'KoliBri pur, Web Components', wert: (s) => e.kolibriPur.wc[s] },
@@ -138,12 +143,15 @@ const finkAlle = geladen('alle', 'fink') ?? 0;
 const finkLeer = geladen('leer', 'fink') ?? 0;
 const abstandMin = kolibriWcAlle - headlessAlleMax;
 const abstandMax = kolibriWcAlle - headlessAlleMin;
-const finkSchichtLeer = finkLeer - e.kolibriPur.react.leer;
-const finkSchichtAlle = finkAlle - kolibriReactAlle;
+/** Fink lädt KoliBri seit 0.1.10 nur einmal (native Wrapper statt Adapter-Re-Exporte); Referenz ist deshalb KoliBri pur mit
+ * einmal geladenem KoliBri, also der React-Adapter ohne Lazy-Loader. */
+const finkSchichtLeer = finkLeer - e.kolibriPur.reactOhneLoader.leer;
+const finkSchichtAlle = finkAlle - kolibriCeAlle;
 const adapterAufschlag = kolibriReactAlle - kolibriWcAlle;
 const finkSchriften = e.geladen['stichprobe/alle-fink']?.schriften ?? 0;
 const sterne = e.sterne;
 const einzelImport = e.adapterProbe.find((p) => p.import.includes('@fink-ui/react'));
+const einzelImportKolibri = e.adapterProbe.find((p) => p.import.includes('@public-ui/react-v19'));
 const paar = e.paarUmfang;
 const mehrumfang = (teil: string) => paar.mehrumfang.find((x) => x.was.startsWith(teil))?.zeilen;
 
@@ -211,7 +219,7 @@ const basisRows = [
 	},
 ] as const;
 
-/** Optimierungsplan, nach gemessener Wirkung sortiert; nur offene Hebel. */
+/** Optimierungsplan, nach gemessener Wirkung sortiert; offene Hebel, dazu der in Fink 0.1.10 umgesetzte F1. */
 const PLAN = [
 	{
 		prio: 'F1',
@@ -219,17 +227,17 @@ const PLAN = [
 		hebel:
 			'KoliBri im React-Weg nur einmal laden: Der FinkProvider startet den Lazy-Loader (defineCustomElements), die Fink-React-Komponenten importieren zusätzlich den Custom-Elements-Build des KoliBri-Adapters. Einer der beiden Wege genügt; KoliBris Anleitung sieht bei Adaptern register mit [] statt des Loaders vor.',
 		wirkung: t(
-			'Gemessen an KoliBri pur: Ohne Lazy-Loader lädt die volle Seite {{ohne}} statt {{mit}}, also {{spart}} weniger. Auf Fink übertragen ist die Wirkung geschätzt.',
-			{ ohne: kb(kolibriCeAlle), mit: kb(kolibriReactAlle), spart: kb(doppelterBuild) },
+			'Umgesetzt in Fink 0.1.10 (native React-Wrapper auf die fink-*-Tags statt Re-Exporte aus dem Adapter). Fink 0.1.8 lud die volle Seite mit 488 KB, davon 127 KB doppelter KoliBri-Build; Fink {{version}} lädt {{fink}} (darin auch der Wechsel auf KoliBri {{kolibri}}). An KoliBri pur gemessen spart der Hebel {{spart}}.',
+			{ version: finkVersion, fink: kb(finkAlle), kolibri: kolibriVersion, spart: kb(doppelterBuild) },
 		),
-		status: 'gemessen (KoliBri pur), für Fink geschätzt',
+		status: 'umgesetzt (Fink 0.1.10), gemessen',
 	},
 	{
 		prio: 'F2',
 		an: 'Fink',
 		hebel: 'Die Fink-Schicht über KoliBri verschlanken: Tokens und Icon-Schriften nur laden, wenn sie gebraucht werden, Theme-Verwaltung prüfen.',
 		wirkung: t(
-			'Fink lädt {{leer}} KB mehr als KoliBri pur mit demselben Adapter (volle Seite: {{alle}} KB). Die größten Posten der leeren Seite: das Stylesheet mit Tokens und Icon-Schriften (28 KB, bei KoliBri pur 1 KB) und die Theme-Verwaltung (23 KB).',
+			'Fink lädt {{leer}} KB mehr als KoliBri pur mit einmal geladenem KoliBri (volle Seite: {{alle}} KB). Die größten Posten der leeren Seite (gemessen mit Fink 0.1.8): das Stylesheet mit Tokens und Icon-Schriften (28 KB, bei KoliBri pur 1 KB) und die Theme-Verwaltung (23 KB).',
 			{ leer: zahl(finkSchichtLeer), alle: zahl(finkSchichtAlle) },
 		),
 		status: 'gemessen',
@@ -239,8 +247,8 @@ const PLAN = [
 		an: 'KoliBri',
 		hebel: 'Theme-Stile je Komponente nachladen statt das ganze Theme beim Registrieren.',
 		wirkung: t(
-			'Das Default-Theme wiegt allein 86 KB gzip und lädt vollständig mit der leeren Seite — zwei Drittel der {{leer}} KB von KoliBri pur. Nachladen beschränkt das auf die genutzten Bausteine.',
-			{ leer: zahl(e.kolibriPur.wc.leer) },
+			'Das Default-Theme wiegt allein {{theme}} KB gzip und lädt vollständig mit der leeren Seite — {{anteil}} % der {{leer}} KB von KoliBri pur. Nachladen beschränkt das auf die genutzten Bausteine.',
+			{ theme: zahl(THEME_KB), anteil: zahl(Math.round((THEME_KB / e.kolibriPur.wc.leer) * 100)), leer: zahl(e.kolibriPur.wc.leer) },
 		),
 		status: 'gemessen (Theme), Wirkung geschätzt',
 	},
@@ -416,22 +424,22 @@ export function ReuseHeadless() {
 					</li>
 					<li>
 						{t(
-							'Lade-Größe: KoliBri ist schwerer. Volle Seite mit den vier gemeinsamen Bausteinen, KoliBri mit genau einem Theme als Web Components: {{kolibri}} gegen {{min}} bis {{max}} auf den Headless-Basen. Fink 0.1.8 lädt auf derselben Seite {{fink}}: KoliBri {{kolibri}}, der React-Weg +{{react}} und die Fink-Schicht +{{schicht}}. Vom React-Weg entfallen {{doppelt}} darauf, dass KoliBri zweimal geladen wird — der größte einzelne Hebel (F1).',
+							'Lade-Größe: KoliBri ist schwerer. Volle Seite mit den vier gemeinsamen Bausteinen, KoliBri mit genau einem Theme als Web Components: {{kolibri}} gegen {{min}} bis {{max}} auf den Headless-Basen. Fink {{version}} lädt auf derselben Seite {{fink}}: KoliBri {{kolibri}}, der React-Weg +{{react}} und die Fink-Schicht +{{schicht}}. Seit Fink 0.1.10 kommt KoliBri dabei nur noch einmal an; mit Fink 0.1.8 entfielen 127 KB auf den doppelten KoliBri-Build (F1, umgesetzt).',
 							{
 								kolibri: kb(kolibriWcAlle),
 								min: kb(headlessAlleMin),
 								max: kb(headlessAlleMax),
+								version: finkVersion,
 								fink: kb(finkAlle),
-								react: kb(adapterAufschlag),
-								doppelt: kb(doppelterBuild),
+								react: kb(kolibriCeAlle - kolibriWcAlle),
 								schicht: kb(finkSchichtAlle),
 							},
 						)}
 					</li>
 					<li>
 						{t(
-							'Tree-Shaking greift: Ein einzelner Import aus dem React-Adapter von Fink oder KoliBri lädt {{kb}} und {{klassen}} Komponentenklassen, nicht die ganze Bibliothek.',
-							{ kb: kb(einzelImport?.kb), klassen: zahl(einzelImport?.klassen) },
+							'Tree-Shaking greift: Ein einzelner Import aus KoliBris React-Adapter lädt {{kb}} und {{klassen}} Komponentenklassen, nicht die ganze Bibliothek. Aus Finks React-Paket sind es {{finkKb}} ohne Komponentenklasse: Finks native Wrapper rendern nur den fink-*-Tag, die Definition kommt über die Registrierung.',
+							{ kb: kb(einzelImportKolibri?.kb), klassen: zahl(einzelImportKolibri?.klassen), finkKb: kb(einzelImport?.kb) },
 						)}
 					</li>
 				</ul>
@@ -475,8 +483,16 @@ export function ReuseHeadless() {
 				<p className="section-intro">
 					<strong>{t('Versionen:')}</strong>{' '}
 					{t(
-						'Alle Basen laufen in ihrer neuesten Fassung vom {{stand}}: Fink 0.1.8, React Aria 1.23.0, Lion 0.28.0, Ark UI 5.40.1, Base UI 1.9.0 (Paket @base-ui/react), dazu React 19.3.1. Alle KoliBri-Seiten, auch Fink 0.1.8, laufen mit KoliBri 5.0.0-beta.6. Fink registriert nur das eigene Theme; gemessen wird also mit genau einem Theme.',
-						{ stand: e.stand },
+						'Alle Basen laufen in ihrer neuesten Fassung vom {{stand}}: Fink {{fink}}, {{aria}}, {{lion}}, {{ark}}, {{base}} (Paket @base-ui/react), dazu React 19.3.1. Alle KoliBri-Seiten, auch Fink {{fink}}, laufen mit KoliBri {{kolibri}}. Fink registriert nur das eigene Theme; gemessen wird also mit genau einem Theme.',
+						{
+							stand: e.stand,
+							fink: finkVersion,
+							aria: e.versionen['react-aria'],
+							lion: e.versionen.lion,
+							ark: e.versionen.ark,
+							base: e.versionen['base-ui'],
+							kolibri: kolibriVersion,
+						},
 					)}
 				</p>
 				<p className="section-intro">
@@ -520,7 +536,8 @@ export function ReuseHeadless() {
 				<p className="section-intro">
 					<strong>{t('Was wäre, wenn Fink mit alternativen Headless-Bibliotheken umgesetzt worden wäre?')}</strong>{' '}
 					{t(
-						'Genau das misst der Rest dieser Seite: Jede Spalte ist Fink auf dieser Basis — die KoliBri-Spalte ist die Realität (Fink 0.1.8), die anderen vier Spalten sind die Nachbauten mit denselben fünf Komponenten, derselben Vorgabe und denselben Prüfungen.',
+						'Genau das misst der Rest dieser Seite: Jede Spalte ist Fink auf dieser Basis — die KoliBri-Spalte ist die Realität (Fink {{fink}}), die anderen vier Spalten sind die Nachbauten mit denselben fünf Komponenten, derselben Vorgabe und denselben Prüfungen.',
+						{ fink: finkVersion },
 					)}
 				</p>
 				<Tabelle
@@ -632,7 +649,8 @@ export function ReuseHeadless() {
 				<h2 id="headless-auslieferung">{t('Schritt 3 · Auslieferung: was die Seite lädt')}</h2>
 				<p className="section-intro">
 					{t(
-						'Gemessen wird die ganze Seite in Chromium, gzip, ohne Schriften. Jede Seite ist ein eigener Build, so wie eine Anwendung mit genau dieser Seite ausgeliefert würde; so lädt keine Seite Code mit, den nur eine andere braucht. Fink 0.1.8 registriert nur das Fink-Theme und wird über seinen React-Adapter eingebunden. Daneben steht KoliBri pur als Referenz: KoliBri 5.0.0-beta.6 mit genau einem Theme (@public-ui/theme-default), denselben Tokens und derselben Methode — mit KoliBris React-Adapter plus Lazy-Loader (so bindet Fink KoliBri ein), mit dem Adapter ohne Lazy-Loader (so sieht es KoliBris Anleitung für Adapter vor: register mit [] statt des Loaders) und als reine Web Components, ohne Fink. Die volle Seite enthält die vier Bausteine, die alle Basen und KoliBri haben; der Kalender steht in einer eigenen Zeile, weil weder KoliBri noch Base UI einen haben.',
+						'Gemessen wird die ganze Seite in Chromium, gzip, ohne Schriften. Jede Seite ist ein eigener Build, so wie eine Anwendung mit genau dieser Seite ausgeliefert würde; so lädt keine Seite Code mit, den nur eine andere braucht. Fink {{fink}} registriert nur das Fink-Theme und wird über seinen React-Adapter eingebunden. Daneben steht KoliBri pur als Referenz: KoliBri {{kolibri}} mit genau einem Theme (@public-ui/theme-default), denselben Tokens und derselben Methode — mit KoliBris React-Adapter plus Lazy-Loader (so band Fink KoliBri bis 0.1.9 ein), mit dem Adapter ohne Lazy-Loader (so sieht es KoliBris Anleitung für Adapter vor: register mit [] statt des Loaders) und als reine Web Components, ohne Fink. Die volle Seite enthält die vier Bausteine, die alle Basen und KoliBri haben; der Kalender steht in einer eigenen Zeile, weil weder KoliBri noch Base UI einen haben.',
+						{ fink: finkVersion, kolibri: kolibriVersion },
 					)}
 				</p>
 				<Tabelle
@@ -642,8 +660,8 @@ export function ReuseHeadless() {
 				/>
 				<p className="small muted">
 					{t(
-						'Die Fink-Seiten laden zusätzlich Schriften (bis {{schriften}}). Alle React-Seiten — Fink, KoliBri mit Adapter, React Aria, Ark UI, Base UI — tragen die React-Laufzeit, KoliBri als Web Components und Lion keine. Das Default-Theme von KoliBri wiegt allein 86 KB gzip, zwei Drittel der leeren Web-Components-Seite. Lions Bibliothek lädt erst mit dem ersten Baustein.',
-						{ schriften: kb(finkSchriften) },
+						'Die Fink-Seiten laden zusätzlich Schriften (bis {{schriften}}). Alle React-Seiten — Fink, KoliBri mit Adapter, React Aria, Ark UI, Base UI — tragen die React-Laufzeit, KoliBri als Web Components und Lion keine. Das Default-Theme von KoliBri wiegt allein {{theme}} KB gzip, {{anteil}} % der leeren Web-Components-Seite. Lions Bibliothek lädt erst mit dem ersten Baustein.',
+						{ schriften: kb(finkSchriften), theme: zahl(THEME_KB), anteil: zahl(Math.round((THEME_KB / e.kolibriPur.wc.leer) * 100)) },
 					)}
 				</p>
 				<h3 id="headless-zuwachs">{t('Was die Bausteine selbst kosten')}</h3>
@@ -678,8 +696,8 @@ export function ReuseHeadless() {
 					</li>
 					<li>
 						{t(
-							'Die Fink-Schicht: Fink 0.1.8 lädt {{leer}} (leer) und {{alle}} (volle Seite) mehr als KoliBri pur mit demselben Adapter — Fink-Theme mit Tokens und Overrides, Icon-Schriften, Theme-Verwaltung und Fink-Adapter. Den doppelten KoliBri-Build trägt Fink ebenfalls: Der FinkProvider startet den Lazy-Loader, und die Fink-React-Komponenten kommen aus dem Custom-Elements-Build.',
-							{ leer: kb(finkSchichtLeer), alle: kb(finkSchichtAlle) },
+							'Die Fink-Schicht: Fink {{version}} lädt {{leer}} (leer) und {{alle}} (volle Seite) mehr als KoliBri pur mit einmal geladenem KoliBri (React-Adapter ohne Lazy-Loader) — Fink-Theme mit Tokens und Overrides, Icon-Schriften, Theme-Verwaltung und Fink-Adapter. Den doppelten KoliBri-Build trägt Fink seit 0.1.10 nicht mehr: Die Fink-React-Komponenten sind native Wrapper auf die fink-*-Tags statt Re-Exporte aus dem Custom-Elements-Build.',
+							{ version: finkVersion, leer: kb(finkSchichtLeer), alle: kb(finkSchichtAlle) },
 						)}
 					</li>
 				</ul>
@@ -991,8 +1009,8 @@ export function ReuseHeadless() {
 					</li>
 					<li>
 						{t('Tree-shakebar: Ein einzelner Import lädt {{kb}} und {{klassen}} Komponentenklassen; ungenutzte Komponenten verwirft der Bundler.', {
-							kb: kb(einzelImport?.kb),
-							klassen: zahl(einzelImport?.klassen),
+							kb: kb(einzelImportKolibri?.kb),
+							klassen: zahl(einzelImportKolibri?.klassen),
 						})}
 					</li>
 					<li>
@@ -1009,8 +1027,8 @@ export function ReuseHeadless() {
 				<ul className="prose">
 					<li>
 						{t(
-							'Lade-Größe: Mit genau einem Theme lädt die volle Seite {{kolibri}} als Web Components, gegen {{min}} bis {{max}} auf den Headless-Basen. Die leere Seite trägt {{leer}}, davon 86 KB Theme. Auch der Zuwachs je Baustein ist größer als auf den Headless-Basen.',
-							{ kolibri: kb(kolibriWcAlle), min: kb(headlessAlleMin), max: kb(headlessAlleMax), leer: kb(e.kolibriPur.wc.leer) },
+							'Lade-Größe: Mit genau einem Theme lädt die volle Seite {{kolibri}} als Web Components, gegen {{min}} bis {{max}} auf den Headless-Basen. Die leere Seite trägt {{leer}}, davon {{theme}} KB Theme. Auch der Zuwachs je Baustein ist größer als auf den Headless-Basen.',
+							{ kolibri: kb(kolibriWcAlle), min: kb(headlessAlleMin), max: kb(headlessAlleMax), leer: kb(e.kolibriPur.wc.leer), theme: zahl(THEME_KB) },
 						)}
 					</li>
 					<li>
@@ -1047,7 +1065,7 @@ export function ReuseHeadless() {
 				<h2 id="headless-potenziale">{t('Optimierungsplan')}</h2>
 				<p className="section-intro">
 					{t(
-						'Die offenen Hebel, nach gemessener Wirkung sortiert und dem richtigen Adressaten zugeordnet: F für Fink, K für KoliBri. „Gemessen“ heißt in diesem Messlauf belegt, „geschätzt“ aus Paketinhalten abgeleitet.',
+						'Die offenen Hebel, nach gemessener Wirkung sortiert und dem richtigen Adressaten zugeordnet: F für Fink, K für KoliBri. „Gemessen“ heißt in diesem Messlauf belegt, „geschätzt“ aus Paketinhalten abgeleitet. F1 ist in Fink 0.1.10 umgesetzt und steht zur Einordnung mit in der Tabelle.',
 					)}
 				</p>
 				<Tabelle
@@ -1058,7 +1076,7 @@ export function ReuseHeadless() {
 				<p className="section-intro">
 					<strong>{t('Erwartetes Bild:')}</strong>{' '}
 					{t(
-						'Eine volle Fink-Seite lädt heute {{fink}}. KoliBri pur lädt mit demselben React-Adapter {{react}}, ohne Lazy-Loader {{ohne}}, als Web Components {{wc}}. F1 zielt auf den doppelten KoliBri-Build, F2 auf den Abstand zwischen Fink und KoliBri pur, K1 auf das Theme, das jede KoliBri-Seite vorab lädt. Zum Vergleich: React Aria {{aria}}, Ark UI {{ark}}, Base UI {{base}}, Lion {{lion}}.',
+						'Eine volle Fink-Seite lädt heute {{fink}}. KoliBri pur lädt mit demselben React-Adapter {{react}}, ohne Lazy-Loader {{ohne}}, als Web Components {{wc}}. F1 (den doppelten KoliBri-Build) hat Fink 0.1.10 umgesetzt, F2 zielt auf den Abstand zwischen Fink und KoliBri pur, K1 auf das Theme, das jede KoliBri-Seite vorab lädt. Zum Vergleich: React Aria {{aria}}, Ark UI {{ark}}, Base UI {{base}}, Lion {{lion}}.',
 						{
 							fink: kb(finkAlle),
 							react: kb(kolibriReactAlle),
@@ -1077,14 +1095,14 @@ export function ReuseHeadless() {
 				<h2 id="headless-empfehlung">{t('Gesamtfazit')}</h2>
 				<p className="section-intro">
 					{t(
-						'Die Waage in einem Bild: KoliBri spart {{min}} bis {{max}} Zeilen eigenen Code und kostet dafür, mit einem Theme als Web Components gemessen, {{kbMin}} bis {{kbMax}} KB mehr auf einer vollen Seite und hat die kleinste Gemeinde; die feste innere Struktur ist gewollt, sie macht Barrierefreiheit verbindlich. Die Headless-Basen kaufen Lade-Größe, tiefere Widget-Logik und freies DOM mit dem Aufwand, Gestaltung, Hochkontrastmodus und Anzeige-Bausteine selbst zu bauen und auf Dauer zu pflegen und zu verantworten. Fink 0.1.8 lädt auf derselben Seite {{fink}}; davon entfallen {{doppelt}} auf den doppelten KoliBri-Build im React-Weg und {{schicht}} auf die Fink-Schicht — die größten offenen Hebel liegen bei Fink selbst.',
+						'Die Waage in einem Bild: KoliBri spart {{min}} bis {{max}} Zeilen eigenen Code und kostet dafür, mit einem Theme als Web Components gemessen, {{kbMin}} bis {{kbMax}} KB mehr auf einer vollen Seite und hat die kleinste Gemeinde; die feste innere Struktur ist gewollt, sie macht Barrierefreiheit verbindlich. Die Headless-Basen kaufen Lade-Größe, tiefere Widget-Logik und freies DOM mit dem Aufwand, Gestaltung, Hochkontrastmodus und Anzeige-Bausteine selbst zu bauen und auf Dauer zu pflegen und zu verantworten. Fink {{version}} lädt auf derselben Seite {{fink}}; den doppelten KoliBri-Build im React-Weg (F1) hat Fink mit 0.1.10 beseitigt, {{schicht}} entfallen auf die Fink-Schicht — der größte offene Hebel bei Fink selbst (F2).',
 						{
 							min: zahl(rundeHundert(mehrMin)),
 							max: zahl(rundeHundert(mehrMax)),
 							kbMin: zahl(abstandMin),
 							kbMax: zahl(abstandMax),
+							version: finkVersion,
 							fink: kb(finkAlle),
-							doppelt: kb(doppelterBuild),
 							schicht: kb(finkSchichtAlle),
 						},
 					)}
@@ -1110,7 +1128,7 @@ export function ReuseHeadless() {
 					<li>{t('Grundbausteine in React: Base UI. Datumswahl und Tabelle fehlen.')}</li>
 					<li>
 						{t(
-							'Für Fink bleibt KoliBri die tragfähigere Basis. Der Preis ist die Lade-Größe; die größten offenen Hebel sind der doppelte KoliBri-Build im React-Weg (F1), die Fink-Schicht (F2) und das Nachladen der Theme-Stile (K1).',
+							'Für Fink bleibt KoliBri die tragfähigere Basis. Der Preis ist die Lade-Größe; die größten offenen Hebel sind die Fink-Schicht (F2) und das Nachladen der Theme-Stile (K1); den doppelten KoliBri-Build im React-Weg (F1) hat Fink 0.1.10 beseitigt.',
 						)}
 					</li>
 				</ul>
@@ -1174,7 +1192,8 @@ node node_modules/vite/bin/vite.js preview --config vite.stichprobe.config.ts --
 					</li>
 					<li>
 						{t(
-							'Die Referenz „KoliBri pur“ misst geladene Bytes und dass die Komponenten rendern; die Verhaltensprüfungen laufen auf den Fink-Seiten, nicht auf KoliBri pur. Die Wirkung von F1 auf Fink ist aus KoliBri pur übertragen, nicht an Fink gemessen.',
+							'Die Referenz „KoliBri pur“ misst geladene Bytes und dass die Komponenten rendern; die Verhaltensprüfungen laufen auf den Fink-Seiten, nicht auf KoliBri pur. Die Wirkung von F1 ist an Fink gemessen (0.1.8 gegen {{version}}), enthält aber zugleich den Wechsel auf KoliBri {{kolibri}}.',
+							{ version: finkVersion, kolibri: kolibriVersion },
 						)}
 					</li>
 					<li>

@@ -6,7 +6,7 @@
 import { writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { chromium } from '@playwright/test';
-import { startPreview } from './server.mjs';
+import { bereit, startPreview } from './server.mjs';
 
 const PORT = 4393;
 const VARIANTEN = ['fink', 'react-aria', 'lion', 'ark', 'base-ui'];
@@ -34,7 +34,7 @@ async function messen(browser, url) {
 const SE = process.env.SE === '1';
 const NUR_KOLIBRI = process.env.NUR_KOLIBRI === '1';
 const server = startPreview(PORT, NUR_KOLIBRI ? 'dist-je-seite' : SE ? 'dist-ein-theme-se' : 'dist-ein-theme');
-await new Promise((r) => setTimeout(r, 3000));
+await bereit([PORT]);
 const browser = await chromium.launch();
 const out = {};
 try {

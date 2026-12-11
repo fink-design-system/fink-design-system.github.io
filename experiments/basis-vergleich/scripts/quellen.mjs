@@ -71,11 +71,16 @@ export async function attribute(file) {
 	await SourceMapConsumer.with(JSON.parse(readFileSync(mapFile, 'utf8')), null, (consumer) => {
 		consumer.eachMapping((m) => byLine[m.generatedLine - 1]?.push([m.generatedColumn, m.source ?? '[unmapped]']));
 	});
+	// Zeilen ohne Mapping (und der Zeilenanfang vor dem ersten Mapping) setzen das zuletzt begonnene Token fort:
+	// Vite 8 (Rolldown) lässt mehrzeilige Template-Strings mehrzeilig, z. B. das Theme-CSS — 4.0.3 hätte sonst
+	// über 500 KB minifiziert als [unmapped] statt als theme-default gezählt.
+	let zuletzt = '[unmapped]';
 	lines.forEach((line, i) => {
 		const segs = byLine[i].sort((a, b) => a[0] - b[0]);
-		if (!segs.length) return add('[unmapped]', Buffer.byteLength(line) + 1);
-		if (segs[0][0] > 0) add('[unmapped]', Buffer.byteLength(line.slice(0, segs[0][0])));
+		if (!segs.length) return add(zuletzt, Buffer.byteLength(line) + 1);
+		if (segs[0][0] > 0) add(zuletzt, Buffer.byteLength(line.slice(0, segs[0][0])));
 		segs.forEach(([col, source], j) => add(source, Buffer.byteLength(line.slice(col, j + 1 < segs.length ? segs[j + 1][0] : line.length)) + (j + 1 === segs.length ? 1 : 0)));
+		zuletzt = segs[segs.length - 1][1];
 	});
 	return { code, result };
 }

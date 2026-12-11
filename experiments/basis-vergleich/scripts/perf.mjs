@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
-import { startPreview } from './server.mjs';
+import { bereit, startPreview } from './server.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const RUNS = 7;
@@ -109,7 +109,7 @@ if (nurAusgabe) {
 
 async function messen() {
 	const servers = VARIANTS.map((v) => startPreview(v.port, v.dist));
-	await new Promise((r) => setTimeout(r, 3000));
+	await bereit(VARIANTS.map((v) => v.port));
 	const browser = await chromium.launch();
 	const ergebnis = {};
 	try {
