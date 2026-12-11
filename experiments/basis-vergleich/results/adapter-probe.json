@@ -1,10 +1,25 @@
 {
- "stand": "2026-12-06",
- "versionen": { "fink": "0.1.8", "kolibri": "5.0.0-beta.6" },
- "methode": "vite build je Einstieg, statisch erreichbare Chunks (ohne dynamische Imports), gzip; probe/statisch.cjs",
+ "stand": "2026-12-11",
+ "versionen": {
+  "fink": "0.1.12",
+  "kolibri": "5.0.0-beta.7"
+ },
+ "methode": "vite build je Einstieg, statisch erreichbare Chunks (ohne dynamische Imports), gzip; probe/statisch.cjs; gebaut mit Vite 7.3.8 wie die Erstmessung (unter Vite 8 zählt das Klassenmuster Rolldown-Ausgabe anders)",
  "proben": [
-  { "import": "KolBadge aus '@public-ui/react-v19'", "kb": 56, "klassen": 2 },
-  { "import": "FinkBadge aus '@fink-ui/react'", "kb": 56, "klassen": 2 },
-  { "import": "kol-badge direkt aus '@public-ui/components/dist/components'", "kb": 37, "klassen": 2 }
+  {
+   "import": "KolBadge aus '@public-ui/react-v19'",
+   "kb": 56,
+   "klassen": 2
+  },
+  {
+   "import": "FinkBadge aus '@fink-ui/react'",
+   "kb": 22,
+   "klassen": 0
+  },
+  {
+   "import": "kol-badge direkt aus '@public-ui/components/dist/components'",
+   "kb": 38,
+   "klassen": 2
+  }
  ]
 }

@@ -13,7 +13,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { chromium } from '@playwright/test';
-import { startPreview } from './server.mjs';
+import { bereit, startPreview } from './server.mjs';
 import { attribute, classify, loadedScripts } from './quellen.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -150,7 +150,7 @@ for (const seite of SEITEN) bauen(seite);
 mkdirSync(resolve(root, 'results'), { recursive: true });
 
 const servers = SEITEN.map((s) => startPreview(s.port, s.dist));
-await new Promise((r) => setTimeout(r, 3000));
+await bereit(SEITEN.map((s) => s.port));
 const browser = await chromium.launch();
 try {
 	for (const seite of SEITEN) {

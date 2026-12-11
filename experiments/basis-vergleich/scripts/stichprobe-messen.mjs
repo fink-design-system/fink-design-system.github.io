@@ -5,8 +5,8 @@
  * Schreibt results/stichprobe.json und STICHPROBE.md. Voraussetzung: `pnpm stichprobe:build` und drei
  * `LAUF=1..3 pnpm stichprobe:test` Läufe sind gelaufen.
  *
- * Messstand des Fink-Codes ist der Tag v0.1.8 des privaten Monorepos — dieselbe Quelle wie die
- * npm-Pakete 0.1.8, die die Fink-Seiten laden.
+ * Messstand des Fink-Codes ist der Tag v0.1.12 des privaten Monorepos — dieselbe Quelle wie die
+ * npm-Pakete 0.1.12, die die Fink-Seiten laden.
  */
 import { execFile } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -15,14 +15,14 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { gzipSync } from 'node:zlib';
 import { chromium } from '@playwright/test';
-import { startPreview } from './server.mjs';
+import { bereit, startPreview } from './server.mjs';
 import { countFiles, countLocalesText, countText } from './zeilen.mjs';
 import { BESTAND, KOMPONENTEN, PAAR, SEITEN, VARIANTEN, ART_FOLGE } from '../stichprobe.manifest.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
 const finkRepo = process.env.FINK_REPO ?? resolve(root, '../../../component-library');
-const FINK_TAG = process.env.FINK_TAG ?? 'v0.1.8';
+const FINK_TAG = process.env.FINK_TAG ?? 'v0.1.12';
 const gitShow = promisify(execFile);
 
 /** Quelletext einer Datei aus dem privaten Monorepo am Messstand-Tag. */
@@ -107,7 +107,7 @@ async function messen(browser, url) {
 async function geladen() {
 	// Eigener Build je Seite (scripts/je-seite-bauen.mjs), damit keine Seite Code einer anderen mitlädt.
 	const server = startPreview(PORT, 'dist-je-seite');
-	await new Promise((r) => setTimeout(r, 3000));
+	await bereit([PORT]);
 	const browser = await chromium.launch();
 	const out = {};
 	try {
@@ -217,7 +217,7 @@ const codeZelle = (k, v) => {
 const md = [
 	`# Stichprobe: fünf Komponenten auf fünf Basen`,
 	'',
-	`Stand ${result.stand}, Fink-Quellen am Tag ${FINK_TAG} (npm 0.1.8, KoliBri 5.0.0-beta.6). Erzeugt mit \`pnpm stichprobe:messen\`, nicht von Hand bearbeiten.`,
+	`Stand ${result.stand}, Fink-Quellen am Tag ${FINK_TAG} (npm 0.1.12, KoliBri 5.0.0-beta.7). Erzeugt mit \`pnpm stichprobe:messen\`, nicht von Hand bearbeiten.`,
 	'',
 	'## Eigener Code je Komponente und Variante',
 	'',

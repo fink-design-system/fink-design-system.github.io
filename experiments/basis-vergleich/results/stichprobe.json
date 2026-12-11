@@ -1,6 +1,6 @@
 {
-	"stand": "2026-12-07",
-	"finkTag": "v0.1.8",
+	"stand": "2026-12-11",
+	"finkTag": "v0.1.12",
 	"code": {
 		"input-text": {
 			"fink": null,
@@ -9,12 +9,12 @@
 				"style": 46,
 				"files": [
 					{
-						"file": "src/stichprobe/input-text/react-aria.tsx",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/input-text/react-aria.tsx",
 						"logic": 40,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/input-text/react-aria.css",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/input-text/react-aria.css",
 						"logic": 0,
 						"style": 46
 					}
@@ -26,7 +26,7 @@
 				"style": 43,
 				"files": [
 					{
-						"file": "src/stichprobe/input-text/lion.ts",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/input-text/lion.ts",
 						"logic": 45,
 						"style": 43
 					}
@@ -38,12 +38,12 @@
 				"style": 46,
 				"files": [
 					{
-						"file": "src/stichprobe/input-text/ark.tsx",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/input-text/ark.tsx",
 						"logic": 32,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/input-text/ark.css",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/input-text/ark.css",
 						"logic": 0,
 						"style": 46
 					}
@@ -55,12 +55,12 @@
 				"style": 46,
 				"files": [
 					{
-						"file": "src/stichprobe/input-text/base-ui.tsx",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/input-text/base-ui.tsx",
 						"logic": 32,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/input-text/base-ui.css",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/input-text/base-ui.css",
 						"logic": 0,
 						"style": 46
 					}
@@ -75,12 +75,12 @@
 				"style": 18,
 				"files": [
 					{
-						"file": "src/stichprobe/dialog/react-aria.tsx",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/dialog/react-aria.tsx",
 						"logic": 19,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/dialog/react-aria.css",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/dialog/react-aria.css",
 						"logic": 0,
 						"style": 18
 					}
@@ -92,7 +92,7 @@
 				"style": 15,
 				"files": [
 					{
-						"file": "src/stichprobe/dialog/lion.ts",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/dialog/lion.ts",
 						"logic": 35,
 						"style": 15
 					}
@@ -104,12 +104,12 @@
 				"style": 26,
 				"files": [
 					{
-						"file": "src/stichprobe/dialog/ark.tsx",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/dialog/ark.tsx",
 						"logic": 20,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/dialog/ark.css",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/dialog/ark.css",
 						"logic": 0,
 						"style": 26
 					}
@@ -121,12 +121,12 @@
 				"style": 26,
 				"files": [
 					{
-						"file": "src/stichprobe/dialog/base-ui.tsx",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/dialog/base-ui.tsx",
 						"logic": 22,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/dialog/base-ui.css",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/dialog/base-ui.css",
 						"logic": 0,
 						"style": 26
 					}
@@ -141,12 +141,12 @@
 				"style": 51,
 				"files": [
 					{
-						"file": "src/stichprobe/tabs/react-aria.tsx",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/tabs/react-aria.tsx",
 						"logic": 26,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/tabs/react-aria.css",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/tabs/react-aria.css",
 						"logic": 0,
 						"style": 51
 					}
@@ -158,7 +158,7 @@
 				"style": 52,
 				"files": [
 					{
-						"file": "src/stichprobe/tabs/lion.ts",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/tabs/lion.ts",
 						"logic": 44,
 						"style": 52
 					}
@@ -170,12 +170,12 @@
 				"style": 52,
 				"files": [
 					{
-						"file": "src/stichprobe/tabs/ark.tsx",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/tabs/ark.tsx",
 						"logic": 26,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/tabs/ark.css",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/tabs/ark.css",
 						"logic": 0,
 						"style": 52
 					}
@@ -187,12 +187,12 @@
 				"style": 52,
 				"files": [
 					{
-						"file": "src/stichprobe/tabs/base-ui.tsx",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/tabs/base-ui.tsx",
 						"logic": 26,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/tabs/base-ui.css",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/tabs/base-ui.css",
 						"logic": 0,
 						"style": 52
 					}
@@ -207,12 +207,12 @@
 				"style": 43,
 				"files": [
 					{
-						"file": "src/stichprobe/table-stateful/react-aria.tsx",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/table-stateful/react-aria.tsx",
 						"logic": 59,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/table-stateful/react-aria.css",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/table-stateful/react-aria.css",
 						"logic": 0,
 						"style": 43
 					}
@@ -224,7 +224,7 @@
 				"style": 68,
 				"files": [
 					{
-						"file": "src/stichprobe/table-stateful/lion.ts",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/table-stateful/lion.ts",
 						"logic": 63,
 						"style": 68
 					}
@@ -236,12 +236,12 @@
 				"style": 69,
 				"files": [
 					{
-						"file": "src/stichprobe/table-stateful/ark.tsx",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/table-stateful/ark.tsx",
 						"logic": 63,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/table-stateful/ark.css",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/table-stateful/ark.css",
 						"logic": 0,
 						"style": 69
 					}
@@ -253,12 +253,12 @@
 				"style": 69,
 				"files": [
 					{
-						"file": "src/stichprobe/table-stateful/base-ui.tsx",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/table-stateful/base-ui.tsx",
 						"logic": 63,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/table-stateful/base-ui.css",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/table-stateful/base-ui.css",
 						"logic": 0,
 						"style": 69
 					}
@@ -272,22 +272,22 @@
 				"style": 117,
 				"files": [
 					{
-						"file": "fink@v0.1.8:components/calendar/calendar.tsx",
+						"file": "fink@v0.1.12:components/calendar/calendar.tsx",
 						"logic": 181,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.1.8:components/calendar/calendar.css",
+						"file": "fink@v0.1.12:components/calendar/calendar.css",
 						"logic": 0,
 						"style": 117
 					},
 					{
-						"file": "fink@v0.1.8:utils/shared.ts",
+						"file": "fink@v0.1.12:utils/shared.ts",
 						"logic": 15,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.1.8:i18n/locales.ts (deutsche Texte)",
+						"file": "fink@v0.1.12:i18n/locales.ts (deutsche Texte)",
 						"logic": 1,
 						"style": 0
 					}
@@ -299,17 +299,17 @@
 				"style": 116,
 				"files": [
 					{
-						"file": "src/stichprobe/calendar/react-aria.tsx",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/calendar/react-aria.tsx",
 						"logic": 84,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/calendar/react-aria.css",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/calendar/react-aria.css",
 						"logic": 0,
 						"style": 116
 					},
 					{
-						"file": "src/stichprobe/calendar/texte.ts",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/calendar/texte.ts",
 						"logic": 5,
 						"style": 0
 					}
@@ -321,7 +321,7 @@
 				"style": 140,
 				"files": [
 					{
-						"file": "src/stichprobe/calendar/lion.ts",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/calendar/lion.ts",
 						"logic": 55,
 						"style": 140
 					}
@@ -333,17 +333,17 @@
 				"style": 116,
 				"files": [
 					{
-						"file": "src/stichprobe/calendar/ark.tsx",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/calendar/ark.tsx",
 						"logic": 107,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/calendar/ark.css",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/calendar/ark.css",
 						"logic": 0,
 						"style": 116
 					},
 					{
-						"file": "src/stichprobe/calendar/texte.ts",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/calendar/texte.ts",
 						"logic": 5,
 						"style": 0
 					}
@@ -357,47 +357,47 @@
 				"style": 177,
 				"files": [
 					{
-						"file": "fink@v0.1.8:components/tag-input/tag-input.tsx",
+						"file": "fink@v0.1.12:components/tag-input/tag-input.tsx",
 						"logic": 119,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.1.8:components/tag-input/tag-input.css",
+						"file": "fink@v0.1.12:components/tag-input/tag-input.css",
 						"logic": 0,
 						"style": 27
 					},
 					{
-						"file": "fink@v0.1.8:components/chip/chip.tsx",
+						"file": "fink@v0.1.12:components/chip/chip.tsx",
 						"logic": 75,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.1.8:components/chip/chip.css",
+						"file": "fink@v0.1.12:components/chip/chip.css",
 						"logic": 0,
 						"style": 4
 					},
 					{
-						"file": "fink@v0.1.8:components/file-upload/file-upload.tsx",
+						"file": "fink@v0.1.12:components/file-upload/file-upload.tsx",
 						"logic": 153,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.1.8:components/file-upload/file-upload.css",
+						"file": "fink@v0.1.12:components/file-upload/file-upload.css",
 						"logic": 0,
 						"style": 146
 					},
 					{
-						"file": "fink@v0.1.8:utils/resolve-color.ts",
+						"file": "fink@v0.1.12:utils/resolve-color.ts",
 						"logic": 53,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.1.8:utils/shared.ts",
+						"file": "fink@v0.1.12:utils/shared.ts",
 						"logic": 15,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.1.8:i18n/locales.ts (deutsche Texte)",
+						"file": "fink@v0.1.12:i18n/locales.ts (deutsche Texte)",
 						"logic": 23,
 						"style": 0
 					}
@@ -409,22 +409,22 @@
 				"style": 225,
 				"files": [
 					{
-						"file": "src/react-aria/TagInput.tsx",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/react-aria/TagInput.tsx",
 						"logic": 108,
 						"style": 0
 					},
 					{
-						"file": "src/react-aria/FileUpload.tsx",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/react-aria/FileUpload.tsx",
 						"logic": 94,
 						"style": 0
 					},
 					{
-						"file": "src/react-aria/styles.css",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/react-aria/styles.css",
 						"logic": 0,
 						"style": 225
 					},
 					{
-						"file": "src/shared/texts.ts",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/shared/texts.ts",
 						"logic": 31,
 						"style": 0
 					}
@@ -436,22 +436,22 @@
 				"style": 269,
 				"files": [
 					{
-						"file": "src/lion/tag-input.ts",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/lion/tag-input.ts",
 						"logic": 120,
 						"style": 121
 					},
 					{
-						"file": "src/lion/file-upload.ts",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/lion/file-upload.ts",
 						"logic": 57,
 						"style": 103
 					},
 					{
-						"file": "src/lion/styles.css",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/lion/styles.css",
 						"logic": 0,
 						"style": 45
 					},
 					{
-						"file": "src/shared/texts.ts",
+						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/shared/texts.ts",
 						"logic": 31,
 						"style": 0
 					}
@@ -467,9 +467,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 17,
-			"gzip": 285433,
-			"skripte": 255404,
-			"styles": 30029,
+			"gzip": 243013,
+			"skripte": 213069,
+			"styles": 29944,
 			"schriften": 0
 		},
 		"stichprobe/leer-react-aria": {
@@ -478,9 +478,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 71942,
-			"skripte": 70437,
-			"styles": 1505,
+			"gzip": 70244,
+			"skripte": 68759,
+			"styles": 1485,
 			"schriften": 0
 		},
 		"stichprobe/leer-lion": {
@@ -489,9 +489,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 7562,
-			"skripte": 6057,
-			"styles": 1505,
+			"gzip": 7462,
+			"skripte": 5977,
+			"styles": 1485,
 			"schriften": 0
 		},
 		"stichprobe/leer-ark": {
@@ -500,9 +500,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 71520,
-			"skripte": 70015,
-			"styles": 1505,
+			"gzip": 70124,
+			"skripte": 68639,
+			"styles": 1485,
 			"schriften": 0
 		},
 		"stichprobe/leer-base-ui": {
@@ -511,9 +511,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 70854,
-			"skripte": 69349,
-			"styles": 1505,
+			"gzip": 69295,
+			"skripte": 67810,
+			"styles": 1485,
 			"schriften": 0
 		},
 		"stichprobe/input-text-fink": {
@@ -522,9 +522,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 59,
-			"gzip": 398983,
-			"skripte": 368954,
-			"styles": 30029,
+			"gzip": 294036,
+			"skripte": 264092,
+			"styles": 29944,
 			"schriften": 0
 		},
 		"stichprobe/input-text-react-aria": {
@@ -533,9 +533,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 83068,
-			"skripte": 81354,
-			"styles": 1714,
+			"gzip": 81037,
+			"skripte": 79348,
+			"styles": 1689,
 			"schriften": 0
 		},
 		"stichprobe/input-text-lion": {
@@ -544,9 +544,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 3,
-			"gzip": 31026,
-			"skripte": 29521,
-			"styles": 1505,
+			"gzip": 30430,
+			"skripte": 28945,
+			"styles": 1485,
 			"schriften": 0
 		},
 		"stichprobe/input-text-ark": {
@@ -555,9 +555,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 75960,
-			"skripte": 74243,
-			"styles": 1717,
+			"gzip": 74488,
+			"skripte": 72796,
+			"styles": 1692,
 			"schriften": 0
 		},
 		"stichprobe/input-text-base-ui": {
@@ -566,9 +566,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 80454,
-			"skripte": 78744,
-			"styles": 1710,
+			"gzip": 78174,
+			"skripte": 76488,
+			"styles": 1686,
 			"schriften": 0
 		},
 		"stichprobe/dialog-fink": {
@@ -576,10 +576,10 @@
 			"leer": false,
 			"paar": false,
 			"alle": false,
-			"anfragen": 51,
-			"gzip": 383505,
-			"skripte": 353476,
-			"styles": 30029,
+			"anfragen": 50,
+			"gzip": 285492,
+			"skripte": 255548,
+			"styles": 29944,
 			"schriften": 0
 		},
 		"stichprobe/dialog-react-aria": {
@@ -588,9 +588,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 94137,
-			"skripte": 92518,
-			"styles": 1619,
+			"gzip": 91427,
+			"skripte": 89833,
+			"styles": 1594,
 			"schriften": 0
 		},
 		"stichprobe/dialog-lion": {
@@ -599,9 +599,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 18806,
-			"skripte": 17301,
-			"styles": 1505,
+			"gzip": 18608,
+			"skripte": 17123,
+			"styles": 1485,
 			"schriften": 0
 		},
 		"stichprobe/dialog-ark": {
@@ -610,9 +610,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 93753,
-			"skripte": 92082,
-			"styles": 1671,
+			"gzip": 91027,
+			"skripte": 89383,
+			"styles": 1644,
 			"schriften": 0
 		},
 		"stichprobe/dialog-base-ui": {
@@ -621,9 +621,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 91185,
-			"skripte": 89513,
-			"styles": 1672,
+			"gzip": 88413,
+			"skripte": 86768,
+			"styles": 1645,
 			"schriften": 0
 		},
 		"stichprobe/tabs-fink": {
@@ -631,10 +631,10 @@
 			"leer": false,
 			"paar": false,
 			"alle": false,
-			"anfragen": 39,
-			"gzip": 369287,
-			"skripte": 339258,
-			"styles": 30029,
+			"anfragen": 38,
+			"gzip": 274828,
+			"skripte": 244884,
+			"styles": 29944,
 			"schriften": 0
 		},
 		"stichprobe/tabs-react-aria": {
@@ -643,9 +643,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 104689,
-			"skripte": 102959,
-			"styles": 1730,
+			"gzip": 101678,
+			"skripte": 99964,
+			"styles": 1714,
 			"schriften": 0
 		},
 		"stichprobe/tabs-lion": {
@@ -654,9 +654,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 10429,
-			"skripte": 8924,
-			"styles": 1505,
+			"gzip": 10234,
+			"skripte": 8749,
+			"styles": 1485,
 			"schriften": 0
 		},
 		"stichprobe/tabs-ark": {
@@ -665,9 +665,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 85209,
-			"skripte": 83469,
-			"styles": 1740,
+			"gzip": 82830,
+			"skripte": 81107,
+			"styles": 1723,
 			"schriften": 0
 		},
 		"stichprobe/tabs-base-ui": {
@@ -676,9 +676,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 82333,
-			"skripte": 80593,
-			"styles": 1740,
+			"gzip": 79972,
+			"skripte": 78249,
+			"styles": 1723,
 			"schriften": 0
 		},
 		"stichprobe/table-stateful-fink": {
@@ -686,10 +686,10 @@
 			"leer": false,
 			"paar": false,
 			"alle": false,
-			"anfragen": 70,
-			"gzip": 458759,
-			"skripte": 424015,
-			"styles": 30029,
+			"anfragen": 69,
+			"gzip": 321332,
+			"skripte": 286673,
+			"styles": 29944,
 			"schriften": 4715
 		},
 		"stichprobe/table-stateful-react-aria": {
@@ -698,9 +698,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 131017,
-			"skripte": 129326,
-			"styles": 1691,
+			"gzip": 128274,
+			"skripte": 126605,
+			"styles": 1669,
 			"schriften": 0
 		},
 		"stichprobe/table-stateful-lion": {
@@ -709,9 +709,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 9296,
-			"skripte": 7791,
-			"styles": 1505,
+			"gzip": 9140,
+			"skripte": 7655,
+			"styles": 1485,
 			"schriften": 0
 		},
 		"stichprobe/table-stateful-ark": {
@@ -720,9 +720,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 72743,
-			"skripte": 70904,
-			"styles": 1839,
+			"gzip": 71263,
+			"skripte": 69443,
+			"styles": 1820,
 			"schriften": 0
 		},
 		"stichprobe/table-stateful-base-ui": {
@@ -731,9 +731,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 72124,
-			"skripte": 70285,
-			"styles": 1839,
+			"gzip": 70466,
+			"skripte": 68646,
+			"styles": 1820,
 			"schriften": 0
 		},
 		"stichprobe/calendar-fink": {
@@ -742,9 +742,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 39,
-			"gzip": 419985,
-			"skripte": 316567,
-			"styles": 30029,
+			"gzip": 375296,
+			"skripte": 271963,
+			"styles": 29944,
 			"schriften": 73389
 		},
 		"stichprobe/calendar-react-aria": {
@@ -753,9 +753,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 110460,
-			"skripte": 108438,
-			"styles": 2022,
+			"gzip": 107977,
+			"skripte": 105967,
+			"styles": 2010,
 			"schriften": 0
 		},
 		"stichprobe/calendar-lion": {
@@ -764,9 +764,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 3,
-			"gzip": 25876,
-			"skripte": 24371,
-			"styles": 1505,
+			"gzip": 25533,
+			"skripte": 24048,
+			"styles": 1485,
 			"schriften": 0
 		},
 		"stichprobe/calendar-ark": {
@@ -775,9 +775,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 118651,
-			"skripte": 116617,
-			"styles": 2034,
+			"gzip": 114591,
+			"skripte": 112569,
+			"styles": 2022,
 			"schriften": 0
 		},
 		"stichprobe/calendar-base-ui": {
@@ -786,9 +786,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 71016,
-			"skripte": 69511,
-			"styles": 1505,
+			"gzip": 69485,
+			"skripte": 68000,
+			"styles": 1485,
 			"schriften": 0
 		},
 		"stichprobe/alle-fink": {
@@ -797,9 +797,9 @@
 			"paar": false,
 			"alle": true,
 			"anfragen": 87,
-			"gzip": 504335,
-			"skripte": 469591,
-			"styles": 30029,
+			"gzip": 352455,
+			"skripte": 317796,
+			"styles": 29944,
 			"schriften": 4715
 		},
 		"stichprobe/alle-react-aria": {
@@ -808,9 +808,9 @@
 			"paar": false,
 			"alle": true,
 			"anfragen": 2,
-			"gzip": 145002,
-			"skripte": 142922,
-			"styles": 2080,
+			"gzip": 141963,
+			"skripte": 139901,
+			"styles": 2062,
 			"schriften": 0
 		},
 		"stichprobe/alle-lion": {
@@ -819,9 +819,9 @@
 			"paar": false,
 			"alle": true,
 			"anfragen": 3,
-			"gzip": 44702,
-			"skripte": 43197,
-			"styles": 1505,
+			"gzip": 43781,
+			"skripte": 42296,
+			"styles": 1485,
 			"schriften": 0
 		},
 		"stichprobe/alle-ark": {
@@ -830,9 +830,9 @@
 			"paar": false,
 			"alle": true,
 			"anfragen": 2,
-			"gzip": 101792,
-			"skripte": 99529,
-			"styles": 2263,
+			"gzip": 99087,
+			"skripte": 96836,
+			"styles": 2251,
 			"schriften": 0
 		},
 		"stichprobe/alle-base-ui": {
@@ -841,9 +841,9 @@
 			"paar": false,
 			"alle": true,
 			"anfragen": 2,
-			"gzip": 104645,
-			"skripte": 102380,
-			"styles": 2265,
+			"gzip": 100920,
+			"skripte": 98666,
+			"styles": 2254,
 			"schriften": 0
 		},
 		"kolibri": {
@@ -851,10 +851,10 @@
 			"leer": false,
 			"paar": true,
 			"alle": false,
-			"anfragen": 67,
-			"gzip": 453932,
-			"skripte": 350514,
-			"styles": 30029,
+			"anfragen": 68,
+			"gzip": 408749,
+			"skripte": 305416,
+			"styles": 29944,
 			"schriften": 73389
 		},
 		"react-aria": {
@@ -863,9 +863,9 @@
 			"paar": true,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 167982,
-			"skripte": 165685,
-			"styles": 2297,
+			"gzip": 165689,
+			"skripte": 163419,
+			"styles": 2270,
 			"schriften": 0
 		},
 		"lion": {
@@ -874,9 +874,9 @@
 			"paar": true,
 			"alle": false,
 			"anfragen": 6,
-			"gzip": 68412,
-			"skripte": 66763,
-			"styles": 1649,
+			"gzip": 66745,
+			"skripte": 65126,
+			"styles": 1619,
 			"schriften": 0
 		}
 	},

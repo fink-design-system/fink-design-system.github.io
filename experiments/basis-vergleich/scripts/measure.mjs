@@ -12,7 +12,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { chromium } from '@playwright/test';
-import { startPreview } from './server.mjs';
+import { bereit, startPreview } from './server.mjs';
 import { count, countLocales, paarDateien } from './zeilen.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -75,7 +75,7 @@ async function measurePage(browser, url) {
 
 async function loaded() {
 	const servers = Object.entries(PORTS).map(([dist, port]) => startPreview(port, dist));
-	await new Promise((r) => setTimeout(r, 3000));
+	await bereit(Object.values(PORTS));
 	const browser = await chromium.launch();
 	const out = {};
 	try {
