@@ -23,7 +23,7 @@ void i18n.use(initReactI18next).init({
 
 document.documentElement.lang = language;
 
-export const t = (key: string, options?: Record<string, unknown>): string => i18n.t(key, options) as string;
+export const t = (key: string, options?: Record<string, unknown>): string => i18n.t(key, options ?? {}) as string;
 
 export const isEnglish = language === 'en';
 
