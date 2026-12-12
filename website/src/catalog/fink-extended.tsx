@@ -165,7 +165,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 		name: 'Chip',
 		tag: 'fink-chip',
 		layer: 'fink',
-		category: 'Aktion',
 		icon: 'codicon codicon-tag',
 		summary: t('Filter- und Eingabe-Chip: umschaltbar (aria-pressed) oder entfernbar. Vorbild: Material Chips, MUI Chip, Vuetify v-chip.'),
 		guidance: [
@@ -201,7 +200,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 		name: 'Selection Bar',
 		tag: 'fink-selection-bar',
 		layer: 'fink',
-		category: 'Aktion',
 		icon: 'codicon codicon-checklist',
 		summary: t(
 			'Leiste für Massenaktionen, sobald Elemente ausgewählt sind. Kündigt die Anzahl per Live-Region an. Vorbild: Carbon Batch actions, MUI Data Grid.',
@@ -227,7 +225,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 		name: 'Summary List',
 		tag: 'fink-summary-list',
 		layer: 'fink',
-		category: 'Daten',
 		icon: 'codicon codicon-list-flat',
 		summary: t('Schlüssel-Wert-Liste für Detailansichten und „Antworten prüfen“ mit Ändern-Aktion pro Zeile. Vorbild: GOV.UK Summary list, MUI List.'),
 		demos: [
@@ -261,7 +258,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 		name: 'Timeline',
 		tag: 'fink-timeline',
 		layer: 'fink',
-		category: 'Daten',
 		icon: 'codicon codicon-history',
 		summary: t('Chronologischer Verlauf mit Tönen und Icons. Vorbild: MUI Timeline, Vuetify v-timeline.'),
 		demos: [
@@ -307,7 +303,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 		name: 'Skeleton',
 		tag: 'fink-skeleton',
 		layer: 'fink',
-		category: 'Feedback',
 		icon: 'codicon codicon-loading',
 		summary: t('Platzhalter in der Form kommender Inhalte; respektiert reduzierte Bewegung. Vorbild: MUI Skeleton, Vuetify v-skeleton-loader.'),
 		demos: [
@@ -336,7 +331,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 		name: 'Result',
 		tag: 'fink-result',
 		layer: 'fink',
-		category: 'Feedback',
 		icon: 'codicon codicon-pass',
 		summary: t('Ergebnisseiten: Bestätigung mit Vorgangsnummer, 404, Dienst nicht verfügbar, Fehler. Vorbild: GOV.UK Confirmation pages, Ant Design Result.'),
 		demos: [
@@ -382,7 +376,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 		name: 'Footer',
 		tag: 'fink-footer',
 		layer: 'fink',
-		category: 'Layout',
 		icon: 'codicon codicon-layout-panel',
 		summary: t('Seitenfuß mit Linkspalten und Pflichtangaben (Impressum, Datenschutz, Barrierefreiheit).'),
 		demos: [
@@ -429,7 +422,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 		name: 'File Upload',
 		tag: 'fink-file-upload',
 		layer: 'fink',
-		category: 'Formular',
 		icon: 'codicon codicon-cloud-upload',
 		summary: t(
 			'Drag & Drop plus Auswahlschaltfläche, Dateiliste, Typ- und Größenprüfung mit Fehlermeldungen. Vorbild: Vuetify v-file-input, Carbon File uploader.',
@@ -457,7 +449,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 		name: 'Task List',
 		tag: 'fink-task-list',
 		layer: 'fink',
-		category: 'Navigation',
 		icon: 'codicon codicon-tasklist',
 		summary: t('Aufgabenliste mit Fortschritt und Status je Teilaufgabe. Vorbild: GOV.UK „Complete multiple tasks“.'),
 		demos: [
@@ -492,7 +483,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 		name: 'Consent Banner',
 		tag: 'fink-consent-banner',
 		layer: 'fink',
-		category: 'Feedback',
 		icon: 'codicon codicon-shield',
 		summary: t('Cookie-Einwilligung mit gleichwertigen Optionen und Einstellungen pro Kategorie. Vorbild: GOV.UK Cookie banner.'),
 		guidance: [t('„Alle akzeptieren“ und „Nur notwendige“ gleichwertig gestalten (keine Dark Patterns).')],
@@ -516,7 +506,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 		name: 'Feedback',
 		tag: 'fink-feedback',
 		layer: 'fink',
-		category: 'Formular',
 		icon: 'codicon codicon-thumbsup',
 		summary: t('„War diese Seite hilfreich?“ mit Kommentar bei „Nein“ – kurzes Seitenfeedback ohne Kontaktformular.'),
 		demos: [
@@ -532,7 +521,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 		name: 'Rating',
 		tag: 'fink-rating',
 		layer: 'fink',
-		category: 'Formular',
 		icon: 'codicon codicon-star-full',
 		summary: t('Sternebewertung als Radiogruppe, auch als reine Anzeige. Vorbild: MUI Rating, Vuetify v-rating.'),
 		demos: [
@@ -552,7 +540,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 		name: 'Segmented',
 		tag: 'fink-segmented',
 		layer: 'fink',
-		category: 'Aktion',
 		icon: 'codicon codicon-split-horizontal',
 		summary: t('Segmentierte Einfachauswahl mit Pfeiltasten. Vorbild: Material Segmented button, MUI Toggle Button, Vuetify v-btn-toggle.'),
 		demos: [
@@ -579,7 +566,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 		name: 'Bottom Navigation',
 		tag: 'fink-bottom-nav',
 		layer: 'fink',
-		category: 'Navigation',
 		icon: 'codicon codicon-layout-panel-justify',
 		summary: t(
 			'Untere Navigationsleiste für mobile Ansichten mit Badges. Vorbild: Material Navigation bar, MUI Bottom Navigation, Vuetify v-bottom-navigation.',
@@ -608,7 +594,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 		name: 'Code Block',
 		tag: 'fink-code-block',
 		layer: 'fink',
-		category: 'Doku',
 		icon: 'codicon codicon-code',
 		summary: t('Doku-Modul für Codebeispiele: Syntax-Hervorhebung, Tabs pro Framework, Dateiname, Zeilennummern, Kopieren.'),
 		guidance: [t('Tabs mit Pfeiltasten wechseln; der Code ist per Tab fokussierbar und scrollt horizontal.')],
