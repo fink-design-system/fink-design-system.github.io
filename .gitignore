@@ -13,10 +13,7 @@ dist
 .next
 next-env.d.ts
 *.tsbuildinfo
-samples/nextjs/AGENTS.md
 .react-router
-samples/react-router/build
-samples/nextjs/out
 .nuxt
 .output
 .astro

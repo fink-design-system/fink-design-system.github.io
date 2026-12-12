@@ -36,7 +36,7 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      # Website (Fink kommt von npm) und die acht Samples als Starter-Galerie unter /samples/<name>/.
+      # Website (Fink kommt von npm) und die acht Vorlagen von @fink-ui/create-app als Galerie unter /samples/<name>/.
       - run: pnpm build:pages
         env:
           FINK_BASE: ${{ steps.pages.outputs.base_path }}/

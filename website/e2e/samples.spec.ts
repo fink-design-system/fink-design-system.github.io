@@ -2,8 +2,9 @@ import { expect, test } from '@playwright/test';
 import { formatFindings, runAxe } from './helpers';
 
 /**
- * Die acht Starter aus samples/, statisch gebaut nach dist/samples/<name>/ (pnpm build:pages): Jeder lädt unter seinem
- * Unterpfad, registriert die fink-*-Komponenten ohne Konsolenfehler und besteht axe mit denselben Regeln wie die Website.
+ * Die acht Vorlagen von @fink-ui/create-app, angelegt und statisch gebaut nach dist/samples/<name>/ (pnpm build:pages):
+ * Jede lädt unter ihrem Unterpfad, registriert die fink-*-Komponenten ohne Konsolenfehler und besteht axe mit denselben
+ * Regeln wie die Website.
  */
 const samples = ['html', 'react', 'vue', 'angular', 'nextjs', 'react-router', 'nuxt', 'astro'];
 
@@ -13,9 +14,10 @@ for (const name of samples) {
 		page.on('pageerror', (error) => errors.push(String(error)));
 		page.on('console', (message) => message.type() === 'error' && !/favicon/i.test(message.text()) && errors.push(message.text()));
 		await page.goto(`samples/${name}/`);
-		const header = page.locator('fink-page-header').first();
-		await expect.poll(() => header.evaluate((el) => (el.shadowRoot?.childElementCount ?? 0) > 0), { timeout: 20_000 }).toBe(true);
-		await expect(page.locator('fink-task-list')).toHaveCount(1);
+		const card = page.locator('fink-stat-card').first();
+		await expect.poll(() => card.evaluate((el) => (el.shadowRoot?.childElementCount ?? 0) > 0), { timeout: 20_000 }).toBe(true);
+		await expect(page.locator('fink-stat-card')).toHaveCount(4);
+		await expect(page.locator('.sc-hero h1')).toHaveText(/^Fink ♥ /);
 		// Die Tokens hängt die Registrierung an; ein Bundler darf light-dark() nicht umgeschrieben haben.
 		const primary = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--fink-color-primary').replace(/\s/g, ''));
 		expect(primary).toBe('light-dark(#3b2fc9,#b7b0ff)');
@@ -24,3 +26,10 @@ for (const name of samples) {
 		expect(errors).toEqual([]);
 	});
 }
+
+// React Router rendert auf dem Server vor (hier zur Build-Zeit): Das HTML enthält die Komponenten schon mit Shadow DOM.
+test('Starter react-router: vorgerendertes HTML mit Declarative Shadow DOM', async ({ request }) => {
+	const html = await (await request.get('samples/react-router/')).text();
+	expect(html).toMatch(/<fink-stat-card\b[^>]*>\s*<template shadowrootmode="open">/);
+	expect(html).toContain('data-fink-ssr');
+});

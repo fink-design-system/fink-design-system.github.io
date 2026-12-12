@@ -1,7 +1,47 @@
 import { FinkCodeBlock, FinkLink, FinkPageHeader, type FinkCodeTab } from '@fink-ui/react';
 import { t } from '../i18n';
-import { REPO_URL } from '../site/GitHubLink';
-import { StarterGallery } from './Starters';
+import { StarterGallery, TEMPLATES_URL } from './Starters';
+
+const quickStart: FinkCodeTab[] = [
+	{
+		label: 'npm',
+		language: 'bash',
+		filename: 'Terminal',
+		code: `npm create @fink-ui/app@latest my-app -- --template react
+cd my-app
+npm install
+npm run dev`,
+	},
+	{
+		label: 'pnpm',
+		language: 'bash',
+		filename: 'Terminal',
+		code: `pnpm create @fink-ui/app my-app --template react
+cd my-app
+pnpm install
+pnpm dev`,
+	},
+	{
+		label: t('Server-Rendering'),
+		language: 'bash',
+		filename: 'Terminal',
+		code: `npm create @fink-ui/app@latest my-app -- --template react-router
+cd my-app
+npm install
+npm run build && npm start   # http://localhost:3000`,
+	},
+];
+
+const templates: Array<[string, string]> = [
+	['react', 'React 19 + Vite'],
+	['vue', 'Vue 3 + Vite'],
+	['angular', 'Angular'],
+	['html', 'HTML'],
+	['nextjs', 'Next.js'],
+	['react-router', 'React Router (SSR)'],
+	['nuxt', 'Nuxt'],
+	['astro', 'Astro'],
+];
 
 const html: FinkCodeTab[] = [
 	{ label: 'Terminal', language: 'bash', filename: 'Terminal', code: 'npm install @fink-ui/components' },
@@ -208,8 +248,8 @@ const cases: Case[] = [
 			t('Events der eigenen Komponenten sind DOM-Events in camelCase, z. B. finkTaskSelect.'),
 		],
 		samples: [
-			['HTML', 'samples/html'],
-			['Astro', 'samples/astro'],
+			['HTML', 'html'],
+			['Astro', 'astro'],
 		],
 	},
 	{
@@ -220,12 +260,14 @@ const cases: Case[] = [
 		notes: [
 			t('Alle Komponenten heißen Fink*, die von KoliBri (FinkButton) wie die eigenen (FinkTaskList).'),
 			t('Statt defineCustomElements() kann FinkProvider die App umschließen: Er registriert selbst und verwaltet Farbschema, Theme und Sprache.'),
-			t('Server-Rendering (Next.js, React Router): den Fink-Teil erst im Client rendern, nachdem defineCustomElements() gelaufen ist.'),
+			t(
+				'Server-Rendering: renderToFinkString aus @fink-ui/react/ssr liefert die Seite mit Shadow DOM und Theme fertig aus, <FinkProvider ssr> hydriert sie (Vorlage react-router).',
+			),
 		],
 		samples: [
-			['React', 'samples/react'],
-			['Next.js', 'samples/nextjs'],
-			['React Router', 'samples/react-router'],
+			['React', 'react'],
+			['Next.js', 'nextjs'],
+			['React Router', 'react-router'],
 		],
 	},
 	{
@@ -235,11 +277,12 @@ const cases: Case[] = [
 		tabs: vue,
 		notes: [
 			t('Props mit Objekten binden (:_on, :_tasks), Events in camelCase (@finkTaskSelect).'),
-			t('Nuxt: Registrierung als Client-Plugin und den Fink-Teil in <ClientOnly>.'),
+			t('Formularfelder binden mit v-model wie <input>; Hell/Dunkel mit useFinkColorScheme().'),
+			t('Nuxt: Registrierung als Client-Plugin.'),
 		],
 		samples: [
-			['Vue', 'samples/vue'],
-			['Nuxt', 'samples/nuxt'],
+			['Vue', 'vue'],
+			['Nuxt', 'nuxt'],
 		],
 	},
 	{
@@ -251,7 +294,7 @@ const cases: Case[] = [
 			t('Alle Komponenten sind Standalone-Komponenten mit fink-*-Selektor, auch die von KoliBri.'),
 			t('Props mit Objekten oder Großbuchstaben binden ([_on], [_hideLabel]="true"), Events in runden Klammern ((finkTaskSelect)).'),
 		],
-		samples: [['Angular', 'samples/angular']],
+		samples: [['Angular', 'angular']],
 	},
 ];
 
@@ -264,8 +307,29 @@ export function GettingStarted() {
 				_description={t('Fink in fünf Minuten in eine Anwendung bringen – ohne Framework, mit React, Vue oder Angular.')}
 			/>
 
+			<section className="section" aria-labelledby="gs-create">
+				<h2 id="gs-create">{t('Schnellstart: neue App anlegen')}</h2>
+				<p className="prose">
+					{t(
+						'Ein Befehl legt eine fertige App an: Startseite mit Hell/Dunkel-Schalter und ein Formular mit Validierung, Fehlerliste und Bestätigungsdialog. Fink kommt von npm, die Vorlage ist mit derselben Version getestet.',
+					)}
+				</p>
+				<FinkCodeBlock _tabs={quickStart} />
+				<p className="prose">{t('Vorlagen für --template:')}</p>
+				<ul className="prose">
+					{templates.map(([id, label]) => (
+						<li key={id}>
+							<code>{id}</code> – <FinkLink _href={`${TEMPLATES_URL}/${id}`} _label={label} _target="_blank" />
+						</li>
+					))}
+				</ul>
+				<p className="prose">
+					{t('Ohne --template fragt der Befehl nach. Alle Vorlagen laufen unten live in der Galerie; von Hand einbinden zeigen die Abschnitte danach.')}
+				</p>
+			</section>
+
 			<section className="section" aria-labelledby="gs-pattern">
-				<h2 id="gs-pattern">{t('Immer dasselbe Muster')}</h2>
+				<h2 id="gs-pattern">{t('Von Hand einbinden: immer dasselbe Muster')}</h2>
 				<ol className="prose">
 					<li>{t('Ein Paket installieren. KoliBri, Theme und Tokens kommen als Abhängigkeiten mit.')}</li>
 					<li>{t('Ein Stylesheet laden: fink.css (Icon-Fonts, Design Tokens, Seitenschrift).')}</li>
@@ -295,7 +359,7 @@ export function GettingStarted() {
 						{entry.samples.map(([label, path], index) => (
 							<span key={path}>
 								{index > 0 && ', '}
-								<FinkLink _href={`${REPO_URL}/tree/develop/${path}`} _label={label} _target="_blank" />
+								<FinkLink _href={`${TEMPLATES_URL}/${path}`} _label={label} _target="_blank" />
 							</span>
 						))}
 					</p>
@@ -319,7 +383,7 @@ export function GettingStarted() {
 
 			<section className="section" aria-labelledby="gs-starters">
 				<h2 id="gs-starters">{t('Starter')}</h2>
-				<p className="section-intro">{t('Acht lauffähige Einstiege, je Framework einer. Alle zeigen dieselbe Startseite und beziehen Fink von npm.')}</p>
+				<p className="section-intro">{t('Die acht Vorlagen von npm create @fink-ui/app, live: jede mit Startseite und Formular, Fink von npm.')}</p>
 				<StarterGallery />
 			</section>
 		</>
