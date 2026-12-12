@@ -71,7 +71,7 @@ for (const [name, build] of Object.entries(builds)) {
 	console.log(`\n▶ Starter ${name} → ${base}`);
 	rmSync(dir, { recursive: true, force: true });
 	scaffold({ template: name, target: dir });
-	run(dir, 'npm', ['install', '--no-audit', '--no-fund']);
+	run(dir, 'npm', ['install', '--include=dev', '--no-audit', '--no-fund']);
 	const result = build(dir, base, out);
 	if (result !== out) cpSync(result, out, { recursive: true });
 	if (!existsSync(join(out, 'index.html'))) throw new Error(`Starter ${name}: kein index.html in ${result}`);

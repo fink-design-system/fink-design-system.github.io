@@ -12,7 +12,10 @@ for (const name of samples) {
 	test(`Starter ${name}`, async ({ page }) => {
 		const errors: string[] = [];
 		page.on('pageerror', (error) => errors.push(String(error)));
-		page.on('console', (message) => message.type() === 'error' && !/favicon/i.test(message.text()) && errors.push(message.text()));
+		page.on(
+			'console',
+			(message) => message.type() === 'error' && !/favicon/i.test(`${message.text()} ${message.location().url}`) && errors.push(message.text()),
+		);
 		await page.goto(`samples/${name}/`);
 		const card = page.locator('fink-stat-card').first();
 		await expect.poll(() => card.evaluate((el) => (el.shadowRoot?.childElementCount ?? 0) > 0), { timeout: 20_000 }).toBe(true);
