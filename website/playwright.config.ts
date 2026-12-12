@@ -33,6 +33,7 @@ export default defineConfig<A11yOptions>({
 	projects: [
 		{ name: 'routes', testMatch: /routes\.spec\.ts/, use: desktop },
 		{ name: 'samples', testMatch: /samples\.spec\.ts/, use: desktop },
+		{ name: 'components', testMatch: /components\.spec\.ts/, use: desktop },
 		{ name: 'de-light', testMatch: /a11y\.spec\.ts/, use: { ...desktop, variant: { language: 'de', scheme: 'light' } } },
 		{ name: 'de-dark', testMatch: /a11y\.spec\.ts/, use: { ...desktop, variant: { language: 'de', scheme: 'dark' } } },
 		{ name: 'en-light', testMatch: /a11y\.spec\.ts/, use: { ...desktop, variant: { language: 'en', scheme: 'light' } } },

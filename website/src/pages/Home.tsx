@@ -48,7 +48,7 @@ export function Home() {
 				<span style={{ justifySelf: 'start' }}>
 					<FinkVersion _label={`${FINK_VERSION} · ${t('Showcase')}`} />
 				</span>
-				<h1 id="hero-title">{t('Ein Design System auf dem Fundament von KoliBri.')}</h1>
+				<h1 id="hero-title">{t('Eine barrierefreie Komponentenbibliothek für jedes Design System, gebaut auf KoliBri.')}</h1>
 				<p className="lead">
 					{t(
 						'Fink ergänzt die barrierefreien KoliBri-Atome um Tokens, ein eigenes Theme, zusammengesetzte Komponenten und eine React-Schicht – ähnlich wie MUI oder Vuetify, aber ohne die Barrierefreiheit neu erfinden zu müssen.',

@@ -6,6 +6,7 @@ import { performance } from './en/performance';
 import { site } from './en/site';
 import { site2 } from './en/site2';
 import { site3 } from './en/site3';
+import { componentsIndex } from './en/components-index';
 import { starters } from './en/starters';
 import { themes } from './en/themes';
 
@@ -21,6 +22,7 @@ export const en: Record<string, string> = {
 	...themes,
 	...gettingStarted,
 	...starters,
+	...componentsIndex,
 	// Der Headless-Report (en/headless.ts) ist vorerst nicht eingebunden; diese Wörter nutzen auch andere Seiten.
 	keine: 'none',
 	React: 'React',
