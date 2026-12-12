@@ -15,6 +15,17 @@ test('Komponenten: Gruppen, Sortierung und Darstellung', async ({ page }) => {
 	await expect(page.locator('.catalog-group h2', { hasText: 'Weitere' })).toHaveCount(0);
 	await expect(page.locator('.catalog-group .catalog-card')).toHaveCount(total);
 	await expect(page.locator('.catalog-card h3').first()).toHaveText('App Shell');
+	// Der Gruppen-Chip jeder Karte nennt die Gruppe, in der sie steht.
+	const mismatches = await page.$$eval('.catalog-group', (sections) =>
+		sections.flatMap((section) => {
+			const heading = section.querySelector('h2')?.textContent;
+			return [...section.querySelectorAll('.catalog-card')]
+				.map((card) => card.querySelectorAll('.layer-chip')[1]?.textContent)
+				.filter((chip) => chip !== heading)
+				.map((chip) => `${heading}: ${chip}`);
+		}),
+	);
+	expect(mismatches).toEqual([]);
 
 	// Liste: dieselben Einträge, als Zeilen
 	await page.locator('fink-segmented').nth(1).getByRole('radio', { name: 'Liste' }).click();

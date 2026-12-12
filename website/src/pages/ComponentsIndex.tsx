@@ -54,7 +54,7 @@ function Entries({ entries, view, level }: { entries: CatalogEntry[]; view: View
 		<span className="chip-row">
 			<span className={`layer-chip layer-chip--${entry.layer}`}>{entry.layer === 'fink' ? 'Fink' : 'KoliBri'}</span>
 			<span className="layer-chip" style={{ background: 'var(--fink-color-mute)' }}>
-				{entry.category}
+				{groupLabel.get(groupOf(entry))}
 			</span>
 		</span>
 	);
@@ -107,8 +107,7 @@ export function ComponentsIndex() {
 		return catalog.filter(
 			(entry) =>
 				(layer === 'all' || entry.layer === layer) &&
-				(q === '' ||
-					[entry.name, entry.tag, entry.summary, entry.category, groupLabel.get(groupOf(entry)) ?? ''].some((text) => text.toLowerCase().includes(q))),
+				(q === '' || [entry.name, entry.tag, entry.summary, groupLabel.get(groupOf(entry)) ?? ''].some((text) => text.toLowerCase().includes(q))),
 		);
 	}, [query, layer]);
 

@@ -43,7 +43,7 @@ import {
 } from '@fink-ui/react';
 import { useState, type ReactNode } from 'react';
 import { t } from '../i18n';
-import type { CatalogEntry, Category } from './types';
+import type { CatalogEntry } from './types';
 
 const DOCS = 'https://public-ui.github.io/docs/components';
 
@@ -63,7 +63,6 @@ const OPTIONS = [
 interface Def {
 	tag: string;
 	name: string;
-	category: Category;
 	icon: string;
 	summary: string;
 	doc?: string;
@@ -78,7 +77,6 @@ const entry = (d: Def): CatalogEntry => ({
 	name: d.name,
 	tag: d.tag,
 	layer: 'kolibri',
-	category: d.category,
 	icon: d.icon,
 	summary: d.summary,
 	docsUrl: `${DOCS}/${d.doc ?? d.tag.replace('fink-', '')}`,
@@ -154,7 +152,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-abbr',
 		name: 'Abbr',
-		category: 'Inhalt',
 		icon: 'codicon codicon-symbol-key',
 		summary: t('Abkürzung mit ausgeschriebener Bedeutung als Tooltip.'),
 		title: t('Abkürzungen'),
@@ -170,7 +167,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-breadcrumb',
 		name: 'Breadcrumb',
-		category: 'Navigation',
 		icon: 'codicon codicon-chevron-right',
 		summary: t('Pfad zur aktuellen Seite in einer Hierarchie.'),
 		title: t('Brotkrumen'),
@@ -190,7 +186,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-button-link',
 		name: 'Button Link',
-		category: 'Aktion',
 		icon: 'codicon codicon-link',
 		summary: t('Semantisch ein Button, optisch ein Link – z. B. für „Ändern“ in Listen.'),
 		title: t('Aktion im Fließtext'),
@@ -205,7 +200,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-combobox',
 		name: 'Combobox',
-		category: 'Formular',
 		icon: 'codicon codicon-search',
 		summary: t('Eingabefeld mit Vorschlagsliste (Autocomplete).'),
 		title: t('Autovervollständigung'),
@@ -217,7 +211,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-details',
 		name: 'Details',
-		category: 'Inhalt',
 		icon: 'codicon codicon-fold-down',
 		summary: t('Ausklappbarer Zusatzinhalt auf Basis von details/summary.'),
 		title: t('Zusatzinformation'),
@@ -228,7 +221,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-drawer',
 		name: 'Drawer',
-		category: 'Feedback',
 		icon: 'codicon codicon-layout-sidebar-right',
 		summary: t('Seitliches oder unteres Panel (Side/Bottom Sheet) mit Fokusfalle.'),
 		title: t('Filter-Drawer'),
@@ -239,7 +231,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-form',
 		name: 'Form',
-		category: 'Formular',
 		icon: 'codicon codicon-checklist',
 		summary: t('Formular-Hülle mit Pflichtfeld-Hinweis und verlinkter Fehlerliste.'),
 		title: t('Fehlerliste'),
@@ -254,7 +245,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-heading',
 		name: 'Heading',
-		category: 'Inhalt',
 		icon: 'codicon codicon-symbol-text',
 		summary: t('Überschrift mit wählbarer Ebene und optionaler Unterzeile.'),
 		title: t('Überschriften'),
@@ -271,7 +261,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-icon',
 		name: 'Icon',
-		category: 'Inhalt',
 		icon: 'codicon codicon-symbol-color',
 		summary: t('Icons aus Icon-Fonts (Codicons, Font Awesome, Kolicons) – dekorativ oder mit Label.'),
 		title: t('Icon-Fonts'),
@@ -291,7 +280,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-image',
 		name: 'Image',
-		category: 'Inhalt',
 		icon: 'codicon codicon-file-media',
 		summary: t('Bild mit Pflicht-Alternativtext, srcset und Lazy Loading.'),
 		title: t('Illustration'),
@@ -302,7 +290,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-input-checkbox',
 		name: 'Input Checkbox',
-		category: 'Formular',
 		icon: 'codicon codicon-pass',
 		summary: t('Checkbox in den Varianten Standard, Switch und Button.'),
 		title: t('Varianten'),
@@ -320,7 +307,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-input-color',
 		name: 'Input Color',
-		category: 'Formular',
 		icon: 'codicon codicon-symbol-color',
 		summary: t('Farbauswahl mit Picker und Texteingabe.'),
 		title: t('Farbe wählen'),
@@ -332,7 +318,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-input-date',
 		name: 'Input Date',
-		category: 'Formular',
 		icon: 'codicon codicon-calendar',
 		summary: t('Datum, Monat, Woche, Uhrzeit und Zeitstempel mit Min/Max.'),
 		title: t('Datumsfelder'),
@@ -350,7 +335,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-input-email',
 		name: 'Input Email',
-		category: 'Formular',
 		icon: 'codicon codicon-mail',
 		summary: t('E-Mail-Feld mit Formatprüfung und Autocomplete.'),
 		title: t('E-Mail-Adresse'),
@@ -362,7 +346,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-input-file',
 		name: 'Input File',
-		category: 'Formular',
 		icon: 'codicon codicon-file',
 		summary: t('Dateiauswahl; Grundlage von fink-file-upload.'),
 		title: t('Datei wählen'),
@@ -374,7 +357,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-input-number',
 		name: 'Input Number',
-		category: 'Formular',
 		icon: 'codicon codicon-symbol-numeric',
 		summary: t('Zahlenfeld mit Min, Max und Schrittweite.'),
 		title: t('Betrag'),
@@ -386,7 +368,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-input-password',
 		name: 'Input Password',
-		category: 'Formular',
 		icon: 'codicon codicon-lock',
 		summary: t('Passwortfeld mit Sichtbarkeitsumschalter.'),
 		title: t('Passwort'),
@@ -398,7 +379,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-input-radio',
 		name: 'Input Radio',
-		category: 'Formular',
 		icon: 'codicon codicon-circle-large-filled',
 		summary: t('Radiogruppe, vertikal oder horizontal.'),
 		title: t('Auswahl'),
@@ -410,7 +390,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-input-range',
 		name: 'Input Range',
-		category: 'Formular',
 		icon: 'codicon codicon-settings',
 		summary: t('Schieberegler mit Zahlenfeld.'),
 		title: t('Regler'),
@@ -422,7 +401,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-input-text',
 		name: 'Input Text',
-		category: 'Formular',
 		icon: 'codicon codicon-symbol-string',
 		summary: t('Textfeld für Text, Suche, URL und Telefon mit Zähler und Smart Button.'),
 		title: t('Textfeld'),
@@ -434,7 +412,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-kolibri',
 		name: 'KoliBri',
-		category: 'Inhalt',
 		icon: 'codicon codicon-heart',
 		summary: t('KoliBri-Logo, z. B. für „Gebaut mit KoliBri“.'),
 		title: t('Logo'),
@@ -445,7 +422,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-link',
 		name: 'Link',
-		category: 'Navigation',
 		icon: 'codicon codicon-link',
 		summary: t('Link mit Icon, externem Ziel und Kennzeichnung neuer Fenster.'),
 		title: t('Links'),
@@ -461,7 +437,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-link-button',
 		name: 'Link Button',
-		category: 'Aktion',
 		icon: 'codicon codicon-debug-stop',
 		summary: t('Semantisch ein Link, optisch ein Button – für Navigation mit Button-Optik.'),
 		title: t('Navigation als Button'),
@@ -472,7 +447,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-meter',
 		name: 'Meter',
-		category: 'Daten',
 		icon: 'codicon codicon-dashboard',
 		summary: t('Messwert in einem bekannten Bereich mit Schwellen (low/high/optimum), z. B. Budgetauslastung.'),
 		title: t('Budgetauslastung'),
@@ -488,7 +462,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-nav',
 		name: 'Nav',
-		category: 'Navigation',
 		icon: 'codicon codicon-list-tree',
 		summary: t('Navigation mit Untermenüs, Icons und kompaktem Modus.'),
 		title: t('Mehrstufige Navigation'),
@@ -518,7 +491,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-pagination',
 		name: 'Pagination',
-		category: 'Navigation',
 		icon: 'codicon codicon-ellipsis',
 		summary: t('Seitennavigation mit Seitengröße und Sprung an Anfang und Ende.'),
 		title: t('Seiten'),
@@ -529,7 +501,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-popover-button',
 		name: 'Popover Button',
-		category: 'Aktion',
 		icon: 'codicon codicon-comment',
 		summary: t('Button mit Popover auf Basis der nativen Popover-API.'),
 		title: t('Popover'),
@@ -544,7 +515,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-quote',
 		name: 'Quote',
-		category: 'Inhalt',
 		icon: 'codicon codicon-quote',
 		summary: t('Zitat als Block oder inline, mit Quellenlink.'),
 		title: t('Zitat'),
@@ -562,7 +532,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-select',
 		name: 'Select',
-		category: 'Formular',
 		icon: 'codicon codicon-list-selection',
 		summary: t('Native Auswahlliste, auch mit Mehrfachauswahl.'),
 		title: t('Mehrfachauswahl'),
@@ -573,7 +542,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-single-select',
 		name: 'Single Select',
-		category: 'Formular',
 		icon: 'codicon codicon-chevron-down',
 		summary: t('Einfachauswahl mit Filter und Löschen-Schaltfläche.'),
 		title: t('Einfachauswahl'),
@@ -585,7 +553,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-skip-nav',
 		name: 'Skip Nav',
-		category: 'Navigation',
 		icon: 'codicon codicon-debug-step-over',
 		summary: t('Sprunglinks für Tastatur- und Screenreader-Nutzende; erscheinen beim Fokussieren.'),
 		title: t('Sprunglinks (Tab drücken)'),
@@ -604,7 +571,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-spin',
 		name: 'Spin',
-		category: 'Feedback',
 		icon: 'codicon codicon-loading',
 		summary: t('Ladeanzeige als Kreis oder Punkte mit Ansage für Screenreader.'),
 		title: t('Ladeanzeigen'),
@@ -615,7 +581,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-split-button',
 		name: 'Split Button',
-		category: 'Aktion',
 		icon: 'codicon codicon-split-horizontal',
 		summary: t('Hauptaktion plus Menü mit Varianten.'),
 		title: t('Speichern mit Varianten'),
@@ -633,7 +598,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-table-stateless',
 		name: 'Table Stateless',
-		category: 'Daten',
 		icon: 'codicon codicon-table',
 		summary: t('Darstellende Tabelle ohne eigenen Zustand – Sortierung und Paging steuert die Anwendung.'),
 		title: t('Einfache Tabelle'),
@@ -644,7 +608,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-textarea',
 		name: 'Textarea',
-		category: 'Formular',
 		icon: 'codicon codicon-note',
 		summary: t('Mehrzeilige Eingabe mit Zähler und automatischer Höhe.'),
 		title: t('Mehrzeilig'),
@@ -655,7 +618,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-toolbar',
 		name: 'Toolbar',
-		category: 'Aktion',
 		icon: 'codicon codicon-tools',
 		summary: t('Werkzeugleiste mit Pfeiltasten-Navigation (roving tabindex).'),
 		title: t('Tabellenaktionen'),
@@ -666,7 +628,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-tree',
 		name: 'Tree',
-		category: 'Navigation',
 		icon: 'codicon codicon-list-tree',
 		summary: t('Baumnavigation mit fink-tree-item, Tastatursteuerung und aktivem Eintrag.'),
 		title: t('Themenbaum'),
@@ -691,7 +652,6 @@ const defs: Def[] = [
 	{
 		tag: 'fink-version',
 		name: 'Version',
-		category: 'Inhalt',
 		icon: 'codicon codicon-versions',
 		summary: t('Versionskennzeichnung als Badge.'),
 		title: t('Version'),

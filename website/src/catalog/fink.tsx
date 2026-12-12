@@ -67,7 +67,6 @@ export const finkEntries: CatalogEntry[] = [
 		name: 'App Shell',
 		tag: 'fink-app-shell',
 		layer: 'fink',
-		category: 'Layout',
 		icon: 'codicon codicon-layout',
 		summary: t('Anwendungsrahmen mit Kopfzeile, Hauptnavigation, Inhaltsbereich und Sprunglink. Unter 960 px wird die Navigation zum Panel.'),
 		guidance: [
@@ -125,7 +124,6 @@ export const finkEntries: CatalogEntry[] = [
 		name: 'Page Header',
 		tag: 'fink-page-header',
 		layer: 'fink',
-		category: 'Layout',
 		icon: 'codicon codicon-symbol-text',
 		summary: t('Seitenkopf mit Überschrift, Beschreibung, Brotkrumen, Metadaten und Seitenaktionen.'),
 		guidance: [t('Pro Seite genau einen Page Header mit _level 1 einsetzen.'), t('Höchstens eine primäre Aktion im Slot „actions“.')],
@@ -167,7 +165,6 @@ export const finkEntries: CatalogEntry[] = [
 		name: 'Stat Card',
 		tag: 'fink-stat-card',
 		layer: 'fink',
-		category: 'Daten',
 		icon: 'codicon codicon-graph',
 		summary: t('Kennzahl-Kachel mit Wert, Trend und Icon. Der Trend wird für Screenreader ausgeschrieben.'),
 		guidance: [
@@ -212,7 +209,6 @@ export const finkEntries: CatalogEntry[] = [
 		name: 'Status',
 		tag: 'fink-status',
 		layer: 'fink',
-		category: 'Feedback',
 		icon: 'codicon codicon-circle-filled',
 		summary: t('Statusanzeige mit semantischem Farbton. Text und Punktform tragen die Information, nicht nur die Farbe.'),
 		demos: [
@@ -242,7 +238,6 @@ export const finkEntries: CatalogEntry[] = [
 		name: 'Empty State',
 		tag: 'fink-empty-state',
 		layer: 'fink',
-		category: 'Feedback',
 		icon: 'codicon codicon-search',
 		summary: t('Leerzustand für leere Listen und Suchergebnisse – erklärt den Grund und bietet einen Ausweg.'),
 		guidance: [t('Immer eine Handlung anbieten, die aus dem Leerzustand herausführt.')],
@@ -270,7 +265,6 @@ export const finkEntries: CatalogEntry[] = [
 		name: 'Stepper',
 		tag: 'fink-stepper',
 		layer: 'fink',
-		category: 'Navigation',
 		icon: 'codicon codicon-list-ordered',
 		summary: t('Fortschrittsanzeige für mehrstufige Abläufe. Abgeschlossene Schritte sind optional anklickbar.'),
 		guidance: [t('3–6 Schritte mit kurzen Bezeichnungen.'), t('Der aktuelle Schritt ist mit aria-current="step" ausgezeichnet.')],
@@ -294,7 +288,6 @@ export const finkEntries: CatalogEntry[] = [
 		name: 'Panel',
 		tag: 'fink-panel',
 		layer: 'fink',
-		category: 'Inhalt',
 		icon: 'codicon codicon-window',
 		summary: t('Benannter Inhaltsabschnitt mit Überschrift, Aktionen und Fußzeile. Mit _flush randlos für Tabellen.'),
 		demos: [
@@ -329,7 +322,6 @@ export const finkEntries: CatalogEntry[] = [
 		name: 'Stack',
 		tag: 'fink-stack',
 		layer: 'fink',
-		category: 'Layout',
 		icon: 'codicon codicon-layers',
 		summary: t('Layout-Primitive für vertikale und horizontale Anordnung mit Abständen aus dem Spacing-Raster.'),
 		demos: [
@@ -358,7 +350,6 @@ export const finkEntries: CatalogEntry[] = [
 		name: 'Grid',
 		tag: 'fink-grid',
 		layer: 'fink',
-		category: 'Layout',
 		icon: 'codicon codicon-table',
 		summary: t('Responsives Raster ohne Breakpoints: so viele Spalten, wie bei der Mindestbreite passen.'),
 		demos: [

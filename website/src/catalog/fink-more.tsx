@@ -508,7 +508,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'List',
 		tag: 'fink-list',
 		layer: 'fink',
-		category: 'Daten',
 		icon: 'codicon codicon-list-flat',
 		summary: t(
 			'Ein- oder zweizeilige Listeneinträge mit Icon oder Avatar, Zusatzinfo und Zähler; statisch, als Links oder auswählbar. Vorbild: MUI List, Vuetify v-list, Material 3 Lists.',
@@ -550,7 +549,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'Menu',
 		tag: 'fink-menu',
 		layer: 'fink',
-		category: 'Aktion',
 		icon: 'codicon codicon-kebab-vertical',
 		summary: t(
 			'Aktionsmenü mit Gruppen, Trennlinien, Tastenkürzeln, Checkbox-Einträgen und destruktiven Aktionen; Tastatur nach ARIA-Menü-Muster. Vorbild: MUI Menu, Vuetify v-menu, Material 3 Menus.',
@@ -582,7 +580,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'Tag Input',
 		tag: 'fink-tag-input',
 		layer: 'fink',
-		category: 'Formular',
 		icon: 'codicon codicon-tag',
 		summary: t(
 			'Mehrfachauswahl als entfernbare Tags mit Vorschlägen und freier Eingabe. Vorbild: MUI Autocomplete (multiple), Vuetify v-combobox (chips), Ant Select (tags).',
@@ -610,7 +607,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'Avatar Group',
 		tag: 'fink-avatar-group',
 		layer: 'fink',
-		category: 'Inhalt',
 		icon: 'codicon codicon-organization',
 		summary: t('Überlappende Avatare mit „+N“ für weitere Personen; der Gruppenname nennt alle. Vorbild: MUI AvatarGroup, Ant Avatar.Group.'),
 		demos: [
@@ -635,7 +631,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'Divider',
 		tag: 'fink-divider',
 		layer: 'fink',
-		category: 'Layout',
 		icon: 'codicon codicon-dash',
 		summary: t('Trennlinie horizontal oder vertikal, mit optionaler Beschriftung und Einrückung. Vorbild: MUI Divider, Vuetify v-divider, Material 3 Divider.'),
 		demos: [
@@ -669,7 +664,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'FAB & Speed Dial',
 		tag: 'fink-fab',
 		layer: 'fink',
-		category: 'Aktion',
 		icon: 'codicon codicon-add',
 		summary: t(
 			'Schwebende Hauptaktion einer Ansicht, als Icon, mit Text (Extended) oder als Speed Dial mit sichtbar beschrifteten Unteraktionen. Vorbild: MUI Fab/SpeedDial, Vuetify v-fab, Material 3 FAB.',
@@ -701,7 +695,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'Range Slider',
 		tag: 'fink-range-slider',
 		layer: 'fink',
-		category: 'Formular',
 		icon: 'codicon codicon-settings',
 		summary: t(
 			'Von-bis-Bereich mit zwei Griffen, Einheit, Skala und optionalen Zahlenfeldern. Vorbild: Vuetify v-range-slider, MUI Slider (range), Carbon Slider.',
@@ -731,7 +724,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'Calendar',
 		tag: 'fink-calendar',
 		layer: 'fink',
-		category: 'Formular',
 		icon: 'codicon codicon-calendar',
 		summary: t(
 			'Monatsansicht zur Datumsauswahl mit Grenzen, gesperrten Wochenenden und markierten Tagen; volle Tastaturbedienung. Vorbild: MUI DateCalendar, Vuetify v-date-picker, Material 3 Date picker.',
@@ -764,7 +756,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'Carousel',
 		tag: 'fink-carousel',
 		layer: 'fink',
-		category: 'Inhalt',
 		icon: 'codicon codicon-layout-panel-justify',
 		summary: t(
 			'Folien mit Zurück/Weiter, Folienwahl, Wischen und optionalem Autoplay mit Pause-Schaltfläche. Vorbild: Vuetify v-carousel, Material 3 Carousel, Ant Carousel.',
@@ -791,7 +782,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'Kbd',
 		tag: 'fink-kbd',
 		layer: 'fink',
-		category: 'Inhalt',
 		icon: 'codicon codicon-keyboard',
 		summary: t('Tastenkürzel als Tastenkappen, z. B. in Hilfetexten und Menüs. Vorbild: Vuetify v-kbd, Atlassian Keyboard shortcut.'),
 		demos: [
@@ -812,7 +802,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'Back to Top',
 		tag: 'fink-back-to-top',
 		layer: 'fink',
-		category: 'Navigation',
 		icon: 'codicon codicon-arrow-up',
 		summary: t(
 			'Erscheint nach einer Scrollstrecke, scrollt nach oben und setzt den Fokus auf die Überschrift. Vorbild: Ant FloatButton.BackTop, GOV.UK Back to top.',
@@ -833,7 +822,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'Transfer List',
 		tag: 'fink-transfer-list',
 		layer: 'fink',
-		category: 'Formular',
 		icon: 'codicon codicon-arrow-swap',
 		summary: t(
 			'Zwei Listen mit Suche, „Alle auswählen“ und Zählern; Einträge werden per Schaltfläche verschoben und angesagt. Vorbild: MUI Transfer List, Ant Transfer.',
@@ -862,7 +850,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'OTP Input',
 		tag: 'fink-otp-input',
 		layer: 'fink',
-		category: 'Formular',
 		icon: 'codicon codicon-key',
 		summary: t(
 			'Einmalcode in Einzelfeldern mit Einfügen, SMS-Autofill, automatischem Weiterspringen und Fehlermeldung. Vorbild: Vuetify v-otp-input, Ant Input.OTP.',
@@ -889,7 +876,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'Table of Contents',
 		tag: 'fink-toc',
 		layer: 'fink',
-		category: 'Navigation',
 		icon: 'codicon codicon-list-tree',
 		summary: t(
 			'Inhaltsverzeichnis langer Seiten mit Hervorhebung des sichtbaren Abschnitts; Einträge übergeben oder aus Überschriften lesen. Vorbild: Ant Anchor, GOV.UK Contents list.',
@@ -910,7 +896,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'Sparkline',
 		tag: 'fink-sparkline',
 		layer: 'fink',
-		category: 'Daten',
 		icon: 'codicon codicon-graph-line',
 		summary: t(
 			'Kleiner Verlaufsgraph für Tabellen und Kennzahlen als Linie, Fläche oder Balken; der Name fasst den Verlauf in Worten zusammen. Vorbild: Vuetify v-sparkline, MUI X SparkLineChart.',
@@ -933,7 +918,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'Image List',
 		tag: 'fink-image-list',
 		layer: 'fink',
-		category: 'Inhalt',
 		icon: 'codicon codicon-file-media',
 		summary: t(
 			'Bildergalerie als Raster, Masonry oder „quilted“ mit Bildunterschriften und Lightbox (fink-dialog) samt Pfeiltasten. Vorbild: MUI Image List, Ant Image.PreviewGroup.',
@@ -962,7 +946,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'Tour',
 		tag: 'fink-tour',
 		layer: 'fink',
-		category: 'Feedback',
 		icon: 'codicon codicon-compass',
 		summary: t(
 			'Geführte Tour, die Elemente nacheinander hervorhebt und erklärt; Escape beendet, der Fokus folgt der Karte. Vorbild: Ant Tour, Atlassian Spotlight.',
@@ -992,7 +975,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'Virtual List',
 		tag: 'fink-virtual-list',
 		layer: 'fink',
-		category: 'Daten',
 		icon: 'codicon codicon-list-ordered',
 		summary: t(
 			'Sehr lange Listen, von denen nur die sichtbaren Zeilen gerendert werden; Gesamtlänge per aria-setsize. Vorbild: Vuetify v-virtual-scroll, Ant List (virtual).',
@@ -1020,7 +1002,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'Bar Chart',
 		tag: 'fink-bar-chart',
 		layer: 'fink',
-		category: 'Daten',
 		icon: 'codicon codicon-graph',
 		summary: t(
 			'Balkendiagramm, das zugleich eine echte Datentabelle ist; Werte stehen immer als Zahl daneben. Vorbild: MUI X BarChart, Carbon Simple bar chart.',
@@ -1077,7 +1058,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'Popconfirm',
 		tag: 'fink-popconfirm',
 		layer: 'fink',
-		category: 'Aktion',
 		icon: 'codicon codicon-question',
 		summary: t('Leichte Rückfrage direkt an der Schaltfläche, z. B. vor dem Löschen eines Entwurfs. Vorbild: Ant Popconfirm.'),
 		guidance: [t('Für folgenreiche oder unumkehrbare Aktionen mit Daten anderer Personen fink-dialog verwenden.')],
@@ -1104,7 +1084,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'Infinite Scroll',
 		tag: 'fink-infinite-scroll',
 		layer: 'fink',
-		category: 'Daten',
 		icon: 'codicon codicon-fold-down',
 		summary: t('Lädt beim Erreichen des Endes nach, bietet aber immer auch „Mehr laden“ und sagt Ladezustand und Ende an. Vorbild: Vuetify v-infinite-scroll.'),
 		guidance: [
@@ -1131,7 +1110,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 		name: 'Splitter',
 		tag: 'fink-splitter',
 		layer: 'fink',
-		category: 'Layout',
 		icon: 'codicon codicon-split-horizontal',
 		summary: t('Zwei Bereiche mit verschiebbarer, per Tastatur bedienbarer Trennlinie; auf schmalen Flächen untereinander. Vorbild: Ant Splitter.'),
 		demos: [
