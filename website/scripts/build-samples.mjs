@@ -1,54 +1,79 @@
 /*
- * Baut alle Samples statisch unter einem Unterpfad der Website (dist/samples/<name>/), damit die Starter-Galerie sie
- * in iframes zeigen kann. Läuft nach dem Website-Build, z. B. in pages.yml: `node website/scripts/build-samples.mjs`.
- * Basis-Pfad der Website aus FINK_BASE (Standard „/“); je Sample wird SAMPLE_BASE gesetzt.
+ * Baut die Starter-Galerie: Jede Vorlage von @fink-ui/create-app wird wie mit `npm create @fink-ui/app` angelegt, mit npm
+ * installiert (Fink aus der Registry, Version des create-app-Pakets) und statisch unter einem Unterpfad der Website
+ * gebaut (dist/samples/<name>/), damit die Galerie sie in iframes zeigen kann. Läuft nach dem Website-Build, z. B. in
+ * pages.yml: `node website/scripts/build-samples.mjs [name …]`. Basis-Pfad der Website aus FINK_BASE (Standard „/“).
+ * Die Apps entstehen außerhalb des Repositorys (FINK_SAMPLES_DIR, sonst im Temp-Ordner).
  */
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
-const samples = join(root, 'samples');
-const target = join(root, 'website/dist/samples');
+const website = join(dirname(fileURLToPath(import.meta.url)), '..');
+const target = join(website, 'dist/samples');
+const apps = process.env.FINK_SAMPLES_DIR ?? join(process.env.RUNNER_TEMP ?? tmpdir(), 'fink-samples');
 const siteBase = (process.env.FINK_BASE ?? '/').replace(/\/?$/, '/');
 const only = process.argv.slice(2);
 
-const run = (cwd, command, args, base) =>
-	execFileSync(command, args, { cwd, stdio: 'inherit', env: { ...process.env, SAMPLE_BASE: base, NUXT_APP_BASE_URL: base, NODE_ENV: 'production' } });
-const pnpmExec = (cwd, base, ...args) => run(cwd, 'pnpm', ['exec', ...args], base);
+const createApp = dirname(createRequire(join(website, 'package.json')).resolve('@fink-ui/create-app/package.json'));
+const { scaffold, TEMPLATES } = await import(pathToFileURL(join(createApp, 'index.mjs')).href);
 
-/** Je Sample: Build-Befehl und Ordner mit dem statischen Ergebnis. */
-const builds = {
-	html: (dir, base, out) => {
-		// Kein Bundler: Seite, Skript und der selbstständige Build von @fink-ui/components, Pfade auf den Unterordner umgeschrieben.
-		const require = createRequire(join(dir, 'package.json'));
-		const lib = join(dirname(require.resolve('@fink-ui/components/package.json')), 'dist/fink');
-		mkdirSync(out, { recursive: true });
-		cpSync(lib, join(out, 'fink'), { recursive: true });
-		cpSync(join(dir, 'main.js'), join(out, 'main.js'));
-		writeFileSync(join(out, 'index.html'), readFileSync(join(dir, 'index.html'), 'utf8').replaceAll('node_modules/@fink-ui/components/dist/fink/', 'fink/'));
-		return out;
-	},
-	react: (dir, base) => (pnpmExec(dir, base, 'vite', 'build', '--base', base), join(dir, 'dist')),
-	vue: (dir, base) => (pnpmExec(dir, base, 'vite', 'build', '--base', base), join(dir, 'dist')),
-	angular: (dir, base) => (pnpmExec(dir, base, 'ng', 'build', '--base-href', base, '--output-path', 'dist/gallery'), join(dir, 'dist/gallery/browser')),
-	nextjs: (dir, base) => (pnpmExec(dir, base, 'next', 'build'), join(dir, 'out')),
-	'react-router': (dir, base) => (pnpmExec(dir, base, 'react-router', 'build'), join(dir, 'build/client')),
-	nuxt: (dir, base) => (pnpmExec(dir, base, 'nuxt', 'generate'), join(dir, '.output/public')),
-	astro: (dir, base) => (pnpmExec(dir, base, 'astro', 'build'), join(dir, 'dist')),
+const run = (cwd, command, args, base = '/') =>
+	execFileSync(command, args, {
+		cwd,
+		stdio: 'inherit',
+		env: { ...process.env, SAMPLE_BASE: base, NUXT_APP_BASE_URL: base, NODE_ENV: 'production', NEXT_TELEMETRY_DISABLED: '1' },
+	});
+const exec = (dir, base, bin, ...args) => run(dir, join(dir, 'node_modules/.bin', bin), args, base);
+
+/** HTML ohne Bundler: Seite, Skripte und die nötigen Dateien von @fink-ui/components, Pfade auf fink/ umgeschrieben. */
+const buildHtml = (dir, out) => {
+	const lib = join(dir, 'node_modules/@fink-ui/components/dist');
+	mkdirSync(out, { recursive: true });
+	cpSync(join(lib, 'fink'), join(out, 'fink/fink'), { recursive: true });
+	cpSync(join(lib, 'color-scheme.js'), join(out, 'fink/color-scheme.js'));
+	cpSync(join(dir, 'shared'), join(out, 'shared'), { recursive: true });
+	cpSync(join(dir, 'main.js'), join(out, 'main.js'));
+	for (const file of ['index.html', 'shared/showcase.js']) {
+		const path = join(out, file);
+		const source = file === 'index.html' ? join(dir, file) : path;
+		writeFileSync(path, readFileSync(source, 'utf8').replaceAll('node_modules/@fink-ui/components/dist/', 'fink/'));
+	}
+	return out;
 };
 
+/** Je Vorlage: statischer Build unter `base` und Ordner mit dem Ergebnis. */
+const builds = {
+	html: (dir, base, out) => buildHtml(dir, out),
+	react: (dir, base) => (exec(dir, base, 'vite', 'build', '--base', base), join(dir, 'dist')),
+	vue: (dir, base) => (exec(dir, base, 'vite', 'build', '--base', base), join(dir, 'dist')),
+	angular: (dir, base) => (exec(dir, base, 'ng', 'build', '--base-href', base, '--output-path', 'dist/gallery'), join(dir, 'dist/gallery/browser')),
+	nextjs: (dir, base) => (exec(dir, base, 'next', 'build'), join(dir, 'out')),
+	// Mit SAMPLE_BASE rendert die Vorlage die Seite zur Build-Zeit auf dem Server vor (Declarative Shadow DOM, Theme).
+	'react-router': (dir, base) => (exec(dir, base, 'react-router', 'build'), join(dir, 'build/client')),
+	nuxt: (dir, base) => (exec(dir, base, 'nuxt', 'generate'), join(dir, '.output/public')),
+	astro: (dir, base) => (exec(dir, base, 'astro', 'build'), join(dir, 'dist')),
+};
+
+const missing = Object.keys(TEMPLATES).filter((name) => !builds[name]);
+if (missing.length) throw new Error(`Kein Galerie-Build für die Vorlagen: ${missing.join(', ')}`);
+
 rmSync(target, { recursive: true, force: true });
+mkdirSync(apps, { recursive: true });
 for (const [name, build] of Object.entries(builds)) {
 	if (only.length && !only.includes(name)) continue;
-	const dir = join(samples, name);
+	const dir = join(apps, name);
 	const base = `${siteBase}samples/${name}/`;
 	const out = join(target, name);
-	console.log(`\n▶ Sample ${name} → ${base}`);
+	console.log(`\n▶ Starter ${name} → ${base}`);
+	rmSync(dir, { recursive: true, force: true });
+	scaffold({ template: name, target: dir });
+	run(dir, 'npm', ['install', '--include=dev', '--no-audit', '--no-fund']);
 	const result = build(dir, base, out);
 	if (result !== out) cpSync(result, out, { recursive: true });
-	if (!existsSync(join(out, 'index.html'))) throw new Error(`Sample ${name}: kein index.html in ${result}`);
+	if (!existsSync(join(out, 'index.html'))) throw new Error(`Starter ${name}: kein index.html in ${result}`);
 }
-console.log(`\nSamples gebaut nach ${target}`);
+console.log(`\nStarter gebaut nach ${target}`);

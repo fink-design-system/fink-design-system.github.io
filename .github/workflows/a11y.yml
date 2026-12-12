@@ -30,7 +30,7 @@ jobs:
           predicate-quantifier: every
           filters: |
             app:
-              - '{website/**,samples/**,package.json,pnpm-lock.yaml,pnpm-workspace.yaml,.github/workflows/a11y.yml}'
+              - '{website/**,package.json,pnpm-lock.yaml,pnpm-workspace.yaml,.github/workflows/a11y.yml}'
               - '!**/*.md'
 
   a11y:
