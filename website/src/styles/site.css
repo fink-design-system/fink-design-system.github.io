@@ -171,10 +171,13 @@ h6,
 
 .hero h1 {
 	margin: 0;
-	max-width: 18ch;
+	max-width: 22ch;
 	font-size: clamp(2rem, 4vw, 3.25rem);
 	line-height: 1.05;
 	letter-spacing: -0.03em;
+	/* Ab 600 px passt jedes Wort in die Zeile: keine Silbentrennung im Claim, Zeilen gleich lang. */
+	hyphens: manual;
+	text-wrap: balance;
 }
 
 .hero .lead {
@@ -1143,6 +1146,7 @@ h6,
 	.hero h1 {
 		font-size: var(--fink-type-scale-2xl);
 		line-height: 1.1;
+		hyphens: auto;
 	}
 
 	.hero-actions > * {

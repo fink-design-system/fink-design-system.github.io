@@ -395,11 +395,12 @@ export const site: Record<string, string> = {
 		'Email address or password is incorrect. After 5 failed attempts the account is locked for 15 minutes.',
 	'Eckenradius: {{radius}}px': 'Corner radius: {{radius}}px',
 	Eilantrag: 'Urgent application',
-	'Ein Design System auf dem Fundament von KoliBri.': 'A design system built on the foundation of KoliBri.',
 	'Ein Paket, ein Stylesheet, ein Provider: KoliBri wird mit dem Fink-Theme als fink-* registriert, alle Komponenten stehen bereit.':
 		'One package, one stylesheet, one provider: KoliBri is registered as fink-* with the Fink theme, all components are ready.',
 	'Ein Theme-Wechsel montiert die Oberfläche neu, die Daten bleiben erhalten.': 'Switching the theme remounts the interface; the data is kept.',
 	Einbindung: 'Installation',
+	'Eine barrierefreie Komponentenbibliothek für jedes Design System, gebaut auf KoliBri.':
+		'One accessible component library for any design system, built on KoliBri.',
 	'Eine Hauptaktion mit Varianten (Split Button).': 'One main action with variants (split button).',
 	'Eine interaktive Fachanwendung zur Antragsverwaltung – App Shell, Kennzahlen, filterbare Tabelle, Detail-Drawer, mehrstufiger Antragsdialog mit Validierung und Dark Mode.':
 		'An interactive business application for managing applications – app shell, metrics, filterable table, detail drawer, multi-step application dialog with validation and dark mode.',
