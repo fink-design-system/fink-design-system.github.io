@@ -11,15 +11,19 @@ import '@fink-ui/theme-default/auto'; // = registerFinkTheme(FINK_DEFAULT_THEME)
 
 **Stand:** Umgezogen aus fink-design-system/component-library (`packages/theme-default`, Stand Commit `a796a44`). Braucht
 `@fink-ui/components` ab 0.3.0 (Tokens nur auf `:host`, eigene Komponenten über `applyFinkTheme`). Das Paket ist Teil des
-pnpm-Workspace; die Website nutzt es über `workspace:*`. Die Referenzbilder in `snapshots/` erzeugt der Workflow „Update
-snapshots“ (Firefox unter Linux; manuell oder per Label `update-snapshots` am Pull Request). Der Patch für
+pnpm-Workspace; die Website nutzt es über `workspace:*`. Die Referenzbilder liegen nicht im Git (Vorbild public-ui/kolibri): Der Workflow „Visual Baseline“
+(`.github/workflows/visual-baseline.yml`) erzeugt sie je Push auf `develop` mit Firefox im Playwright-Container und legt
+sie als Artifact `visual-baseline-theme-default` ab (90 Tage, monatlich erneuert). Der CI-Job `visual-tests` vergleicht
+Pull Requests gegen das Artifact ihres Basis-Commits; Abweichungen stehen in der Job-Zusammenfassung und im Artifact
+`visual-review-theme-default` (14 Tage), nur ein gescheiterter Vergleich lässt den Job scheitern. Lokal holt
+`pnpm snapshots:pull` (im Repository-Wurzelordner, braucht `gh`) die Referenz nach `snapshots/`. Der Patch für
 `@public-ui/visual-tests` lässt die Test-App mit 16px Wurzelschrift rendern: Fink-Tokens sind in `rem`, die Test-App
 setzt sonst 1rem = 100px (`--kolibri-root-font-size: 100`).
 
 ```bash
 pnpm build   # Tokens, Icon-Font-CSS, dann dist/ mit FINK_DEFAULT_THEME (rollup); braucht den Build von @fink-ui/components
 pnpm start   # Vorschau aller KoliBri-Komponenten mit diesem Theme
-pnpm test    # Theme-Schnittstelle (scripts/themes.test.mjs), dann Screenshot-Tests gegen snapshots/ (nur unter Linux, siehe CI)
+pnpm test    # Theme-Schnittstelle (scripts/themes.test.mjs), dann Screenshot-Tests gegen snapshots/ (vorher pnpm snapshots:pull; nur unter Linux deckungsgleich)
 ```
 
 | Ort                        | Inhalt                                                                                                                                                     |

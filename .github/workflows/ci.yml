@@ -30,3 +30,74 @@ jobs:
       - run: pnpm build
       - run: pnpm format
       - run: pnpm lint
+
+  # Vergleicht die Screenshots des Pull Requests mit dem Referenz-Artifact seines Basis-Commits (visual-baseline.yml,
+  # Vorbild public-ui/kolibri). Bildunterschiede lassen den Job nicht scheitern: Die Job-Zusammenfassung zählt sie, das
+  # Artifact visual-review-<paket> enthält report.json mit erwartetem, tatsächlichem und Differenzbild. Er scheitert,
+  # wenn der Vergleich selbst nicht geht (Fehler einer Route, Zeitüberschreitung, andere Tests).
+  visual-tests:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: theme-default
+            dir: themes/default
+    runs-on: ubuntu-latest
+    # Wie visual-baseline.yml: fest eingestelltes Playwright-Image, --user 1001 für Firefox.
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Playwright-Version prüfen
+        working-directory: ${{ matrix.dir }}
+        run: |
+          INSTALLED=$(node -p "require('@playwright/test/package.json').version")
+          [ "$INSTALLED" = "1.63.0" ] || { echo "::error::@playwright/test $INSTALLED passt nicht zum Image v1.63.0 – Image-Tags in visual-baseline.yml und ci.yml anpassen"; exit 1; }
+      - name: Referenz auswählen
+        id: baseline
+        run: node scripts/visual/select-baseline.mjs ${{ matrix.package }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Referenz laden
+        if: steps.baseline.outputs.artifact_id != ''
+        uses: actions/download-artifact@v8
+        with:
+          # Die Id gilt im Lauf von „Visual Baseline“, der das Artifact erzeugt hat, nicht in diesem.
+          artifact-ids: ${{ steps.baseline.outputs.artifact_id }}
+          run-id: ${{ steps.baseline.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: baseline-download
+      - name: Referenz installieren
+        id: install
+        run: node scripts/visual/install-baseline.mjs ${{ matrix.package }} baseline-download
+      - name: Screenshot-Tests
+        id: test
+        # Bildunterschiede lassen diesen Schritt scheitern; über den Job entscheidet der nächste Schritt.
+        continue-on-error: true
+        working-directory: ${{ matrix.dir }}
+        run: pnpm test
+      - name: Zusammenfassung
+        run: node scripts/visual/assert-no-errors.mjs ${{ matrix.package }}
+      - name: Bericht hochladen
+        if: ${{ !cancelled() && steps.install.outputs.pkg_dir != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-review-${{ matrix.package }}
+          path: ${{ steps.install.outputs.pkg_dir }}/visual-report
+          if-no-files-found: warn
+          retention-days: 14

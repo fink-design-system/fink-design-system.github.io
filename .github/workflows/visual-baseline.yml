@@ -1,0 +1,64 @@
+name: Visual Baseline
+
+# Legt die Referenzbilder der Screenshot-Tests je Theme-Paket als Artifact `visual-baseline-<paket>` ab (Vorbild:
+# public-ui/kolibri, docs/visual-review.md). Pull Requests vergleichen gegen das Artifact ihres Basis-Commits (ci.yml,
+# Job visual-tests), deshalb liegen keine PNGs im Git. Jeder Push bekommt einen eigenen Lauf, ohne concurrency-Gruppe:
+# ein abgebrochener Lauf ließe einen Basis-Commit ohne Referenz. Pakete: scripts/visual/packages.mjs.
+on:
+  push:
+    branches: [develop]
+  schedule:
+    # Monatlich, damit die Artifacts (90 Tage) eines ruhigen Branches nicht ablaufen.
+    - cron: '17 3 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: theme-default
+            dir: themes/default
+    runs-on: ubuntu-latest
+    # Fest eingestelltes Playwright-Image: muss zu @playwright/test des Pakets passen (Schritt „Playwright-Version
+    # prüfen“). --user 1001 (pwuser): Firefox startet nicht als root, https://playwright.dev/docs/ci#via-containers
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Playwright-Version prüfen
+        working-directory: ${{ matrix.dir }}
+        run: |
+          INSTALLED=$(node -p "require('@playwright/test/package.json').version")
+          [ "$INSTALLED" = "1.63.0" ] || { echo "::error::@playwright/test $INSTALLED passt nicht zum Image v1.63.0 – Image-Tags in visual-baseline.yml und ci.yml anpassen"; exit 1; }
+      - name: Snapshot-Ordner leeren
+        # Neu erzeugen, damit das Artifact nur diesen Commit wiedergibt.
+        run: node scripts/visual/install-baseline.mjs ${{ matrix.package }}
+      - name: Referenzbilder erzeugen
+        # pretest-update baut das Theme (Tokens, Icon-Fonts, dist).
+        working-directory: ${{ matrix.dir }}
+        run: pnpm test-update
+      - name: Artifact packen
+        id: pack
+        run: node scripts/visual/pack-baseline.mjs ${{ matrix.package }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: visual-baseline-${{ matrix.package }}
+          path: ${{ steps.pack.outputs.dir }}
+          if-no-files-found: error
+          retention-days: 90

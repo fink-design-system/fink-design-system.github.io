@@ -36,3 +36,5 @@ themes/default/src/icon-fonts.generated.ts
 themes/default/test-results
 themes/default/playwright-report
 themes/default/visual-report
+# Referenzbilder liegen als Artifact „visual-baseline-<paket>“ in GitHub, nicht im Git (scripts/visual, pnpm snapshots:pull)
+themes/*/snapshots
