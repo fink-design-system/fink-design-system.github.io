@@ -1,180 +1,50 @@
 import type { FinkThemeDefinition, FinkThemeInfo } from '@fink-ui/react';
+import amsterdamInfo from '@fink-website/theme-amsterdam/info';
+import baloiseInfo from '@fink-website/theme-baloise/info';
+import bwstInfo from '@fink-website/theme-bwst/info';
+import dbInfo from '@fink-website/theme-db/info';
+import desyInfo from '@fink-website/theme-desy/info';
+import dyouInfo from '@fink-website/theme-dyou/info';
+import finkForestInfo from '@fink-website/theme-fink-forest/info';
+import gentInfo from '@fink-website/theme-gent/info';
+import infineonInfo from '@fink-website/theme-infineon/info';
+import kernInfo from '@fink-website/theme-kern/info';
+import kolibriDefaultInfo from '@fink-website/theme-kolibri-default/info';
+import porscheInfo from '@fink-website/theme-porsche/info';
+import postInfo from '@fink-website/theme-post/info';
+import siemensIxInfo from '@fink-website/theme-siemens-ix/info';
+import sixInfo from '@fink-website/theme-six/info';
+import tegelInfo from '@fink-website/theme-tegel/info';
+import telekomInfo from '@fink-website/theme-telekom/info';
+import thueringenInfo from '@fink-website/theme-thueringen/info';
 
 export interface ThemeEntry extends FinkThemeInfo {
-	/** Lädt das Theme-Modul; erst dann kommen Tokens, Overrides und gegebenenfalls das fremde KoliBri-Theme ins Bundle. */
+	/** Lädt das Theme-Paket; erst dann kommen Tokens, Overrides und gegebenenfalls das fremde KoliBri-Theme ins Bundle. */
 	load: () => Promise<{ default: FinkThemeDefinition }>;
 }
 
 /**
- * Alle Themes der Website außer Fink (das in @fink-ui/components eingebaut ist): je Theme ein Modul, geladen erst bei
- * Auswahl. Die Angaben hier reichen für Umschalter und Listen, ohne ein Modul zu laden.
+ * Alle Themes der Website außer Fink (das @fink-ui/theme-default liefert): je Design-System ein privates Paket in
+ * themes/<name>, geladen erst bei Auswahl. Die Angaben aus `…/info` reichen für Umschalter und Listen, ohne ein Theme zu
+ * laden.
  */
 export const THEME_CATALOG: ThemeEntry[] = [
-	{
-		name: 'default',
-		label: 'KoliBri Default',
-		description: '',
-		source: 'https://public-ui.github.io',
-		brand: false,
-		load: () => import('./kolibri-default'),
-	},
-	{
-		name: 'amsterdam',
-		label: 'Amsterdam Design System',
-		description:
-			"Stil-Adaption des Amsterdam Design Systems (Quelle: @amsterdam/design-system-tokens 4.4.0, dist/index.json). Eckige Formen (Radius 0), Amsterdam-Blau als Interaktionsfarbe, 2-px-Konturen. 'Amsterdam Sans' wird durch eine System-Schrift ersetzt; ein Dunkelschema ist im Original nicht definiert — Dark-Werte sind abgeleitet.",
-		source: 'https://github.com/Amsterdam/design-system',
-		brand: true,
-		load: () => import('./amsterdam'),
-	},
-	{
-		name: 'baloise',
-		label: 'Baloise Design System',
-		description:
-			'Stil-Nachbau des Baloise Design Systems (Quelle: @baloise/design-system-tokens 15.2.4, dist/tokens.css). Die Schriften BaloiseCreateHeadline/Text sind lizenziert und werden durch Inter ersetzt.',
-		source: 'https://github.com/baloise/design-system',
-		brand: true,
-		load: () => import('./baloise'),
-	},
-	{
-		name: 'db',
-		label: 'DB UX Design System',
-		description:
-			'Stil-Adaption des DB UX Design System, Generation 3: Farben, Maße und Komponentenformen nach @db-ux/core-components 6.6.0 und @db-ux/db-theme 7.3.1 nachgebildet (u. a. eckige 40-px-Bedienelemente, Auswahl in Textfarbe, Tabs mit rotem Balken, Akkordeon als Liste). Keine Schriften, Logos oder Icons des Vorbilds; keine Verbindung zum Unternehmen.',
-		source: 'https://design-system.deutschebahn.com',
-		brand: true,
-		load: () => import('./db'),
-	},
-	{
-		name: 'dyou',
-		label: 'd-you (EUDI Wallet DE)',
-		description:
-			'Stil-Nachbau des d-you Design Systems für die EUDI Wallet DE (Quelle: PR public-ui/kolibri#10970, packages/themes/d-you). Mint-Beam-Grün auf neutraler Grauskala, 4-px-Raster, pillenförmige Buttons. Der Dark Mode ist im Original offen („Dark Mode (TBD)“); die Dark-Werte hier sind aus den dokumentierten Palettenwerten abgeleitet.',
-		source: 'https://github.com/public-ui/kolibri/pull/10970',
-		brand: true,
-		load: () => import('./dyou'),
-	},
-	{
-		name: 'gent',
-		label: 'Styleguide Stadt Gent',
-		description:
-			'Stil-Adaption des Styleguides der Stadt Gent (Quelle: kompiliertes CSS aus gent_styleguide 7.2.6 — .button-primary #001823, Links #005ba9, Fira Sans, Danger #d30c2e). Gent arbeitet mit Farbwelt-Varianten (.cs--blue/.cs--green); hier die blaue Basisvariante.',
-		source: 'https://stijlgids.stad.gent',
-		brand: true,
-		load: () => import('./gent'),
-	},
-	{
-		name: 'infineon',
-		label: 'Infineon Design System',
-		description:
-			'Stil-Nachbau des Infineon Design Systems (Quelle: @infineon/design-system-tokens 7.1.0, dist/_tokens.scss). Infineon setzt auf die Ocean-Palette; die Schrift Source Sans 3 ist frei verfügbar und bleibt erhalten.',
-		source: 'https://github.com/Infineon/infineon-design-system-stencil',
-		brand: true,
-		load: () => import('./infineon'),
-	},
-	{
-		name: 'kern',
-		label: 'KERN UX',
-		description:
-			'Offizielles KoliBri-Theme für KERN UX (Design-System Schleswig-Holstein; Styling 1:1 aus @public-ui/theme-kern, KERN_V2). Mit der freien Schrift Fira Sans.',
-		source: 'https://www.npmjs.com/package/@public-ui/theme-kern',
-		brand: true,
-		load: () => import('./kern'),
-	},
-	{
-		name: 'porsche',
-		label: 'Porsche Design System',
-		description:
-			'Stil-Adaption des Porsche Design System v4 (Token-Quelle: @porsche-design-system/components-js 4.10, stylesheets/variables.css). Keine Schriften, Logos oder Icons des Vorbilds; keine Verbindung zum Unternehmen.',
-		source: 'https://designsystem.porsche.com',
-		brand: true,
-		load: () => import('./porsche'),
-	},
-	{
-		name: 'post',
-		label: 'Swiss Post Design System',
-		description:
-			'Stil-Adaption des Swiss Post Design Systems: Komponenten nach @swisspost/design-system-styles und -components 10.10.0 nachgebildet (u. a. schwarze Pill-Buttons, 64-px-Felder mit schwebendem Label, Meldungen mit 2-px-Rahmen, runde Pagination). Postgelb bleibt wie im Original der Marke vorbehalten. Die Schrift Swiss Post Sans ist lizenziert und wird ersetzt; keine Logos oder Icons des Vorbilds, keine Verbindung zum Unternehmen.',
-		source: 'https://github.com/swisspost/design-system',
-		brand: true,
-		load: () => import('./post'),
-	},
-	{
-		name: 'siemens-ix',
-		label: 'Siemens iX (Classic)',
-		description:
-			'Stil-Adaption von Siemens iX, Classic-Theme (Token-Quelle: @siemens/ix 5.3, MIT, theme/classic-light.css und classic-dark.css). Keine Schriften, Logos oder Icons des Vorbilds; keine Verbindung zum Unternehmen.',
-		source: 'https://ix.siemens.io',
-		brand: true,
-		load: () => import('./siemens-ix'),
-	},
-	{
-		name: 'six',
-		label: 'SIX UI Library',
-		description:
-			'Stil-Nachbau der SIX UI Library (Quelle: six-group/six-webcomponents, global/base/colors.css). SIX arbeitet mit rahmenlosen (Radius 0) Oberflächen; die Schrift Noto Sans ist frei verfügbar und bleibt erhalten.',
-		source: 'https://github.com/six-group/six-webcomponents',
-		brand: true,
-		load: () => import('./six'),
-	},
-	{
-		name: 'tegel',
-		label: 'Tegel (Scania)',
-		description:
-			'Stil-Adaption des Tegel Design Systems von Scania: Komponenten nach @scania/tegel 1.68.1 nachgebildet (u. a. 56-px-Buttons mit 4-px-Radius, graue Eingabefelder mit Linie unten, Meldungen mit 4-px-Kante links, Tabellen mit grauem Kopf). Die Schrift Scania Sans ist lizenziert und wird durch Inter ersetzt; keine Logos oder Icons des Vorbilds, keine Verbindung zum Unternehmen.',
-		source: 'https://github.com/scania-digital-design-system/tegel',
-		brand: true,
-		load: () => import('./tegel'),
-	},
-	{
-		name: 'telekom',
-		label: 'Telekom Scale',
-		description:
-			'Stil-Adaption von Telekom Scale / One Experience: Farben, Maße und Komponentenformen nach @telekom/scale-components 3.0.0-beta.162 nachgebildet (u. a. Floating-Label-Felder, Tab-Unterstreichung, Pagination, Switch). Keine Schriften, Logos oder Icons des Vorbilds; keine Verbindung zum Unternehmen.',
-		source: 'https://github.com/telekom/scale',
-		brand: true,
-		load: () => import('./telekom'),
-	},
-	{
-		name: 'thueringen',
-		label: 'Thüringen (TMBWWDG)',
-		description:
-			'Stil-Nachbau des Freistaat-Thüringen-CD, getragen vom Thüringer Ministerium für Wirtschaft, Wissenschaft und Digitale Gesellschaft (TMBWWDG, KoliBri-Mitgründer): Petrol als Primärfarbe, Koralle als Signalrot, Gelb-Akzent, graue Seitenfläche mit weißen Komponenten, 2px-Radien, gestrichelter Fokusring, Source Sans Pro, schwarze besuchte Links. Quellen: der offizielle Styleguide (thueringen.de/styleguide, Pattern Lab mit dem --th-*-Token-Satz) und das Markenhandbuch des Freistaats (April 2022 — dokumentiert CD-Blau #0089c1, Warm Red #e53517, Gold #ffcc00 und Source Sans Pro); Werte bestätigt gegen das kompilierte CSS von wirtschaft.thueringen.de. Ein Dark-Theme ist nicht definiert — alle Dark-Werte sind abgeleitet.',
-		source: 'https://thueringen.de/styleguide/?p=dokumentation-intro',
-		brand: true,
-		load: () => import('./thueringen'),
-	},
-	{
-		name: 'bwst',
-		label: 'Straßen Wasser Amt (bwst)',
-		description: 'Offizielles KoliBri-Theme für das Straßen Wasser Amt (Styling 1:1 aus @public-ui/theme-bwst).',
-		source: 'https://www.npmjs.com/package/@public-ui/theme-bwst',
-		brand: true,
-		load: () => import('./bwst'),
-	},
-	{
-		name: 'desy',
-		label: 'Zoll Design System',
-		description: 'Offizielles KoliBri-Theme für das Design System der Deutschen Zollverwaltung (Styling 1:1 aus @public-ui/theme-desy).',
-		source: 'https://www.npmjs.com/package/@public-ui/theme-desy',
-		brand: true,
-		load: () => import('./desy'),
-	},
-	{
-		name: 'fink-forest',
-		label: 'Fink Forest (abgeleitet)',
-		description: 'Eigenes Theme, abgeleitet von Fink mit defineFinkTheme.',
-		source: '',
-		brand: false,
-		extends: 'fink',
-		load: () => import('./fink-forest'),
-	},
+	{ ...kolibriDefaultInfo, load: () => import('@fink-website/theme-kolibri-default') },
+	{ ...amsterdamInfo, load: () => import('@fink-website/theme-amsterdam') },
+	{ ...baloiseInfo, load: () => import('@fink-website/theme-baloise') },
+	{ ...dbInfo, load: () => import('@fink-website/theme-db') },
+	{ ...dyouInfo, load: () => import('@fink-website/theme-dyou') },
+	{ ...gentInfo, load: () => import('@fink-website/theme-gent') },
+	{ ...infineonInfo, load: () => import('@fink-website/theme-infineon') },
+	{ ...kernInfo, load: () => import('@fink-website/theme-kern') },
+	{ ...porscheInfo, load: () => import('@fink-website/theme-porsche') },
+	{ ...postInfo, load: () => import('@fink-website/theme-post') },
+	{ ...siemensIxInfo, load: () => import('@fink-website/theme-siemens-ix') },
+	{ ...sixInfo, load: () => import('@fink-website/theme-six') },
+	{ ...tegelInfo, load: () => import('@fink-website/theme-tegel') },
+	{ ...telekomInfo, load: () => import('@fink-website/theme-telekom') },
+	{ ...thueringenInfo, load: () => import('@fink-website/theme-thueringen') },
+	{ ...bwstInfo, load: () => import('@fink-website/theme-bwst') },
+	{ ...desyInfo, load: () => import('@fink-website/theme-desy') },
+	{ ...finkForestInfo, load: () => import('@fink-website/theme-fink-forest') },
 ];
-
-/** Angaben eines Themes aus dem Katalog (ohne Laden). */
-export const themeInfo = (name: string): FinkThemeInfo => {
-	const entry = THEME_CATALOG.find((item) => item.name === name);
-	if (!entry) throw new Error(`Theme „${name}“ fehlt im Katalog.`);
-	const { load: _load, ...info } = entry;
-	return info;
-};

@@ -8,9 +8,10 @@ Die Komponenten kommen aus npm. Die Starter-Galerie der Website baut die acht Vo
 [`@fink-ui/create-app`](https://github.com/fink-design-system/component-library/tree/develop/packages/create-app)
 (`website/scripts/build-samples.mjs`).
 
-| Ordner                 | Inhalt                                                                         |
-| ---------------------- | ------------------------------------------------------------------------------ |
-| [`website`](./website) | Doku-Website: Grundlagen, Theming, Katalog, Patterns, Kompositionen, a11y-Tests |
+| Ordner                 | Inhalt                                                                                                      |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------- |
+| [`website`](./website) | Doku-Website: Grundlagen, Theming, Katalog, Patterns, Kompositionen, a11y-Tests                             |
+| [`themes`](./themes)   | Themes der Website, je Design-System ein privates Paket `@fink-website/theme-<name>` (nicht veröffentlicht) |
 
 ## Fink nutzen
 

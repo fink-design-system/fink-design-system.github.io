@@ -1,0 +1,21 @@
+{
+	"name": "@fink-website/theme-amsterdam",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Website-Theme „amsterdam“ für Fink (nicht veröffentlicht).",
+	"license": "EUPL-1.2",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./info": "./src/info.ts"
+	},
+	"scripts": {
+		"format": "prettier --check src"
+	},
+	"dependencies": {
+		"@fink-ui/theme-default": "workspace:*"
+	},
+	"devDependencies": {
+		"prettier": "3.10.2"
+	}
+}
