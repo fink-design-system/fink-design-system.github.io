@@ -1,4 +1,5 @@
-import { FinkAbbr, FinkGrid, FinkLinkButton, FinkPageHeader, FinkQuote, FinkStatCard, FinkVersion, tokens } from '@fink-ui/react';
+import { FinkAbbr, FinkGrid, FinkLinkButton, FinkPageHeader, FinkQuote, FinkStatCard, FinkVersion } from '@fink-ui/react';
+import { tokens } from '@fink-ui/theme-default/info';
 import { catalog } from '../catalog';
 import { benchmark, coverageOf } from '../catalog/benchmark';
 import { t } from '../i18n';

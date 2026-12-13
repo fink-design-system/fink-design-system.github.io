@@ -8,7 +8,7 @@ import {
 	slimInputs,
 	switchShape,
 	tintedAlert,
-} from '@fink-ui/react';
+} from '@fink-ui/theme-default/info';
 
 /** Buttons: pillenförmig wie im Original, mittleres Schriftgewicht. */
 const buttons = (b: '.kol-button' | '.kol-link') => `

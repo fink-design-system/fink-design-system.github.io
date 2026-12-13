@@ -1,4 +1,5 @@
-import { defineFinkTheme, type FinkThemeDefinition, type FinkTokenOverrides } from '@fink-ui/react';
+import { type FinkThemeDefinition } from '@fink-ui/react';
+import { defineFinkTheme, type FinkTokenOverrides } from '@fink-ui/theme-default/info';
 import { themeInfo } from './catalog';
 
 /**

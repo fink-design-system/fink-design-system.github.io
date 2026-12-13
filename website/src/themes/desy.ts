@@ -1,4 +1,4 @@
-import { defineFinkTheme } from '@fink-ui/react';
+import { defineFinkTheme } from '@fink-ui/theme-default/info';
 import { DesyV11 } from '@public-ui/theme-desy';
 import { themeInfo } from './catalog';
 

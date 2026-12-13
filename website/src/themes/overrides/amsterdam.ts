@@ -9,7 +9,7 @@ import {
 	slimInputs,
 	switchShape,
 	tintedAlert,
-} from '@fink-ui/react';
+} from '@fink-ui/theme-default/info';
 
 /** Buttons: Sekundär/Normal als 2-px-Kontur in Interaktionsfarbe (light-dark schemaabhängig). */
 const buttons = (b: '.kol-button' | '.kol-link') => `

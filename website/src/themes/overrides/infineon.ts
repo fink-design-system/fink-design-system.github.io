@@ -9,7 +9,7 @@ import {
 	slimInputs,
 	switchShape,
 	tintedAlert,
-} from '@fink-ui/react';
+} from '@fink-ui/theme-default/info';
 
 /** Buttons: Semibold (600) wie über das Vorbild definiert, Sekundär/Normal als Kontur in Primary. */
 const buttons = (b: '.kol-button' | '.kol-link') => `

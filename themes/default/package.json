@@ -29,7 +29,7 @@
 		"@public-ui/theme-default": "5.0.0-beta.7"
 	},
 	"devDependencies": {
-		"@fink-ui/components": "^0.2.0",
+		"@fink-ui/components": "^0.3.0",
 		"@fortawesome/fontawesome-free": "6.7.2",
 		"@playwright/test": "1.63.0",
 		"@public-ui/components": "5.0.0-beta.7",
@@ -52,7 +52,7 @@
 		"typescript": "5.9.3"
 	},
 	"peerDependencies": {
-		"@fink-ui/components": "^0.2.0",
+		"@fink-ui/components": "^0.3.0",
 		"@public-ui/components": "5.0.0-beta.7"
 	},
 	"exports": {

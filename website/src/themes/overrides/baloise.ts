@@ -8,7 +8,7 @@ import {
 	slimInputs,
 	switchShape,
 	tintedAlert,
-} from '@fink-ui/react';
+} from '@fink-ui/theme-default/info';
 
 /** Buttons: fettes Textgewicht (Baloise kennt 300/400/700), Sekundär/Normal als getönte Fläche ohne Kontur. */
 const buttons = (b: '.kol-button' | '.kol-link') => `

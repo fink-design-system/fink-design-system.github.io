@@ -1,4 +1,5 @@
-import { FinkGrid, FinkPageHeader, tokens, type TokenPath } from '@fink-ui/react';
+import { FinkGrid, FinkPageHeader } from '@fink-ui/react';
+import { tokens, type TokenPath } from '@fink-ui/theme-default/info';
 import { t } from '../i18n';
 import { ThemingContent } from './Theming';
 

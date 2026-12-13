@@ -1,4 +1,4 @@
-import { mergeOverrides, sharedOverrides } from '@fink-ui/react';
+import { mergeOverrides, sharedOverrides } from '@fink-ui/theme-default/info';
 
 /*
  * Stil-Adaption „Telekom Scale“: Nachbildung der Scale-Komponenten, nicht nur der Farben. Alle Maße, Abstände,

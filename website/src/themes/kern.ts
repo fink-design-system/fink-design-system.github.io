@@ -1,7 +1,7 @@
 import '@fontsource/fira-sans/400.css';
 import '@fontsource/fira-sans/500.css';
 import '@fontsource/fira-sans/600.css';
-import { defineFinkTheme, hostOverrides, mergeOverrides } from '@fink-ui/react';
+import { defineFinkTheme, hostOverrides, mergeOverrides } from '@fink-ui/theme-default/info';
 import symbolsWoff from '@public-ui/theme-kern/assets/material-symbols-subset/fonts/material-symbols-subset.woff?url';
 import { KERN_V2 } from '@public-ui/theme-kern';
 import { themeInfo } from './catalog';

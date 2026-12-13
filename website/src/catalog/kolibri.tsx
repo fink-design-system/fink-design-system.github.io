@@ -16,8 +16,8 @@ import {
 	FinkTableStateful,
 	FinkTabs,
 	FinkTextarea,
-	tokens,
 } from '@fink-ui/react';
+import { tokens } from '@fink-ui/theme-default/info';
 import { useRef, useState } from 'react';
 import { locale, t } from '../i18n';
 import type { CatalogEntry } from './types';
@@ -190,7 +190,7 @@ export const kolibriEntries: CatalogEntry[] = [
 						<FinkBadge _label={t('Entwurf')} _color={tokens['color.mute'].light!} />
 					</FinkStack>
 				),
-				code: `import { tokens } from '@fink-ui/react';
+				code: `import { tokens } from '@fink-ui/theme-default/info';
 
 <FinkBadge _label="Digitalisierung" _color={tokens['color.primary'].light} />
 <FinkBadge _label="Klimaschutz" _color={tokens['color.success'].light} _icons="codicon codicon-globe" />`,

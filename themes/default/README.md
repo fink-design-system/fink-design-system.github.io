@@ -9,11 +9,10 @@ import '@fink-ui/theme-default/fink.css'; // Icon-Fonts (Seitenschrift und Token
 import '@fink-ui/theme-default/auto'; // = registerFinkTheme(FINK_DEFAULT_THEME)
 ```
 
-**Stand:** Umgezogen aus fink-design-system/component-library (`packages/theme-default`, Stand Commit `a796a44`). Der
-Code braucht `@fink-ui/components` ab 0.2.0 (Theme-Registry, `dist/themes.mjs`). Bis dieses Release auf npm liegt, ist
-das Paket nicht im pnpm-Workspace und wird weder gebaut noch getestet. Danach: in `pnpm-workspace.yaml` aufnehmen, den
-Patch für `@public-ui/visual-tests` (`patches/`) unter `patchedDependencies` eintragen, die Website darauf umstellen und
-den Workflow „Update snapshots“ für die Referenzbilder in `snapshots/` ergänzen.
+**Stand:** Umgezogen aus fink-design-system/component-library (`packages/theme-default`, Stand Commit `a796a44`). Braucht
+`@fink-ui/components` ab 0.3.0 (Tokens nur auf `:host`, eigene Komponenten über `applyFinkTheme`). Das Paket ist Teil des
+pnpm-Workspace; die Website nutzt es über `workspace:*`. Offen: Workflow „Update snapshots“ für die Referenzbilder in
+`snapshots/`.
 
 ```bash
 pnpm build   # Tokens, Icon-Font-CSS, dann dist/ mit FINK_DEFAULT_THEME (rollup); braucht den Build von @fink-ui/components

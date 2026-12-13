@@ -9,7 +9,7 @@ import {
 	sharedOverrides,
 	slimInputs,
 	switchShape,
-} from '@fink-ui/react';
+} from '@fink-ui/theme-default/info';
 
 /** Button-Stil für fink-button (.kol-button) und fink-link-button (.kol-link): gleiche Varianten, andere Klassen. */
 const buttons = (b: '.kol-button' | '.kol-link') => `

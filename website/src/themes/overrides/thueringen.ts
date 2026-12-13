@@ -11,7 +11,7 @@ import {
 	slimInputs,
 	switchShape,
 	tintedAlert,
-} from '@fink-ui/react';
+} from '@fink-ui/theme-default/info';
 
 /**
  * Buttons des Thüringen-CD (Bootstrap-artig, Werte aus .btn-primary/.btn-secondary/.btn-danger):
