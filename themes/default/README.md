@@ -34,6 +34,12 @@ pnpm test    # Theme-Schnittstelle (scripts/themes.test.mjs), dann Screenshot-Te
 
 Overrides referenzieren nur Tokens; was sich über Tokens ausdrücken lässt, gehört in `tokens.json`.
 
+Custom Properties sind im Theming nicht empfohlen, aber möglich (ADR-15 in component-library): möglichst SCSS-Variablen
+oder feste Werte, wo sinnvoll mit Begründung (`/* stylelint-disable-next-line fink/no-custom-properties */`). Das Theme
+definiert nichts auf `:root`, höchstens auf `:host`. `pnpm lint:styles` meldet Custom Properties als Warnung
+(`scripts/stylelint-fink.mjs`); nur Fehler brechen ab. Die Token-Ausgabe (`tokens.css` auf `:root`) widerspricht dem
+noch (RISK-06).
+
 Das Paket liefert das Fink-Theme. Weitere Themes (Stil-Adaptionen, KoliBri-Default, externe KoliBri-Themes) sind Module
 der Anwendung bzw. der Website: `defineFinkTheme({ …, base })` beschreibt sie, `addFinkThemes()` meldet sie an, auch
 nach der Registrierung. Die Korrekturen für externe KoliBri-Themes (`src/external-fixes.ts`, mit den Icon-Schriften)
