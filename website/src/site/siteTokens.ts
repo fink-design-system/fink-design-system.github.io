@@ -14,7 +14,8 @@ const append = (name: string, css: string, selector: string): void => {
 	if (document.head.querySelector(`style[${ATTRIBUTE}="${name}"]`)) return;
 	const style = document.createElement('style');
 	style.setAttribute(ATTRIBUTE, name);
-	style.textContent = css.replace(/:host\b/, selector);
+	// Nur die Regel ersetzen; der Kommentar davor nennt :host ebenfalls.
+	style.textContent = css.replace(/:host\s*\{/, `${selector} {`);
 	document.head.append(style);
 };
 
