@@ -190,7 +190,7 @@ export const kolibriEntries: CatalogEntry[] = [
 						<FinkBadge _label={t('Entwurf')} _color={tokens['color.mute'].light!} />
 					</FinkStack>
 				),
-				code: `import { tokens } from '@fink-ui/theme-default/info';
+				code: `import { tokens } from '@fink-ui/react';
 
 <FinkBadge _label="Digitalisierung" _color={tokens['color.primary'].light} />
 <FinkBadge _label="Klimaschutz" _color={tokens['color.success'].light} _icons="codicon codicon-globe" />`,

@@ -26,8 +26,7 @@ const DERIVE_EXAMPLE = [
 		label: 'React',
 		language: 'tsx' as const,
 		filename: 'main.tsx',
-		code: `import { FinkProvider } from '@fink-ui/react';
-import { defineFinkTheme } from '@fink-ui/theme-default/info';
+		code: `import { defineFinkTheme, FinkProvider } from '@fink-ui/react';
 
 const forest = defineFinkTheme({
   name: 'fink-forest',
