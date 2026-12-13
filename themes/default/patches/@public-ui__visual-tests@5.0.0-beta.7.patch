@@ -1,3 +1,18 @@
+diff --git a/app/src/style.scss b/app/src/style.scss
+index 53174ae..f6b9318 100644
+--- a/app/src/style.scss
++++ b/app/src/style.scss
+@@ -1,8 +1,8 @@
+ @use './@shared/mixins' as *;
+ 
+ :root {
+-	--kolibri-root-font-size: 100;
+-	font-size: 625%;
++	/* Fink: rem-based tokens assume the browser default root font size (16px). The upstream 625% root
++	   (1rem = 100px) checks themes that scale with --kolibri-root-font-size; Fink tokens do not. */
+ 
+ 	/* Lets the page behind the components follow the emulated scheme, so the full page snapshots of
+ 	   a dark run do not frame dark components with a white canvas. The light branch is the browser
 diff --git a/app/unocss.config.ts b/app/unocss.config.ts
 index df71a55de2169fb28c772fe0fdacabc130c6f013..288192d845eab28217161d4584e04a2e6993ff19 100644
 --- a/app/unocss.config.ts

@@ -11,8 +11,10 @@ import '@fink-ui/theme-default/auto'; // = registerFinkTheme(FINK_DEFAULT_THEME)
 
 **Stand:** Umgezogen aus fink-design-system/component-library (`packages/theme-default`, Stand Commit `a796a44`). Braucht
 `@fink-ui/components` ab 0.3.0 (Tokens nur auf `:host`, eigene Komponenten über `applyFinkTheme`). Das Paket ist Teil des
-pnpm-Workspace; die Website nutzt es über `workspace:*`. Offen: Workflow „Update snapshots“ für die Referenzbilder in
-`snapshots/`.
+pnpm-Workspace; die Website nutzt es über `workspace:*`. Die Referenzbilder in `snapshots/` erzeugt der Workflow „Update
+snapshots“ (Firefox unter Linux; manuell oder per Label `update-snapshots` am Pull Request). Der Patch für
+`@public-ui/visual-tests` lässt die Test-App mit 16px Wurzelschrift rendern: Fink-Tokens sind in `rem`, die Test-App
+setzt sonst 1rem = 100px (`--kolibri-root-font-size: 100`).
 
 ```bash
 pnpm build   # Tokens, Icon-Font-CSS, dann dist/ mit FINK_DEFAULT_THEME (rollup); braucht den Build von @fink-ui/components
