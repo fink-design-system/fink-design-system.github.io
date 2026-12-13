@@ -17,6 +17,49 @@ importers:
 
   .: {}
 
+  themes/amsterdam:
+    dependencies:
+      '@fink-ui/theme-default':
+        specifier: workspace:*
+        version: link:../default
+    devDependencies:
+      prettier:
+        specifier: 3.10.2
+        version: 3.10.2
+
+  themes/baloise:
+    dependencies:
+      '@fink-ui/theme-default':
+        specifier: workspace:*
+        version: link:../default
+    devDependencies:
+      prettier:
+        specifier: 3.10.2
+        version: 3.10.2
+
+  themes/bwst:
+    dependencies:
+      '@fink-ui/theme-default':
+        specifier: workspace:*
+        version: link:../default
+      '@public-ui/theme-bwst':
+        specifier: 5.0.0-beta.7
+        version: 5.0.0-beta.7(@fortawesome/fontawesome-free@6.7.2)(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+    devDependencies:
+      prettier:
+        specifier: 3.10.2
+        version: 3.10.2
+
+  themes/db:
+    dependencies:
+      '@fink-ui/theme-default':
+        specifier: workspace:*
+        version: link:../default
+    devDependencies:
+      prettier:
+        specifier: 3.10.2
+        version: 3.10.2
+
   themes/default:
     dependencies:
       '@public-ui/theme-default':
@@ -87,6 +130,155 @@ importers:
         specifier: 5.9.3
         version: 5.9.3
 
+  themes/desy:
+    dependencies:
+      '@fink-ui/theme-default':
+        specifier: workspace:*
+        version: link:../default
+      '@public-ui/theme-desy':
+        specifier: 5.0.0-beta.7
+        version: 5.0.0-beta.7(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))(@vscode/codicons@0.0.46-24)
+    devDependencies:
+      prettier:
+        specifier: 3.10.2
+        version: 3.10.2
+
+  themes/dyou:
+    dependencies:
+      '@fink-ui/theme-default':
+        specifier: workspace:*
+        version: link:../default
+    devDependencies:
+      prettier:
+        specifier: 3.10.2
+        version: 3.10.2
+
+  themes/fink-forest:
+    dependencies:
+      '@fink-ui/theme-default':
+        specifier: workspace:*
+        version: link:../default
+    devDependencies:
+      prettier:
+        specifier: 3.10.2
+        version: 3.10.2
+
+  themes/gent:
+    dependencies:
+      '@fink-ui/theme-default':
+        specifier: workspace:*
+        version: link:../default
+    devDependencies:
+      prettier:
+        specifier: 3.10.2
+        version: 3.10.2
+
+  themes/infineon:
+    dependencies:
+      '@fink-ui/theme-default':
+        specifier: workspace:*
+        version: link:../default
+    devDependencies:
+      prettier:
+        specifier: 3.10.2
+        version: 3.10.2
+
+  themes/kern:
+    dependencies:
+      '@fink-ui/theme-default':
+        specifier: workspace:*
+        version: link:../default
+      '@fontsource/fira-sans':
+        specifier: 5.3.0
+        version: 5.3.0
+      '@public-ui/theme-kern':
+        specifier: 5.0.0-beta.7
+        version: 5.0.0-beta.7(@fontsource/fira-sans@5.3.0)(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+    devDependencies:
+      prettier:
+        specifier: 3.10.2
+        version: 3.10.2
+
+  themes/kolibri-default:
+    dependencies:
+      '@fink-ui/theme-default':
+        specifier: workspace:*
+        version: link:../default
+    devDependencies:
+      prettier:
+        specifier: 3.10.2
+        version: 3.10.2
+
+  themes/porsche:
+    dependencies:
+      '@fink-ui/theme-default':
+        specifier: workspace:*
+        version: link:../default
+    devDependencies:
+      prettier:
+        specifier: 3.10.2
+        version: 3.10.2
+
+  themes/post:
+    dependencies:
+      '@fink-ui/theme-default':
+        specifier: workspace:*
+        version: link:../default
+    devDependencies:
+      prettier:
+        specifier: 3.10.2
+        version: 3.10.2
+
+  themes/siemens-ix:
+    dependencies:
+      '@fink-ui/theme-default':
+        specifier: workspace:*
+        version: link:../default
+    devDependencies:
+      prettier:
+        specifier: 3.10.2
+        version: 3.10.2
+
+  themes/six:
+    dependencies:
+      '@fink-ui/theme-default':
+        specifier: workspace:*
+        version: link:../default
+    devDependencies:
+      prettier:
+        specifier: 3.10.2
+        version: 3.10.2
+
+  themes/tegel:
+    dependencies:
+      '@fink-ui/theme-default':
+        specifier: workspace:*
+        version: link:../default
+    devDependencies:
+      prettier:
+        specifier: 3.10.2
+        version: 3.10.2
+
+  themes/telekom:
+    dependencies:
+      '@fink-ui/theme-default':
+        specifier: workspace:*
+        version: link:../default
+    devDependencies:
+      prettier:
+        specifier: 3.10.2
+        version: 3.10.2
+
+  themes/thueringen:
+    dependencies:
+      '@fink-ui/theme-default':
+        specifier: workspace:*
+        version: link:../default
+    devDependencies:
+      prettier:
+        specifier: 3.10.2
+        version: 3.10.2
+
   website:
     dependencies:
       '@fink-ui/components':
@@ -98,18 +290,60 @@ importers:
       '@fink-ui/theme-default':
         specifier: workspace:*
         version: link:../themes/default
-      '@fontsource/fira-sans':
-        specifier: 5.3.0
-        version: 5.3.0
-      '@public-ui/theme-bwst':
-        specifier: 5.0.0-beta.7
-        version: 5.0.0-beta.7(@fortawesome/fontawesome-free@6.7.2)(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
-      '@public-ui/theme-desy':
-        specifier: 5.0.0-beta.7
-        version: 5.0.0-beta.7(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))(@vscode/codicons@0.0.46-24)
-      '@public-ui/theme-kern':
-        specifier: 5.0.0-beta.7
-        version: 5.0.0-beta.7(@fontsource/fira-sans@5.3.0)(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+      '@fink-website/theme-amsterdam':
+        specifier: workspace:*
+        version: link:../themes/amsterdam
+      '@fink-website/theme-baloise':
+        specifier: workspace:*
+        version: link:../themes/baloise
+      '@fink-website/theme-bwst':
+        specifier: workspace:*
+        version: link:../themes/bwst
+      '@fink-website/theme-db':
+        specifier: workspace:*
+        version: link:../themes/db
+      '@fink-website/theme-desy':
+        specifier: workspace:*
+        version: link:../themes/desy
+      '@fink-website/theme-dyou':
+        specifier: workspace:*
+        version: link:../themes/dyou
+      '@fink-website/theme-fink-forest':
+        specifier: workspace:*
+        version: link:../themes/fink-forest
+      '@fink-website/theme-gent':
+        specifier: workspace:*
+        version: link:../themes/gent
+      '@fink-website/theme-infineon':
+        specifier: workspace:*
+        version: link:../themes/infineon
+      '@fink-website/theme-kern':
+        specifier: workspace:*
+        version: link:../themes/kern
+      '@fink-website/theme-kolibri-default':
+        specifier: workspace:*
+        version: link:../themes/kolibri-default
+      '@fink-website/theme-porsche':
+        specifier: workspace:*
+        version: link:../themes/porsche
+      '@fink-website/theme-post':
+        specifier: workspace:*
+        version: link:../themes/post
+      '@fink-website/theme-siemens-ix':
+        specifier: workspace:*
+        version: link:../themes/siemens-ix
+      '@fink-website/theme-six':
+        specifier: workspace:*
+        version: link:../themes/six
+      '@fink-website/theme-tegel':
+        specifier: workspace:*
+        version: link:../themes/tegel
+      '@fink-website/theme-telekom':
+        specifier: workspace:*
+        version: link:../themes/telekom
+      '@fink-website/theme-thueringen':
+        specifier: workspace:*
+        version: link:../themes/thueringen
       i18next:
         specifier: 27.2.11
         version: 27.2.11(typescript@6.0.3)
@@ -4154,7 +4388,7 @@ snapshots:
   '@hookform/resolvers@5.9.2(react-hook-form@7.89.0(@types/react@19.3.3)(react@19.2.8))(zod@4.6.7)':
     dependencies:
       '@standard-schema/utils': 0.3.0
-      react-hook-form: 7.89.0(@types/react@19.3.3)(react@19.3.1)
+      react-hook-form: 7.89.0(@types/react@19.3.3)(react@19.2.8)
     optionalDependencies:
       zod: 4.6.7
 
@@ -4318,14 +4552,14 @@ snapshots:
   '@public-ui/react-hook-form-adapter@5.0.0-beta.7(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))(@public-ui/react-v19@5.0.0-beta.7(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))(@stencil/core@4.45.3)(@types/react@19.3.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-hook-form@7.89.0(@types/react@19.3.3)(react@19.2.8))(react@19.2.8)':
     dependencies:
       '@public-ui/components': 5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3)
-      '@public-ui/react-v19': 5.0.0-beta.7(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))(@stencil/core@4.45.5)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@public-ui/react-v19': 5.0.0-beta.7(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))(@stencil/core@4.45.5)(@types/react@19.3.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react: 19.2.8
-      react-hook-form: 7.89.0(@types/react@19.3.3)(react@19.3.1)
+      react-hook-form: 7.89.0(@types/react@19.3.3)(react@19.2.8)
 
   '@public-ui/react-v19@5.0.0-beta.7(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))(@stencil/core@4.45.5)(@types/react@19.3.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
       '@public-ui/components': 5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3)
-      '@stencil/react-output-target': 1.8.1(@stencil/core@4.45.5)(@types/react@19.3.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@stencil/react-output-target': 1.8.1(@stencil/core@4.45.3)(@types/react@19.3.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
     transitivePeerDependencies:
@@ -4347,16 +4581,16 @@ snapshots:
       '@hookform/resolvers': 5.9.2(react-hook-form@7.89.0(@types/react@19.3.3)(react@19.2.8))(zod@4.6.7)
       '@public-ui/components': 5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3)
       '@public-ui/react-hook-form-adapter': 5.0.0-beta.7(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))(@public-ui/react-v19@5.0.0-beta.7(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))(@stencil/core@4.45.3)(@types/react@19.3.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-hook-form@7.89.0(@types/react@19.3.3)(react@19.2.8))(react@19.2.8)
-      '@public-ui/react-v19': 5.0.0-beta.7(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))(@stencil/core@4.45.5)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@public-ui/react-v19': 5.0.0-beta.7(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))(@stencil/core@4.45.5)(@types/react@19.3.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@stencil/core': 4.45.3
       '@types/node': 26.4.0
       '@types/papaparse': 5.5.2
       papaparse: 5.7.0
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
-      react-hook-form: 7.89.0(@types/react@19.3.3)(react@19.3.1)
+      react-hook-form: 7.89.0(@types/react@19.3.3)(react@19.2.8)
       react-number-format: 5.4.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      react-router: 8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react-router: 8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       tslib: 2.8.1
       typescript: 5.9.3
       world_countries_lists: 3.3.0
@@ -4433,7 +4667,7 @@ snapshots:
       portfinder: 1.0.38
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
-      react-router: 8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react-router: 8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       vite: 8.3.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@sinclair/typebox'
@@ -4771,10 +5005,10 @@ snapshots:
       '@rollup/rollup-win32-arm64-msvc': 4.44.0
       '@rollup/rollup-win32-x64-msvc': 4.44.0
 
-  '@stencil/react-output-target@1.8.1(@stencil/core@4.45.5)(@types/react@19.3.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@stencil/react-output-target@1.8.1(@stencil/core@4.45.3)(@types/react@19.3.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
       '@lit/react': 1.0.8(@types/react@19.3.3)
-      '@stencil/core': 4.45.5
+      '@stencil/core': 4.45.3
       html-react-parser: 5.2.17(@types/react@19.3.3)(react@19.2.8)
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
@@ -6608,9 +6842,9 @@ snapshots:
       react: 19.3.1
       scheduler: 0.28.0
 
-  react-hook-form@7.89.0(@types/react@19.3.3)(react@19.3.1):
+  react-hook-form@7.89.0(@types/react@19.3.3)(react@19.2.8):
     dependencies:
-      react: 19.3.1
+      react: 19.2.8
     optionalDependencies:
       '@types/react': 19.3.3
 
@@ -6632,15 +6866,15 @@ snapshots:
 
   react-property@2.0.2: {}
 
-  react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8):
     dependencies:
       '@remix-run/route-pattern': 0.22.1
       cookie-es: 3.1.1
-      react: 19.3.1
+      react: 19.2.8
     optionalDependencies:
       '@types/react': 19.3.3
       '@types/react-dom': 19.3.0(@types/react@19.3.3)
-      react-dom: 19.3.1(react@19.3.1)
+      react-dom: 19.2.8(react@19.2.8)
 
   react-style-stringify@1.2.1: {}
 
