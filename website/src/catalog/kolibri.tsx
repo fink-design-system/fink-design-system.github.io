@@ -16,8 +16,8 @@ import {
 	FinkTableStateful,
 	FinkTabs,
 	FinkTextarea,
-	tokens,
 } from '@fink-ui/react';
+import { tokens } from '@fink-ui/theme-default/info';
 import { useRef, useState } from 'react';
 import { locale, t } from '../i18n';
 import type { CatalogEntry } from './types';

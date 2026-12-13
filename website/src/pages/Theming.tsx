@@ -11,10 +11,10 @@ import {
 	FinkStack,
 	FinkStatCard,
 	FinkStatus,
-	tokens,
 	useFink,
 	type FinkThemeName,
 } from '@fink-ui/react';
+import { tokens } from '@fink-ui/theme-default/info';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { t } from '../i18n';
 import { CodeBlock } from '../site/CodeBlock';
@@ -150,8 +150,8 @@ function Sample({ theme, scheme }: { theme?: string; scheme: 'light' | 'dark' })
 }
 
 /**
- * Rendert die Kinder unter einem anderen Theme. KoliBri liest data-theme beim Mounten, die Tokens
- * des Themes gelten über den Selektor [data-theme='…'] aus den Fink-Tokens für den ganzen Teilbaum.
+ * Rendert die Kinder unter einem anderen Theme. KoliBri und die eigenen Komponenten lesen data-theme beim Mounten (Tokens
+ * auf :host); für die Seitenstyles im Teilbaum setzt die Website die Tokens auf [data-theme='…'] (site/siteTokens.ts).
  */
 function ThemeScope({ theme, children }: { theme: string; children: ReactNode }) {
 	return (

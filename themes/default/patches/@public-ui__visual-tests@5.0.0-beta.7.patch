@@ -1,0 +1,55 @@
+diff --git a/app/src/style.scss b/app/src/style.scss
+index 53174ae..f6b9318 100644
+--- a/app/src/style.scss
++++ b/app/src/style.scss
+@@ -1,8 +1,8 @@
+ @use './@shared/mixins' as *;
+ 
+ :root {
+-	--kolibri-root-font-size: 100;
+-	font-size: 625%;
++	/* Fink: rem-based tokens assume the browser default root font size (16px). The upstream 625% root
++	   (1rem = 100px) checks themes that scale with --kolibri-root-font-size; Fink tokens do not. */
+ 
+ 	/* Lets the page behind the components follow the emulated scheme, so the full page snapshots of
+ 	   a dark run do not frame dark components with a white canvas. The light branch is the browser
+diff --git a/app/unocss.config.ts b/app/unocss.config.ts
+index df71a55de2169fb28c772fe0fdacabc130c6f013..288192d845eab28217161d4584e04a2e6993ff19 100644
+--- a/app/unocss.config.ts
++++ b/app/unocss.config.ts
+@@ -1,5 +1,11 @@
+ import { presetMini } from '@unocss/preset-mini';
+ import { defineConfig } from '@unocss/vite';
++import { createRequire } from 'node:module';
++import path from 'node:path';
++
++/* UnoCSS skips node_modules by default. Installed from npm, @public-ui/sample-react lives there, so its
++   utility classes were never generated and the app rendered without layout. Scan its sources explicitly. */
++const sampleReactDir = path.dirname(createRequire(import.meta.url).resolve('@public-ui/sample-react/package.json'));
+ 
+ function pxValueToRem(size: number): string {
+ 	return `calc(${size}rem / var(--kolibri-root-font-size, 16))`;
+@@ -14,6 +20,9 @@ function convertDynamicClassValueToRem(value: string) {
+ }
+ 
+ export default defineConfig({
++	content: {
++		filesystem: [`${sampleReactDir}/src/**/*.{ts,tsx}`],
++	},
+ 	rules: [
+ 		[
+ 			/^p-(\d+)$/,
+diff --git a/package.json b/package.json
+index e01cee933cf2540839c3dd7e129fafb26da7cd67..0dfefe82756e034313f8c6b62644dc638510fb5c 100644
+--- a/package.json
++++ b/package.json
+@@ -15,9 +15,6 @@
+     "name": "Informationstechnikzentrum Bund",
+     "email": "kolibri@itzbund.de"
+   },
+-  "engines": {
+-    "pnpm": "^12"
+-  },
+   "type": "module",
+   "description": "Provides utility to run visual regression tests for themes.",
+   "bin": {

@@ -1,4 +1,4 @@
-import { mergeOverrides, sharedOverrides } from '@fink-ui/react';
+import { mergeOverrides, sharedOverrides } from '@fink-ui/theme-default/info';
 
 /*
  * Stil-Adaption „DB UX Design System“ (Generation 3): Nachbildung der Komponenten, nicht nur der Farben. Maße,

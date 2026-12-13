@@ -8,7 +8,7 @@ import {
 	slimInputs,
 	switchShape,
 	tintedAlert,
-} from '@fink-ui/react';
+} from '@fink-ui/theme-default/info';
 
 /** Buttons: normales Schriftgewicht, eckige Form (Radius 0 wie im Vorbild). */
 const buttons = (b: '.kol-button' | '.kol-link') => `

@@ -37,7 +37,7 @@ jobs:
 
       # Nur die Website (Fink kommt von npm). Relative Basis, damit die Vorschau unter jedem Pfad läuft; Routing läuft
       # über Hashes. Die Starter-Galerie braucht absolute Pfade und erscheint erst auf GitHub Pages.
-      - run: pnpm --filter @fink-ui/website build
+      - run: pnpm --filter @fink-ui/website... build
         env:
           FINK_BASE: ./
 

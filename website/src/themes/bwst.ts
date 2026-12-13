@@ -1,4 +1,4 @@
-import { defineFinkTheme } from '@fink-ui/react';
+import { defineFinkTheme } from '@fink-ui/theme-default/info';
 import { BWSt } from '@public-ui/theme-bwst';
 import { themeInfo } from './catalog';
 

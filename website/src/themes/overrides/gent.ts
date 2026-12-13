@@ -8,7 +8,7 @@ import {
 	slimInputs,
 	switchShape,
 	tintedAlert,
-} from '@fink-ui/react';
+} from '@fink-ui/theme-default/info';
 
 /**
  * Buttons: Gent trennt Linkfarbe (Blau #005ba9) und Primär-Button (dunkles Gent-Blau #001823).
