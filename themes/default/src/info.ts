@@ -109,7 +109,8 @@ export const defineFinkTheme = (options: DefineFinkThemeOptions): FinkThemeDefin
 
 	const definition: FinkThemeDefinition = {
 		info: { name, label, description, source, brand, ...(extendsName === undefined ? {} : { extends: extendsName }), custom: true },
-		css: `[data-theme='${name}'] {\n${declarationsOf(table)}\n}`,
+		// Nur im Host (ADR-15): buildFinkTheme legt den Block in das PROPERTIES-Sheet des KoliBri-Themes.
+		css: `/* stylelint-disable fink/no-custom-properties -- Tokens des Themes, nur auf :host (ADR-15) */\n:host {\n${declarationsOf(table)}\n}`,
 		tokens: table,
 		overrides,
 		base,

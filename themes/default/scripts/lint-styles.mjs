@@ -28,9 +28,11 @@ for (const [name, factory] of Object.entries(themes)) {
 	for (const [key, css] of Object.entries(grab(factory))) {
 		const own = (css ?? '').slice((base[key] ?? '').length).trim();
 		if (!own) continue;
-		const target = key === 'GLOBAL' ? join(dir, name) : join(dir, name, 'src', 'components');
+		// GLOBAL und PROPERTIES gelten für alle Komponenten, die übrigen Schlüssel je Komponente (mit Layer-Pflicht).
+		const shared = key === 'GLOBAL' || key === 'PROPERTIES';
+		const target = shared ? join(dir, name) : join(dir, name, 'src', 'components');
 		mkdirSync(target, { recursive: true });
-		writeFileSync(join(target, key === 'GLOBAL' ? 'global.scss' : `${key.toLowerCase()}.scss`), `${own}\n`);
+		writeFileSync(join(target, `${key.toLowerCase()}.scss`), `${own}\n`);
 	}
 }
 

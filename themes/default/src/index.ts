@@ -1,6 +1,6 @@
 import { getDefinedFinkTheme, type FinkBaseTheme } from '@fink-ui/components/dist/themes.mjs';
 import { DEFAULT } from '@public-ui/theme-default';
-import { themeCss } from './tokens/generated.js';
+import { hostCss } from './tokens/generated.js';
 import { FINK_THEME_NAME, FINK_THEMES, type FinkKoliBriTheme, type FinkThemeDefinition } from './info.js';
 import { mergeOverrides, overrides } from './overrides.js';
 export * from './info.js';
@@ -25,8 +25,11 @@ export const createTheme =
 	(patch) =>
 		DEFAULT((_name, map, options, features) => patch(name, withOverrides(map, extra), options, features));
 
-/** Das Fink-Theme: die vollständigen Styles von @public-ui/theme-default plus die Fink-Overrides. */
-export const FINK: typeof DEFAULT = createTheme(FINK_THEME_NAME, overrides);
+/**
+ * Das Fink-Theme: die vollständigen Styles von @public-ui/theme-default plus die Fink-Overrides. Die Tokens stehen als
+ * :host-Block im PROPERTIES-Sheet, also in jedem Shadow Root und nicht im Dokument (ADR-15).
+ */
+export const FINK: typeof DEFAULT = createTheme(FINK_THEME_NAME, mergeOverrides(overrides, { PROPERTIES: hostCss }));
 
 const fromTheme =
 	(theme: FinkKoliBriTheme, name: string, extra: Record<string, string>): typeof DEFAULT =>
@@ -48,7 +51,8 @@ export const buildFinkTheme = async (definition: FinkThemeDefinition): Promise<t
 		current = getDefinedFinkTheme(parent);
 		if (!current) throw new Error(`Fink: Theme „${definition.info.name}“ erweitert unbekanntes Theme „${parent}“.`);
 	}
-	const own = mergeOverrides(...chain);
+	// Die Tokens des Themes (definition.css, ein :host-Block) stehen im PROPERTIES-Sheet, gleich welche Grundlage.
+	const own = mergeOverrides(...chain, { PROPERTIES: definition.css });
 	const { base } = definition;
 	if (base === FINK_THEME_NAME) return createTheme(definition.info.name, mergeOverrides(overrides, own));
 	if (base === 'kolibri') return createTheme(definition.info.name, own);
@@ -66,7 +70,7 @@ export const buildFinkTheme = async (definition: FinkThemeDefinition): Promise<t
  */
 export const FINK_DEFAULT_THEME: FinkBaseTheme = {
 	info: FINK_THEMES[0],
-	css: themeCss,
+	css: hostCss,
 	theme: FINK,
 	build: buildFinkTheme,
 };

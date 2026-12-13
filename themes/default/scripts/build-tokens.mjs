@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -63,17 +63,15 @@ const { entries, flat } = compile(source);
 const declarations = declare(entries);
 
 /*
- * Nur das Fink-Theme ist eingebaut. Weitere Themes (Stil-Adaptionen, KoliBri-Default, externe KoliBri-Themes) sind
- * eigene Module außerhalb der Bibliothek und bringen ihren Token-Block über defineFinkTheme mit. Der Block wiederholt
- * die --kolibri-*-Hooks; der Selektor [data-theme='fink'] setzt die Basis-Tokens innerhalb eines anderen Themes zurück.
+ * Die Tokens wirken nur im Host (ADR-15): Das Theme legt nichts auf :root oder ins Dokument. Der Block steht im
+ * PROPERTIES-Sheet des KoliBri-Themes, das KoliBri vor GLOBAL und dem Komponenten-Sheet in jeden Shadow Root legt.
+ * Weitere Themes (defineFinkTheme) bringen ihren eigenen Block mit; er wiederholt die --kolibri-*-Hooks. Eine
+ * Anwendung, die Tokens im Dokument braucht (z. B. für das Seitenlayout), setzt tokenDeclarations selbst auf :root.
  */
-const themeCss = `:root,\n[data-theme='fink'] {\n${declarations}\n}`;
+const hostCss = `/* stylelint-disable fink/no-custom-properties -- Tokens des Themes, nur auf :host (ADR-15) */\n:host {\n${declarations}\n}`;
 
-// Dokumentebene: von @fink-ui/components als tokens.css neben fink.css ausgeliefert.
-const css = `/* Generiert aus src/tokens/tokens.json – nicht bearbeiten. */
-${themeCss}
-`;
-writeFileSync(join(root, 'tokens.css'), css);
+// Früher lag hier tokens.css auf :root; alte Builds räumen.
+rmSync(join(root, 'tokens.css'), { force: true });
 
 const keys = Object.keys(flat)
 	.map((k) => JSON.stringify(k))
@@ -90,8 +88,8 @@ export interface TokenInfo {
 export const tokens: Record<TokenPath, TokenInfo> = ${JSON.stringify(flat, null, '\t')};
 /** Token-Deklarationen ohne Selektor, z. B. für :host im Theme. */
 export const tokenDeclarations: string = ${JSON.stringify(declarations)};
-/** Stylesheet der Basis-Tokens auf :root und [data-theme='fink']. */
-export const themeCss: string = ${JSON.stringify(themeCss)};
+/** Token-Block des Fink-Themes auf :host (PROPERTIES-Sheet des KoliBri-Themes). */
+export const hostCss: string = ${JSON.stringify(hostCss)};
 export const cssVar = (path: TokenPath): string => \`var(\${tokens[path].cssVar})\`;
 /** Zuordnung der KoliBri-Theme-Hooks zu Fink-Tokens; jeder Theme-Block wiederholt sie. */
 export const kolibriHooks: Record<string, string> = ${JSON.stringify(kolibriHooks, null, '\t')};

@@ -31,7 +31,6 @@ website/playwright-report
 themes/default/assets/kolicons
 themes/default/assets/kolibri.ico
 themes/default/assets/icon-fonts
-themes/default/tokens.css
 themes/default/src/tokens/generated.ts
 themes/default/src/icon-fonts.generated.ts
 themes/default/test-results

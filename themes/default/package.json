@@ -69,7 +69,6 @@
 		"./assets/*": "./assets/*",
 		"./inject-assets.css": "./inject-assets.css",
 		"./fink.css": "./fink.css",
-		"./tokens.css": "./tokens.css",
 		"./info": {
 			"types": "./dist/info.d.ts",
 			"import": "./dist/info.mjs",
@@ -83,8 +82,7 @@
 		"dist",
 		"assets",
 		"fink.css",
-		"inject-assets.css",
-		"tokens.css"
+		"inject-assets.css"
 	],
 	"engines": {
 		"pnpm": "^10"

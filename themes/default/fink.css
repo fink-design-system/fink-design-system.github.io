@@ -1,13 +1,6 @@
 /*
- * Dokument-Stylesheet des Fink-Themes: Icon-Fonts (@font-face greift im Shadow DOM nicht) und Seitenschrift. Die Tokens
- * hängt registerFinkTheme als <style id="fink-tokens"> an; für eine statische Einbindung liegt tokens.css daneben.
- * Bundler mit älterem CSS-Ziel schreiben light-dark() in tokens.css um, deshalb stehen die Tokens nicht hier.
+ * Dokument-Stylesheet des Fink-Themes: nur die Icon-Fonts, weil @font-face im Shadow DOM nicht greift. Tokens und
+ * Seitenlayout legt das Theme nicht ins Dokument (ADR-15); die Tokens stehen auf :host jeder Komponente. Braucht die
+ * Anwendung Tokens im Dokument, setzt sie tokenDeclarations selbst auf :root.
  */
 @import url('./inject-assets.css');
-
-body {
-	margin: 0;
-	font-family: var(--fink-font-family);
-	color: var(--fink-color-text);
-	background-color: var(--fink-color-surface);
-}

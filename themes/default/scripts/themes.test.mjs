@@ -2,7 +2,7 @@
 // (FINK_DEFAULT_THEME) und baut eigene Themes (defineFinkTheme), die addFinkThemes auch nach der Registrierung anmeldet.
 // Grundlage sind die Builds beider Pakete (pnpm build).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -23,13 +23,16 @@ const grab = (factory) => {
 	return result;
 };
 
-test('eingebaut ist nur Fink, auch im Token-Stylesheet', () => {
+test('eingebaut ist nur Fink; Tokens nur auf :host, nichts im Dokument (ADR-15)', () => {
 	assert.deepEqual(
 		FINK_THEMES.map((info) => info.name),
 		['fink'],
 	);
-	const css = readFileSync(join(themeDir, 'tokens.css'), 'utf8');
-	assert.deepEqual(css.match(/\[data-theme='[^']+'\]/g), ["[data-theme='fink']"]);
+	assert.equal(existsSync(join(themeDir, 'tokens.css')), false);
+	assert.doesNotMatch(readFileSync(join(themeDir, 'fink.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''), /:root|^\s*(html|body)\b/m);
+	assert.match(FINK_DEFAULT_THEME.css, /^\/\*[^*]*\*\/\n:host \{\n/);
+	assert.doesNotMatch(FINK_DEFAULT_THEME.css, /:root|data-theme/);
+	assert.equal(grab(FINK_DEFAULT_THEME.theme).map.PROPERTIES.trim(), FINK_DEFAULT_THEME.css);
 	const manifest = JSON.parse(readFileSync(join(themeDir, 'package.json'), 'utf8'));
 	assert.deepEqual(Object.keys(manifest.dependencies ?? {}), ['@public-ui/theme-default']);
 	assert.deepEqual(Object.keys(manifest.peerDependencies ?? {}).sort(), ['@fink-ui/components', '@public-ui/components']);
@@ -54,7 +57,7 @@ test('defineFinkTheme: Grundlage und Ableitung', () => {
 	const child = defineFinkTheme({ name: 't-child', label: 'Child', extends: 't-plain', tokens: { color: { primary: { light: '#006633', dark: '#66cc99' } } } });
 	assert.equal(child.base, 'kolibri');
 	assert.equal(child.info.extends, 't-plain');
-	assert.match(child.css, /--fink-color-primary: light-dark\(#006633, #66cc99\)/);
+	assert.match(child.css, /:host \{[\s\S]*--fink-color-primary: light-dark\(#006633, #66cc99\)/);
 	const finkChild = defineFinkTheme({ name: 't-fink', label: 'Fink-Kind' });
 	assert.equal(finkChild.base, 'fink');
 	assert.equal(finkChild.info.extends, 'fink');
@@ -80,6 +83,8 @@ test('buildFinkTheme: Styles nach Grundlage, Overrides der Kette in Reihenfolge'
 	assert.equal(external.name, 't-foreign');
 	assert.match(external.map.GLOBAL, /^\/\* foreign \*\/\n[\s\S]*@font-face/);
 	assert.equal(external.map['KOL-BUTTON'], '/* foreign button */');
+	// Jede Grundlage bekommt die Tokens des Themes als :host-Block im PROPERTIES-Sheet.
+	for (const map of [fink.map, plain.map, external.map]) assert.match(map.PROPERTIES, /:host \{[\s\S]*--fink-color-primary/);
 });
 
 test('withTagNames benennt Komponentenschlüssel um, GLOBAL und PROPERTIES bleiben', () => {
