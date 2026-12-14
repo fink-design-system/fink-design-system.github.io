@@ -36,7 +36,7 @@ export function PatternDetail({ id }: { id: string }) {
 			<FinkPageHeader _heading={`${pattern.number}. ${pattern.title}`} _description={pattern.summary}>
 				<FinkBreadcrumb
 					slot="breadcrumb"
-					_label={t('Brotkrumen')}
+					_label={t('Sie sind hier')}
 					_links={[
 						{ _label: t('Patterns'), _href: '#/patterns' },
 						{ _label: t(pattern.category), _href: '#/patterns' },

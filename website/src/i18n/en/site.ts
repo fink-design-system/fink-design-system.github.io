@@ -1037,6 +1037,7 @@ export const site: Record<string, string> = {
 	'Sie erhalten eine Bestätigung per E-Mail. Die Bearbeitung dauert etwa 10 Arbeitstage.':
 		'You will receive a confirmation by email. Processing takes about 10 working days.',
 	'Sie erhalten eine Eingangsbestätigung per E-Mail.': 'You will receive a confirmation of receipt by email.',
+	'Sie sind hier': 'You are here',
 	'Theme und Tokens': 'Theme and tokens',
 	'Eigenes npm-Paket mit derselben Version wie die Bibliothek: Design Tokens (Farben hell/dunkel, Typo, Spacing, Radien) und Theme FINK auf Basis von @public-ui/theme-default; Font Awesome als Opt-in.':
 		'Its own npm package with the same version as the library: design tokens (colours light/dark, type, spacing, radii) and theme FINK on top of @public-ui/theme-default; Font Awesome as an opt-in.',
