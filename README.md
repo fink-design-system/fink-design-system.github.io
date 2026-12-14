@@ -1,4 +1,4 @@
-# Fink Design System
+# Fink Design System (*)
 
 Fink basiert wie [KoliBri](https://public-ui.github.io/) vollständig auf dem Web-Components-Standard. In jedem
 webbasierten Ansatz sind alle Komponenten robust wiederverwendbar: semantisch, im Verhalten und im Corporate Design.
