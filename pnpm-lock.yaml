@@ -15,8 +15,8 @@ importers:
   themes/amsterdam:
     dependencies:
       '@fink-ui/theme-default':
-        specifier: 0.4.0
-        version: 0.4.0(@fink-ui/components@0.4.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+        specifier: 0.5.0
+        version: 0.5.0(@fink-ui/components@0.5.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
     devDependencies:
       prettier:
         specifier: 3.10.2
@@ -25,8 +25,8 @@ importers:
   themes/baloise:
     dependencies:
       '@fink-ui/theme-default':
-        specifier: 0.4.0
-        version: 0.4.0(@fink-ui/components@0.4.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+        specifier: 0.5.0
+        version: 0.5.0(@fink-ui/components@0.5.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
     devDependencies:
       prettier:
         specifier: 3.10.2
@@ -35,8 +35,8 @@ importers:
   themes/bwst:
     dependencies:
       '@fink-ui/theme-default':
-        specifier: 0.4.0
-        version: 0.4.0(@fink-ui/components@0.4.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+        specifier: 0.5.0
+        version: 0.5.0(@fink-ui/components@0.5.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
       '@public-ui/theme-bwst':
         specifier: 5.0.0-beta.7
         version: 5.0.0-beta.7(@fortawesome/fontawesome-free@6.7.2)(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
@@ -48,8 +48,8 @@ importers:
   themes/db:
     dependencies:
       '@fink-ui/theme-default':
-        specifier: 0.4.0
-        version: 0.4.0(@fink-ui/components@0.4.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+        specifier: 0.5.0
+        version: 0.5.0(@fink-ui/components@0.5.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
     devDependencies:
       prettier:
         specifier: 3.10.2
@@ -58,8 +58,8 @@ importers:
   themes/desy:
     dependencies:
       '@fink-ui/theme-default':
-        specifier: 0.4.0
-        version: 0.4.0(@fink-ui/components@0.4.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+        specifier: 0.5.0
+        version: 0.5.0(@fink-ui/components@0.5.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
       '@public-ui/theme-desy':
         specifier: 5.0.0-beta.7
         version: 5.0.0-beta.7(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))(@vscode/codicons@0.0.46-24)
@@ -71,8 +71,8 @@ importers:
   themes/dyou:
     dependencies:
       '@fink-ui/theme-default':
-        specifier: 0.4.0
-        version: 0.4.0(@fink-ui/components@0.4.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+        specifier: 0.5.0
+        version: 0.5.0(@fink-ui/components@0.5.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
     devDependencies:
       prettier:
         specifier: 3.10.2
@@ -81,8 +81,8 @@ importers:
   themes/fink-forest:
     dependencies:
       '@fink-ui/theme-default':
-        specifier: 0.4.0
-        version: 0.4.0(@fink-ui/components@0.4.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+        specifier: 0.5.0
+        version: 0.5.0(@fink-ui/components@0.5.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
     devDependencies:
       prettier:
         specifier: 3.10.2
@@ -91,8 +91,8 @@ importers:
   themes/gent:
     dependencies:
       '@fink-ui/theme-default':
-        specifier: 0.4.0
-        version: 0.4.0(@fink-ui/components@0.4.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+        specifier: 0.5.0
+        version: 0.5.0(@fink-ui/components@0.5.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
     devDependencies:
       prettier:
         specifier: 3.10.2
@@ -101,8 +101,8 @@ importers:
   themes/infineon:
     dependencies:
       '@fink-ui/theme-default':
-        specifier: 0.4.0
-        version: 0.4.0(@fink-ui/components@0.4.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+        specifier: 0.5.0
+        version: 0.5.0(@fink-ui/components@0.5.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
     devDependencies:
       prettier:
         specifier: 3.10.2
@@ -111,8 +111,8 @@ importers:
   themes/kern:
     dependencies:
       '@fink-ui/theme-default':
-        specifier: 0.4.0
-        version: 0.4.0(@fink-ui/components@0.4.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+        specifier: 0.5.0
+        version: 0.5.0(@fink-ui/components@0.5.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
       '@fontsource/fira-sans':
         specifier: 5.3.0
         version: 5.3.0
@@ -127,8 +127,8 @@ importers:
   themes/kolibri-default:
     dependencies:
       '@fink-ui/theme-default':
-        specifier: 0.4.0
-        version: 0.4.0(@fink-ui/components@0.4.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+        specifier: 0.5.0
+        version: 0.5.0(@fink-ui/components@0.5.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
     devDependencies:
       prettier:
         specifier: 3.10.2
@@ -137,8 +137,8 @@ importers:
   themes/porsche:
     dependencies:
       '@fink-ui/theme-default':
-        specifier: 0.4.0
-        version: 0.4.0(@fink-ui/components@0.4.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+        specifier: 0.5.0
+        version: 0.5.0(@fink-ui/components@0.5.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
     devDependencies:
       prettier:
         specifier: 3.10.2
@@ -147,8 +147,8 @@ importers:
   themes/post:
     dependencies:
       '@fink-ui/theme-default':
-        specifier: 0.4.0
-        version: 0.4.0(@fink-ui/components@0.4.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+        specifier: 0.5.0
+        version: 0.5.0(@fink-ui/components@0.5.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
     devDependencies:
       prettier:
         specifier: 3.10.2
@@ -157,8 +157,8 @@ importers:
   themes/siemens-ix:
     dependencies:
       '@fink-ui/theme-default':
-        specifier: 0.4.0
-        version: 0.4.0(@fink-ui/components@0.4.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+        specifier: 0.5.0
+        version: 0.5.0(@fink-ui/components@0.5.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
     devDependencies:
       prettier:
         specifier: 3.10.2
@@ -167,8 +167,8 @@ importers:
   themes/six:
     dependencies:
       '@fink-ui/theme-default':
-        specifier: 0.4.0
-        version: 0.4.0(@fink-ui/components@0.4.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+        specifier: 0.5.0
+        version: 0.5.0(@fink-ui/components@0.5.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
     devDependencies:
       prettier:
         specifier: 3.10.2
@@ -177,8 +177,8 @@ importers:
   themes/tegel:
     dependencies:
       '@fink-ui/theme-default':
-        specifier: 0.4.0
-        version: 0.4.0(@fink-ui/components@0.4.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+        specifier: 0.5.0
+        version: 0.5.0(@fink-ui/components@0.5.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
     devDependencies:
       prettier:
         specifier: 3.10.2
@@ -187,8 +187,8 @@ importers:
   themes/telekom:
     dependencies:
       '@fink-ui/theme-default':
-        specifier: 0.4.0
-        version: 0.4.0(@fink-ui/components@0.4.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+        specifier: 0.5.0
+        version: 0.5.0(@fink-ui/components@0.5.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
     devDependencies:
       prettier:
         specifier: 3.10.2
@@ -197,8 +197,8 @@ importers:
   themes/thueringen:
     dependencies:
       '@fink-ui/theme-default':
-        specifier: 0.4.0
-        version: 0.4.0(@fink-ui/components@0.4.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+        specifier: 0.5.0
+        version: 0.5.0(@fink-ui/components@0.5.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
     devDependencies:
       prettier:
         specifier: 3.10.2
@@ -207,14 +207,14 @@ importers:
   website:
     dependencies:
       '@fink-ui/components':
-        specifier: 0.4.0
-        version: 0.4.0(typescript@6.0.3)
+        specifier: 0.5.0
+        version: 0.5.0(typescript@6.0.3)
       '@fink-ui/react':
-        specifier: 0.4.0
-        version: 0.4.0(@stencil/core@4.45.5)(@types/react@19.3.3)(adopted-style-sheets@1.2.0-rc.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
+        specifier: 0.5.0
+        version: 0.5.0(@stencil/core@4.45.5)(@types/react@19.3.3)(adopted-style-sheets@1.2.0-rc.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
       '@fink-ui/theme-default':
-        specifier: 0.4.0
-        version: 0.4.0(@fink-ui/components@0.4.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
+        specifier: 0.5.0
+        version: 0.5.0(@fink-ui/components@0.5.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))
       '@fink-website/theme-amsterdam':
         specifier: workspace:*
         version: link:../themes/amsterdam
@@ -289,8 +289,8 @@ importers:
         specifier: 2.0.1
         version: 2.0.1
       '@fink-ui/create-app':
-        specifier: 0.4.0
-        version: 0.4.0
+        specifier: 0.5.0
+        version: 0.5.0
       '@playwright/test':
         specifier: 1.66.0
         version: 1.66.0
@@ -622,29 +622,27 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@fink-ui/components@0.4.0':
-    resolution: {integrity: sha512-TWohbRp1Limzs2jfXfTAa9ROL5RcmFAUkmMeu6NfJsHTGsleaRzHuHfmbk5Ucy0OCdH8GFtMPMCleb3GLmiLRA==}
+  '@fink-ui/components@0.5.0':
+    resolution: {integrity: sha512-eWr61JZCJJFKF91+tvZ7ocrKBvhJgVVbVQscTMFW1QUZd4sRA5UicpkWPanHGEVTfw/1TzBiplkl+MwnEpxIIA==}
 
-  '@fink-ui/create-app@0.4.0':
-    resolution: {integrity: sha512-j4CnRPcamyb8K9l12oTC7QmYHeDX08Mv6S1lnkV/FL0U8k0GqoitzRIH/6fMgBz5+91LyOlc9PVUsV+oZFwXig==}
-    engines: {node: '>=22'}
+  '@fink-ui/create-app@0.5.0':
+    resolution: {integrity: sha512-C3JwE2pqxj5n8m6eG1+dEzOtrjf4o8+TvrXbkNa63w6rcHIgcsin9Zk26NiCISbbwhzM7EDgCq5JgiqeOLxbkQ==}
     hasBin: true
 
-  '@fink-ui/react@0.4.0':
-    resolution: {integrity: sha512-BH0vKWNA++qFlFBHQQqPHkYiQ2XvyBYw1QbASa+9lpV0qrfq7BB5FRMsCKNindiFuSjHl5XCP7tBMiSdU/lFSw==}
+  '@fink-ui/react@0.5.0':
+    resolution: {integrity: sha512-u8w4a2CGUrgfsrSMSDUTBqzTTrMl5bJ+rAOBLeAzEdiLjFPJgaPIYMaM2OPIZI1uPz8kp7VAKeKJoCa+cmeLiA==}
     peerDependencies:
-      '@fink-ui/hydrate': 0.4.0
+      '@fink-ui/hydrate': 0.5.0
       react: ^19.0.0
       react-dom: ^19.0.0
     peerDependenciesMeta:
       '@fink-ui/hydrate':
         optional: true
 
-  '@fink-ui/theme-default@0.4.0':
-    resolution: {integrity: sha512-egdGdBw+d12RKD2xZhSRKgz0EA0KfM4/7ukOlO+5Mq6naM4UBTC3L0jg6LGDNEXM91i/itGHttPDnr44K0aYTw==}
-    engines: {pnpm: ^10}
+  '@fink-ui/theme-default@0.5.0':
+    resolution: {integrity: sha512-2RkmZwRE5iznvVH388aL74hwQK5VPRlb1yLJKaDuODgnmGQwHDbBknn00fwM0/bWw95PxvUiioZyOzAKVksYQw==}
     peerDependencies:
-      '@fink-ui/components': ^0.4.0
+      '@fink-ui/components': ^0.5.0
       '@public-ui/components': 5.0.0-beta.7
 
   '@floating-ui/core@1.8.0':
@@ -2689,7 +2687,7 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@fink-ui/components@0.4.0(typescript@6.0.3)':
+  '@fink-ui/components@0.5.0(typescript@6.0.3)':
     dependencies:
       '@public-ui/components': 5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3)
       adopted-style-sheets: 1.2.0-rc.3
@@ -2697,11 +2695,11 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@fink-ui/create-app@0.4.0': {}
+  '@fink-ui/create-app@0.5.0': {}
 
-  '@fink-ui/react@0.4.0(@stencil/core@4.45.5)(@types/react@19.3.3)(adopted-style-sheets@1.2.0-rc.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)':
+  '@fink-ui/react@0.5.0(@stencil/core@4.45.5)(@types/react@19.3.3)(adopted-style-sheets@1.2.0-rc.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)':
     dependencies:
-      '@fink-ui/components': 0.4.0(typescript@6.0.3)
+      '@fink-ui/components': 0.5.0(typescript@6.0.3)
       '@public-ui/components': 5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3)
       '@public-ui/react-v19': 5.0.0-beta.7(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))(@stencil/core@4.45.5)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@stencil/react-output-target': 1.8.1(@stencil/core@4.45.5)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2713,9 +2711,9 @@ snapshots:
       - adopted-style-sheets
       - typescript
 
-  '@fink-ui/theme-default@0.4.0(@fink-ui/components@0.4.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))':
+  '@fink-ui/theme-default@0.5.0(@fink-ui/components@0.5.0(typescript@6.0.3))(@public-ui/components@5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3))':
     dependencies:
-      '@fink-ui/components': 0.4.0(typescript@6.0.3)
+      '@fink-ui/components': 0.5.0(typescript@6.0.3)
       '@public-ui/components': 5.0.0-beta.7(adopted-style-sheets@1.2.0-rc.3)
 
   '@floating-ui/core@1.8.0':
