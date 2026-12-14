@@ -32,7 +32,7 @@ export function ComponentDetail({ id }: { id: string }) {
 			<FinkPageHeader _heading={entry.name} _description={entry.summary}>
 				<FinkBreadcrumb
 					slot="breadcrumb"
-					_label={t('Brotkrumen')}
+					_label={t('Sie sind hier')}
 					_links={[
 						{ _label: t('Komponenten'), _href: '#/components' },
 						{ _label: entry.name, _href: `#/components/${entry.id}` },
