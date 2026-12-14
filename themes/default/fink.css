@@ -1,6 +1,0 @@
-/*
- * Dokument-Stylesheet des Fink-Themes: nur die Icon-Fonts, weil @font-face im Shadow DOM nicht greift. Tokens und
- * Seitenlayout legt das Theme nicht ins Dokument (ADR-15); die Tokens stehen auf :host jeder Komponente. Braucht die
- * Anwendung Tokens im Dokument, setzt sie tokenDeclarations selbst auf :root.
- */
-@import url('./inject-assets.css');

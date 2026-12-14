@@ -25,10 +25,10 @@ const layers = [
 		color: 'var(--fink-color-primary)',
 	},
 	{
-		name: '@fink-ui/theme',
+		name: '@fink-ui/theme-default',
 		pkg: t('Theme und Tokens'),
 		text: t(
-			'Privat, gebündelt in @fink-ui/components: Design Tokens (Farben hell/dunkel, Typo, Spacing, Radien), Theme FINK auf Basis von @public-ui/theme-default, Marken-Themes und KoliBri-Texte.',
+			'Eigenes npm-Paket mit derselben Version wie die Bibliothek: Design Tokens (Farben hell/dunkel, Typo, Spacing, Radien) und Theme FINK auf Basis von @public-ui/theme-default; Font Awesome als Opt-in.',
 		),
 		color: 'var(--fink-color-success)',
 	},
