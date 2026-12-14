@@ -1,6 +1,0 @@
-/*
- * Dokumentebene für die Vorschau und die Screenshot-Tests: nur Schriftdeklarationen gehören hierher.
- * Fink nutzt System-Schriften; geladen werden nur die Icon-Fonts (Kolicons, Codicons, Font Awesome), die
- * `pnpm prepare` aus den installierten Paketen nach assets/icon-fonts kopiert. Die Tokens stehen auf :host jeder Komponente (PROPERTIES-Sheet des Themes).
- */
-@import url('./assets/icon-fonts/icon-fonts.css');

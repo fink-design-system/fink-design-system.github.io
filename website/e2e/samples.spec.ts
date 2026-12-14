@@ -21,8 +21,9 @@ for (const name of samples) {
 		await expect.poll(() => card.evaluate((el) => (el.shadowRoot?.childElementCount ?? 0) > 0), { timeout: 20_000 }).toBe(true);
 		await expect(page.locator('fink-stat-card')).toHaveCount(4);
 		await expect(page.locator('.sc-hero h1')).toHaveText(/^Fink ♥ /);
-		// Die Tokens hängt die Registrierung an; ein Bundler darf light-dark() nicht umgeschrieben haben.
-		const primary = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--fink-color-primary').replace(/\s/g, ''));
+		// Die Tokens bringt das Theme auf :host jeder Komponente mit (ADR-15, nicht im Dokument); ein Bundler darf light-dark()
+		// nicht umgeschrieben haben.
+		const primary = await card.evaluate((el) => getComputedStyle(el).getPropertyValue('--fink-color-primary').replace(/\s/g, ''));
 		expect(primary).toBe('light-dark(#3b2fc9,#b7b0ff)');
 		const findings = await runAxe(page);
 		expect(findings, formatFindings(findings)).toEqual([]);

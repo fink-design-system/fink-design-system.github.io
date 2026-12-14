@@ -27,14 +27,3 @@ next-env.d.ts
 website/test-results
 website/playwright-report
 
-# Fink-Grundtheme: beim Installieren kopierte bzw. beim Build erzeugte Dateien, Testberichte
-themes/default/assets/kolicons
-themes/default/assets/kolibri.ico
-themes/default/assets/icon-fonts
-themes/default/src/tokens/generated.ts
-themes/default/src/icon-fonts.generated.ts
-themes/default/test-results
-themes/default/playwright-report
-themes/default/visual-report
-# Referenzbilder liegen als Artifact „visual-baseline-<paket>“ in GitHub, nicht im Git (scripts/visual, pnpm snapshots:pull)
-themes/*/snapshots

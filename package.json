@@ -7,8 +7,7 @@
 		"build:pages": "pnpm --filter @fink-ui/website... build && node website/scripts/build-samples.mjs",
 		"clean": "git clean -f -d -X",
 		"format": "pnpm -r format",
-		"lint": "pnpm -r lint",
-		"snapshots:pull": "node scripts/visual/pull-baseline.mjs"
+		"lint": "pnpm -r lint"
 	},
 	"engines": {
 		"node": ">=22",

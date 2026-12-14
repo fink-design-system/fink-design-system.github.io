@@ -1,5 +1,3 @@
 packages:
   - 'website'
   - 'themes/*'
-patchedDependencies:
-  '@public-ui/visual-tests@5.0.0-beta.7': themes/default/patches/@public-ui__visual-tests@5.0.0-beta.7.patch

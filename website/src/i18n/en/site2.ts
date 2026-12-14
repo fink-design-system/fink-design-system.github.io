@@ -5,8 +5,8 @@ export const site2: Record<string, string> = {
 	'(Standard)': '(default)',
 	'{{count}} gültige Datei(en) ausgewählt.': '{{count}} valid file(s) selected.',
 	'{{label}} · Komposition des Fink Design Systems · Demo-Daten': '{{label}} · Fink Design System composition · demo data',
-	'Das Fink-Theme (privat, gebündelt in @fink-ui/components) übernimmt alle Styles von @public-ui/theme-default, registriert sie unter dem Namen „fink“ und hängt pro Komponente Overrides im Layer kol-theme-component an. Farben, Radius, Spacing und Schrift fließen über die --kolibri-*-Hooks aus den Tokens ein.':
-		'The Fink theme (private, bundled into @fink-ui/components) takes all styles from @public-ui/theme-default, registers them under the name "fink" and adds overrides per component in the layer kol-theme-component. Colours, radius, spacing and font come from the tokens through the --kolibri-* hooks.',
+	'Das Fink-Theme (@fink-ui/theme-default) übernimmt alle Styles von @public-ui/theme-default, registriert sie unter dem Namen „fink“ und hängt pro Komponente Overrides im Layer kol-theme-component an. Farben, Radius, Spacing und Schrift fließen über die --kolibri-*-Hooks aus den Tokens ein.':
+		'The Fink theme (@fink-ui/theme-default) takes all styles from @public-ui/theme-default, registers them under the name "fink" and adds overrides per component in the layer kol-theme-component. Colours, radius, spacing and font come from the tokens through the --kolibri-* hooks.',
 	Showcase: 'showcase',
 	'42 Anträge': '42 applications',
 	'Abkürzung mit ausgeschriebener Bedeutung als Tooltip.': 'Abbreviation with its full meaning as a tooltip.',

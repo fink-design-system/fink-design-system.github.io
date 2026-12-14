@@ -290,7 +290,7 @@ export function ThemingContent() {
 				<h2 id="howto">{t('So entsteht das Fink-Theme')}</h2>
 				<p className="section-intro">
 					{t(
-						'Das Fink-Theme (privat, gebündelt in @fink-ui/components) übernimmt alle Styles von @public-ui/theme-default, registriert sie unter dem Namen „fink“ und hängt pro Komponente Overrides im Layer kol-theme-component an. Farben, Radius, Spacing und Schrift fließen über die --kolibri-*-Hooks aus den Tokens ein.',
+						'Das Fink-Theme (@fink-ui/theme-default) übernimmt alle Styles von @public-ui/theme-default, registriert sie unter dem Namen „fink“ und hängt pro Komponente Overrides im Layer kol-theme-component an. Farben, Radius, Spacing und Schrift fließen über die --kolibri-*-Hooks aus den Tokens ein.',
 					)}
 				</p>
 				<CodeBlock

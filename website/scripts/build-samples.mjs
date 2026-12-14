@@ -29,18 +29,25 @@ const run = (cwd, command, args, base = '/') =>
 	});
 const exec = (dir, base, bin, ...args) => run(dir, join(dir, 'node_modules/.bin', bin), args, base);
 
-/** HTML ohne Bundler: Seite, Skripte und die nötigen Dateien von @fink-ui/components, Pfade auf fink/ umgeschrieben. */
+/**
+ * HTML ohne Bundler: Seite, Skripte und die nötigen Dateien von @fink-ui/components und @fink-ui/theme-default unter
+ * fink/ (statt node_modules/, das die Galerie nicht ausliefert); alle Verweise und die Importmap umgeschrieben.
+ */
 const buildHtml = (dir, out) => {
-	const lib = join(dir, 'node_modules/@fink-ui/components/dist');
+	const modules = join(dir, 'node_modules/@fink-ui');
 	mkdirSync(out, { recursive: true });
-	cpSync(join(lib, 'fink'), join(out, 'fink/fink'), { recursive: true });
-	cpSync(join(lib, 'color-scheme.js'), join(out, 'fink/color-scheme.js'));
+	for (const part of ['fink', 'themes.mjs', 'kolibri-locales.mjs', 'color-scheme.js']) {
+		cpSync(join(modules, 'components/dist', part), join(out, 'fink/components/dist', part), { recursive: true });
+	}
+	for (const part of ['dist', 'assets', 'fink.css', 'inject-assets.css']) {
+		cpSync(join(modules, 'theme-default', part), join(out, 'fink/theme-default', part), { recursive: true });
+	}
 	cpSync(join(dir, 'shared'), join(out, 'shared'), { recursive: true });
 	cpSync(join(dir, 'main.js'), join(out, 'main.js'));
 	for (const file of ['index.html', 'shared/showcase.js']) {
 		const path = join(out, file);
 		const source = file === 'index.html' ? join(dir, file) : path;
-		writeFileSync(path, readFileSync(source, 'utf8').replaceAll('node_modules/@fink-ui/components/dist/', 'fink/'));
+		writeFileSync(path, readFileSync(source, 'utf8').replaceAll('node_modules/@fink-ui/', 'fink/'));
 	}
 	return out;
 };

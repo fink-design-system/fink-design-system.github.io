@@ -24,15 +24,18 @@ npm create @fink-ui/app@latest my-app -- --template react
 
 Von Hand:
 
-Apps installieren den Adapter ihres Frameworks (oder `@fink-ui/components`) und laden ein Stylesheet, `fink.css`. Alle
-Elemente heißen `fink-*`, in React, Vue und Angular heißen die Komponenten `Fink*` (`FinkButton`, `FinkStepper` …).
+Apps installieren den Adapter ihres Frameworks (oder `@fink-ui/components`) und das Theme `@fink-ui/theme-default`
+(die Bibliothek bringt keins mit). Alle Elemente heißen `fink-*`, in React, Vue und Angular heißen die Komponenten
+`Fink*` (`FinkButton`, `FinkStepper` …).
 
 ```bash
-pnpm add @fink-ui/react
+pnpm add @fink-ui/react @fink-ui/theme-default
 ```
 
 ```tsx
 import '@fink-ui/react/fink.css';
+import '@fink-ui/theme-default/fink.css';
+import '@fink-ui/theme-default/auto'; // meldet das Fink-Theme an
 import { defineCustomElements, FinkButton, FinkTaskList } from '@fink-ui/react';
 
 await defineCustomElements();
