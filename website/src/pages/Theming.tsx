@@ -299,7 +299,9 @@ export function ThemingContent() {
   DEFAULT((_name, map, options, features) => {
     const merged = { ...map };
     for (const [key, css] of Object.entries(overrides)) {
-      merged[key] = \`\${merged[key] ?? ''}\\n\${css}\`;
+      // KoliBri-Komponenten kommen als Fragment-Liste: Overrides als letztes Fragment
+      const value = merged[key];
+      merged[key] = Array.isArray(value) ? [...value, css] : \`\${value ?? ''}\\n\${css}\`;
     }
     return patch('fink', merged, options, features);
   });

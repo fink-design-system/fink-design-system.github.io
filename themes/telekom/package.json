@@ -13,7 +13,7 @@
 		"format": "prettier --check src"
 	},
 	"dependencies": {
-		"@fink-ui/theme-default": "0.5.4"
+		"@fink-ui/theme-default": "0.6.1"
 	},
 	"devDependencies": {
 		"prettier": "3.10.2"
