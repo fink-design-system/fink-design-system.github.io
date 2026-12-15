@@ -49,11 +49,11 @@ Der Theme-Speicher und das Patchen der Stile liegen in dieser Bibliothek, nicht 
 
 ### Fink-Lib (fink-design-system/component-library)
 
-Stand 15.12.2026: Version 0.5.4. Die Bibliothek bringt kein Theme mit; das Fink-Theme `@fink-ui/theme-default` liegt in `fink-design-system/component-library` unter `packages/theme-default` und ist ab 0.4.0 auf npm. Seit 0.5.0 steht auch der Theme-Anteil der eigenen Fink-Komponenten (Farben, Typografie, Rahmen, Schatten) im Theme als `FINK-<TAG>`; `@fink-ui/components` bringt dafür nur Basis und Layout mit.
+Stand 15.12.2026: Version 0.6.1 auf KoliBri 5.0.0-beta.8 (adopted-style-sheets 1.2.0-rc.9); die Styles der KoliBri-Komponenten im Fink-Theme sind seit 0.6.0 Fragment-Listen (Umsetzungsplan A4, Theme-CSS je Szenario bis −38 %). Die Bibliothek bringt kein Theme mit; das Fink-Theme `@fink-ui/theme-default` liegt in `fink-design-system/component-library` unter `packages/theme-default` und ist ab 0.4.0 auf npm. Seit 0.5.0 steht auch der Theme-Anteil der eigenen Fink-Komponenten (Farben, Typografie, Rahmen, Schatten) im Theme als `FINK-<TAG>`; `@fink-ui/components` bringt dafür nur Basis und Layout mit.
 
 1. **Weg vom Lazy-Loader**, sobald adopted-style-sheets 1 in KoliBri gelandet ist (KoliBri 1). `packages/components/src/global/script.ts` lädt `@public-ui/components` und `@public-ui/components/loader`; `packages/react/src/provider.tsx` ruft `defineCustomElements()` aus `dist/loader`. `dist-custom-elements` wird schon gebaut (`packages/components/stencil.config.ts`), aber nicht genutzt.
 2. **Fink-Theme baut auf vollem `DEFAULT` auf** (jetzt `packages/theme-default/src/index.ts` in component-library). Seit 0.4.0 enthält es nur Kolicons und Codicons; Font Awesome ist Opt-in (`@fink-ui/theme-default/icons/fontawesome`, GLOBAL 25,3 → 6,3 KB gzip). Geklärt: `packages/theme-default/src/external-fixes.ts` hängt `ICON_FONT_CSS` (125 KB Quelltext) nur an `GLOBAL` von Themes auf fremder Grundlage (`fromTheme`, per `import()` nachgeladen), nicht an das Fink-Theme selbst.
-3. **Overrides je Komponente aufteilen**, passend zu KoliBri 3. Jetzt `packages/theme-default/src/overrides.ts` in component-library (11.12.: 181 Zeilen, 13.12.: 447 Zeilen); passendes Mittel sind die Fragment-Listen aus adopted-style-sheets#27.
+3. **Overrides je Komponente aufteilen**, passend zu KoliBri 3. Jetzt `packages/theme-default/src/overrides.ts` in component-library (11.12.: 181 Zeilen, 13.12.: 447 Zeilen); passendes Mittel sind die Fragment-Listen aus adopted-style-sheets#27. Seit 0.6.0 hängen die Overrides als letztes Fragment an die Fragment-Liste je Komponente.
 
 ### Fink-Website (dieses Repo)
 
