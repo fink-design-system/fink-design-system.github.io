@@ -1,14 +1,13 @@
 import { addFinkThemes, useFink, type FinkThemeDefinition, type FinkThemeInfo, type FinkThemeName } from '@fink-ui/react';
 import { FINK_THEMES } from '@fink-ui/theme-default/info';
 import { useCallback } from 'react';
-import { applySiteTokens } from '../site/siteTokens';
 import { THEME_CATALOG } from './catalog';
 
 const loaded = new Map<string, FinkThemeDefinition>();
 
 /**
- * Lädt das Modul eines Themes und meldet es bei Fink an (KoliBri-Registrierung samt Tokens auf :host); die Tokens für die
- * Seitenstyles setzt die Website auf [data-theme]. Erfüllt sich, sobald das Theme nutzbar ist; Fink meldet main.tsx an. Unbekannte Namen liefern undefined.
+ * Lädt das Modul eines Themes und meldet es bei Fink an; die Tokens im Dokument (für die Seitenstyles) setzt die Bibliothek
+ * selbst. Erfüllt sich, sobald das Theme nutzbar ist; Fink meldet main.tsx an. Unbekannte Namen liefern undefined.
  */
 export const loadTheme = async (name: string): Promise<FinkThemeDefinition | undefined> => {
 	const entry = THEME_CATALOG.find((item) => item.name === name);
@@ -18,7 +17,6 @@ export const loadTheme = async (name: string): Promise<FinkThemeDefinition | und
 		definition = (await entry.load()).default;
 		loaded.set(name, definition);
 	}
-	applySiteTokens(definition);
 	await addFinkThemes([definition]);
 	return definition;
 };

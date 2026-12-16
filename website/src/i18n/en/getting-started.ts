@@ -3,10 +3,6 @@ export const gettingStarted: Record<string, string> = {
 	'Getting Started': 'Getting started',
 	'Fink in fünf Minuten in eine Anwendung bringen – ohne Framework, mit React, Vue oder Angular.':
 		'Bring Fink into an application in five minutes – without a framework, with React, Vue or Angular.',
-	'Ein Paket installieren. KoliBri, Theme und Tokens kommen als Abhängigkeiten mit.':
-		'Install one package. KoliBri, theme and tokens come along as dependencies.',
-	'Ein Stylesheet laden: fink.css (Icon-Fonts, Design Tokens, Seitenschrift).': 'Load one stylesheet: fink.css (icon fonts, design tokens, page font).',
-	'Einmal beim Start registrieren: defineCustomElements().': 'Register once at startup: defineCustomElements().',
 	'Komponenten nutzen: Im DOM heißt alles fink-*, in React, Vue und Angular heißen alle Komponenten Fink*.':
 		'Use the components: in the DOM everything is called fink-*, in React, Vue and Angular all components are called Fink*.',
 	'Sprache und Theme liest die Bibliothek beim Registrieren von <html>: lang="de" oder lang="en", optional data-theme. Das Farbschema folgt color-scheme am Dokument.':
@@ -19,13 +15,34 @@ export const gettingStarted: Record<string, string> = {
 		'Events of the own components are DOM events in camelCase, e.g. finkTaskSelect.',
 	'Alle Komponenten heißen Fink*, die von KoliBri (FinkButton) wie die eigenen (FinkTaskList).':
 		"All components are called Fink*, KoliBri's (FinkButton) as well as the own ones (FinkTaskList).",
-	'Statt defineCustomElements() kann FinkProvider die App umschließen: Er registriert selbst und verwaltet Farbschema, Theme und Sprache.':
-		'Instead of defineCustomElements(), FinkProvider can wrap the app: it registers on its own and manages colour scheme, theme and language.',
 	'Server-Rendering: renderToFinkString aus @fink-ui/react/ssr liefert die Seite mit Shadow DOM und Theme fertig aus, <FinkProvider ssr> hydriert sie (Vorlage react-router).':
 		'Server rendering: renderToFinkString from @fink-ui/react/ssr delivers the page fully rendered with shadow DOM and theme, <FinkProvider ssr> hydrates it (template react-router).',
 	'Formularfelder binden mit v-model wie <input>; Hell/Dunkel mit useFinkColorScheme().':
 		'Form fields bind with v-model like <input>; light/dark with useFinkColorScheme().',
-	'Nuxt: Registrierung als Client-Plugin.': 'Nuxt: register in a client plugin.',
+	'Zwei Pakete installieren: den Adapter des Frameworks (ohne Framework @fink-ui/components) und das Theme @fink-ui/theme-default. KoliBri kommt als Abhängigkeit mit, ein Theme bringt die Bibliothek nicht mit.':
+		"Install two packages: the framework's adapter (without a framework @fink-ui/components) and the theme @fink-ui/theme-default. KoliBri comes along as a dependency; the library ships no theme.",
+	'Zwei Stylesheets laden: fink.css des Adapters (Seitenschrift und -farben aus den Tokens) und @fink-ui/theme-default/fink.css (Icon-Fonts).':
+		"Load two stylesheets: the adapter's fink.css (page font and colours from the tokens) and @fink-ui/theme-default/fink.css (icon fonts).",
+	"Einmal beim Start registrieren: import '@fink-ui/theme-default/auto' meldet das Fink-Theme an, danach defineCustomElements() oder in React <FinkProvider>.":
+		"Register once at startup: import '@fink-ui/theme-default/auto' registers the Fink theme, then defineCustomElements() or, in React, <FinkProvider>.",
+	'FinkProvider registriert die Komponenten und verwaltet Farbschema, Theme und Sprache (useFink()). Ohne Provider genügt await defineCustomElements() vor dem ersten Rendern.':
+		'FinkProvider registers the components and manages colour scheme, theme and language (useFink()). Without the provider, await defineCustomElements() before the first render is enough.',
+	'Formulare: register von React Hook Form funktioniert an den Eingabefeldern direkt.': "Forms: React Hook Form's register works directly on the input fields.",
+	'Wer fink-* direkt ins Template schreibt, meldet die Tags dem Compiler als Custom Elements (isCustomElement); die Vorlage zeigt es.':
+		'Writing fink-* directly in templates? Declare the tags as custom elements to the compiler (isCustomElement); the template shows how.',
+	'Nuxt: Registrierung als Client-Plugin, der Fink-Teil in <ClientOnly>.': 'Nuxt: register in a client plugin, the Fink part in <ClientOnly>.',
+	'Objekte, Arrays und Funktionen binden ([_on], [_tasks]), Events in runden Klammern ((finkTaskSelect)). Text-Props gehen mit importierter Komponente auch statisch.':
+		'Bind objects, arrays and functions ([_on], [_tasks]), events in round brackets ((finkTaskSelect)). With the imported component, text props also work statically.',
+	'formControl, formControlName und ngModel funktionieren an den Eingabefeldern; _on-Callbacks aktualisieren die Ansicht.':
+		'formControl, formControlName and ngModel work on the input fields; _on callbacks update the view.',
+	'Eigenes CSS: Tokens lesen': 'Your own CSS: read the tokens',
+	'Die Bibliothek legt die Tokens des aktiven Themes lesend ins Dokument. Seitenlayout und eigene Bereiche nutzen sie direkt und folgen damit Theme und Farbschema, ohne Werte zu kopieren.':
+		'The library puts the tokens of the active theme on the document, read-only. Page layout and your own areas use them directly and follow theme and colour scheme without copying values.',
+	'Einzelne Tokens ändern: am Element setzen, nicht auf :root. Die Komponenten nehmen ihre Tokens aus dem eigenen Shadow Root; für mehr als ein paar Elemente ist ein eigenes Theme der bessere Weg.':
+		'Change single tokens on the element, not on :root. The components take their tokens from their own shadow root; for more than a few elements, a custom theme is the better way.',
+	'Editor: Autovervollständigung in HTML und Angular-Templates': 'Editor: autocompletion in HTML and Angular templates',
+	'Die Bibliothek liefert Editor-Daten für alle fink-*-Elemente: vscode-custom-data.json für VS Code und custom-elements.json. Eine Zeile in .vscode/settings.json genügt; die Vorlagen angular, html und astro bringen sie mit. React und Vue prüfen über die Typen der Adapter.':
+		'The library ships editor data for all fink-* elements: vscode-custom-data.json for VS Code and custom-elements.json. One line in .vscode/settings.json is enough; the angular, html and astro templates include it. React and Vue check through the types of the adapters.',
 	'Server-Rendering': 'Server rendering',
 	'Schnellstart: neue App anlegen': 'Quick start: create a new app',
 	'Ein Befehl legt eine fertige App an: Startseite mit Hell/Dunkel-Schalter und ein Formular mit Validierung, Fehlerliste und Bestätigungsdialog. Fink kommt von npm, die Vorlage ist mit derselben Version getestet.':
@@ -38,8 +55,6 @@ export const gettingStarted: Record<string, string> = {
 		'Bind props with objects (:_on, :_tasks), events in camelCase (@finkTaskSelect).',
 	'Alle Komponenten sind Standalone-Komponenten mit fink-*-Selektor, auch die von KoliBri.':
 		"All components are standalone components with a fink-* selector, KoliBri's too.",
-	'Props mit Objekten oder Großbuchstaben binden ([_on], [_hideLabel]="true"), Events in runden Klammern ((finkTaskSelect)).':
-		'Bind props with objects or capital letters ([_on], [_hideLabel]="true"), events in round brackets ((finkTaskSelect)).',
 	'Lauffähige Beispiele:': 'Runnable examples:',
 	Weiter: 'Next',
 	'Design anpassen: Tokens und Themes': 'Customise the design: tokens and themes',

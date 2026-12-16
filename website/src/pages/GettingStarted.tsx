@@ -44,7 +44,7 @@ const templates: Array<[string, string]> = [
 ];
 
 const html: FinkCodeTab[] = [
-	{ label: 'Terminal', language: 'bash', filename: 'Terminal', code: 'npm install @fink-ui/components' },
+	{ label: 'Terminal', language: 'bash', filename: 'Terminal', code: 'npm install @fink-ui/components @fink-ui/theme-default' },
 	{
 		label: 'index.html',
 		language: 'html',
@@ -54,7 +54,13 @@ const html: FinkCodeTab[] = [
   <head>
     <meta charset="utf-8" />
     <link rel="stylesheet" href="node_modules/@fink-ui/components/dist/fink/fink.css" />
-    <!-- Registriert die eigenen Komponenten und KoliBri als fink-* mit dem Fink-Theme. -->
+    <link rel="stylesheet" href="node_modules/@fink-ui/theme-default/fink.css" />
+    <!-- Ohne Build-Schritt löst die Import-Map die Imports des Themes auf. -->
+    <script type="importmap">
+      { "imports": { "@fink-ui/components/": "./node_modules/@fink-ui/components/" } }
+    </script>
+    <!-- Erst das Theme anmelden, dann registriert der ESM-Build die eigenen Komponenten und KoliBri als fink-*. -->
+    <script type="module" src="node_modules/@fink-ui/theme-default/dist/auto.mjs"></script>
     <script type="module" src="node_modules/@fink-ui/components/dist/fink/fink.esm.js"></script>
   </head>
   <body>
@@ -65,7 +71,7 @@ const html: FinkCodeTab[] = [
     <script type="module">
       // Props mit Objekten oder Funktionen als Property, Text-Props als Attribut.
       document.querySelector('#save')._on = {
-        onClick: async () => alert(\`Gespeichert für \${await document.querySelector('#name').getValue()}\`),
+        onClick: async () => alert(\`Gespeichert für \${(await document.querySelector('#name').getValue()) ?? ''}\`),
       };
     </script>
   </body>
@@ -76,6 +82,8 @@ const html: FinkCodeTab[] = [
 		language: 'ts',
 		filename: 'main.ts',
 		code: `import '@fink-ui/components/dist/collection/fink.css';
+import '@fink-ui/theme-default/fink.css';
+import '@fink-ui/theme-default/auto'; // meldet das Fink-Theme an
 import { defineCustomElements } from '@fink-ui/components/dist/loader/index.js';
 
 await defineCustomElements();
@@ -87,18 +95,23 @@ document.querySelector('fink-task-list')?.addEventListener('finkTaskSelect', (ev
 ];
 
 const react: FinkCodeTab[] = [
-	{ label: 'Terminal', language: 'bash', filename: 'Terminal', code: 'npm install @fink-ui/react' },
+	{ label: 'Terminal', language: 'bash', filename: 'Terminal', code: 'npm install @fink-ui/react @fink-ui/theme-default' },
 	{
 		label: 'main.tsx',
 		language: 'tsx',
 		filename: 'main.tsx',
 		code: `import '@fink-ui/react/fink.css';
+import '@fink-ui/theme-default/fink.css';
+import '@fink-ui/theme-default/auto'; // meldet das Fink-Theme an
+import { FinkProvider } from '@fink-ui/react';
 import { createRoot } from 'react-dom/client';
-import { defineCustomElements } from '@fink-ui/react';
 import { App } from './App';
 
-await defineCustomElements();
-createRoot(document.getElementById('root')!).render(<App />);`,
+createRoot(document.getElementById('root')!).render(
+  <FinkProvider>
+    <App />
+  </FinkProvider>,
+);`,
 	},
 	{
 		label: 'App.tsx',
@@ -129,12 +142,14 @@ export function App() {
 ];
 
 const vue: FinkCodeTab[] = [
-	{ label: 'Terminal', language: 'bash', filename: 'Terminal', code: 'npm install @fink-ui/vue' },
+	{ label: 'Terminal', language: 'bash', filename: 'Terminal', code: 'npm install @fink-ui/vue @fink-ui/theme-default' },
 	{
 		label: 'main.ts',
 		language: 'ts',
 		filename: 'main.ts',
 		code: `import '@fink-ui/vue/fink.css';
+import '@fink-ui/theme-default/fink.css';
+import '@fink-ui/theme-default/auto'; // meldet das Fink-Theme an
 import { createApp } from 'vue';
 import { defineCustomElements } from '@fink-ui/vue';
 import App from './App.vue';
@@ -170,14 +185,14 @@ const onSelect = (event: FinkTaskListCustomEvent<string>) => (task.value = event
 ];
 
 const angular: FinkCodeTab[] = [
-	{ label: 'Terminal', language: 'bash', filename: 'Terminal', code: 'npm install @fink-ui/angular' },
+	{ label: 'Terminal', language: 'bash', filename: 'Terminal', code: 'npm install @fink-ui/angular @fink-ui/theme-default' },
 	{
 		label: 'angular.json',
 		language: 'json',
 		filename: 'angular.json',
 		code: `"build": {
   "options": {
-    "styles": ["node_modules/@fink-ui/angular/fink.css"]
+    "styles": ["node_modules/@fink-ui/angular/fink.css", "node_modules/@fink-ui/theme-default/fink.css"]
   }
 }`,
 	},
@@ -185,7 +200,8 @@ const angular: FinkCodeTab[] = [
 		label: 'main.ts',
 		language: 'ts',
 		filename: 'main.ts',
-		code: `import { bootstrapApplication } from '@angular/platform-browser';
+		code: `import '@fink-ui/theme-default/auto'; // meldet das Fink-Theme an
+import { bootstrapApplication } from '@angular/platform-browser';
 import { defineCustomElements } from '@fink-ui/angular';
 import { App } from './app/app';
 
@@ -227,6 +243,44 @@ export class App {
 	},
 ];
 
+const tokens: FinkCodeTab[] = [
+	{
+		label: 'CSS',
+		language: 'css',
+		filename: 'layout.css',
+		code: `/* Eigenes Layout liest die Tokens aus dem Dokument. */
+.sidebar {
+  background: var(--fink-color-light);
+  border-inline-end: var(--fink-border-width) solid var(--fink-color-edge);
+}
+
+/* Einzelne Tokens am Element ändern, nicht auf :root. */
+fink-button,
+fink-input-text {
+  --fink-color-primary: #004b87;
+}`,
+	},
+];
+
+const editor: FinkCodeTab[] = [
+	{
+		label: 'Angular',
+		language: 'json',
+		filename: '.vscode/settings.json',
+		code: `{
+  "html.customData": ["./node_modules/@fink-ui/angular/vscode-custom-data.json"]
+}`,
+	},
+	{
+		label: 'HTML, Astro',
+		language: 'json',
+		filename: '.vscode/settings.json',
+		code: `{
+  "html.customData": ["./node_modules/@fink-ui/components/dist/vscode-custom-data.json"]
+}`,
+	},
+];
+
 interface Case {
 	id: string;
 	title: string;
@@ -259,7 +313,10 @@ const cases: Case[] = [
 		tabs: react,
 		notes: [
 			t('Alle Komponenten heißen Fink*, die von KoliBri (FinkButton) wie die eigenen (FinkTaskList).'),
-			t('Statt defineCustomElements() kann FinkProvider die App umschließen: Er registriert selbst und verwaltet Farbschema, Theme und Sprache.'),
+			t(
+				'FinkProvider registriert die Komponenten und verwaltet Farbschema, Theme und Sprache (useFink()). Ohne Provider genügt await defineCustomElements() vor dem ersten Rendern.',
+			),
+			t('Formulare: register von React Hook Form funktioniert an den Eingabefeldern direkt.'),
 			t(
 				'Server-Rendering: renderToFinkString aus @fink-ui/react/ssr liefert die Seite mit Shadow DOM und Theme fertig aus, <FinkProvider ssr> hydriert sie (Vorlage react-router).',
 			),
@@ -278,7 +335,8 @@ const cases: Case[] = [
 		notes: [
 			t('Props mit Objekten binden (:_on, :_tasks), Events in camelCase (@finkTaskSelect).'),
 			t('Formularfelder binden mit v-model wie <input>; Hell/Dunkel mit useFinkColorScheme().'),
-			t('Nuxt: Registrierung als Client-Plugin.'),
+			t('Wer fink-* direkt ins Template schreibt, meldet die Tags dem Compiler als Custom Elements (isCustomElement); die Vorlage zeigt es.'),
+			t('Nuxt: Registrierung als Client-Plugin, der Fink-Teil in <ClientOnly>.'),
 		],
 		samples: [
 			['Vue', 'vue'],
@@ -292,7 +350,10 @@ const cases: Case[] = [
 		tabs: angular,
 		notes: [
 			t('Alle Komponenten sind Standalone-Komponenten mit fink-*-Selektor, auch die von KoliBri.'),
-			t('Props mit Objekten oder Großbuchstaben binden ([_on], [_hideLabel]="true"), Events in runden Klammern ((finkTaskSelect)).'),
+			t(
+				'Objekte, Arrays und Funktionen binden ([_on], [_tasks]), Events in runden Klammern ((finkTaskSelect)). Text-Props gehen mit importierter Komponente auch statisch.',
+			),
+			t('formControl, formControlName und ngModel funktionieren an den Eingabefeldern; _on-Callbacks aktualisieren die Ansicht.'),
 		],
 		samples: [['Angular', 'angular']],
 	},
@@ -331,9 +392,19 @@ export function GettingStarted() {
 			<section className="section" aria-labelledby="gs-pattern">
 				<h2 id="gs-pattern">{t('Von Hand einbinden: immer dasselbe Muster')}</h2>
 				<ol className="prose">
-					<li>{t('Ein Paket installieren. KoliBri, Theme und Tokens kommen als Abhängigkeiten mit.')}</li>
-					<li>{t('Ein Stylesheet laden: fink.css (Icon-Fonts, Design Tokens, Seitenschrift).')}</li>
-					<li>{t('Einmal beim Start registrieren: defineCustomElements().')}</li>
+					<li>
+						{t(
+							'Zwei Pakete installieren: den Adapter des Frameworks (ohne Framework @fink-ui/components) und das Theme @fink-ui/theme-default. KoliBri kommt als Abhängigkeit mit, ein Theme bringt die Bibliothek nicht mit.',
+						)}
+					</li>
+					<li>
+						{t('Zwei Stylesheets laden: fink.css des Adapters (Seitenschrift und -farben aus den Tokens) und @fink-ui/theme-default/fink.css (Icon-Fonts).')}
+					</li>
+					<li>
+						{t(
+							"Einmal beim Start registrieren: import '@fink-ui/theme-default/auto' meldet das Fink-Theme an, danach defineCustomElements() oder in React <FinkProvider>.",
+						)}
+					</li>
 					<li>{t('Komponenten nutzen: Im DOM heißt alles fink-*, in React, Vue und Angular heißen alle Komponenten Fink*.')}</li>
 				</ol>
 				<p className="prose">
@@ -365,6 +436,31 @@ export function GettingStarted() {
 					</p>
 				</section>
 			))}
+
+			<section className="section" aria-labelledby="gs-css">
+				<h2 id="gs-css">{t('Eigenes CSS: Tokens lesen')}</h2>
+				<p className="prose">
+					{t(
+						'Die Bibliothek legt die Tokens des aktiven Themes lesend ins Dokument. Seitenlayout und eigene Bereiche nutzen sie direkt und folgen damit Theme und Farbschema, ohne Werte zu kopieren.',
+					)}
+				</p>
+				<FinkCodeBlock _tabs={tokens} />
+				<p className="prose">
+					{t(
+						'Einzelne Tokens ändern: am Element setzen, nicht auf :root. Die Komponenten nehmen ihre Tokens aus dem eigenen Shadow Root; für mehr als ein paar Elemente ist ein eigenes Theme der bessere Weg.',
+					)}
+				</p>
+			</section>
+
+			<section className="section" aria-labelledby="gs-editor">
+				<h2 id="gs-editor">{t('Editor: Autovervollständigung in HTML und Angular-Templates')}</h2>
+				<p className="prose">
+					{t(
+						'Die Bibliothek liefert Editor-Daten für alle fink-*-Elemente: vscode-custom-data.json für VS Code und custom-elements.json. Eine Zeile in .vscode/settings.json genügt; die Vorlagen angular, html und astro bringen sie mit. React und Vue prüfen über die Typen der Adapter.',
+					)}
+				</p>
+				<FinkCodeBlock _tabs={editor} />
+			</section>
 
 			<section className="section" aria-labelledby="gs-next">
 				<h2 id="gs-next">{t('Weiter')}</h2>
