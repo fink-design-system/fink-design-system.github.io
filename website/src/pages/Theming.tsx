@@ -26,7 +26,8 @@ const DERIVE_EXAMPLE = [
 		label: 'React',
 		language: 'tsx' as const,
 		filename: 'main.tsx',
-		code: `import { defineFinkTheme, FinkProvider } from '@fink-ui/react';
+		code: `import { defineFinkTheme } from '@fink-ui/theme-default';
+import { FinkProvider } from '@fink-ui/react';
 
 const forest = defineFinkTheme({
   name: 'fink-forest',
@@ -53,7 +54,9 @@ const forest = defineFinkTheme({
 		label: 'Ohne Framework',
 		language: 'ts' as const,
 		filename: 'main.ts',
-		code: `import { addFinkThemes, defineFinkTheme } from '@fink-ui/components';
+		code: `import '@fink-ui/theme-default/auto'; // meldet das Fink-Theme an
+import { defineFinkTheme } from '@fink-ui/theme-default';
+import { addFinkThemes } from '@fink-ui/components';
 import { defineCustomElements } from '@fink-ui/components/dist/loader/index.js';
 
 const forest = defineFinkTheme({
@@ -151,7 +154,7 @@ function Sample({ theme, scheme }: { theme?: string; scheme: 'light' | 'dark' })
 
 /**
  * Rendert die Kinder unter einem anderen Theme. KoliBri und die eigenen Komponenten lesen data-theme beim Mounten (Tokens
- * auf :host); für die Seitenstyles im Teilbaum setzt die Website die Tokens auf [data-theme='…'] (site/siteTokens.ts).
+ * auf :host); für die Seitenstyles im Teilbaum legt die Bibliothek die Tokens auf [data-theme='…'] ins Dokument.
  */
 function ThemeScope({ theme, children }: { theme: string; children: ReactNode }) {
 	return (

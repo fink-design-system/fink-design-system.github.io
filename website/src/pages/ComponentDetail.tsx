@@ -82,8 +82,8 @@ export function ComponentDetail({ id }: { id: string }) {
 						<CodeBlock
 							code={{
 								react: `import { ${toPascal(entry.tag)} } from '@fink-ui/react';`,
-								html: `<script type="module">\n  import { defineCustomElements } from '@fink-ui/components/dist/loader/index.js';\n  await defineCustomElements();\n</script>\n\n<${entry.tag}></${entry.tag}>`,
-								bash: 'pnpm add @fink-ui/react @public-ui/components',
+								html: `<script type="module">\n  import '@fink-ui/theme-default/auto';\n  import { defineCustomElements } from '@fink-ui/components/dist/loader/index.js';\n  await defineCustomElements();\n</script>\n\n<${entry.tag}></${entry.tag}>`,
+								bash: 'pnpm add @fink-ui/react @fink-ui/theme-default',
 							}}
 						/>
 					</section>
