@@ -262,18 +262,18 @@ const defs: Def[] = [
 		tag: 'fink-icon',
 		name: 'Icon',
 		icon: 'codicon codicon-symbol-color',
-		summary: t('Icons aus Icon-Fonts (Codicons, Font Awesome, Kolicons) – dekorativ oder mit Label.'),
+		summary: t('Icons aus Icon-Fonts (Codicons, Kolicons) – dekorativ oder mit Label.'),
 		title: t('Icon-Fonts'),
 		render: () => (
 			<FinkStack _direction="row" _gap="4" _align="center">
 				<FinkIcon _icons="codicon codicon-home" _label={t('Start')} />
-				<FinkIcon _icons="fa-solid fa-star" _label={t('Favorit')} />
+				<FinkIcon _icons="codicon codicon-star-full" _label={t('Favorit')} />
 				<FinkIcon _icons="kolicon-check" _label={t('Erledigt')} />
 				<FinkIcon _icons="codicon codicon-heart" _label="" />
 			</FinkStack>
 		),
 		react: `<FinkIcon _icons="codicon codicon-home" _label="Start" />
-<FinkIcon _icons="fa-solid fa-star" _label="Favorit" />
+<FinkIcon _icons="codicon codicon-star-full" _label="Favorit" />
 <FinkIcon _icons="codicon codicon-heart" _label="" /> {/* dekorativ */}`,
 		html: `<fink-icon _icons="codicon codicon-home" _label="Start"></fink-icon>`,
 	},

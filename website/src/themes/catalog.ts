@@ -5,11 +5,9 @@ import bwstInfo from '@fink-website/theme-bwst/info';
 import dbInfo from '@fink-website/theme-db/info';
 import desyInfo from '@fink-website/theme-desy/info';
 import dyouInfo from '@fink-website/theme-dyou/info';
-import finkForestInfo from '@fink-website/theme-fink-forest/info';
 import gentInfo from '@fink-website/theme-gent/info';
 import infineonInfo from '@fink-website/theme-infineon/info';
 import kernInfo from '@fink-website/theme-kern/info';
-import kolibriDefaultInfo from '@fink-website/theme-kolibri-default/info';
 import porscheInfo from '@fink-website/theme-porsche/info';
 import postInfo from '@fink-website/theme-post/info';
 import siemensIxInfo from '@fink-website/theme-siemens-ix/info';
@@ -29,7 +27,6 @@ export interface ThemeEntry extends FinkThemeInfo {
  * laden.
  */
 export const THEME_CATALOG: ThemeEntry[] = [
-	{ ...kolibriDefaultInfo, load: () => import('@fink-website/theme-kolibri-default') },
 	{ ...amsterdamInfo, load: () => import('@fink-website/theme-amsterdam') },
 	{ ...baloiseInfo, load: () => import('@fink-website/theme-baloise') },
 	{ ...dbInfo, load: () => import('@fink-website/theme-db') },
@@ -46,5 +43,4 @@ export const THEME_CATALOG: ThemeEntry[] = [
 	{ ...thueringenInfo, load: () => import('@fink-website/theme-thueringen') },
 	{ ...bwstInfo, load: () => import('@fink-website/theme-bwst') },
 	{ ...desyInfo, load: () => import('@fink-website/theme-desy') },
-	{ ...finkForestInfo, load: () => import('@fink-website/theme-fink-forest') },
 ];

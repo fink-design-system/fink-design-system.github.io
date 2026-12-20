@@ -11,7 +11,7 @@ const toItem = (item: FinkThemeInfo, active: FinkThemeName) => ({
 });
 
 /**
- * Wählt das Theme der gesamten Seite: Fink, KoliBri-Default, eine Stil-Adaption oder ein amtliches KoliBri-Theme. Außer
+ * Wählt das Theme der gesamten Seite: Fink, eine Stil-Adaption oder ein amtliches KoliBri-Theme. Außer
  * Fink ist jedes Theme ein eigenes Modul, das erst bei Auswahl geladen wird. Der Wechsel montiert die Oberfläche neu;
  * die Wahl bleibt gespeichert. Auf schmalen Viewports blendet sich der Kopf-Umschalter aus (hideOnCompact).
  */
