@@ -234,7 +234,7 @@ const floatingField = `
 		padding: 0 8px 4.5px 12px;
 		border: 0;
 		background: transparent;
-		color: #050400;
+		color: var(--post-text);
 		font-size: 1.25rem;
 		line-height: 1.875rem;
 	}
@@ -880,7 +880,13 @@ export const postOverrides = (tools: FinkThemeTools) => {
 		GLOBAL: `${palette}\n${focus}`,
 		...Object.fromEntries(FLOATING_FIELDS.map((key) => [key, floatingField])),
 		'KOL-TEXTAREA': `${floatingField}\n${textarea}`,
-		'KOL-SINGLE-SELECT': `${floatingField}\n${selectField}`,
+		/* KoliBri ab 5.0.0-rc.0 zeigt den Wert des Single-Select in einem eigenen Span, der die Textfarbe des Felds nicht erbt. */
+		'KOL-SINGLE-SELECT': `${floatingField}\n${selectField}\n@layer kol-theme-component {
+	.kol-single-select__value,
+	.kol-single-select__placeholder {
+		color: inherit;
+	}
+}`,
 		'KOL-COMBOBOX': `${floatingField}\n${selectField}`,
 		'KOL-INPUT-CHECKBOX': checkbox,
 		'KOL-INPUT-RADIO': radio,
