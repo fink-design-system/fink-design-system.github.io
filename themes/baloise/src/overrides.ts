@@ -1,14 +1,4 @@
-import {
-	INPUT_COMPONENTS,
-	focusColor,
-	forComponents,
-	mergeOverrides,
-	neutralTableHeader,
-	sharedOverrides,
-	slimInputs,
-	switchShape,
-	tintedAlert,
-} from '@fink-ui/theme-default/info';
+import type { FinkThemeTools } from '@fink-ui/components';
 
 /** Buttons: fettes Textgewicht (Baloise kennt 300/400/700), Sekundär/Normal als getönte Fläche ohne Kontur. */
 const buttons = (b: '.kol-button' | '.kol-link') => `
@@ -31,22 +21,24 @@ const buttons = (b: '.kol-button' | '.kol-link') => `
  * getönte Hinweise. Werte aus src/tokens/themes/baloise.json in src/tokens (Quelle:
  * @baloise/design-system-tokens); Schriften des Vorbilds sind ersetzt.
  */
-export const baloiseOverrides = mergeOverrides(sharedOverrides, forComponents(INPUT_COMPONENTS, slimInputs('var(--fink-radius-md)')), {
-	GLOBAL: focusColor,
+export const baloiseOverrides = (tools: FinkThemeTools) => {
+	const { INPUT_COMPONENTS, focusColor, forComponents, mergeOverrides, neutralTableHeader, sharedOverrides, slimInputs, switchShape, tintedAlert } = tools;
+	return mergeOverrides(sharedOverrides, forComponents(INPUT_COMPONENTS, slimInputs('var(--fink-radius-md)')), {
+		GLOBAL: focusColor,
 
-	'KOL-INPUT-CHECKBOX': switchShape(),
-	'KOL-BUTTON': buttons('.kol-button'),
-	'KOL-LINK-BUTTON': buttons('.kol-link'),
-	'KOL-TABLE-STATELESS': neutralTableHeader('var(--fink-color-mute)'),
-	'KOL-TABLE-STATEFUL': neutralTableHeader('var(--fink-color-mute)'),
-	'KOL-ALERT': `
+		'KOL-INPUT-CHECKBOX': switchShape(),
+		'KOL-BUTTON': buttons('.kol-button'),
+		'KOL-LINK-BUTTON': buttons('.kol-link'),
+		'KOL-TABLE-STATELESS': neutralTableHeader('var(--fink-color-mute)'),
+		'KOL-TABLE-STATEFUL': neutralTableHeader('var(--fink-color-mute)'),
+		'KOL-ALERT': `
 @layer kol-theme-component {
 	:host {
 		--border-radius: var(--fink-radius-md);
 	}
 }
 ${tintedAlert}`,
-	'KOL-CARD': `
+		'KOL-CARD': `
 @layer kol-theme-component {
 	:host {
 		--border-radius: var(--fink-radius-lg);
@@ -57,22 +49,23 @@ ${tintedAlert}`,
 		box-shadow: none;
 	}
 }`,
-	'KOL-BADGE': `
+		'KOL-BADGE': `
 @layer kol-theme-component {
 	:host {
 		--border-radius: var(--fink-radius-pill);
 	}
 }`,
-	'KOL-MODAL': `
+		'KOL-MODAL': `
 @layer kol-theme-component {
 	:host {
 		--border-radius: var(--fink-radius-lg);
 	}
 }`,
-	'KOL-DRAWER': `
+		'KOL-DRAWER': `
 @layer kol-theme-component {
 	:host {
 		--border-radius: var(--fink-radius-lg);
 	}
 }`,
-});
+	});
+};

@@ -14,9 +14,9 @@ export const loadTheme = async (name: string): Promise<FinkThemeDefinition | und
 	if (!entry) return undefined;
 	let definition = loaded.get(name);
 	if (!definition) {
-		const theme = (await entry.load()).default;
-		// Theme-Pakete, die nur an @fink-ui/components hängen, bauen ihr Theme mit den Werkzeugen von Fink (FinkThemeModule).
-		definition = typeof theme === 'function' ? theme(FINK_THEME_TOOLS) : theme;
+		const create = (await entry.load()).default;
+		// Theme-Pakete hängen nur an @fink-ui/components und bauen ihr Theme mit den Werkzeugen von Fink (FinkThemeModule).
+		definition = create(FINK_THEME_TOOLS);
 		loaded.set(name, definition);
 	}
 	await addFinkThemes([definition]);
