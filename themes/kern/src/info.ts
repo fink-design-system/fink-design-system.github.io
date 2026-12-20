@@ -1,4 +1,4 @@
-import type { FinkThemeInfo } from '@fink-ui/theme-default/info';
+import type { FinkThemeInfo } from '@fink-ui/components';
 
 /** Angaben für Umschalter und Listen, ohne das Theme zu laden. */
 export default {
