@@ -30,8 +30,8 @@ const DERIVE_EXAMPLE = [
 import { FinkProvider } from '@fink-ui/react';
 
 const forest = defineFinkTheme({
-  name: 'fink-forest',
-  label: 'Fink Forest',
+  name: 'forest',
+  label: 'Forest',
   extends: 'fink', // oder ein anderes eigenes Theme
   tokens: {
     color: {
@@ -46,7 +46,7 @@ const forest = defineFinkTheme({
   },
 });
 
-<FinkProvider themes={[forest]} defaultTheme="fink-forest">
+<FinkProvider themes={[forest]} defaultTheme="forest">
   <App />
 </FinkProvider>;`,
 	},
@@ -60,20 +60,20 @@ import { addFinkThemes } from '@fink-ui/components';
 import { defineCustomElements } from '@fink-ui/components/dist/loader/index.js';
 
 const forest = defineFinkTheme({
-  name: 'fink-forest',
-  label: 'Fink Forest',
+  name: 'forest',
+  label: 'Forest',
   extends: 'fink',
   tokens: { color: { primary: { light: '#1d6b3c', dark: '#8fdcae' } } },
 });
 await addFinkThemes([forest]); // vor oder nach defineCustomElements()
-document.documentElement.dataset.theme = 'fink-forest';
+document.documentElement.dataset.theme = 'forest';
 await defineCustomElements();`,
 	},
 	{
 		label: 'Als Modul nachladen',
 		language: 'tsx' as const,
 		filename: 'ThemeSwitch.tsx',
-		code: `// themes/forest.ts: export default defineFinkTheme({ name: 'fink-forest', … });
+		code: `// themes/forest.ts: export default defineFinkTheme({ name: 'forest', … });
 import { addFinkThemes, useFink } from '@fink-ui/react';
 
 const { setTheme } = useFink();
@@ -81,7 +81,7 @@ const { setTheme } = useFink();
 async function chooseForest() {
   const { default: forest } = await import('./themes/forest'); // eigener Chunk
   await addFinkThemes([forest]); // registriert bei KoliBri, auch nach dem Start
-  setTheme('fink-forest');
+  setTheme('forest');
 }`,
 	},
 ];
@@ -206,7 +206,7 @@ export function ThemingContent() {
 					{t('Diese Seite lädt alle Themes als Module nach. KoliBri sucht beim Mounten das nächste')} <code>{t('data-theme')}</code>
 					{t('-Attribut – so lassen sich Themes sogar auf einer Seite mischen.')}{' '}
 					{t(
-						'Neben Fink und dem KoliBri-Default stehen Stil-Adaptionen von DB UX Design System, Porsche Design System, Telekom Scale und Siemens iX: dieselben KoliBri- und Fink-Komponenten, nur andere Tokens und wenige Overrides. Für die ganze Seite wählt man das Theme über das Farbeimer-Symbol im Kopf.',
+						'Neben Fink stehen Stil-Adaptionen von DB UX Design System, Porsche Design System, Telekom Scale und Siemens iX: dieselben KoliBri- und Fink-Komponenten, nur andere Tokens und wenige Overrides. Für die ganze Seite wählt man das Theme über das Farbeimer-Symbol im Kopf.',
 					)}
 				</p>
 				<div className="theme-select">
@@ -282,9 +282,8 @@ export function ThemingContent() {
 				<h2 id="derive">{t('Eigenes Theme ableiten')}</h2>
 				<p className="section-intro">
 					{t(
-						'Ein eigenes Theme übernimmt Tokens und KoliBri-Overrides eines vorhandenen Themes und ändert nur, was abweicht. Elternteil kann Fink oder ein anderes eigenes Theme sein. Eingebaut ist nur Fink; KoliBri-Default und die Stil-Adaptionen dieser Website sind selbst eigene Themes, je ein Modul, das erst bei Auswahl geladen wird. Unbekannte Tokens sind ein Fehler, damit alle Themes dieselbe Struktur behalten.',
-					)}{' '}
-					{t('Das Theme „Fink Forest“ im Vergleich oben und im Umschalter ist so entstanden.')}
+						'Ein eigenes Theme übernimmt Tokens und KoliBri-Overrides eines vorhandenen Themes und ändert nur, was abweicht. Elternteil kann Fink oder ein anderes eigenes Theme sein. Eingebaut ist nur Fink; die Stil-Adaptionen und amtlichen KoliBri-Themes dieser Website sind selbst eigene Themes, je ein Modul, das erst bei Auswahl geladen wird. Unbekannte Tokens sind ein Fehler, damit alle Themes dieselbe Struktur behalten.',
+					)}
 				</p>
 				<FinkCodeBlock _tabs={DERIVE_EXAMPLE} />
 			</section>

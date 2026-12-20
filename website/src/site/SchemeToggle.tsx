@@ -3,9 +3,9 @@ import { t } from '../i18n';
 
 const ORDER: FinkColorScheme[] = ['system', 'light', 'dark'];
 const ICON: Record<FinkColorScheme, string> = {
-	system: 'fa-solid fa-display',
-	light: 'fa-solid fa-sun',
-	dark: 'fa-solid fa-moon',
+	system: 'codicon codicon-device-desktop',
+	light: 'codicon codicon-lightbulb',
+	dark: 'codicon codicon-circle-large-filled',
 };
 const NEXT_LABEL: Record<FinkColorScheme, string> = {
 	system: t('Helles Farbschema'),
@@ -13,7 +13,7 @@ const NEXT_LABEL: Record<FinkColorScheme, string> = {
 	dark: t('Farbschema System'),
 };
 
-/** Ein Button, drei Zustände: Monitor (System) → Sonne (hell) → Mond (dunkel) → Monitor. */
+/** Ein Button, drei Zustände: Bildschirm (System) → Glühbirne (hell) → gefüllter Kreis (dunkel) → Bildschirm. */
 export function SchemeToggle() {
 	const { colorScheme, setColorScheme } = useFink();
 	const current = ORDER.includes(colorScheme) ? colorScheme : 'system';

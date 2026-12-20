@@ -7,15 +7,14 @@ import './styles/site.css';
 
 import { FinkProvider, registerFinkTheme } from '@fink-ui/react';
 import { FINK_DEFAULT_THEME } from '@fink-ui/theme-default';
-import { withFontAwesome } from '@fink-ui/theme-default/icons/fontawesome';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { preloadStoredTheme } from './themes';
 
 // Die Bibliothek bringt kein Theme mit: Die Website meldet das Fink-Theme an, bevor der Provider KoliBri registriert.
-// Mit Font Awesome (Opt-in), weil Katalog und Beispiele Icons wie `fa-solid fa-star` zeigen.
-void registerFinkTheme(withFontAwesome(FINK_DEFAULT_THEME));
+// Icons kommen aus Kolicons und Codicons; Font Awesome gehört nicht zu Fink.
+void registerFinkTheme(FINK_DEFAULT_THEME);
 // Ein gespeichertes anderes Theme wird vor dem ersten Rendern als Modul geladen.
 await preloadStoredTheme();
 

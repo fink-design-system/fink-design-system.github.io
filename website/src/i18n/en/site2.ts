@@ -93,8 +93,7 @@ export const site2: Record<string, string> = {
 	'Hauptaktion plus Menü mit Varianten.': 'Main action plus a menu with variants.',
 	'Hilfe zur Tabelle': 'Help with the table',
 	'Hinweis anzeigen': 'Show hint',
-	'Icons aus Icon-Fonts (Codicons, Font Awesome, Kolicons) – dekorativ oder mit Label.':
-		'Icons from icon fonts (Codicons, Font Awesome, Kolicons) – decorative or labelled.',
+	'Icons aus Icon-Fonts (Codicons, Kolicons) – dekorativ oder mit Label.': 'Icons from icon fonts (Codicons, Kolicons) – decorative or labelled.',
 	'Ihre Anschrift ist hinterlegt.': 'Your address is on file.',
 	'Illustration einer Profilkarte': 'Illustration of a profile card',
 	'Illustration zum Artikel': 'Illustration for the article',

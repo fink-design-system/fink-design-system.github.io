@@ -1,7 +1,7 @@
 import '@fontsource/fira-sans/400.css';
 import '@fontsource/fira-sans/500.css';
 import '@fontsource/fira-sans/600.css';
-import { defineFinkTheme, hostOverrides, mergeOverrides } from '@fink-ui/theme-default/info';
+import type { FinkThemeModule } from '@fink-ui/components';
 import symbolsWoff from '@public-ui/theme-kern/assets/material-symbols-subset/fonts/material-symbols-subset.woff?url';
 import { KERN_V2 } from '@public-ui/theme-kern';
 import info from './info';
@@ -65,5 +65,9 @@ const darkPalette = `
 }
 `;
 
-/** Offizielles KoliBri-Theme KERN (KERN_V2), Styling 1:1; ergänzt um Fira Sans, die Symbolschrift und das dunkle Schema aus KERN UX. */
-export default defineFinkTheme({ ...info, base: KERN_V2, overrides: mergeOverrides(hostOverrides, { GLOBAL: darkPalette }) });
+/*
+ * Offizielles KoliBri-Theme KERN (KERN_V2), Styling 1:1; ergänzt um Fira Sans, die Symbolschrift und das dunkle Schema
+ * aus KERN UX. Das Paket hängt nur an @fink-ui/components; die Werkzeuge zum Bauen reicht die Website beim Laden ein.
+ */
+export default (({ defineFinkTheme, hostOverrides, mergeOverrides }) =>
+	defineFinkTheme({ ...info, base: KERN_V2, overrides: mergeOverrides(hostOverrides, { GLOBAL: darkPalette }) })) satisfies FinkThemeModule;

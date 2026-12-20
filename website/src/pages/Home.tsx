@@ -28,7 +28,7 @@ const layers = [
 		name: '@fink-ui/theme-default',
 		pkg: t('Theme und Tokens'),
 		text: t(
-			'Eigenes npm-Paket mit derselben Version wie die Bibliothek: Design Tokens (Farben hell/dunkel, Typo, Spacing, Radien) und Theme FINK auf Basis von @public-ui/theme-default; Font Awesome als Opt-in.',
+			'Eigenes npm-Paket mit derselben Version wie die Bibliothek: Design Tokens (Farben hell/dunkel, Typo, Spacing, Radien) und Theme FINK auf Basis von @public-ui/theme-default; Icons aus Kolicons und Codicons.',
 		),
 		color: 'var(--fink-color-success)',
 	},

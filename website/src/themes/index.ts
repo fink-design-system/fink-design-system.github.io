@@ -1,5 +1,5 @@
 import { addFinkThemes, useFink, type FinkThemeDefinition, type FinkThemeInfo, type FinkThemeName } from '@fink-ui/react';
-import { FINK_THEMES } from '@fink-ui/theme-default/info';
+import { FINK_THEMES, FINK_THEME_TOOLS } from '@fink-ui/theme-default/info';
 import { useCallback } from 'react';
 import { THEME_CATALOG } from './catalog';
 
@@ -14,7 +14,9 @@ export const loadTheme = async (name: string): Promise<FinkThemeDefinition | und
 	if (!entry) return undefined;
 	let definition = loaded.get(name);
 	if (!definition) {
-		definition = (await entry.load()).default;
+		const theme = (await entry.load()).default;
+		// Theme-Pakete, die nur an @fink-ui/components hängen, bauen ihr Theme mit den Werkzeugen von Fink (FinkThemeModule).
+		definition = typeof theme === 'function' ? theme(FINK_THEME_TOOLS) : theme;
 		loaded.set(name, definition);
 	}
 	await addFinkThemes([definition]);
