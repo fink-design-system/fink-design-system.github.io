@@ -1,15 +1,4 @@
-import {
-	INPUT_COMPONENTS,
-	focusColor,
-	forComponents,
-	linkStyle,
-	mergeOverrides,
-	neutralTableHeader,
-	sharedOverrides,
-	slimInputs,
-	switchShape,
-	tintedAlert,
-} from '@fink-ui/theme-default/info';
+import type { FinkThemeTools } from '@fink-ui/components';
 
 /** Buttons: Semibold (600) wie über das Vorbild definiert, Sekundär/Normal als Kontur in Primary. */
 const buttons = (b: '.kol-button' | '.kol-link') => `
@@ -32,27 +21,30 @@ const buttons = (b: '.kol-button' | '.kol-link') => `
  * src/tokens/themes/infineon.json in src/tokens (Quelle: @infineon/design-system-tokens);
  * Source Sans 3 ist frei verfügbar und bleibt erhalten.
  */
-export const infineonOverrides = mergeOverrides(sharedOverrides, forComponents(INPUT_COMPONENTS, slimInputs('var(--fink-radius-md)')), {
-	GLOBAL: focusColor,
+export const infineonOverrides = (tools: FinkThemeTools) => {
+	const { INPUT_COMPONENTS, focusColor, forComponents, linkStyle, mergeOverrides, neutralTableHeader, sharedOverrides, slimInputs, switchShape, tintedAlert } =
+		tools;
+	return mergeOverrides(sharedOverrides, forComponents(INPUT_COMPONENTS, slimInputs('var(--fink-radius-md)')), {
+		GLOBAL: focusColor,
 
-	/*
-	 * ifx-links sind standardmäßig nicht unterstrichen und unterstreichen bei Hover/Fokus
-	 * (per CDN gemessen: text-decoration-line none → underline bei :hover).
-	 */
-	'KOL-LINK': linkStyle('hover'),
-	'KOL-INPUT-CHECKBOX': switchShape(),
-	'KOL-BUTTON': buttons('.kol-button'),
-	'KOL-LINK-BUTTON': buttons('.kol-link'),
-	'KOL-TABLE-STATELESS': neutralTableHeader('var(--fink-color-mute)'),
-	'KOL-TABLE-STATEFUL': neutralTableHeader('var(--fink-color-mute)'),
-	'KOL-ALERT': `
+		/*
+		 * ifx-links sind standardmäßig nicht unterstrichen und unterstreichen bei Hover/Fokus
+		 * (per CDN gemessen: text-decoration-line none → underline bei :hover).
+		 */
+		'KOL-LINK': linkStyle('hover'),
+		'KOL-INPUT-CHECKBOX': switchShape(),
+		'KOL-BUTTON': buttons('.kol-button'),
+		'KOL-LINK-BUTTON': buttons('.kol-link'),
+		'KOL-TABLE-STATELESS': neutralTableHeader('var(--fink-color-mute)'),
+		'KOL-TABLE-STATEFUL': neutralTableHeader('var(--fink-color-mute)'),
+		'KOL-ALERT': `
 @layer kol-theme-component {
 	:host {
 		--border-radius: var(--fink-radius-md);
 	}
 }
 ${tintedAlert}`,
-	'KOL-CARD': `
+		'KOL-CARD': `
 @layer kol-theme-component {
 	:host {
 		--border-radius: var(--fink-radius-lg);
@@ -62,22 +54,23 @@ ${tintedAlert}`,
 		box-shadow: var(--fink-elevation-2);
 	}
 }`,
-	'KOL-BADGE': `
+		'KOL-BADGE': `
 @layer kol-theme-component {
 	:host {
 		--border-radius: var(--fink-radius-pill);
 	}
 }`,
-	'KOL-MODAL': `
+		'KOL-MODAL': `
 @layer kol-theme-component {
 	:host {
 		--border-radius: var(--fink-radius-lg);
 	}
 }`,
-	'KOL-DRAWER': `
+		'KOL-DRAWER': `
 @layer kol-theme-component {
 	:host {
 		--border-radius: var(--fink-radius-lg);
 	}
 }`,
-});
+	});
+};

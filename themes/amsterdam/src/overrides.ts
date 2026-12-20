@@ -1,15 +1,4 @@
-import {
-	INPUT_COMPONENTS,
-	focusColor,
-	forComponents,
-	linkStyle,
-	mergeOverrides,
-	neutralTableHeader,
-	sharedOverrides,
-	slimInputs,
-	switchShape,
-	tintedAlert,
-} from '@fink-ui/theme-default/info';
+import type { FinkThemeTools } from '@fink-ui/components';
 
 /** Buttons: Sekundär/Normal als 2-px-Kontur in Interaktionsfarbe (light-dark schemaabhängig). */
 const buttons = (b: '.kol-button' | '.kol-link') => `
@@ -37,24 +26,27 @@ const buttons = (b: '.kol-button' | '.kol-link') => `
  * vergrößert. Werte aus @amsterdam/design-system-tokens 4.4.0; „Amsterdam Sans“ wird durch den
  * Fallback-Stack ersetzt. Ein Dunkelschema ist im Original nicht definiert — Dark-Werte abgeleitet.
  */
-export const amsterdamOverrides = mergeOverrides(sharedOverrides, forComponents(INPUT_COMPONENTS, slimInputs('var(--fink-radius-md)')), {
-	GLOBAL: focusColor,
+export const amsterdamOverrides = (tools: FinkThemeTools) => {
+	const { INPUT_COMPONENTS, focusColor, forComponents, linkStyle, mergeOverrides, neutralTableHeader, sharedOverrides, slimInputs, switchShape, tintedAlert } =
+		tools;
+	return mergeOverrides(sharedOverrides, forComponents(INPUT_COMPONENTS, slimInputs('var(--fink-radius-md)')), {
+		GLOBAL: focusColor,
 
-	/* Amsterdam: .ams-link stylt text-decoration-thickness + underline-offset — Links sind standardmäßig unterstrichen (design-system-css). */
-	'KOL-LINK': linkStyle('always'),
-	'KOL-INPUT-CHECKBOX': switchShape(),
-	'KOL-BUTTON': buttons('.kol-button'),
-	'KOL-LINK-BUTTON': buttons('.kol-link'),
-	'KOL-TABLE-STATELESS': neutralTableHeader('var(--fink-color-mute)'),
-	'KOL-TABLE-STATEFUL': neutralTableHeader('var(--fink-color-mute)'),
-	'KOL-ALERT': `
+		/* Amsterdam: .ams-link stylt text-decoration-thickness + underline-offset — Links sind standardmäßig unterstrichen (design-system-css). */
+		'KOL-LINK': linkStyle('always'),
+		'KOL-INPUT-CHECKBOX': switchShape(),
+		'KOL-BUTTON': buttons('.kol-button'),
+		'KOL-LINK-BUTTON': buttons('.kol-link'),
+		'KOL-TABLE-STATELESS': neutralTableHeader('var(--fink-color-mute)'),
+		'KOL-TABLE-STATEFUL': neutralTableHeader('var(--fink-color-mute)'),
+		'KOL-ALERT': `
 @layer kol-theme-component {
 	:host {
 		--border-radius: var(--fink-radius-md);
 	}
 }
 ${tintedAlert}`,
-	'KOL-CARD': `
+		'KOL-CARD': `
 @layer kol-theme-component {
 	:host {
 		--border-radius: var(--fink-radius-md);
@@ -64,22 +56,23 @@ ${tintedAlert}`,
 		box-shadow: none;
 	}
 }`,
-	'KOL-BADGE': `
+		'KOL-BADGE': `
 @layer kol-theme-component {
 	:host {
 		--border-radius: var(--fink-radius-pill);
 	}
 }`,
-	'KOL-MODAL': `
+		'KOL-MODAL': `
 @layer kol-theme-component {
 	:host {
 		--border-radius: var(--fink-radius-md);
 	}
 }`,
-	'KOL-DRAWER': `
+		'KOL-DRAWER': `
 @layer kol-theme-component {
 	:host {
 		--border-radius: var(--fink-radius-md);
 	}
 }`,
-});
+	});
+};

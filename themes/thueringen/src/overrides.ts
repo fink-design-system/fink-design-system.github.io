@@ -1,17 +1,4 @@
-import {
-	INPUT_COMPONENTS,
-	focusColor,
-	focusForm,
-	forComponents,
-	linkStyle,
-	mergeOverrides,
-	navStates,
-	neutralTableHeader,
-	sharedOverrides,
-	slimInputs,
-	switchShape,
-	tintedAlert,
-} from '@fink-ui/theme-default/info';
+import type { FinkThemeTools } from '@fink-ui/components';
 
 /**
  * Buttons des Thüringen-CD (Bootstrap-artig, Werte aus .btn-primary/.btn-secondary/.btn-danger):
@@ -56,26 +43,41 @@ const buttons = (b: '.kol-button' | '.kol-link') => `
  * unterstrichen), navStates (aktiver Eintrag in Petrol), switchShape (Track 2px via
  * control.switch-track).
  */
-export const thueringenOverrides = mergeOverrides(sharedOverrides, forComponents(INPUT_COMPONENTS, slimInputs('var(--fink-radius-md)')), {
-	GLOBAL: `${focusColor}${focusForm({ width: '2px', style: 'dashed', offset: '2px' })}`,
-	'KOL-BUTTON': buttons('.kol-button'),
-	'KOL-LINK-BUTTON': buttons('.kol-link'),
-	/* Inhaltslinks sind im Original dauerhaft unterstrichen (nav- und tasto-seitig: none). */
-	'KOL-LINK': linkStyle('always'),
-	/* Aktiver Nav-Eintrag: Original setzt Petrol als Signalfarbe der Kante. */
-	'KOL-NAV': navStates('var(--fink-color-primary)'),
-	/* Switch: kein Original-Vorbild — Track folgt der 2px-Formensprache (control.switch-track). */
-	'KOL-INPUT-CHECKBOX': switchShape(),
-	'KOL-TABLE-STATELESS': neutralTableHeader('var(--fink-color-mute)'),
-	'KOL-TABLE-STATEFUL': neutralTableHeader('var(--fink-color-mute)'),
-	'KOL-ALERT': `
+export const thueringenOverrides = (tools: FinkThemeTools) => {
+	const {
+		INPUT_COMPONENTS,
+		focusColor,
+		focusForm,
+		forComponents,
+		linkStyle,
+		mergeOverrides,
+		navStates,
+		neutralTableHeader,
+		sharedOverrides,
+		slimInputs,
+		switchShape,
+		tintedAlert,
+	} = tools;
+	return mergeOverrides(sharedOverrides, forComponents(INPUT_COMPONENTS, slimInputs('var(--fink-radius-md)')), {
+		GLOBAL: `${focusColor}${focusForm({ width: '2px', style: 'dashed', offset: '2px' })}`,
+		'KOL-BUTTON': buttons('.kol-button'),
+		'KOL-LINK-BUTTON': buttons('.kol-link'),
+		/* Inhaltslinks sind im Original dauerhaft unterstrichen (nav- und tasto-seitig: none). */
+		'KOL-LINK': linkStyle('always'),
+		/* Aktiver Nav-Eintrag: Original setzt Petrol als Signalfarbe der Kante. */
+		'KOL-NAV': navStates('var(--fink-color-primary)'),
+		/* Switch: kein Original-Vorbild — Track folgt der 2px-Formensprache (control.switch-track). */
+		'KOL-INPUT-CHECKBOX': switchShape(),
+		'KOL-TABLE-STATELESS': neutralTableHeader('var(--fink-color-mute)'),
+		'KOL-TABLE-STATEFUL': neutralTableHeader('var(--fink-color-mute)'),
+		'KOL-ALERT': `
 @layer kol-theme-component {
 	:host {
 		--border-radius: var(--fink-radius-md);
 	}
 }
 ${tintedAlert}`,
-	'KOL-CARD': `
+		'KOL-CARD': `
 @layer kol-theme-component {
 	:host {
 		--border-radius: var(--fink-radius-lg);
@@ -85,22 +87,23 @@ ${tintedAlert}`,
 		box-shadow: none;
 	}
 }`,
-	'KOL-BADGE': `
+		'KOL-BADGE': `
 @layer kol-theme-component {
 	:host {
 		--border-radius: var(--fink-radius-md);
 	}
 }`,
-	'KOL-MODAL': `
+		'KOL-MODAL': `
 @layer kol-theme-component {
 	:host {
 		--border-radius: var(--fink-radius-lg);
 	}
 }`,
-	'KOL-DRAWER': `
+		'KOL-DRAWER': `
 @layer kol-theme-component {
 	:host {
 		--border-radius: var(--fink-radius-lg);
 	}
 }`,
-});
+	});
+};

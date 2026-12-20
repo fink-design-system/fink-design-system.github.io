@@ -12,13 +12,10 @@
 	"scripts": {
 		"format": "prettier --check src"
 	},
-	"dependencies": {
-		"@fink-ui/theme-default": "0.7.0"
-	},
 	"devDependencies": {
 		"prettier": "3.10.2"
 	},
 	"peerDependencies": {
-		"@fink-ui/components": "0.7.0"
+		"@fink-ui/components": "0.8.0"
 	}
 }

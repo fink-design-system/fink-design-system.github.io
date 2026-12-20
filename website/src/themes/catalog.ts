@@ -1,5 +1,5 @@
 import type { FinkThemeModule } from '@fink-ui/components';
-import type { FinkThemeDefinition, FinkThemeInfo } from '@fink-ui/react';
+import type { FinkThemeInfo } from '@fink-ui/react';
 import amsterdamInfo from '@fink-website/theme-amsterdam/info';
 import baloiseInfo from '@fink-website/theme-baloise/info';
 import bwstInfo from '@fink-website/theme-bwst/info';
@@ -20,10 +20,9 @@ import thueringenInfo from '@fink-website/theme-thueringen/info';
 export interface ThemeEntry extends FinkThemeInfo {
 	/**
 	 * Lädt das Theme-Paket; erst dann kommen Tokens, Overrides und gegebenenfalls das fremde KoliBri-Theme ins Bundle.
-	 * Theme-Pakete, die nur an @fink-ui/components hängen (kern, bwst, desy), exportieren ein FinkThemeModule, die
-	 * übrigen bisher die fertige Definition.
+	 * Jedes Paket hängt nur an @fink-ui/components und exportiert ein FinkThemeModule.
 	 */
-	load: () => Promise<{ default: FinkThemeModule | FinkThemeDefinition }>;
+	load: () => Promise<{ default: FinkThemeModule }>;
 }
 
 /**

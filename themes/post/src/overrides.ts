@@ -1,4 +1,4 @@
-import { mergeOverrides, sharedOverrides } from '@fink-ui/theme-default/info';
+import type { FinkThemeTools } from '@fink-ui/components';
 
 /*
  * Stil-Adaption „Swiss Post Design System“: Nachbildung der Komponenten, nicht nur der Farben. Maße, Abstände,
@@ -874,29 +874,32 @@ const overlay = `
 
 const FLOATING_FIELDS = ['KOL-INPUT-TEXT', 'KOL-INPUT-EMAIL', 'KOL-INPUT-PASSWORD', 'KOL-INPUT-NUMBER', 'KOL-INPUT-DATE'] as const;
 
-export const postOverrides = mergeOverrides(sharedOverrides, {
-	GLOBAL: `${palette}\n${focus}`,
-	...Object.fromEntries(FLOATING_FIELDS.map((key) => [key, floatingField])),
-	'KOL-TEXTAREA': `${floatingField}\n${textarea}`,
-	'KOL-SINGLE-SELECT': `${floatingField}\n${selectField}`,
-	'KOL-COMBOBOX': `${floatingField}\n${selectField}`,
-	'KOL-INPUT-CHECKBOX': checkbox,
-	'KOL-INPUT-RADIO': radio,
-	'KOL-BUTTON': buttons('.kol-button'),
-	'KOL-LINK-BUTTON': buttons('.kol-link'),
-	'KOL-LINK': link,
-	'KOL-ALERT': alert,
-	'KOL-CARD': card,
-	'KOL-BADGE': badge,
-	'KOL-TABS': tabs,
-	'KOL-ACCORDION': accordion,
-	'KOL-TABLE-STATELESS': table,
-	'KOL-TABLE-STATEFUL': table,
-	'KOL-BREADCRUMB': breadcrumb,
-	'KOL-PAGINATION': pagination,
-	'KOL-PROGRESS': progress,
-	'KOL-NAV': nav,
-	'KOL-MODAL': overlay,
-	'KOL-DIALOG': overlay,
-	'KOL-DRAWER': overlay,
-});
+export const postOverrides = (tools: FinkThemeTools) => {
+	const { mergeOverrides, sharedOverrides } = tools;
+	return mergeOverrides(sharedOverrides, {
+		GLOBAL: `${palette}\n${focus}`,
+		...Object.fromEntries(FLOATING_FIELDS.map((key) => [key, floatingField])),
+		'KOL-TEXTAREA': `${floatingField}\n${textarea}`,
+		'KOL-SINGLE-SELECT': `${floatingField}\n${selectField}`,
+		'KOL-COMBOBOX': `${floatingField}\n${selectField}`,
+		'KOL-INPUT-CHECKBOX': checkbox,
+		'KOL-INPUT-RADIO': radio,
+		'KOL-BUTTON': buttons('.kol-button'),
+		'KOL-LINK-BUTTON': buttons('.kol-link'),
+		'KOL-LINK': link,
+		'KOL-ALERT': alert,
+		'KOL-CARD': card,
+		'KOL-BADGE': badge,
+		'KOL-TABS': tabs,
+		'KOL-ACCORDION': accordion,
+		'KOL-TABLE-STATELESS': table,
+		'KOL-TABLE-STATEFUL': table,
+		'KOL-BREADCRUMB': breadcrumb,
+		'KOL-PAGINATION': pagination,
+		'KOL-PROGRESS': progress,
+		'KOL-NAV': nav,
+		'KOL-MODAL': overlay,
+		'KOL-DIALOG': overlay,
+		'KOL-DRAWER': overlay,
+	});
+};
