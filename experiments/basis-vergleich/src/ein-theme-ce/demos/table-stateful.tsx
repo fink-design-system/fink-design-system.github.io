@@ -1,5 +1,5 @@
 /** Anwendung von Tabelle auf KoliBri pur mit React-Adapter. Prüfstand. */
-import { KolTableStateful } from '@public-ui/react-v19';
+import { KolTableStateful } from '@public-ui/react';
 import { TABELLE, vergleiche } from '../../stichprobe/table-stateful/vorgabe';
 
 export function TabelleDemo() {

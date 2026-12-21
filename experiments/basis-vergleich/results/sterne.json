@@ -1,5 +1,5 @@
 {
-	"stand": "2026-12-11",
+	"stand": "2026-12-21",
 	"quelle": "GitHub-Suche (search/repositories), stargazers_count",
 	"repos": {
 		"fink": "public-ui/kolibri",
@@ -9,10 +9,10 @@
 		"base-ui": "mui/base-ui"
 	},
 	"sterne": {
-		"fink": 292,
-		"react-aria": 16125,
+		"fink": 293,
+		"react-aria": 16164,
 		"lion": 1981,
-		"ark": 5506,
-		"base-ui": 11612
+		"ark": 5524,
+		"base-ui": 11694
 	}
 }

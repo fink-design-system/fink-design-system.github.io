@@ -146,7 +146,11 @@ export function Compare() {
 			<section className="section" aria-labelledby="method">
 				<h2 id="method">{t('Methode')}</h2>
 				<ul className="prose">
-					<li>{t('Stand der Vergleichssysteme: MUI 7 (inklusive MUI X), Vuetify 3, Material Design 3, Carbon v11, Ant Design 5.')}</li>
+					<li>
+						{t(
+							'Stand der Vergleichssysteme (21.12.2026, Namen gegen die npm-Pakete geprüft): MUI 9 (inklusive MUI X), Vuetify 4, Material Design 3, Carbon v11, Ant Design 6.',
+						)}
+					</li>
 					<li>{t('„Teilweise“ heißt: Die Aufgabe ist lösbar, aber nicht mit gleichem Umfang (z. B. Tooltips nur an KoliBri-Bedienelementen).')}</li>
 					<li>{t('„Fehlt“ markiert bewusst offene Punkte für die nächsten Ausbaustufen.')}</li>
 				</ul>

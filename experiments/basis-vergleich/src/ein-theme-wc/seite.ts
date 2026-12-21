@@ -5,7 +5,7 @@
 import { register } from '@public-ui/components';
 import { defineCustomElements } from '@public-ui/components/loader';
 import { DEFAULT } from '@public-ui/theme-default';
-import '@fink-ui/components/dist/fink/tokens.css';
+import '../shared/fink-tokens.css';
 import '../shared/page.css';
 import { FELD } from '../stichprobe/input-text/vorgabe';
 import { DIALOG } from '../stichprobe/dialog/vorgabe';

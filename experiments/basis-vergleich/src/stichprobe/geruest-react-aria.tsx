@@ -5,7 +5,7 @@
 import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { I18nProvider } from 'react-aria-components';
-import '@fink-ui/components/dist/fink/tokens.css';
+import '../shared/fink-tokens.css';
 import '../shared/page.css';
 
 export function reactAriaSeite(titel: string, bereich: string, inhalt: ReactNode) {

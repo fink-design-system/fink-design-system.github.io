@@ -1,6 +1,6 @@
-# KoliBri-Verlauf 4.0.3 bis 5.0.0-beta.4: Einbindungsgröße
+# KoliBri-Verlauf 4.0.3 bis 5.0.0-rc.0: Einbindungsgröße
 
-Stand 2026-11-28. Erzeugt mit `pnpm spike:verlauf`, nicht von Hand bearbeiten.
+Stand 2026-12-21. Erzeugt mit `pnpm spike:verlauf`, nicht von Hand bearbeiten.
 
 Was KoliBri selbst beim Seitenaufruf lädt: KoliBri-Kern, Default-Theme und ein `kol-badge`, ohne Fink und
 ohne React (Integrationsseite `kolibri-core.html`), dieselbe Seite je Version, real aufgerufen im Chromium.
@@ -19,26 +19,32 @@ Versionen: neueste Veröffentlichung je Minor, für die components und theme-def
 Einzelzustände wider, keine Versionslinie; das Ergebnis steht in [ERKENNTNISSE.md](ERKENNTNISSE.md).
 Der neueste Stand ist 5.0.0-beta.4 (27.11.2026). Diagramm:
 [results/chart.html](results/chart.html).
-Warum 5.0.0-beta.4 mehr lädt als 4.0.3: [KERN-VERGLEICH.md](KERN-VERGLEICH.md).
+Warum 5.0.0-rc.0 mehr lädt als 4.0.3: [KERN-VERGLEICH.md](KERN-VERGLEICH.md).
 
 ## Nur KoliBri selbst (Integrationsseite)
 
 | KoliBri | geladen (gzip) | minifiziert | Brotli | Anfragen | Badge gezeichnet | Konsolenfehler |
 | --- | ---: | ---: | ---: | ---: | --- | ---: |
-| 4.0.3 | 151 KB | 831 KB | 130 KB | 17 | ja | 0 |
-| 4.1.4 | 979 KB | 6.250 KB | 132 KB | 13 | ja | 0 |
-| 4.2.1 | 1.193 KB | 7.632 KB | 137 KB | 14 | ja | 0 |
-| 4.3.0 | 1.196 KB | 7.650 KB | 139 KB | 14 | ja | 0 |
-| 4.4.0 | 1.830 KB | 13.091 KB | 170 KB | 14 | ja | 0 |
-| 4.5.0 | 1.941 KB | 13.500 KB | 198 KB | 30 | ja | 0 |
-| 4.6.0 | 213 KB | 1.304 KB | 164 KB | 26 | ja | 0 |
-| 4.7.0-rc.0 | 160 KB | 1.171 KB | 114 KB | 26 | ja | 0 |
-| 4.7.0-rc.1 | 159 KB | 1.171 KB | 114 KB | 26 | ja | 0 |
-| 4.7.0-rc.2 | 159 KB | 1.171 KB | 114 KB | 26 | ja | 0 |
-| 4.7.0-rc.3 | 159 KB | 1.171 KB | 114 KB | 26 | ja | 0 |
-| 5.0.0-beta.2 | 159 KB | 1.170 KB | 114 KB | 25 | ja | 0 |
-| 5.0.0-beta.3 | 159 KB | 1.170 KB | 113 KB | 25 | ja | 0 |
-| 5.0.0-beta.4 | 160 KB | 1.171 KB | 114 KB | 25 | ja | 0 |
+| 4.0.3 | 147 KB | 826 KB | 126 KB | 17 | ja | 0 |
+| 4.1.4 | 977 KB | 6.247 KB | 129 KB | 13 | ja | 0 |
+| 4.2.1 | 1.190 KB | 7.628 KB | 134 KB | 14 | ja | 0 |
+| 4.3.0 | 1.193 KB | 7.645 KB | 136 KB | 14 | ja | 0 |
+| 4.4.0 | 1.826 KB | 13.087 KB | 167 KB | 14 | ja | 0 |
+| 4.5.0 | 1.937 KB | 13.494 KB | 195 KB | 30 | ja | 0 |
+| 4.6.0 | 210 KB | 1.297 KB | 160 KB | 26 | ja | 0 |
+| 4.7.0 | 128 KB | 893 KB | 103 KB | 26 | ja | 0 |
+| 4.7.0-rc.0 | 157 KB | 1.167 KB | 112 KB | 26 | ja | 0 |
+| 4.7.0-rc.1 | 157 KB | 1.167 KB | 112 KB | 26 | ja | 0 |
+| 4.7.0-rc.2 | 157 KB | 1.167 KB | 112 KB | 26 | ja | 0 |
+| 4.7.0-rc.3 | 157 KB | 1.167 KB | 112 KB | 26 | ja | 0 |
+| 5.0.0-beta.2 | 157 KB | 1.165 KB | 111 KB | 25 | ja | 0 |
+| 5.0.0-beta.3 | 157 KB | 1.166 KB | 111 KB | 25 | ja | 0 |
+| 5.0.0-beta.4 | 157 KB | 1.166 KB | 111 KB | 25 | ja | 0 |
+| 5.0.0-beta.5 | 150 KB | 1.150 KB | 108 KB | 26 | ja | 0 |
+| 5.0.0-beta.6 | 150 KB | 1.150 KB | 108 KB | 26 | ja | 0 |
+| 5.0.0-beta.7 | 121 KB | 876 KB | 99 KB | 26 | ja | 0 |
+| 5.0.0-beta.8 | 122 KB | 880 KB | 100 KB | 26 | ja | 0 |
+| 5.0.0-rc.0 | 124 KB | 882 KB | 100 KB | 26 | ja | 0 |
 
 ### Referenzen
 
@@ -48,10 +54,10 @@ Das ist **eine andere Messgröße** als die Integrationsseite.
 - React Aria: 158 KB gzip (7 Anfragen)
 - Lion: 71 KB gzip (11 Anfragen)
 
-**Befund:** Der Höchststand liegt bei 4.5.0: 1.941 KB gzip, 198 KB Brotli, 13.500 KB minifiziert.
-Der neueste Stand 5.0.0-beta.4 (Veröffentlichung Nov. 2026) lädt 160 KB gzip (−92 %), 114 KB Brotli (−42 %), 1.171 KB minifiziert (−91 %).
-Die stabile Fassung der Messreihe ist 4.6.0 mit 213 KB gzip (−89 %); 5.0.0-beta.4 ist eine Vorabversion.
-Gegenüber 4.0.3: gzip +6 %, Brotli +23 %, minifiziert +41 %.
+**Befund:** Der Höchststand liegt bei 4.5.0: 1.937 KB gzip, 195 KB Brotli, 13.494 KB minifiziert.
+Der neueste Stand 5.0.0-rc.0 (Veröffentlichung Dez. 2026) lädt 124 KB gzip (−94 %), 100 KB Brotli (−49 %), 882 KB minifiziert (−93 %).
+Die stabile Fassung der Messreihe ist 4.7.0 mit 128 KB gzip (−93 %); 5.0.0-rc.0 ist eine Vorabversion.
+Gegenüber 4.0.3: gzip −16 %, Brotli −2 %, minifiziert +7 %.
 Woher der Unterschied kommt, zeigt der [Kern-Vergleich](KERN-VERGLEICH.md).
 
 ## Verlauf als Diagramm
@@ -62,10 +68,10 @@ Diagramm (inline SVG, ohne externe Abhängigkeiten): [results/chart.html](result
 ```mermaid
 xychart-beta
 	title "Nur KoliBri selbst geladen, Integrationsseite (KB)"
-	x-axis ["4.0.3", "4.1.4", "4.2.1", "4.3.0", "4.4.0", "4.5.0", "4.6.0", "4.7.0-rc.0", "4.7.0-rc.1", "4.7.0-rc.2", "4.7.0-rc.3", "5.0.0-beta.2", "5.0.0-beta.3", "5.0.0-beta.4"]
+	x-axis ["4.0.3", "4.1.4", "4.2.1", "4.3.0", "4.4.0", "4.5.0", "4.6.0", "4.7.0", "4.7.0-rc.0", "4.7.0-rc.1", "4.7.0-rc.2", "4.7.0-rc.3", "5.0.0-beta.2", "5.0.0-beta.3", "5.0.0-beta.4", "5.0.0-beta.5", "5.0.0-beta.6", "5.0.0-beta.7", "5.0.0-beta.8", "5.0.0-rc.0"]
 	y-axis "KB" 0 --> 2000
-	line "gzip" [151, 979, 1193, 1196, 1830, 1941, 213, 160, 159, 159, 159, 159, 159, 160]
-	line "Brotli" [130, 132, 137, 139, 170, 198, 164, 114, 114, 114, 114, 114, 113, 114]
+	line "gzip" [147, 977, 1190, 1193, 1826, 1937, 210, 128, 157, 157, 157, 157, 157, 157, 157, 150, 150, 121, 122, 124]
+	line "Brotli" [126, 129, 134, 136, 167, 195, 160, 103, 112, 112, 112, 112, 111, 111, 111, 108, 108, 99, 100, 100]
 ```
 
 ## Anhang: die Fink-Prüfseite im Verlauf

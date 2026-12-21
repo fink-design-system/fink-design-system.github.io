@@ -53,7 +53,9 @@ export function Reuse() {
 
 			<section className="section" aria-labelledby="reports">
 				<h2 id="reports">{t('Reports')}</h2>
-				<p className="section-intro">{t('Der Basisvergleich vom 28.11.2026 und die Abdeckung der Vergleichsmatrix, als eigene Seiten.')}</p>
+				<p className="section-intro">
+					{t('Der Basisvergleich vom 21.12.2026 (Fink 0.9.2, KoliBri 5.0.0-rc.0) und die Abdeckung der Vergleichsmatrix, als eigene Seiten.')}
+				</p>
 				<FinkGrid _min="17rem">
 					<article className="catalog-card" aria-labelledby="report-composition">
 						<h3 id="report-composition">{t('Zusammensetzung')}</h3>
@@ -64,7 +66,7 @@ export function Reuse() {
 					</article>
 					<article className="catalog-card" aria-labelledby="report-performance">
 						<h3 id="report-performance">{t('Performance')}</h3>
-						<p>{t('Einbindungsgröße, Renderzeit und JS-Speicher der KoliBri-Versionen von 4.0.3 bis 5.0.0-beta.4.')}</p>
+						<p>{t('Einbindungsgröße, Renderzeit und JS-Speicher der KoliBri-Versionen von 4.0.3 bis 5.0.0-rc.0.')}</p>
 						<a className="teaser-link" href="#/reuse/performance">
 							{t('Report öffnen')}
 						</a>
@@ -80,6 +82,13 @@ export function Reuse() {
 						<h3 id="report-compare">{t('Vergleich')}</h3>
 						<p>{t('Die komplette Abdeckungsmatrix gegen MUI, Vuetify, Material 3, Carbon und Ant Design.')}</p>
 						<a className="teaser-link" href="#/reuse/vergleich">
+							{t('Report öffnen')}
+						</a>
+					</article>
+					<article className="catalog-card" aria-labelledby="report-headless">
+						<h3 id="report-headless">{t('Headless-Vergleich')}</h3>
+						<p>{t('Fink auf KoliBri gegen React Aria, Lion, Ark UI und Base UI: Aufwand, Auslieferung und Empfehlung aus dem Experiment.')}</p>
+						<a className="teaser-link" href="#/reuse/headless">
 							{t('Report öffnen')}
 						</a>
 					</article>

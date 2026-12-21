@@ -17,7 +17,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const RUNS = 15;
 const PER_TYPE = 150;
 
-const KEYS = ['4.5', '4.6', '4.7-rc1', '4.7-rc3', '5.0-beta4'];
+const KEYS = ['4.5', '4.6', '4.7', '5.0-beta4', '5.0-rc0'];
 const VARIANTS = KEYS.map((key, i) => ({ id: key, dist: `dist-einzeln/kolibri-perf-${key}`, port: 4345 + i }));
 
 function version(key) {
@@ -102,7 +102,7 @@ for (const v of VARIANTS) bauen(v);
 
 const servers = VARIANTS.map((v) => startPreview(v.port, v.dist));
 await bereit(VARIANTS.map((v) => v.port));
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 const raw = {};
 try {
 	for (const scenario of SCENARIOS) {

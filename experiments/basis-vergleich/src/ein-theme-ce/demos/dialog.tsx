@@ -1,7 +1,7 @@
 /** Anwendung von Dialog auf KoliBri pur mit React-Adapter. Prüfstand. */
 import { useRef } from 'react';
-import { KolButton, KolDialog } from '@public-ui/react-v19';
-import type { HTMLKolDialogElement } from '@public-ui/react-v19';
+import { KolButton, KolDialog } from '@public-ui/react';
+import type { HTMLKolDialogElement } from '@public-ui/react';
 import { DIALOG } from '../../stichprobe/dialog/vorgabe';
 
 export function DialogDemo() {

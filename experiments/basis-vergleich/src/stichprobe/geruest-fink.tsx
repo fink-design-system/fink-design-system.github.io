@@ -1,12 +1,14 @@
 /**
  * Rahmen der Fink-Seiten der Stichprobe: die unveränderten npm-Pakete @fink-ui/react und
- * @fink-ui/components 0.1.12 (KoliBri 5.0.0-beta.7). Prüfstand, zählt nicht zum Aufwand.
+ * @fink-ui/components 0.9.2 (KoliBri 5.0.0-rc.0) mit @fink-ui/theme-default 0.9.2. Prüfstand, zählt nicht zum Aufwand.
  */
 import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { FinkProvider } from '@fink-ui/react';
-import '@fink-ui/components/dist/fink/fonts.css';
-import '@fink-ui/components/dist/fink/tokens.css';
+import '@fink-ui/react/fink.css';
+import '@fink-ui/theme-default/fink.css';
+import '@fink-ui/theme-default/auto'; // meldet das Fink-Theme an (die Bibliothek bringt keins mit)
+import '../shared/fink-tokens.css';
 import '../shared/page.css';
 
 export function finkSeite(titel: string, bereich: string, inhalt: ReactNode) {

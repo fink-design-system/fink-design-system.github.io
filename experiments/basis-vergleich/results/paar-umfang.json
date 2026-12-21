@@ -1,13 +1,29 @@
 {
-	"stand": "2026-12-07",
-	"finkTag": "v0.1.8",
-	"methode": "Fink-Quellen des Paars (Tag-Eingabe, Chip, Datei-Upload, Farbauflösung) am Tag v0.1.8 mit einem lokalen Hilfsskript um Funktionen gekürzt, die keine andere Variante hat, dann wie alle Quellen gezählt (prettier, ohne Leerzeilen und Kommentare). Die Quellen bleiben im privaten Monorepo; hier stehen nur die Zahlen.",
-	"gezaehlt": 615,
+	"stand": "2026-12-21",
+	"finkTag": "v0.9.2",
+	"methode": "Fink-Quellen des Paars (Tag-Eingabe, Chip, Datei-Upload, Farbauflösung) samt Theme-Anteil FINK-* am Tag v0.9.2, gezählt wie alle Quellen (prettier, ohne Leerzeilen und Kommentare). Davon abgezogen sind Funktionen, die keine andere Variante hat. Die ersten drei Posten wurden am Tag v0.1.8 mit einem lokalen Hilfsskript abgegrenzt; der Diff bis v0.9.2 ändert an ihnen nichts (hinzugekommen sind nur die Theme-Anbindung, die zum gleichen Umfang zählt, und der Server-Pfad der Farbauflösung, von Hand gezählt). Die Quellen bleiben im privaten Monorepo; hier stehen nur die Zahlen.",
+	"gezaehlt": 655,
 	"mehrumfang": [
-		{ "was": "Sprachwechsel zur Laufzeit (Tag-Eingabe, Datei-Upload, Chip)", "zeilen": 20 },
-		{ "was": "Umschaltbarer Filter-Chip mit Anzahl und Icons (fink-chip kann mehr als die entfernbare Marke)", "zeilen": 24 },
-		{ "was": "Farbhelfer, die das Paar nicht nutzt (Mischen, Kontrast, Tönung; gebraucht von Status und Avatar-Gruppe)", "zeilen": 25 }
+		{
+			"was": "Sprachwechsel zur Laufzeit (Tag-Eingabe, Datei-Upload, Chip)",
+			"zeilen": 20
+		},
+		{
+			"was": "Umschaltbarer Filter-Chip mit Anzahl und Icons (fink-chip kann mehr als die entfernbare Marke)",
+			"zeilen": 24
+		},
+		{
+			"was": "Farbhelfer, die das Paar nicht nutzt (Mischen, Kontrast, Tönung; gebraucht von Status und Avatar-Gruppe)",
+			"zeilen": 25
+		},
+		{
+			"was": "Farbauflösung beim Server-Rendering (@fink-ui/hydrate)",
+			"zeilen": 3
+		}
 	],
-	"gleicherUmfang": 546,
-	"davonKolibriUmgehung": { "was": "Farbauflösung für kol-badge, das Farben selbst auswertet und keine CSS-Variablen annimmt", "zeilen": 28 }
+	"gleicherUmfang": 583,
+	"davonKolibriUmgehung": {
+		"was": "Farbauflösung für kol-badge, das Farben selbst auswertet und keine CSS-Variablen annimmt",
+		"zeilen": 28
+	}
 }

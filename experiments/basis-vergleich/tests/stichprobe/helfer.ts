@@ -63,7 +63,12 @@ export async function oeffnen(page: Page, url: string, element?: Locator) {
 /** Konsolenfehler ab jetzt sammeln; vor dem Laden aufrufen. */
 export function sammleFehler(page: Page): string[] {
 	const fehler: string[] = [];
-	page.on('console', (message) => message.type() === 'error' && fehler.push(message.text()));
+	// Mit Adresse: „Failed to load resource" nennt sonst nicht, welche Datei fehlt.
+	// Die Anfrage des Browsers nach /favicon.ico ist kein Fehler der Seite; sie scheitert am Prüfstand, je nach Zeitpunkt.
+	page.on('console', (message) => {
+		if (message.type() !== 'error' || message.location().url.endsWith('/favicon.ico')) return;
+		fehler.push(message.location().url ? `${message.text()} (${message.location().url})` : message.text());
+	});
 	page.on('pageerror', (error) => fehler.push(error.message));
 	return fehler;
 }

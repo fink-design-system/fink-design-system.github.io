@@ -1,12 +1,12 @@
 {
-	"stand": "2026-12-11",
-	"finkTag": "v0.1.12",
+	"stand": "2026-12-21",
+	"finkTag": "v0.9.2",
 	"arten": [
 		{
 			"art": "einfach",
 			"name": "Einfache Bedien- und Formularelemente",
 			"n": 18,
-			"fink": 477,
+			"fink": 543,
 			"varianten": {
 				"react-aria": {
 					"mittelwert": 86,
@@ -42,7 +42,7 @@
 			"art": "eingabe",
 			"name": "Zusammengesetzte Eingaben",
 			"n": 10,
-			"fink": 1117,
+			"fink": 1252,
 			"varianten": {
 				"react-aria": {
 					"mittelwert": 229,
@@ -66,7 +66,7 @@
 			"art": "overlay",
 			"name": "Überlagerungen",
 			"n": 9,
-			"fink": 806,
+			"fink": 903,
 			"varianten": {
 				"react-aria": {
 					"mittelwert": 37,
@@ -102,7 +102,7 @@
 			"art": "struktur",
 			"name": "Navigation und Aufklapp-Struktur",
 			"n": 12,
-			"fink": 490,
+			"fink": 555,
 			"varianten": {
 				"react-aria": {
 					"mittelwert": 77,
@@ -138,7 +138,7 @@
 			"art": "sammlung",
 			"name": "Datensammlungen und Tabellen",
 			"n": 9,
-			"fink": 1487,
+			"fink": 1656,
 			"varianten": {
 				"react-aria": {
 					"mittelwert": 102,
@@ -174,7 +174,7 @@
 			"art": "datum",
 			"name": "Datumswahl",
 			"n": 2,
-			"fink": 302,
+			"fink": 330,
 			"varianten": {
 				"react-aria": {
 					"mittelwert": 205,
@@ -204,7 +204,7 @@
 			"art": "ruhe",
 			"name": "Anzeige, Status und Layout",
 			"n": 37,
-			"fink": 2863,
+			"fink": 3349,
 			"varianten": {
 				"react-aria": null,
 				"lion": null,
@@ -214,7 +214,7 @@
 		}
 	],
 	"summen": {
-		"fink": 7542,
+		"fink": 8588,
 		"react-aria": 6423,
 		"lion": 7145,
 		"ark": 4398,

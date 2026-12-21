@@ -5,9 +5,10 @@
  * Schreibt results/stichprobe.json und STICHPROBE.md. Voraussetzung: `pnpm stichprobe:build` und drei
  * `LAUF=1..3 pnpm stichprobe:test` Läufe sind gelaufen.
  *
- * Messstand des Fink-Codes ist der Tag v0.1.12 des privaten Monorepos — dieselbe Quelle wie die
- * npm-Pakete 0.1.12, die die Fink-Seiten laden.
+ * Messstand des Fink-Codes ist der Tag v0.9.2 des privaten Monorepos — dieselbe Quelle wie die
+ * npm-Pakete 0.9.2, die die Fink-Seiten laden.
  */
+import { finkThemeAnteil } from './fink-theme-anteil.mjs';
 import { execFile } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -22,7 +23,7 @@ import { BESTAND, KOMPONENTEN, PAAR, SEITEN, VARIANTEN, ART_FOLGE } from '../sti
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
 const finkRepo = process.env.FINK_REPO ?? resolve(root, '../../../component-library');
-const FINK_TAG = process.env.FINK_TAG ?? 'v0.1.12';
+const FINK_TAG = process.env.FINK_TAG ?? 'v0.9.2';
 const gitShow = promisify(execFile);
 
 /** Quelletext einer Datei aus dem privaten Monorepo am Messstand-Tag. */
@@ -41,6 +42,15 @@ async function zähle(variante, dateien, { finkTexte, finkHelfer } = {}) {
 			totals.logic += c.logic;
 			totals.style += c.style;
 			totals.files.push({ file: `fink@${FINK_TAG}:${d}`, ...c });
+		}
+		// Theme-Anteil der Komponenten (seit 0.9 im Theme-Paket, siehe fink-theme-anteil.mjs).
+		const themeCss = await finkThemeAnteil(finkRepo, FINK_TAG);
+		for (const name of new Set(dateien.map((d) => d.match(/^components\/([^/]+)\//)?.[1]).filter(Boolean))) {
+			if (!themeCss[name]) continue;
+			const c = countText(themeCss[name], `${name}.theme.css`);
+			totals.logic += c.logic;
+			totals.style += c.style;
+			totals.files.push({ file: `fink@${FINK_TAG}:theme-default FINK-${name.toUpperCase()}`, ...c });
 		}
 		if (finkTexte) {
 			const text = await finkText('i18n/locales.ts');
@@ -108,7 +118,7 @@ async function geladen() {
 	// Eigener Build je Seite (scripts/je-seite-bauen.mjs), damit keine Seite Code einer anderen mitlädt.
 	const server = startPreview(PORT, 'dist-je-seite');
 	await bereit([PORT]);
-	const browser = await chromium.launch();
+	const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 	const out = {};
 	try {
 		for (const seite of SEITEN) {
@@ -217,7 +227,7 @@ const codeZelle = (k, v) => {
 const md = [
 	`# Stichprobe: fünf Komponenten auf fünf Basen`,
 	'',
-	`Stand ${result.stand}, Fink-Quellen am Tag ${FINK_TAG} (npm 0.1.12, KoliBri 5.0.0-beta.7). Erzeugt mit \`pnpm stichprobe:messen\`, nicht von Hand bearbeiten.`,
+	`Stand ${result.stand}, Fink-Quellen am Tag ${FINK_TAG} (npm 0.9.2, KoliBri 5.0.0-rc.0). Erzeugt mit \`pnpm stichprobe:messen\`, nicht von Hand bearbeiten.`,
 	'',
 	'## Eigener Code je Komponente und Variante',
 	'',

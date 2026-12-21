@@ -1,6 +1,6 @@
 /** Anwendung von Pflichtfeld auf KoliBri pur mit React-Adapter. Prüfstand. */
 import { useState } from 'react';
-import { KolInputText } from '@public-ui/react-v19';
+import { KolInputText } from '@public-ui/react';
 import { FELD } from '../../stichprobe/input-text/vorgabe';
 
 export function PflichtfeldDemo() {

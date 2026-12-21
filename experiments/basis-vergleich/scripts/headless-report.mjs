@@ -1,5 +1,5 @@
 /**
- * Erzeugt HEADLESS-REPORT.md aus der (unveröffentlichten) Seite website/src/pages/ReuseHeadless.tsx, deutsche Fassung,
+ * Erzeugt HEADLESS-REPORT.md aus der Seite website/src/pages/ReuseHeadless.tsx, deutsche Fassung,
  * mit den Daten aus website/src/site/headless-ergebnis.ts (vorher `node scripts/stichprobe-website.mjs`).
  *
  * Ablauf: esbuild bündelt die Seite, die Fink-Bausteine sind durch schlichtes HTML ersetzt (Seitenkopf → Überschrift
@@ -60,7 +60,7 @@ const html = renderToStaticMarkup(React.createElement(ReuseHeadless));
 const daten = readFileSync(resolve(website, 'src/site/headless-ergebnis.ts'), 'utf8');
 const stand = daten.match(/stand: '([^']+)'/)[1];
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 const page = await browser.newPage();
 await page.setContent(`<!doctype html><html lang="de"><body>${html}</body></html>`);
 const markdown = await page.evaluate(() => {

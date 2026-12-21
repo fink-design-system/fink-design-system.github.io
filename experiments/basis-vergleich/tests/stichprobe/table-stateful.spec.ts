@@ -21,10 +21,10 @@ async function sortiere(page: Page, spalte: string) {
 }
 const kopf = (page: Page, spalte: string) => tabelle(page).getByRole('columnheader', { name: new RegExp(spalte) });
 
-/** Zelltexte je Datenzeile, unabhängig davon, ob eine Bibliothek td oder Rollen nutzt. */
+/** Zelltexte je Datenzeile, unabhängig davon, ob eine Bibliothek td oder Rollen nutzt. Versteckte Zeilen (etwa KoliBris Ladezeile) sind keine Datenzeilen. */
 const zellen = (page: Page) =>
 	tabelle(page)
-		.locator('tbody tr')
+		.locator('tbody tr:not([aria-hidden="true"])')
 		.evaluateAll((rows) => rows.map((row) => [...row.querySelectorAll('td, [role=cell], [role=gridcell]')].map((zelle) => zelle.textContent.trim())));
 
 const spalte = (zeilen: string[][], index: number) => zeilen.map((zeile) => zeile[index]);

@@ -6,7 +6,7 @@
  *
  * Pro Minor steht die neueste Version, für die components und theme-default beide als Stable (bzw. bei rc.0
  * als Release Candidate) erschienen sind — die Theme-Pakete wurden nicht in jedem components-Patch veröffentlicht:
- * 4.0.4, 4.1.5 und 4.3.1 fehlen in theme-default, deshalb 4.0.3, 4.1.4 und 4.3.0. Dazu die 5.0-Betas ab beta.2 —
+ * 4.0.4, 4.1.5 und 4.3.1 fehlen in theme-default, deshalb 4.0.3, 4.1.4 und 4.3.0. Dazu 4.7.0, die 5.0-Betas ab beta.2 und 5.0.0-rc.0 (die Fassung in Fink 0.9.2) —
  * ab dort zieht der Icon-CSS-Fix #11623 in der 5.x-Linie und sie lädt wie 4.7. Die früheren 5.x-Schnappschüsse
  * (5.0.0-alpha.0, beta.0, beta.1 und 5.1.0-rc.0) wurden am 28.11.2026 einmal gemessen (Ergebnis in
  * [ERKENNTNISSE.md](../ERKENNTNISSE.md)) und sind bewusst nicht Teil der Matrix: Versionsnummer und
@@ -31,9 +31,15 @@ const VERSIONS = {
 	'4.7-rc1': '4.7.0-rc.1',
 	'4.7-rc2': '4.7.0-rc.2',
 	'4.7-rc3': '4.7.0-rc.3',
+	'4.7': '4.7.0',
 	'5.0-beta2': '5.0.0-beta.2',
 	'5.0-beta3': '5.0.0-beta.3',
 	'5.0-beta4': '5.0.0-beta.4',
+	'5.0-beta5': '5.0.0-beta.5',
+	'5.0-beta6': '5.0.0-beta.6',
+	'5.0-beta7': '5.0.0-beta.7',
+	'5.0-beta8': '5.0.0-beta.8',
+	'5.0-rc0': '5.0.0-rc.0',
 };
 const only = process.argv.slice(2);
 

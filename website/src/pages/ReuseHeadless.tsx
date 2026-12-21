@@ -7,18 +7,14 @@ import { headlessErgebnis } from '../site/headless-ergebnis';
  * Report „Headless-Vergleich“ — Leitfrage: Welche Basis trägt ein Design System wie Fink? KoliBri gegen vier
  * Headless-Bibliotheken, alle in der neuesten Fassung und in einem Messlauf erhoben. Alle Zahlen kommen aus
  * headless-ergebnis.ts, das das Experiment experiments/basis-vergleich erzeugt.
- *
- * Vorerst nicht veröffentlicht: Die Seite hat keine Route in App.tsx und keinen Link; der Stand liegt als
- * experiments/basis-vergleich/HEADLESS-REPORT.md im Repository. Zum Veröffentlichen Route, Titel in App.tsx,
- * Teaser in Reuse.tsx, den Eintrag in e2e/routes.ts und ...headless in i18n/en.ts wieder ergänzen.
  */
 
 const e = headlessErgebnis;
-/** Fink- und KoliBri-Fassung des Messstands, aus den erzeugten Daten (z. B. „0.1.12“ und „5.0.0-beta.7“). */
+/** Fink- und KoliBri-Fassung des Messstands, aus den erzeugten Daten (z. B. „0.9.2“ und „5.0.0-rc.0“). */
 const finkVersion = e.finkTag.replace(/^v/, '');
 const kolibriVersion = e.versionen.fink.match(/KoliBri ([^)]+)\)/)?.[1] ?? '';
-/** Default-Theme allein, gzip: Probe probe/h-theme-default.ts mit probe/statisch.cjs (Vite 7.3.8), KoliBri 5.0.0-beta.7, 11.12.2026. */
-const THEME_KB = 59;
+/** Default-Theme allein, gzip: Probe probe/h-theme-default.ts mit probe/statisch.cjs (Vite 7.3.8), KoliBri 5.0.0-rc.0, 21.12.2026. */
+const THEME_KB = 61;
 
 const VARIANTEN = [
 	// Die Spalte „KoliBri“ ist die Realität: Fink auf KoliBri (npm-Fassung aus e.versionen), die Referenz und Vorgabe.
@@ -143,17 +139,20 @@ const finkAlle = geladen('alle', 'fink') ?? 0;
 const finkLeer = geladen('leer', 'fink') ?? 0;
 const abstandMin = kolibriWcAlle - headlessAlleMax;
 const abstandMax = kolibriWcAlle - headlessAlleMin;
-/** Fink lädt KoliBri seit 0.1.10 nur einmal (native Wrapper statt Adapter-Re-Exporte); Referenz ist deshalb KoliBri pur mit
+/** Fink lädt KoliBri nur einmal (native Wrapper statt Adapter-Re-Exporte); Referenz ist deshalb KoliBri pur mit
  * einmal geladenem KoliBri, also der React-Adapter ohne Lazy-Loader. */
 const finkSchichtLeer = finkLeer - e.kolibriPur.reactOhneLoader.leer;
 const finkSchichtAlle = finkAlle - kolibriCeAlle;
 const adapterAufschlag = kolibriReactAlle - kolibriWcAlle;
-const finkSchriften = e.geladen['stichprobe/alle-fink']?.schriften ?? 0;
+const finkSchriften = Math.max(...SEITEN.map((s) => e.geladen[`stichprobe/${s}-fink`]?.schriften ?? 0));
 const sterne = e.sterne;
 const einzelImport = e.adapterProbe.find((p) => p.import.includes('@fink-ui/react'));
-const einzelImportKolibri = e.adapterProbe.find((p) => p.import.includes('@public-ui/react-v19'));
+const einzelImportKolibri = e.adapterProbe.find((p) => p.import.includes('@public-ui/react'));
 const paar = e.paarUmfang;
 const mehrumfang = (teil: string) => paar.mehrumfang.find((x) => x.was.startsWith(teil))?.zeilen;
+/** Prüfungen der KoliBri-Spalte (Fink-Seiten): bestanden und alle laufenden. */
+const kolibriBestanden = gesamt.fink.bestanden;
+const kolibriLaufend = gesamt.fink.bestanden + gesamt.fink.abweichung + gesamt.fink.schwankend + gesamt.fink.fehlgeschlagen;
 
 /** Was jede Basis für ein Design System mitbringt, bevor der erste Baustein gebaut wird. */
 const basisRows = [
@@ -219,25 +218,15 @@ const basisRows = [
 	},
 ] as const;
 
-/** Optimierungsplan, nach gemessener Wirkung sortiert; offene Hebel, dazu der in Fink 0.1.10 umgesetzte F1. */
+/** Optimierungsplan, nach gemessener Wirkung sortiert; nur offene Hebel. */
 const PLAN = [
 	{
 		prio: 'F1',
 		an: 'Fink',
 		hebel:
-			'KoliBri im React-Weg nur einmal laden: Der FinkProvider startet den Lazy-Loader (defineCustomElements), die Fink-React-Komponenten importieren zusätzlich den Custom-Elements-Build des KoliBri-Adapters. Einer der beiden Wege genügt; KoliBris Anleitung sieht bei Adaptern register mit [] statt des Loaders vor.',
+			'Die Fink-Schicht über KoliBri verschlanken: die Theme-Verwaltung nur laden, wenn eine Seite Themes wechselt, und die kleinen Zusatzmodule der Registrierung prüfen.',
 		wirkung: t(
-			'Umgesetzt in Fink 0.1.10 (native React-Wrapper auf die fink-*-Tags statt Re-Exporte aus dem Adapter). Fink 0.1.8 lud die volle Seite mit 488 KB, davon 127 KB doppelter KoliBri-Build; Fink {{version}} lädt {{fink}} (darin auch der Wechsel auf KoliBri {{kolibri}}). An KoliBri pur gemessen spart der Hebel {{spart}}.',
-			{ version: finkVersion, fink: kb(finkAlle), kolibri: kolibriVersion, spart: kb(doppelterBuild) },
-		),
-		status: 'umgesetzt (Fink 0.1.10), gemessen',
-	},
-	{
-		prio: 'F2',
-		an: 'Fink',
-		hebel: 'Die Fink-Schicht über KoliBri verschlanken: Tokens und Icon-Schriften nur laden, wenn sie gebraucht werden, Theme-Verwaltung prüfen.',
-		wirkung: t(
-			'Fink lädt {{leer}} KB mehr als KoliBri pur mit einmal geladenem KoliBri (volle Seite: {{alle}} KB). Die größten Posten der leeren Seite (gemessen mit Fink 0.1.8): das Stylesheet mit Tokens und Icon-Schriften (28 KB, bei KoliBri pur 1 KB) und die Theme-Verwaltung (23 KB).',
+			'Fink lädt {{leer}} KB mehr als KoliBri pur mit einmal geladenem KoliBri (volle Seite: {{alle}} KB). Größter Posten der leeren Seite ist die Theme-Verwaltung (theme-store, 23 KB); der Rest verteilt sich auf kleine Module wie i18n, bem-registry, prop.validators und devtools, keines über 5 KB. Das Stylesheet der Seite wiegt 2 KB.',
 			{ leer: zahl(finkSchichtLeer), alle: zahl(finkSchichtAlle) },
 		),
 		status: 'gemessen',
@@ -277,7 +266,7 @@ const PLAN = [
 		an: 'KoliBri',
 		hebel: 'kol-input-file mit Drop-Zone und Dateiliste.',
 		wirkung:
-			'Finks Datei-Upload legt rund 150 Zeilen Logik und 146 Zeilen CSS um fink-input-file; React Aria (DropZone, FileTrigger) und Lion (lion-input-file) bringen Drop-Zone und Dateiliste mit.',
+			'Finks Datei-Upload legt 156 Zeilen Logik und 165 Zeilen CSS (Komponente und Theme) um fink-input-file; React Aria (DropZone, FileTrigger) und Lion (lion-input-file) bringen Drop-Zone und Dateiliste mit.',
 		status: 'gemessen',
 	},
 	{
@@ -286,8 +275,8 @@ const PLAN = [
 		hebel:
 			'Farbübergänge im Default-Theme entschärfen: color aus transition-property nehmen; Zustände, die Vorder- und Hintergrund tauschen, ohne oder mit höchstens 100 ms Übergang; bei prefers-reduced-motion: reduce überall transition: none.',
 		wirkung:
-			'62 Regeln im Default-Theme setzen transition-property: background-color, color, border-color mit 0,5 s. Tauscht ein Button Vorder- und Hintergrundfarbe, laufen beide Farben gleichzeitig ineinander und sind in der Mitte fast gleich hell: axe misst im Zwischenzustand 1,2:1, eingeschwungen ist der Kontrast einwandfrei. prefers-reduced-motion greift im Theme bisher an 2 Stellen.',
-		status: 'gemessen',
+			'62 Regeln im Default-Theme setzen transition-property: background-color, color, border-color mit 0,5 s; prefers-reduced-motion greift im Theme an 2 Stellen (gemessen). Tauscht ein Zustand Vorder- und Hintergrundfarbe, laufen beide Farben gleichzeitig ineinander und können in der Mitte fast gleich hell sein (gefolgert); eingeschwungen ist der Kontrast einwandfrei.',
+		status: 'gemessen (Regeln), Wirkung gefolgert',
 	},
 	{
 		prio: 'K6',
@@ -313,12 +302,22 @@ const PLAN = [
 	{
 		prio: 'K9',
 		an: 'KoliBri',
-		hebel: 'Badge-Farben aus dem Theme: kol-badge eine Variante (_variant) geben, deren Farben im Theme hinterlegt sind (Issue #9311).',
+		hebel:
+			'Badge-Farben aus dem Theme: kol-badge eine Variante (_variant) geben, deren Farben im Theme hinterlegt sind. Das Issue dazu (#9311) ist als nicht geplant geschlossen; der Hebel bräuchte einen neuen Anlauf.',
 		wirkung: t(
-			'kol-badge nimmt heute nur Hex-Werte oder Farbpaare an und setzt sie als Inline-Style; Theme-Farben und CSS-Variablen kommen nicht an. Fink löst seine Token-Farben deshalb zur Laufzeit auf (utils/resolve-color.ts, 53 Zeilen, genutzt von Chip, Avatar-Gruppe und Status), allein im Chip {{zeilen}} Zeilen. Mit Varianten fällt das weg.',
+			'kol-badge nimmt nur Hex-Werte oder Farbpaare an und setzt sie als Inline-Style; Theme-Farben und CSS-Variablen kommen nicht an. Fink löst seine Token-Farben deshalb zur Laufzeit auf (utils/resolve-color.ts, 56 Zeilen, genutzt von Chip, Avatar-Gruppe und Status), allein im Chip {{zeilen}} Zeilen. Mit Varianten fällt das weg.',
 			{ zeilen: zahl(paar.kolibriUmgehung) },
 		),
 		status: 'gemessen (Zeilen)',
+	},
+	{
+		prio: 'K10',
+		an: 'KoliBri',
+		hebel:
+			'Fokus im Hochkontrastmodus vom gewählten Reiter unterscheidbar machen (kol-tabs): Der gewählte Reiter trägt dort schon ohne Fokus einen Rahmen, der wie die Fokusanzeige aussieht.',
+		wirkung:
+			'Die Fokus-Prüfung der Tabs scheitert auf KoliBri in allen drei Läufen: Mit erzwungenen Farben sind die Bildausschnitte des gewählten Reiters vor und nach dem Fokus gleich. KoliBri pur mit dem Default-Theme zeigt dasselbe; Fink erbt es. Alle vier Headless-Nachbauten bestehen die Prüfung.',
+		status: 'gemessen',
 	},
 ] as const;
 
@@ -405,9 +404,10 @@ export function ReuseHeadless() {
 				</h2>
 				<ul className="prose">
 					<li>
-						{t('Verhalten: Gleichstand — alle Basen bestehen die Prüfungen stabil')} ({stabilGesamt.toLocaleString('de-DE')} {t('von')}{' '}
-						{laeufeGesamt.toLocaleString('de-DE')}
-						{t(', dazu 14 Kalender-Prüfungen ohne Baustein bei Base UI). Weil die Vorgabe KoliBris eigenes Verhalten ist, ist das kein Vorsprung für KoliBri.')}
+						{t(
+							'Verhalten: fast Gleichstand — {{stabil}} von {{laufend}} Prüfungen bestehen stabil, dazu 14 Kalender-Prüfungen ohne Baustein bei Base UI. Die einzige stabil gescheiterte Prüfung trifft KoliBri: Im Hochkontrastmodus ist der Fokus auf dem gewählten Reiter nicht zu sehen (K10). Weil die Vorgabe KoliBris eigenes Verhalten ist, ist das Bestehen der übrigen Prüfungen kein Vorsprung für KoliBri.',
+							{ stabil: stabilGesamt.toLocaleString('de-DE'), laufend: laeufeGesamt.toLocaleString('de-DE') },
+						)}
 					</li>
 					<li>
 						{t('Code: Der KoliBri-Weg braucht für alle 97 Fink-Komponenten')} {rundeHundert(mehrMin).toLocaleString('de-DE')} {t('bis')}{' '}
@@ -424,7 +424,7 @@ export function ReuseHeadless() {
 					</li>
 					<li>
 						{t(
-							'Lade-Größe: KoliBri ist schwerer. Volle Seite mit den vier gemeinsamen Bausteinen, KoliBri mit genau einem Theme als Web Components: {{kolibri}} gegen {{min}} bis {{max}} auf den Headless-Basen. Fink {{version}} lädt auf derselben Seite {{fink}}: KoliBri {{kolibri}}, der React-Weg +{{react}} und die Fink-Schicht +{{schicht}}. Seit Fink 0.1.10 kommt KoliBri dabei nur noch einmal an; mit Fink 0.1.8 entfielen 127 KB auf den doppelten KoliBri-Build (F1, umgesetzt).',
+							'Lade-Größe: KoliBri ist schwerer. Volle Seite mit den vier gemeinsamen Bausteinen, KoliBri mit genau einem Theme als Web Components: {{kolibri}} gegen {{min}} bis {{max}} auf den Headless-Basen. Fink {{version}} lädt auf derselben Seite {{fink}}: KoliBri {{kolibri}}, der React-Weg +{{react}} und die Fink-Schicht +{{schicht}}; KoliBri kommt dabei nur einmal an.',
 							{
 								kolibri: kb(kolibriWcAlle),
 								min: kb(headlessAlleMin),
@@ -503,7 +503,7 @@ export function ReuseHeadless() {
 				<p className="section-intro">
 					<strong>{t('Offen benannt:')}</strong>{' '}
 					{t(
-						'Die Vorgabe ist KoliBris Verhalten, also besteht KoliBri seine eigene Vorgabe zwangsläufig. Unabhängig von KoliBri sind nur axe-core, Reflow und Konsolenfehler. Die Nachbauten bilden nur den geprüften Ausschnitt nach — die Tabelle etwa ohne Blättern, Auswahl und Spalteneinstellungen —, was die Headless-Werte eher drückt. Fink und dieser Bericht entstehen im Umfeld des KoliBri-Teams; jede Aussage zugunsten von KoliBri ist deshalb an Rohdaten des Experiments belegt.',
+						'Die Vorgabe ist KoliBris Verhalten, also besteht KoliBri seine eigenen Verhaltensprüfungen zwangsläufig. Unabhängig von KoliBri sind nur axe-core, Reflow, Konsolenfehler und die Fokusanzeige im Hochkontrastmodus. Die Nachbauten bilden nur den geprüften Ausschnitt nach — die Tabelle etwa ohne Blättern, Auswahl und Spalteneinstellungen —, was die Headless-Werte eher drückt. Fink und dieser Bericht entstehen im Umfeld des KoliBri-Teams; jede Aussage zugunsten von KoliBri ist deshalb an Rohdaten des Experiments belegt.',
 					)}
 				</p>
 			</section>
@@ -525,8 +525,8 @@ export function ReuseHeadless() {
 				/>
 				<p className="small muted">
 					{t(
-						'Sterne: GitHub, Stand {{stand}} (KoliBri: public-ui/kolibri, React Aria: adobe/react-spectrum). Base UI 1.9.0 ist auf Kalender und Tabelle geprüft: Beides fehlt weiterhin. Weitere Headless-Bibliotheken (Radix, Reka UI, Ariakit, Headless UI, Angular CDK) sind als Kandidaten geprüft, aber nicht gemessen; die Auswahl ist im Experiment dokumentiert (VARIANTEN-AUSWAHL.md).',
-						{ stand: e.stand },
+						'Sterne: GitHub, Stand {{stand}} (KoliBri: public-ui/kolibri, React Aria: adobe/react-spectrum). {{base}} ist auf Kalender und Tabelle geprüft: Beides fehlt. Weitere Headless-Bibliotheken (Radix, Reka UI, Ariakit, Headless UI, Angular CDK) sind als Kandidaten geprüft, aber nicht gemessen; die Auswahl ist im Experiment dokumentiert (VARIANTEN-AUSWAHL.md).',
+						{ stand: e.stand, base: e.versionen['base-ui'] },
 					)}
 				</p>
 			</section>
@@ -594,8 +594,10 @@ export function ReuseHeadless() {
 				/>
 				<ul className="prose">
 					<li>
-						{t('Jede Basis besteht jede laufende Prüfung in allen drei Läufen; zusammen')} {stabilGesamt.toLocaleString('de-DE')} {t('von')}{' '}
-						{laeufeGesamt.toLocaleString('de-DE')}, {t('dazu')} {offenGesamt.toLocaleString('de-DE')} {t('Prüfungen ohne Baustein.')}
+						{t(
+							'Die Headless-Basen bestehen jede laufende Prüfung in allen drei Läufen; zusammen {{stabil}} von {{laufend}}, dazu {{offen}} Prüfungen ohne Baustein. Kein Ergebnis schwankt zwischen den Läufen.',
+							{ stabil: stabilGesamt.toLocaleString('de-DE'), laufend: laeufeGesamt.toLocaleString('de-DE'), offen: offenGesamt.toLocaleString('de-DE') },
+						)}
 					</li>
 					<li>
 						{t(
@@ -604,12 +606,18 @@ export function ReuseHeadless() {
 					</li>
 					<li>
 						{t(
-							'KoliBris 53 von 53 belegen keinen Vorsprung: Die Vorgabe ist KoliBris eigenes Verhalten. Belegt ist, dass die Headless-Basen dieses Verhalten vollständig erreichen.',
+							'KoliBri besteht {{bestanden}} von {{laufend}}. Die eine Prüfung scheitert stabil in allen drei Läufen: Bei den Tabs ist der Fokus auf dem gewählten Reiter im Hochkontrastmodus nicht zu sehen, weil der gewählte Reiter dort schon ohne Fokus einen gleich aussehenden Rahmen trägt. KoliBri pur mit dem Default-Theme zeigt dasselbe, Fink erbt es (Hebel K10).',
+							{ bestanden: zahl(kolibriBestanden), laufend: zahl(kolibriLaufend) },
 						)}
 					</li>
 					<li>
 						{t(
-							'Übergänge: axe prüft den eingeschwungenen Zustand. Direkt nach einem Klick blendet KoliBris Default-Theme den Sekundärbutton 0,5 s lang über die Primärfarbe zurück; in diesem Zwischenzustand misst axe am Auslöser des Fink-Dialogs einen Kontrast von 1,2:1. Der Prüfstand wartet deshalb vor jeder axe-Prüfung 600 ms, für alle Basen gleich. Der Übergang steht als Hebel K5 im Optimierungsplan.',
+							'Die bestandenen Prüfungen belegen keinen Vorsprung von KoliBri: Die Vorgabe ist KoliBris eigenes Verhalten. Belegt ist, dass die Headless-Basen dieses Verhalten vollständig erreichen.',
+						)}
+					</li>
+					<li>
+						{t(
+							'Übergänge: axe prüft den eingeschwungenen Zustand. KoliBris Default-Theme blendet Hintergrund, Text und Rahmen über 0,5 s; der Prüfstand wartet deshalb vor jeder axe-Prüfung 600 ms, für alle Basen gleich. Der Übergang steht als Hebel K5 im Optimierungsplan.',
 						)}
 					</li>
 				</ul>
@@ -649,7 +657,7 @@ export function ReuseHeadless() {
 				<h2 id="headless-auslieferung">{t('Schritt 3 · Auslieferung: was die Seite lädt')}</h2>
 				<p className="section-intro">
 					{t(
-						'Gemessen wird die ganze Seite in Chromium, gzip, ohne Schriften. Jede Seite ist ein eigener Build, so wie eine Anwendung mit genau dieser Seite ausgeliefert würde; so lädt keine Seite Code mit, den nur eine andere braucht. Fink {{fink}} registriert nur das Fink-Theme und wird über seinen React-Adapter eingebunden. Daneben steht KoliBri pur als Referenz: KoliBri {{kolibri}} mit genau einem Theme (@public-ui/theme-default), denselben Tokens und derselben Methode — mit KoliBris React-Adapter plus Lazy-Loader (so band Fink KoliBri bis 0.1.9 ein), mit dem Adapter ohne Lazy-Loader (so sieht es KoliBris Anleitung für Adapter vor: register mit [] statt des Loaders) und als reine Web Components, ohne Fink. Die volle Seite enthält die vier Bausteine, die alle Basen und KoliBri haben; der Kalender steht in einer eigenen Zeile, weil weder KoliBri noch Base UI einen haben.',
+						'Gemessen wird die ganze Seite in Chromium, gzip, ohne Schriften. Jede Seite ist ein eigener Build, so wie eine Anwendung mit genau dieser Seite ausgeliefert würde; so lädt keine Seite Code mit, den nur eine andere braucht. Fink {{fink}} registriert nur das Fink-Theme und wird über seinen React-Adapter eingebunden. Daneben steht KoliBri pur als Referenz: KoliBri {{kolibri}} mit genau einem Theme (@public-ui/theme-default), denselben Tokens und derselben Methode — mit KoliBris React-Adapter plus Lazy-Loader, mit dem Adapter ohne Lazy-Loader (so sieht es KoliBris Anleitung für Adapter vor: register mit [] statt des Loaders) und als reine Web Components, ohne Fink. Die volle Seite enthält die vier Bausteine, die alle Basen und KoliBri haben; der Kalender steht in einer eigenen Zeile, weil weder KoliBri noch Base UI einen haben.',
 						{ fink: finkVersion, kolibri: kolibriVersion },
 					)}
 				</p>
@@ -696,7 +704,7 @@ export function ReuseHeadless() {
 					</li>
 					<li>
 						{t(
-							'Die Fink-Schicht: Fink {{version}} lädt {{leer}} (leer) und {{alle}} (volle Seite) mehr als KoliBri pur mit einmal geladenem KoliBri (React-Adapter ohne Lazy-Loader) — Fink-Theme mit Tokens und Overrides, Icon-Schriften, Theme-Verwaltung und Fink-Adapter. Den doppelten KoliBri-Build trägt Fink seit 0.1.10 nicht mehr: Die Fink-React-Komponenten sind native Wrapper auf die fink-*-Tags statt Re-Exporte aus dem Custom-Elements-Build.',
+							'Die Fink-Schicht: Fink {{version}} lädt {{leer}} (leer) und {{alle}} (volle Seite) mehr als KoliBri pur mit einmal geladenem KoliBri (React-Adapter ohne Lazy-Loader) — Fink-Theme mit Tokens und Overrides, Theme-Verwaltung und Fink-Adapter. KoliBri selbst kommt dabei nur einmal an: Die Fink-React-Komponenten sind native Wrapper auf die fink-*-Tags statt Re-Exporte aus dem Custom-Elements-Build.',
 							{ version: finkVersion, leer: kb(finkSchichtLeer), alle: kb(finkSchichtAlle) },
 						)}
 					</li>
@@ -748,7 +756,11 @@ export function ReuseHeadless() {
 				/>
 				<p className="small muted">
 					{t(
-						'So ist die Tabelle zu lesen: Die Spalten messen Verschiedenes. Die KoliBri-Spalte zählt nur Finks eigenen Code — die 1:1-Bausteine kommen von KoliBri und kosten 0. Die Headless-Spalten rechnen den Nachbau aller Komponenten der Art hoch, denn dort liefert die Basis nichts vor. Beispiel „Überlagerungen“: KoliBris 806 Zeilen sind die vier eigenen Komponenten (Consent-Banner, Menü, Popconfirm, Tour); React Aria 333 Zeilen sind der Dialog-Nachbau mal 9. Damit kosten auf der Headless-Seite auch Tour und Menü nur so viel wie ein Dialog — genau diesen Einwand prüft Schritt 5 mit drei Modellen.',
+						'So ist die Tabelle zu lesen: Die Spalten messen Verschiedenes. Die KoliBri-Spalte zählt nur Finks eigenen Code — die 1:1-Bausteine kommen von KoliBri und kosten 0. Die Headless-Spalten rechnen den Nachbau aller Komponenten der Art hoch, denn dort liefert die Basis nichts vor. Beispiel „Überlagerungen“: KoliBris {{kolibri}} Zeilen sind die vier eigenen Komponenten (Consent-Banner, Menü, Popconfirm, Tour); React Aria {{aria}} Zeilen sind der Dialog-Nachbau mal 9. Damit kosten auf der Headless-Seite auch Tour und Menü nur so viel wie ein Dialog — genau diesen Einwand prüft Schritt 5 mit drei Modellen.',
+						{
+							kolibri: zahl(e.hochrechnung.arten.find((r) => r.art === 'overlay')?.fink),
+							aria: zahl(e.hochrechnung.arten.find((r) => r.art === 'overlay')?.['react-aria']),
+						},
 					)}
 				</p>
 				<p className="section-intro">
@@ -934,7 +946,11 @@ export function ReuseHeadless() {
 							'Ark UI: Kalender fast fertig. Hürden: Kalenderdaten statt JavaScript-Datum (ohne die stürzt die Komponente ab), der Inhaltsbereich trägt die application-Rolle und braucht das Content-Element für die Fokusfalle, der Dokument-Fokus muss nach Pos1 und Ende manuell gesetzt werden. 228 Zeilen.',
 						)}
 					</li>
-					<li>{t('Base UI: keine Datumswahl in 1.9.0 — die Monatsansicht wäre ein kompletter Eigenbau wie auf KoliBri.')}</li>
+					<li>
+						{t('Base UI: keine Datumswahl in {{version}} — die Monatsansicht wäre ein kompletter Eigenbau wie auf KoliBri.', {
+							version: e.versionen['base-ui'].replace('Base UI ', ''),
+						})}
+					</li>
 				</ul>
 				<h3>{t('Modaler Dialog mit Fokusfalle und Escape')}</h3>
 				<ul className="prose">
@@ -958,7 +974,7 @@ export function ReuseHeadless() {
 					</li>
 					<li>{t('Lion: keine Tabelle — kompletter Eigenbau mit aria-sort und Sortier-Ereignis. 131 Zeilen.')}</li>
 					<li>{t('Ark UI: keine Tabelle — Eigenbau. 132 Zeilen.')}</li>
-					<li>{t('Base UI: keine Tabelle in 1.9.0 — Eigenbau. 132 Zeilen.')}</li>
+					<li>{t('Base UI: keine Tabelle in {{version}} — Eigenbau. 132 Zeilen.', { version: e.versionen['base-ui'].replace('Base UI ', '') })}</li>
 				</ul>
 				<h3>{t('Pflichtfeld mit Fehlermeldung als Alert')}</h3>
 				<ul className="prose">
@@ -1044,7 +1060,12 @@ export function ReuseHeadless() {
 					</li>
 					<li>
 						{t(
-							'Langsame Farbübergänge: Das Default-Theme blendet Hintergrund, Text und Rahmen gleichzeitig über 0,5 s; tauscht ein Button nach einem Klick Vorder- und Hintergrund, fällt der Kontrast kurz auf 1,2:1 (K5).',
+							'Fokus im Hochkontrastmodus: Beim gewählten Reiter von kol-tabs ist der Fokus nicht von der Auswahl zu unterscheiden — die einzige Prüfung, die in allen drei Läufen scheitert, und sie trifft KoliBri, nicht die Headless-Nachbauten (K10).',
+						)}
+					</li>
+					<li>
+						{t(
+							'Langsame Farbübergänge: Das Default-Theme blendet Hintergrund, Text und Rahmen gleichzeitig über 0,5 s; tauscht ein Zustand Vorder- und Hintergrund, kann der Kontrast im Übergang kurz einbrechen (K5).',
 						)}
 					</li>
 					<li>
@@ -1065,7 +1086,7 @@ export function ReuseHeadless() {
 				<h2 id="headless-potenziale">{t('Optimierungsplan')}</h2>
 				<p className="section-intro">
 					{t(
-						'Die offenen Hebel, nach gemessener Wirkung sortiert und dem richtigen Adressaten zugeordnet: F für Fink, K für KoliBri. „Gemessen“ heißt in diesem Messlauf belegt, „geschätzt“ aus Paketinhalten abgeleitet. F1 ist in Fink 0.1.10 umgesetzt und steht zur Einordnung mit in der Tabelle.',
+						'Die offenen Hebel, nach gemessener Wirkung sortiert und dem richtigen Adressaten zugeordnet: F für Fink, K für KoliBri. „Gemessen“ heißt in diesem Messlauf belegt, „geschätzt“ aus Paketinhalten abgeleitet, „gefolgert“ aus Code oder Regeln abgeleitet.',
 					)}
 				</p>
 				<Tabelle
@@ -1076,7 +1097,7 @@ export function ReuseHeadless() {
 				<p className="section-intro">
 					<strong>{t('Erwartetes Bild:')}</strong>{' '}
 					{t(
-						'Eine volle Fink-Seite lädt heute {{fink}}. KoliBri pur lädt mit demselben React-Adapter {{react}}, ohne Lazy-Loader {{ohne}}, als Web Components {{wc}}. F1 (den doppelten KoliBri-Build) hat Fink 0.1.10 umgesetzt, F2 zielt auf den Abstand zwischen Fink und KoliBri pur, K1 auf das Theme, das jede KoliBri-Seite vorab lädt. Zum Vergleich: React Aria {{aria}}, Ark UI {{ark}}, Base UI {{base}}, Lion {{lion}}.',
+						'Eine volle Fink-Seite lädt heute {{fink}}. KoliBri pur lädt mit demselben React-Adapter {{react}}, ohne Lazy-Loader {{ohne}}, als Web Components {{wc}}. F1 zielt auf den Abstand zwischen Fink und KoliBri pur, K1 auf das Theme, das jede KoliBri-Seite vorab lädt. Zum Vergleich: React Aria {{aria}}, Ark UI {{ark}}, Base UI {{base}}, Lion {{lion}}.',
 						{
 							fink: kb(finkAlle),
 							react: kb(kolibriReactAlle),
@@ -1095,7 +1116,7 @@ export function ReuseHeadless() {
 				<h2 id="headless-empfehlung">{t('Gesamtfazit')}</h2>
 				<p className="section-intro">
 					{t(
-						'Die Waage in einem Bild: KoliBri spart {{min}} bis {{max}} Zeilen eigenen Code und kostet dafür, mit einem Theme als Web Components gemessen, {{kbMin}} bis {{kbMax}} KB mehr auf einer vollen Seite und hat die kleinste Gemeinde; die feste innere Struktur ist gewollt, sie macht Barrierefreiheit verbindlich. Die Headless-Basen kaufen Lade-Größe, tiefere Widget-Logik und freies DOM mit dem Aufwand, Gestaltung, Hochkontrastmodus und Anzeige-Bausteine selbst zu bauen und auf Dauer zu pflegen und zu verantworten. Fink {{version}} lädt auf derselben Seite {{fink}}; den doppelten KoliBri-Build im React-Weg (F1) hat Fink mit 0.1.10 beseitigt, {{schicht}} entfallen auf die Fink-Schicht — der größte offene Hebel bei Fink selbst (F2).',
+						'Die Waage in einem Bild: KoliBri spart {{min}} bis {{max}} Zeilen eigenen Code und kostet dafür, mit einem Theme als Web Components gemessen, {{kbMin}} bis {{kbMax}} KB mehr auf einer vollen Seite und hat die kleinste Gemeinde; die feste innere Struktur ist gewollt, sie macht Barrierefreiheit verbindlich. Die Headless-Basen kaufen Lade-Größe, tiefere Widget-Logik und freies DOM mit dem Aufwand, Gestaltung, Hochkontrastmodus und Anzeige-Bausteine selbst zu bauen und auf Dauer zu pflegen und zu verantworten. Fink {{version}} lädt auf derselben Seite {{fink}}; {{schicht}} davon entfallen auf die Fink-Schicht — der größte offene Hebel bei Fink selbst (F1).',
 						{
 							min: zahl(rundeHundert(mehrMin)),
 							max: zahl(rundeHundert(mehrMax)),
@@ -1128,7 +1149,7 @@ export function ReuseHeadless() {
 					<li>{t('Grundbausteine in React: Base UI. Datumswahl und Tabelle fehlen.')}</li>
 					<li>
 						{t(
-							'Für Fink bleibt KoliBri die tragfähigere Basis. Der Preis ist die Lade-Größe; die größten offenen Hebel sind die Fink-Schicht (F2) und das Nachladen der Theme-Stile (K1); den doppelten KoliBri-Build im React-Weg (F1) hat Fink 0.1.10 beseitigt.',
+							'Für Fink bleibt KoliBri die tragfähigere Basis. Der Preis ist die Lade-Größe; die größten offenen Hebel sind die Fink-Schicht (F1) und das Nachladen der Theme-Stile (K1).',
 						)}
 					</li>
 				</ul>
@@ -1178,7 +1199,7 @@ node node_modules/vite/bin/vite.js preview --config vite.stichprobe.config.ts --
 				<ul className="prose">
 					<li>
 						{t(
-							'Die Vorgabe ist KoliBris Verhalten; die Prüfungen belegen Gleichstand, keinen Vorsprung. Unabhängig von KoliBri sind nur axe-core, Reflow und Konsolenfehler.',
+							'Die Vorgabe ist KoliBris Verhalten; die Prüfungen belegen fast Gleichstand (eine stabile Abweichung bei KoliBri, K10), keinen Vorsprung. Unabhängig von KoliBri sind nur axe-core, Reflow, Konsolenfehler und die Fokusanzeige im Hochkontrastmodus.',
 						)}
 					</li>
 					<li>
@@ -1192,8 +1213,7 @@ node node_modules/vite/bin/vite.js preview --config vite.stichprobe.config.ts --
 					</li>
 					<li>
 						{t(
-							'Die Referenz „KoliBri pur“ misst geladene Bytes und dass die Komponenten rendern; die Verhaltensprüfungen laufen auf den Fink-Seiten, nicht auf KoliBri pur. Die Wirkung von F1 ist an Fink gemessen (0.1.8 gegen {{version}}), enthält aber zugleich den Wechsel auf KoliBri {{kolibri}}.',
-							{ version: finkVersion, kolibri: kolibriVersion },
+							'Die Referenz „KoliBri pur“ misst geladene Bytes und dass die Komponenten rendern; die Verhaltensprüfungen laufen auf den Fink-Seiten, nicht auf KoliBri pur. Den Tabs-Fund (K10) bestätigt ein Bildvergleich auf der Seite von KoliBri pur, keine Prüfung des Prüfstands.',
 						)}
 					</li>
 					<li>

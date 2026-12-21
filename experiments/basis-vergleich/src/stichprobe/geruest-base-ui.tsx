@@ -1,7 +1,7 @@
 /** Rahmen der Base-UI-Seiten der Stichprobe. Prüfstand, zählt nicht zum Aufwand. */
 import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fink-ui/components/dist/fink/tokens.css';
+import '../shared/fink-tokens.css';
 import '../shared/page.css';
 
 export function baseUiSeite(titel: string, bereich: string, inhalt: ReactNode) {

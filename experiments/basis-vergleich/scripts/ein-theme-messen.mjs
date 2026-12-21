@@ -35,7 +35,7 @@ const SE = process.env.SE === '1';
 const NUR_KOLIBRI = process.env.NUR_KOLIBRI === '1';
 const server = startPreview(PORT, NUR_KOLIBRI ? 'dist-je-seite' : SE ? 'dist-ein-theme-se' : 'dist-ein-theme');
 await bereit([PORT]);
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 const out = {};
 try {
 	for (const p of NUR_KOLIBRI ? pfade.filter((x) => x.startsWith('ein-theme')) : pfade) out[p] = await messen(browser, `http://localhost:${PORT}/${p}.html`);

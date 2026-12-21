@@ -151,7 +151,7 @@ mkdirSync(resolve(root, 'results'), { recursive: true });
 
 const servers = SEITEN.map((s) => startPreview(s.port, s.dist));
 await bereit(SEITEN.map((s) => s.port));
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 try {
 	for (const seite of SEITEN) {
 		console.log(`Messe ${seite.version} …`);

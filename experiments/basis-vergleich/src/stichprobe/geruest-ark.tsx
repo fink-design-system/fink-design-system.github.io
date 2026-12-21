@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { LocaleProvider } from '@ark-ui/react';
-import '@fink-ui/components/dist/fink/tokens.css';
+import '../shared/fink-tokens.css';
 import '../shared/page.css';
 
 export function arkSeite(titel: string, bereich: string, inhalt: ReactNode) {

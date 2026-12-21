@@ -15,4 +15,4 @@ export function TabelleDemo() {
 	);
 }
 
-/** Base UI 1.9.0 liefert keinen Kalender (keine Datumswahl): hier steht nur der Hinweis. */
+/** Base UI 1.10.0 liefert keinen Kalender (keine Datumswahl): hier steht nur der Hinweis. */

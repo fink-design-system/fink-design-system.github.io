@@ -3,8 +3,10 @@
  * 5.0.0-beta.3 ist darin eingebündelt). Diese Datei ist nur Prüfstand. Der gezählte Aufwand sind die
  * Fink-Quellen (siehe scripts/measure.mjs).
  */
-import '@fink-ui/components/dist/fink/fonts.css';
-import '@fink-ui/components/dist/fink/tokens.css';
+import '@fink-ui/react/fink.css';
+import '@fink-ui/theme-default/fink.css';
+import '@fink-ui/theme-default/auto'; // meldet das Fink-Theme an (die Bibliothek bringt keins mit)
+import '../shared/fink-tokens.css';
 import '../shared/page.css';
 import { createRoot } from 'react-dom/client';
 import { FinkFileUpload, FinkProvider, FinkTagInput } from '@fink-ui/react';

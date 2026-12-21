@@ -6,7 +6,7 @@ import { reuse } from '../catalog/reuse';
  * Ermittelt zur Build-Zeit, welche KoliBri-Komponenten die Showcase (Patterns, Kompositionen, Doku)
  * und die Fink-Komponenten tatsächlich verwenden.
  */
-// Der Headless-Report ist vorerst nicht veröffentlicht und zählt deshalb nicht mit.
+// Der Headless-Report misst KoliBri, statt es einzusetzen, und zählt deshalb nicht mit.
 const sources = import.meta.glob(['../**/*.tsx', '../**/*.ts', '!../i18n/**', '!../pages/ReuseHeadless.tsx', '!../site/headless-ergebnis.ts'], {
 	query: '?raw',
 	import: 'default',

@@ -17,7 +17,13 @@ export default defineConfig({
 		trace: 'off',
 		locale: 'de-DE',
 	},
-	projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+	projects: [
+		{
+			name: 'chromium',
+			// PW_CHROMIUM: eigener Chromium-Pfad, wenn die Browser-Fassung der gepinnten Playwright-Version fehlt.
+			use: { ...devices['Desktop Chrome'], ...(process.env.PW_CHROMIUM ? { launchOptions: { executablePath: process.env.PW_CHROMIUM } } : {}) },
+		},
+	],
 	webServer: [
 		{
 			command: 'node node_modules/vite/bin/vite.js preview --config vite.stichprobe.config.ts --port 4319 --strictPort',

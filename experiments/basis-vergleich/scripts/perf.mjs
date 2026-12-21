@@ -1,6 +1,6 @@
 /**
  * Renderzeit, Stilberechnung und JS-Speicher mit vielen KoliBri-Komponenten auf einer Seite.
- * Fragen: Wie unterscheiden sich die KoliBri-Versionen von 4.5 bis 5.0? Was kostet die Gestaltung mit und
+ * Fragen: Wie unterscheiden sich die KoliBri-Versionen von 4.5 bis 5.0.0-rc.0? Was kostet die Gestaltung mit und
  * ohne Icon-CSS? Gemessen wird KoliBri pur: Kern, Default-Theme, keine Fink-Bestandteile — die Seiten baut
  * dieses Skript selbst je .kolibri-Version (PAGES=kolibri-perf). Schreibt results/perf.json und PERF.md.
  */
@@ -15,8 +15,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const RUNS = 7;
 const PER_TYPE = 150;
 
-/** Verglichene Versionen (Schlüssel aus kolibri-versions.mjs): der gzip-Höchststand, die Wende 4.6 und die neuesten Vorabversionen. */
-const KEYS = ['4.5', '4.6', '4.7-rc1', '4.7-rc3', '5.0-beta4'];
+/** Verglichene Versionen (Schlüssel aus kolibri-versions.mjs): der gzip-Höchststand, die Wende 4.6, die neueste 4.x-Fassung und die 5.0-Linie bis zur Fassung in Fink 0.9.2. */
+const KEYS = ['4.5', '4.6', '4.7', '5.0-beta4', '5.0-rc0'];
 
 const VARIANTS = KEYS.map((key, i) => ({ id: key, dist: `dist-einzeln/kolibri-perf-${key}`, port: 4335 + i }));
 
@@ -110,7 +110,7 @@ if (nurAusgabe) {
 async function messen() {
 	const servers = VARIANTS.map((v) => startPreview(v.port, v.dist));
 	await bereit(VARIANTS.map((v) => v.port));
-	const browser = await chromium.launch();
+	const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 	const ergebnis = {};
 	try {
 		for (const scenario of SCENARIOS) {
