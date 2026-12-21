@@ -29,12 +29,12 @@ export const composition: Record<string, string> = {
 		'Prepared measurements from the baseline comparison of 28 Nov 2026, on dedicated pages.',
 	'Anteile von KoliBri und Fink – in Komponenten, in der Abdeckung der Vergleichsmatrix und in den geladenen Bytes.':
 		'Shares of KoliBri and Fink – in components, in comparison-matrix coverage and in loaded bytes.',
-	'Einbindungsgröße, Renderzeit und JS-Speicher der KoliBri-Versionen von 4.0.3 bis 5.0.0-beta.4.':
-		'Bundle size, render time and JS memory of the KoliBri versions from 4.0.3 to 5.0.0-beta.4.',
+	'Einbindungsgröße, Renderzeit und JS-Speicher der KoliBri-Versionen von 4.0.3 bis 5.0.0-rc.0.':
+		'Bundle size, render time and JS memory of the KoliBri versions from 4.0.3 to 5.0.0-rc.0.',
 	'Report öffnen': 'Open report',
 	'← Zurück zur Übersicht': '← Back to overview',
-	'Der Basisvergleich vom 28.11.2026 und die Abdeckung der Vergleichsmatrix, als eigene Seiten.':
-		'The baseline comparison of 28 Nov 2026 and the comparison-matrix coverage, on dedicated pages.',
+	'Der Basisvergleich vom 21.12.2026 (Fink 0.9.2, KoliBri 5.0.0-rc.0) und die Abdeckung der Vergleichsmatrix, als eigene Seiten.':
+		'The baseline comparison of 21 Dec 2026 (Fink 0.9.2, KoliBri 5.0.0-rc.0) and the comparison-matrix coverage, on dedicated pages.',
 	'Die komplette Abdeckungsmatrix gegen MUI, Vuetify, Material 3, Carbon und Ant Design.':
 		'The complete coverage matrix against MUI, Vuetify, Material 3, Carbon and Ant Design.',
 };

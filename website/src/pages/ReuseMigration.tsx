@@ -2,7 +2,7 @@ import { FinkPageHeader } from '@fink-ui/react';
 import { t } from '../i18n';
 import { DocTable } from '../site/DocTable';
 
-/** Die 1:1-Komponenten nach Gruppen, Stand 27.11.2026 (docs/components-mapping.md); bei einem neuen Mapping-Stand hier nachziehen. */
+/** Die 1:1-Komponenten nach Gruppen, Stand Fink 0.9.2 mit KoliBri 5.0.0-rc.0 (docs/components-mapping.md, gegen die installierte KoliBri-Version geprüft); bei einem neuen Mapping-Stand hier nachziehen. */
 const kolibriGroups = [
 	{ group: 'Aktionen', tags: 'fink-button, fink-button-link, fink-link, fink-link-button, fink-split-button, fink-popover-button, fink-toolbar' },
 	{
@@ -15,25 +15,28 @@ const kolibriGroups = [
 		group: 'Inhalt',
 		tags: 'fink-heading, fink-card, fink-accordion, fink-details, fink-table-stateful, fink-table-stateless, fink-image, fink-icon, fink-avatar, fink-quote, fink-abbr, fink-kolibri, fink-version',
 	},
-	{ group: 'Überlagerungen', tags: 'fink-dialog, fink-drawer' },
+	{ group: 'Überlagerungen', tags: 'fink-dialog, fink-drawer, fink-modal (veraltet)' },
 ] as const;
 
-/** Umstiegstabelle, Stand 27.11.2026 (docs/migration.md). */
+/** Umstiegstabelle nach docs/migration.md, Pakete und Theme-Anmeldung auf Fink 0.9.2 nachgezogen. */
 const vorherNachher = [
-	{ vorher: 'KoliBri 4.7.0-rc.1', nachher: 'KoliBri 5.0.0-beta.3' },
+	{ vorher: 'KoliBri 4.7.0-rc.1', nachher: 'KoliBri 5.0.0-rc.0' },
 	{ vorher: 'KoliBri-Elemente kol-* (<kol-button>)', nachher: 'alle Elemente fink-* (<fink-button>)' },
 	{ vorher: 'React KolButton', nachher: 'React, Vue und Angular FinkButton' },
-	{ vorher: 'registerFink() aus @fink/theme', nachher: 'defineCustomElements() aus dem Adapter (React: weiterhin auch über FinkProvider)' },
-	{ vorher: '@fink/tokens als eigenes Paket', nachher: 'Tokens im privaten Theme; zur Laufzeit tokens, cssVar, brandThemes aus dem Adapter' },
+	{
+		vorher: 'registerFink() aus @fink/theme',
+		nachher: 'Theme anmelden (@fink-ui/theme-default/auto oder registerFinkTheme), dann defineCustomElements() aus dem Adapter (React: auch über FinkProvider)',
+	},
+	{ vorher: '@fink/tokens als eigenes Paket', nachher: 'Tokens im Paket @fink-ui/theme-default (tokens, cssVar, defineFinkTheme)' },
 	{
 		vorher: '@fink/tokens/tokens.css plus fink-sync-icons im App-Build',
-		nachher: 'ein Stylesheet: @fink/react/fink.css (bzw. @fink/vue, @fink/angular, @fink/components)',
+		nachher: 'zwei Stylesheets: @fink-ui/react/fink.css (bzw. @fink-ui/vue, @fink-ui/angular, @fink-ui/components) und @fink-ui/theme-default/fink.css',
 	},
-	{ vorher: 'mehrere Pakete installieren', nachher: 'genau ein Paket: der Adapter des Frameworks, alles andere kommt mit' },
+	{ vorher: 'mehrere Pakete installieren', nachher: 'zwei Pakete: der Adapter des Frameworks und @fink-ui/theme-default' },
 	{ vorher: 'Typen FinkAvatar, FinkImage (Daten von Avatar-Gruppe, Bildliste)', nachher: 'FinkAvatarItem, FinkImageItem' },
 	{
 		vorher: 'registerFink({ includeBrandThemes, language, detect })',
-		nachher: 'Marken-Themes sind immer registriert; Sprache aus <html lang>, Theme aus data-theme',
+		nachher: 'Themes meldet die Anwendung selbst an (registerFinkTheme, addFinkThemes); Sprache aus <html lang>, Theme aus data-theme',
 	},
 ] as const;
 
@@ -47,7 +50,7 @@ export function ReuseMigration() {
 			<FinkPageHeader
 				_heading={t('Migration & Mapping')}
 				_description={t(
-					'Das Lösungskonzept hinter der Zusammensetzung: Was KoliBri erfüllt, bleibt 1:1 KoliBri und wird nur unter dem Präfix fink- registriert – Anwendungen sehen nie kol-*. Eigene Komponenten entstehen nur für echte Lücken. Stand 27.11.2026, KoliBri 5.0.0-beta.3.',
+					'Das Lösungskonzept hinter der Zusammensetzung: Was KoliBri erfüllt, bleibt 1:1 KoliBri und wird nur unter dem Präfix fink- registriert – Anwendungen sehen nie kol-*. Eigene Komponenten entstehen nur für echte Lücken. Stand 21.12.2026: Fink 0.9.2, KoliBri 5.0.0-rc.0.',
 				)}
 			/>
 
@@ -56,7 +59,7 @@ export function ReuseMigration() {
 				<ul className="prose">
 					<li>
 						{t(
-							'1:1 übernehmen: Der Global Script in @fink/components registriert alle KoliBri-Komponenten mit transformTagName kol-* → fink-*. Props und Verhalten bleiben unverändert KoliBri; im DOM heißen sie fink-*, in React, Vue und Angular Fink* (FinkButton).',
+							'1:1 übernehmen: Der Global Script in @fink-ui/components registriert alle KoliBri-Komponenten mit transformTagName kol-* → fink-*. Props und Verhalten bleiben unverändert KoliBri; im DOM heißen sie fink-*, in React, Vue und Angular Fink* (FinkButton).',
 						)}
 					</li>
 					<li>
@@ -77,14 +80,16 @@ export function ReuseMigration() {
 				</ul>
 				<p className="section-intro">
 					{t(
-						'Stand des Mappings (27.11.2026): 50 Komponenten 1:1 unter dem Fink-Präfix, dazu 47 eigene Fink-Komponenten (Kompositionen, Muster-Bausteine, Layout-Primitive). Die Live-Zählung mit Nutzung aller Komponenten steht auf der Übersichtsseite.',
+						'Stand des Mappings (Fink 0.9.2, KoliBri 5.0.0-rc.0): 50 Komponenten 1:1 unter dem Fink-Präfix, dazu 47 eigene Fink-Komponenten (Kompositionen, Muster-Bausteine, Layout-Primitive). Die Live-Zählung mit Nutzung aller Komponenten steht auf der Übersichtsseite.',
 					)}
 				</p>
 			</section>
 
 			<section className="section" aria-labelledby="migration-groups">
 				<h2 id="migration-groups">{t('KoliBri 1:1 unter dem Fink-Präfix')}</h2>
-				<p className="section-intro">{t('Gruppiert nach Aufgabe; fink-modal ist veraltet und wird nicht mehr registriert.')}</p>
+				<p className="section-intro">
+					{t('Gruppiert nach Aufgabe; fink-modal ist in KoliBri veraltet, wird aber weiter registriert und steht nur zur Vollständigkeit in der Liste.')}
+				</p>
 				<DocTable
 					label={t('KoliBri-Komponenten 1:1 unter dem Fink-Präfix, nach Gruppen')}
 					columns={[
@@ -117,17 +122,25 @@ export function ReuseMigration() {
 				<ol className="prose">
 					<li>
 						{t(
-							'Nur den Adapter eintragen (@fink/react, @fink/vue, @fink/angular; ohne Framework @fink/components), andere @fink/*- und @public-ui/*-Pakete entfernen.',
+							'Den Adapter (@fink-ui/react, @fink-ui/vue, @fink-ui/angular; ohne Framework @fink-ui/components) und das Theme-Paket @fink-ui/theme-default eintragen, andere @fink-ui/*- und @public-ui/*-Pakete entfernen.',
 						)}
 					</li>
-					<li>{t("import '@fink/react/fink.css' statt @fink/tokens/tokens.css; Icon-Font-Kopien im App-Build entfernen.")}</li>
-					<li>{t('Beim Start await defineCustomElements() aufrufen (vorher <html lang> und optional data-theme setzen) bzw. FinkProvider verwenden.')}</li>
+					<li>
+						{t(
+							"import '@fink-ui/react/fink.css' und '@fink-ui/theme-default/fink.css' statt @fink/tokens/tokens.css; Icon-Font-Kopien im App-Build entfernen.",
+						)}
+					</li>
+					<li>
+						{t(
+							"Beim Start erst ein Theme anmelden (import '@fink-ui/theme-default/auto' oder registerFinkTheme), dann await defineCustomElements() aufrufen (vorher <html lang> und optional data-theme setzen) bzw. FinkProvider verwenden.",
+						)}
+					</li>
 					<li>
 						{t(
 							'In Templates, Selektoren und Tests kol-<name> durch fink-<name> ersetzen, in React, Vue und Angular Kol<Name> durch Fink<Name>. Nicht ersetzen: CSS-Klassen (.kol-button), BEM-Klassen (kol-alert__closer), CSS-Variablen (--kol-surface), Übersetzungsschlüssel.',
 						)}
 					</li>
-					<li>{t('Angular: Komponenten aus @fink/angular importieren (FinkButton, Selektor fink-button).')}</li>
+					<li>{t('Angular: Komponenten aus @fink-ui/angular importieren (FinkButton, Selektor fink-button).')}</li>
 				</ol>
 			</section>
 		</>
