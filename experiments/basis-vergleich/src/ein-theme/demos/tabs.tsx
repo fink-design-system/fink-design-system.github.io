@@ -1,5 +1,5 @@
 /** Anwendung von Tabs auf KoliBri pur mit React-Adapter. Prüfstand. */
-import { KolTabs } from '@public-ui/react-v19';
+import { KolTabs } from '@public-ui/react';
 import { REITER } from '../../stichprobe/tabs/vorgabe';
 
 export function TabsDemo() {

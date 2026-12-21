@@ -76,7 +76,7 @@ async function measurePage(browser, url) {
 async function loaded() {
 	const servers = Object.entries(PORTS).map(([dist, port]) => startPreview(port, dist));
 	await bereit(Object.values(PORTS));
-	const browser = await chromium.launch();
+	const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 	const out = {};
 	try {
 		for (const [id, v] of Object.entries(VARIANTS)) {

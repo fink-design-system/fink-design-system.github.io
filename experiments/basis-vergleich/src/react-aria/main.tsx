@@ -1,5 +1,5 @@
 /** Prüfstand der Variante React Aria. Zählt nicht zum Aufwand. */
-import '@fink-ui/components/dist/fink/tokens.css';
+import '../shared/fink-tokens.css';
 import '../shared/page.css';
 import './styles.css';
 import { createRoot } from 'react-dom/client';

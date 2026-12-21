@@ -7,6 +7,7 @@
  *
  * Schreibt results/hochrechnung.json und den Abschnitt in STICHPROBE.md. Vorher `pnpm stichprobe:messen`.
  */
+import { finkThemeAnteil } from './fink-theme-anteil.mjs';
 import { execFile } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -18,7 +19,7 @@ import { ART_FOLGE, ARTEN, BESTAND, KOMPONENTEN, PAAR, VARIANTEN } from '../stic
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
 const finkRepo = process.env.FINK_REPO ?? resolve(root, '../../../component-library');
-const FINK_TAG = process.env.FINK_TAG ?? 'v0.1.12';
+const FINK_TAG = process.env.FINK_TAG ?? 'v0.9.2';
 const gitShow = promisify(execFile);
 const messung = JSON.parse(readFileSync(resolve(root, 'results/stichprobe.json'), 'utf8'));
 
@@ -66,7 +67,9 @@ async function finkEcht() {
 	const localesText = await finkText('i18n/locales.ts');
 	const de = localesText.slice(localesText.indexOf('export const de'), localesText.indexOf('export const en'));
 	const texteGesamt = countLocalesBlockText(de);
-	const HELFER = ['utils/highlight.ts', 'utils/resolve-color.ts', 'utils/shared.ts', 'utils/tone.ts', 'utils/viewport-inset.ts'];
+	const HELFER = ['utils/filled-slots.ts', 'utils/highlight.ts', 'utils/resolve-color.ts', 'utils/shared.ts', 'utils/theme-host.ts', 'utils/tone.ts', 'utils/viewport-inset.ts'];
+	// Theme-Anteil der Komponenten (seit 0.9 im Theme-Paket, siehe fink-theme-anteil.mjs).
+	const themeCss = await finkThemeAnteil(finkRepo, FINK_TAG);
 	const helferZeilen = {};
 	for (const h of HELFER) {
 		const c = countText(await finkText(h), h);
@@ -79,9 +82,10 @@ async function finkEcht() {
 			const text = await finkText(`components/${name}/${name}.tsx`);
 			const quelle = countText(text, `${name}.tsx`);
 			const stil = countText(await finkText(`components/${name}/${name}.css`), `${name}.css`);
+			const theme = themeCss[name] ? countText(themeCss[name], `${name}.theme.css`) : { logic: 0, style: 0 };
 			const imports = HELFER.filter((h) => text.includes(`utils/${h.split('/')[1].replace('.ts', '')}`));
 			const nutztTexte = /finkI18n|i18n\/index|i18n\/locales|msgLit|t\(/.test(text);
-			komponenten.push({ art, name, zeilen: quelle.logic + quelle.style + stil.logic + stil.style, hilfen: imports, nutztTexte });
+			komponenten.push({ art, name, zeilen: quelle.logic + quelle.style + stil.logic + stil.style + theme.logic + theme.style, hilfen: imports, nutztTexte });
 		}
 	}
 

@@ -301,7 +301,7 @@ if (nurAusgabe) {
 
 	const servers = Object.entries(ports).map(([dist, p]) => startPreview(p, dist));
 	await bereit(Object.values(ports));
-	const browser = await chromium.launch();
+	const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 	try {
 		for (const row of rows) {
 			console.log(`Messe KoliBri ${row.version} …`);

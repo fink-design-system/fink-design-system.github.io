@@ -1,6 +1,6 @@
 {
-	"stand": "2026-12-11",
-	"finkTag": "v0.1.12",
+	"stand": "2026-12-21",
+	"finkTag": "v0.9.2",
 	"code": {
 		"input-text": {
 			"fink": null,
@@ -9,12 +9,12 @@
 				"style": 46,
 				"files": [
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/input-text/react-aria.tsx",
+						"file": "src/stichprobe/input-text/react-aria.tsx",
 						"logic": 40,
 						"style": 0
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/input-text/react-aria.css",
+						"file": "src/stichprobe/input-text/react-aria.css",
 						"logic": 0,
 						"style": 46
 					}
@@ -26,7 +26,7 @@
 				"style": 43,
 				"files": [
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/input-text/lion.ts",
+						"file": "src/stichprobe/input-text/lion.ts",
 						"logic": 45,
 						"style": 43
 					}
@@ -38,12 +38,12 @@
 				"style": 46,
 				"files": [
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/input-text/ark.tsx",
+						"file": "src/stichprobe/input-text/ark.tsx",
 						"logic": 32,
 						"style": 0
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/input-text/ark.css",
+						"file": "src/stichprobe/input-text/ark.css",
 						"logic": 0,
 						"style": 46
 					}
@@ -55,12 +55,12 @@
 				"style": 46,
 				"files": [
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/input-text/base-ui.tsx",
+						"file": "src/stichprobe/input-text/base-ui.tsx",
 						"logic": 32,
 						"style": 0
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/input-text/base-ui.css",
+						"file": "src/stichprobe/input-text/base-ui.css",
 						"logic": 0,
 						"style": 46
 					}
@@ -75,12 +75,12 @@
 				"style": 18,
 				"files": [
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/dialog/react-aria.tsx",
+						"file": "src/stichprobe/dialog/react-aria.tsx",
 						"logic": 19,
 						"style": 0
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/dialog/react-aria.css",
+						"file": "src/stichprobe/dialog/react-aria.css",
 						"logic": 0,
 						"style": 18
 					}
@@ -92,7 +92,7 @@
 				"style": 15,
 				"files": [
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/dialog/lion.ts",
+						"file": "src/stichprobe/dialog/lion.ts",
 						"logic": 35,
 						"style": 15
 					}
@@ -104,12 +104,12 @@
 				"style": 26,
 				"files": [
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/dialog/ark.tsx",
+						"file": "src/stichprobe/dialog/ark.tsx",
 						"logic": 20,
 						"style": 0
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/dialog/ark.css",
+						"file": "src/stichprobe/dialog/ark.css",
 						"logic": 0,
 						"style": 26
 					}
@@ -121,12 +121,12 @@
 				"style": 26,
 				"files": [
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/dialog/base-ui.tsx",
+						"file": "src/stichprobe/dialog/base-ui.tsx",
 						"logic": 22,
 						"style": 0
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/dialog/base-ui.css",
+						"file": "src/stichprobe/dialog/base-ui.css",
 						"logic": 0,
 						"style": 26
 					}
@@ -141,12 +141,12 @@
 				"style": 51,
 				"files": [
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/tabs/react-aria.tsx",
+						"file": "src/stichprobe/tabs/react-aria.tsx",
 						"logic": 26,
 						"style": 0
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/tabs/react-aria.css",
+						"file": "src/stichprobe/tabs/react-aria.css",
 						"logic": 0,
 						"style": 51
 					}
@@ -158,7 +158,7 @@
 				"style": 52,
 				"files": [
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/tabs/lion.ts",
+						"file": "src/stichprobe/tabs/lion.ts",
 						"logic": 44,
 						"style": 52
 					}
@@ -170,12 +170,12 @@
 				"style": 52,
 				"files": [
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/tabs/ark.tsx",
+						"file": "src/stichprobe/tabs/ark.tsx",
 						"logic": 26,
 						"style": 0
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/tabs/ark.css",
+						"file": "src/stichprobe/tabs/ark.css",
 						"logic": 0,
 						"style": 52
 					}
@@ -187,12 +187,12 @@
 				"style": 52,
 				"files": [
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/tabs/base-ui.tsx",
+						"file": "src/stichprobe/tabs/base-ui.tsx",
 						"logic": 26,
 						"style": 0
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/tabs/base-ui.css",
+						"file": "src/stichprobe/tabs/base-ui.css",
 						"logic": 0,
 						"style": 52
 					}
@@ -207,12 +207,12 @@
 				"style": 43,
 				"files": [
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/table-stateful/react-aria.tsx",
+						"file": "src/stichprobe/table-stateful/react-aria.tsx",
 						"logic": 59,
 						"style": 0
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/table-stateful/react-aria.css",
+						"file": "src/stichprobe/table-stateful/react-aria.css",
 						"logic": 0,
 						"style": 43
 					}
@@ -224,7 +224,7 @@
 				"style": 68,
 				"files": [
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/table-stateful/lion.ts",
+						"file": "src/stichprobe/table-stateful/lion.ts",
 						"logic": 63,
 						"style": 68
 					}
@@ -236,12 +236,12 @@
 				"style": 69,
 				"files": [
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/table-stateful/ark.tsx",
+						"file": "src/stichprobe/table-stateful/ark.tsx",
 						"logic": 63,
 						"style": 0
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/table-stateful/ark.css",
+						"file": "src/stichprobe/table-stateful/ark.css",
 						"logic": 0,
 						"style": 69
 					}
@@ -253,12 +253,12 @@
 				"style": 69,
 				"files": [
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/table-stateful/base-ui.tsx",
+						"file": "src/stichprobe/table-stateful/base-ui.tsx",
 						"logic": 63,
 						"style": 0
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/table-stateful/base-ui.css",
+						"file": "src/stichprobe/table-stateful/base-ui.css",
 						"logic": 0,
 						"style": 69
 					}
@@ -268,48 +268,53 @@
 		},
 		"calendar": {
 			"fink": {
-				"logic": 197,
-				"style": 117,
+				"logic": 199,
+				"style": 139,
 				"files": [
 					{
-						"file": "fink@v0.1.12:components/calendar/calendar.tsx",
-						"logic": 181,
+						"file": "fink@v0.9.2:components/calendar/calendar.tsx",
+						"logic": 183,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.1.12:components/calendar/calendar.css",
+						"file": "fink@v0.9.2:components/calendar/calendar.css",
 						"logic": 0,
-						"style": 117
+						"style": 72
 					},
 					{
-						"file": "fink@v0.1.12:utils/shared.ts",
+						"file": "fink@v0.9.2:utils/shared.ts",
 						"logic": 15,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.1.12:i18n/locales.ts (deutsche Texte)",
+						"file": "fink@v0.9.2:theme-default FINK-CALENDAR",
+						"logic": 0,
+						"style": 67
+					},
+					{
+						"file": "fink@v0.9.2:i18n/locales.ts (deutsche Texte)",
 						"logic": 1,
 						"style": 0
 					}
 				],
-				"total": 314
+				"total": 338
 			},
 			"react-aria": {
 				"logic": 89,
 				"style": 116,
 				"files": [
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/calendar/react-aria.tsx",
+						"file": "src/stichprobe/calendar/react-aria.tsx",
 						"logic": 84,
 						"style": 0
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/calendar/react-aria.css",
+						"file": "src/stichprobe/calendar/react-aria.css",
 						"logic": 0,
 						"style": 116
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/calendar/texte.ts",
+						"file": "src/stichprobe/calendar/texte.ts",
 						"logic": 5,
 						"style": 0
 					}
@@ -321,7 +326,7 @@
 				"style": 140,
 				"files": [
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/calendar/lion.ts",
+						"file": "src/stichprobe/calendar/lion.ts",
 						"logic": 55,
 						"style": 140
 					}
@@ -333,17 +338,17 @@
 				"style": 116,
 				"files": [
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/calendar/ark.tsx",
+						"file": "src/stichprobe/calendar/ark.tsx",
 						"logic": 107,
 						"style": 0
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/calendar/ark.css",
+						"file": "src/stichprobe/calendar/ark.css",
 						"logic": 0,
 						"style": 116
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/stichprobe/calendar/texte.ts",
+						"file": "src/stichprobe/calendar/texte.ts",
 						"logic": 5,
 						"style": 0
 					}
@@ -353,78 +358,88 @@
 		},
 		"paar": {
 			"fink": {
-				"logic": 438,
-				"style": 177,
+				"logic": 449,
+				"style": 206,
 				"files": [
 					{
-						"file": "fink@v0.1.12:components/tag-input/tag-input.tsx",
-						"logic": 119,
+						"file": "fink@v0.9.2:components/tag-input/tag-input.tsx",
+						"logic": 122,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.1.12:components/tag-input/tag-input.css",
+						"file": "fink@v0.9.2:components/tag-input/tag-input.css",
 						"logic": 0,
-						"style": 27
+						"style": 28
 					},
 					{
-						"file": "fink@v0.1.12:components/chip/chip.tsx",
-						"logic": 75,
+						"file": "fink@v0.9.2:components/chip/chip.tsx",
+						"logic": 77,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.1.12:components/chip/chip.css",
+						"file": "fink@v0.9.2:components/chip/chip.css",
 						"logic": 0,
-						"style": 4
+						"style": 7
 					},
 					{
-						"file": "fink@v0.1.12:components/file-upload/file-upload.tsx",
-						"logic": 153,
+						"file": "fink@v0.9.2:components/file-upload/file-upload.tsx",
+						"logic": 156,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.1.12:components/file-upload/file-upload.css",
+						"file": "fink@v0.9.2:components/file-upload/file-upload.css",
 						"logic": 0,
-						"style": 146
+						"style": 74
 					},
 					{
-						"file": "fink@v0.1.12:utils/resolve-color.ts",
-						"logic": 53,
+						"file": "fink@v0.9.2:utils/resolve-color.ts",
+						"logic": 56,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.1.12:utils/shared.ts",
+						"file": "fink@v0.9.2:utils/shared.ts",
 						"logic": 15,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.1.12:i18n/locales.ts (deutsche Texte)",
+						"file": "fink@v0.9.2:theme-default FINK-TAG-INPUT",
+						"logic": 0,
+						"style": 6
+					},
+					{
+						"file": "fink@v0.9.2:theme-default FINK-FILE-UPLOAD",
+						"logic": 0,
+						"style": 91
+					},
+					{
+						"file": "fink@v0.9.2:i18n/locales.ts (deutsche Texte)",
 						"logic": 23,
 						"style": 0
 					}
 				],
-				"total": 615
+				"total": 655
 			},
 			"react-aria": {
 				"logic": 233,
 				"style": 225,
 				"files": [
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/react-aria/TagInput.tsx",
+						"file": "src/react-aria/TagInput.tsx",
 						"logic": 108,
 						"style": 0
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/react-aria/FileUpload.tsx",
+						"file": "src/react-aria/FileUpload.tsx",
 						"logic": 94,
 						"style": 0
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/react-aria/styles.css",
+						"file": "src/react-aria/styles.css",
 						"logic": 0,
 						"style": 225
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/shared/texts.ts",
+						"file": "src/shared/texts.ts",
 						"logic": 31,
 						"style": 0
 					}
@@ -436,22 +451,22 @@
 				"style": 269,
 				"files": [
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/lion/tag-input.ts",
+						"file": "src/lion/tag-input.ts",
 						"logic": 120,
 						"style": 121
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/lion/file-upload.ts",
+						"file": "src/lion/file-upload.ts",
 						"logic": 57,
 						"style": 103
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/lion/styles.css",
+						"file": "src/lion/styles.css",
 						"logic": 0,
 						"style": 45
 					},
 					{
-						"file": "/private/tmp/claude-501/s/408694926305/scratchpad/wt-basis/experiments/basis-vergleich/src/shared/texts.ts",
+						"file": "src/shared/texts.ts",
 						"logic": 31,
 						"style": 0
 					}
@@ -466,10 +481,10 @@
 			"leer": true,
 			"paar": false,
 			"alle": false,
-			"anfragen": 17,
-			"gzip": 243013,
-			"skripte": 213069,
-			"styles": 29944,
+			"anfragen": 16,
+			"gzip": 185228,
+			"skripte": 183501,
+			"styles": 1727,
 			"schriften": 0
 		},
 		"stichprobe/leer-react-aria": {
@@ -478,9 +493,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 70244,
+			"gzip": 70228,
 			"skripte": 68759,
-			"styles": 1485,
+			"styles": 1469,
 			"schriften": 0
 		},
 		"stichprobe/leer-lion": {
@@ -489,9 +504,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 7462,
+			"gzip": 7446,
 			"skripte": 5977,
-			"styles": 1485,
+			"styles": 1469,
 			"schriften": 0
 		},
 		"stichprobe/leer-ark": {
@@ -500,9 +515,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 70124,
+			"gzip": 70108,
 			"skripte": 68639,
-			"styles": 1485,
+			"styles": 1469,
 			"schriften": 0
 		},
 		"stichprobe/leer-base-ui": {
@@ -511,9 +526,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 69295,
+			"gzip": 69279,
 			"skripte": 67810,
-			"styles": 1485,
+			"styles": 1469,
 			"schriften": 0
 		},
 		"stichprobe/input-text-fink": {
@@ -521,10 +536,10 @@
 			"leer": false,
 			"paar": false,
 			"alle": false,
-			"anfragen": 59,
-			"gzip": 294036,
-			"skripte": 264092,
-			"styles": 29944,
+			"anfragen": 60,
+			"gzip": 236631,
+			"skripte": 234904,
+			"styles": 1727,
 			"schriften": 0
 		},
 		"stichprobe/input-text-react-aria": {
@@ -533,9 +548,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 81037,
+			"gzip": 81027,
 			"skripte": 79348,
-			"styles": 1689,
+			"styles": 1679,
 			"schriften": 0
 		},
 		"stichprobe/input-text-lion": {
@@ -544,9 +559,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 3,
-			"gzip": 30430,
+			"gzip": 30414,
 			"skripte": 28945,
-			"styles": 1485,
+			"styles": 1469,
 			"schriften": 0
 		},
 		"stichprobe/input-text-ark": {
@@ -555,9 +570,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 74488,
+			"gzip": 74474,
 			"skripte": 72796,
-			"styles": 1692,
+			"styles": 1678,
 			"schriften": 0
 		},
 		"stichprobe/input-text-base-ui": {
@@ -566,9 +581,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 78174,
-			"skripte": 76488,
-			"styles": 1686,
+			"gzip": 78328,
+			"skripte": 76653,
+			"styles": 1675,
 			"schriften": 0
 		},
 		"stichprobe/dialog-fink": {
@@ -576,10 +591,10 @@
 			"leer": false,
 			"paar": false,
 			"alle": false,
-			"anfragen": 50,
-			"gzip": 285492,
-			"skripte": 255548,
-			"styles": 29944,
+			"anfragen": 49,
+			"gzip": 227318,
+			"skripte": 225591,
+			"styles": 1727,
 			"schriften": 0
 		},
 		"stichprobe/dialog-react-aria": {
@@ -588,9 +603,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 91427,
+			"gzip": 91412,
 			"skripte": 89833,
-			"styles": 1594,
+			"styles": 1579,
 			"schriften": 0
 		},
 		"stichprobe/dialog-lion": {
@@ -599,9 +614,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 18608,
+			"gzip": 18592,
 			"skripte": 17123,
-			"styles": 1485,
+			"styles": 1469,
 			"schriften": 0
 		},
 		"stichprobe/dialog-ark": {
@@ -610,9 +625,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 91027,
+			"gzip": 91007,
 			"skripte": 89383,
-			"styles": 1644,
+			"styles": 1624,
 			"schriften": 0
 		},
 		"stichprobe/dialog-base-ui": {
@@ -621,9 +636,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 88413,
-			"skripte": 86768,
-			"styles": 1645,
+			"gzip": 89252,
+			"skripte": 87626,
+			"styles": 1626,
 			"schriften": 0
 		},
 		"stichprobe/tabs-fink": {
@@ -631,10 +646,10 @@
 			"leer": false,
 			"paar": false,
 			"alle": false,
-			"anfragen": 38,
-			"gzip": 274828,
-			"skripte": 244884,
-			"styles": 29944,
+			"anfragen": 37,
+			"gzip": 216884,
+			"skripte": 215157,
+			"styles": 1727,
 			"schriften": 0
 		},
 		"stichprobe/tabs-react-aria": {
@@ -643,9 +658,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 101678,
+			"gzip": 101667,
 			"skripte": 99964,
-			"styles": 1714,
+			"styles": 1703,
 			"schriften": 0
 		},
 		"stichprobe/tabs-lion": {
@@ -654,9 +669,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 10234,
+			"gzip": 10218,
 			"skripte": 8749,
-			"styles": 1485,
+			"styles": 1469,
 			"schriften": 0
 		},
 		"stichprobe/tabs-ark": {
@@ -665,9 +680,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 82830,
+			"gzip": 82819,
 			"skripte": 81107,
-			"styles": 1723,
+			"styles": 1712,
 			"schriften": 0
 		},
 		"stichprobe/tabs-base-ui": {
@@ -676,9 +691,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 79972,
-			"skripte": 78249,
-			"styles": 1723,
+			"gzip": 80669,
+			"skripte": 78957,
+			"styles": 1712,
 			"schriften": 0
 		},
 		"stichprobe/table-stateful-fink": {
@@ -687,10 +702,10 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 69,
-			"gzip": 321332,
-			"skripte": 286673,
-			"styles": 29944,
-			"schriften": 4715
+			"gzip": 263666,
+			"skripte": 257228,
+			"styles": 1727,
+			"schriften": 4711
 		},
 		"stichprobe/table-stateful-react-aria": {
 			"variante": "react-aria",
@@ -698,9 +713,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 128274,
+			"gzip": 128256,
 			"skripte": 126605,
-			"styles": 1669,
+			"styles": 1651,
 			"schriften": 0
 		},
 		"stichprobe/table-stateful-lion": {
@@ -709,9 +724,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 9140,
+			"gzip": 9124,
 			"skripte": 7655,
-			"styles": 1485,
+			"styles": 1469,
 			"schriften": 0
 		},
 		"stichprobe/table-stateful-ark": {
@@ -720,9 +735,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 71263,
+			"gzip": 71251,
 			"skripte": 69443,
-			"styles": 1820,
+			"styles": 1808,
 			"schriften": 0
 		},
 		"stichprobe/table-stateful-base-ui": {
@@ -731,9 +746,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 70466,
+			"gzip": 70454,
 			"skripte": 68646,
-			"styles": 1820,
+			"styles": 1808,
 			"schriften": 0
 		},
 		"stichprobe/calendar-fink": {
@@ -741,10 +756,10 @@
 			"leer": false,
 			"paar": false,
 			"alle": false,
-			"anfragen": 39,
-			"gzip": 375296,
-			"skripte": 271963,
-			"styles": 29944,
+			"anfragen": 40,
+			"gzip": 293951,
+			"skripte": 218835,
+			"styles": 1727,
 			"schriften": 73389
 		},
 		"stichprobe/calendar-react-aria": {
@@ -753,9 +768,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 107977,
+			"gzip": 107966,
 			"skripte": 105967,
-			"styles": 2010,
+			"styles": 1999,
 			"schriften": 0
 		},
 		"stichprobe/calendar-lion": {
@@ -764,9 +779,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 3,
-			"gzip": 25533,
+			"gzip": 25517,
 			"skripte": 24048,
-			"styles": 1485,
+			"styles": 1469,
 			"schriften": 0
 		},
 		"stichprobe/calendar-ark": {
@@ -775,9 +790,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 114591,
+			"gzip": 114580,
 			"skripte": 112569,
-			"styles": 2022,
+			"styles": 2011,
 			"schriften": 0
 		},
 		"stichprobe/calendar-base-ui": {
@@ -786,9 +801,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 69485,
+			"gzip": 69469,
 			"skripte": 68000,
-			"styles": 1485,
+			"styles": 1469,
 			"schriften": 0
 		},
 		"stichprobe/alle-fink": {
@@ -797,10 +812,10 @@
 			"paar": false,
 			"alle": true,
 			"anfragen": 87,
-			"gzip": 352455,
-			"skripte": 317796,
-			"styles": 29944,
-			"schriften": 4715
+			"gzip": 294331,
+			"skripte": 287893,
+			"styles": 1727,
+			"schriften": 4711
 		},
 		"stichprobe/alle-react-aria": {
 			"variante": "react-aria",
@@ -808,9 +823,9 @@
 			"paar": false,
 			"alle": true,
 			"anfragen": 2,
-			"gzip": 141963,
+			"gzip": 141952,
 			"skripte": 139901,
-			"styles": 2062,
+			"styles": 2051,
 			"schriften": 0
 		},
 		"stichprobe/alle-lion": {
@@ -819,9 +834,9 @@
 			"paar": false,
 			"alle": true,
 			"anfragen": 3,
-			"gzip": 43781,
+			"gzip": 43765,
 			"skripte": 42296,
-			"styles": 1485,
+			"styles": 1469,
 			"schriften": 0
 		},
 		"stichprobe/alle-ark": {
@@ -830,9 +845,9 @@
 			"paar": false,
 			"alle": true,
 			"anfragen": 2,
-			"gzip": 99087,
+			"gzip": 99075,
 			"skripte": 96836,
-			"styles": 2251,
+			"styles": 2239,
 			"schriften": 0
 		},
 		"stichprobe/alle-base-ui": {
@@ -841,9 +856,9 @@
 			"paar": false,
 			"alle": true,
 			"anfragen": 2,
-			"gzip": 100920,
-			"skripte": 98666,
-			"styles": 2254,
+			"gzip": 102203,
+			"skripte": 99960,
+			"styles": 2243,
 			"schriften": 0
 		},
 		"kolibri": {
@@ -851,10 +866,10 @@
 			"leer": false,
 			"paar": true,
 			"alle": false,
-			"anfragen": 68,
-			"gzip": 408749,
-			"skripte": 305416,
-			"styles": 29944,
+			"anfragen": 74,
+			"gzip": 330132,
+			"skripte": 255016,
+			"styles": 1727,
 			"schriften": 73389
 		},
 		"react-aria": {
@@ -863,9 +878,9 @@
 			"paar": true,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 165689,
+			"gzip": 165675,
 			"skripte": 163419,
-			"styles": 2270,
+			"styles": 2256,
 			"schriften": 0
 		},
 		"lion": {
@@ -874,18 +889,18 @@
 			"paar": true,
 			"alle": false,
 			"anfragen": 6,
-			"gzip": 66745,
-			"skripte": 65126,
-			"styles": 1619,
+			"gzip": 66762,
+			"skripte": 65157,
+			"styles": 1605,
 			"schriften": 0
 		}
 	},
 	"pruefungen": {
 		"Fink": {
 			"kategorien": {
-				"bestanden": 53,
+				"bestanden": 52,
 				"schwankend": 0,
-				"fehlgeschlagen": 0,
+				"fehlgeschlagen": 1,
 				"abweichung": 0,
 				"baustein-fehlt": 0,
 				"pruefstand-grenze": 0
@@ -1664,16 +1679,16 @@
 					"test": "Fokus ist im Hochkontrastmodus sichtbar",
 					"runs": [
 						{
-							"status": "passed"
+							"status": "failed"
 						},
 						{
-							"status": "passed"
+							"status": "failed"
 						},
 						{
-							"status": "passed"
+							"status": "failed"
 						}
 					],
-					"kategorie": "bestanden"
+					"kategorie": "fehlgeschlagen"
 				},
 				{
 					"komponente": "tabs",
@@ -4336,7 +4351,7 @@
 					"test": "Aufbau: Raster mit sieben Wochentagen, Monatstitel, Monatsknöpfen und Legende",
 					"runs": [],
 					"grund": "baustein-fehlt",
-					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"note": "[baustein-fehlt] Base UI 1.10.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
 					"kategorie": "baustein-fehlt"
 				},
 				{
@@ -4344,7 +4359,7 @@
 					"test": "Das gewählte Datum ist ausgewählt und der Einstieg per Tab",
 					"runs": [],
 					"grund": "baustein-fehlt",
-					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"note": "[baustein-fehlt] Base UI 1.10.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
 					"kategorie": "baustein-fehlt"
 				},
 				{
@@ -4352,7 +4367,7 @@
 					"test": "Markierte Tage tragen ihre Erklärung im Namen oder in der Beschreibung",
 					"runs": [],
 					"grund": "baustein-fehlt",
-					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"note": "[baustein-fehlt] Base UI 1.10.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
 					"kategorie": "baustein-fehlt"
 				},
 				{
@@ -4360,7 +4375,7 @@
 					"test": "Pfeiltasten bewegen den Fokus, ohne zu wählen",
 					"runs": [],
 					"grund": "baustein-fehlt",
-					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"note": "[baustein-fehlt] Base UI 1.10.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
 					"kategorie": "baustein-fehlt"
 				},
 				{
@@ -4368,7 +4383,7 @@
 					"test": "Pos1 und Ende führen an den Wochenanfang und das Wochenende",
 					"runs": [],
 					"grund": "baustein-fehlt",
-					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"note": "[baustein-fehlt] Base UI 1.10.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
 					"kategorie": "baustein-fehlt"
 				},
 				{
@@ -4376,7 +4391,7 @@
 					"test": "Bild auf und Bild ab wechseln den Monat",
 					"runs": [],
 					"grund": "baustein-fehlt",
-					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"note": "[baustein-fehlt] Base UI 1.10.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
 					"kategorie": "baustein-fehlt"
 				},
 				{
@@ -4384,7 +4399,7 @@
 					"test": "Enter wählt das fokussierte Datum und meldet es",
 					"runs": [],
 					"grund": "baustein-fehlt",
-					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"note": "[baustein-fehlt] Base UI 1.10.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
 					"kategorie": "baustein-fehlt"
 				},
 				{
@@ -4392,7 +4407,7 @@
 					"test": "Gesperrte Tage sind nicht wählbar, weder per Klick noch per Enter",
 					"runs": [],
 					"grund": "baustein-fehlt",
-					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"note": "[baustein-fehlt] Base UI 1.10.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
 					"kategorie": "baustein-fehlt"
 				},
 				{
@@ -4400,7 +4415,7 @@
 					"test": "Die Monatsknöpfe blättern",
 					"runs": [],
 					"grund": "baustein-fehlt",
-					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"note": "[baustein-fehlt] Base UI 1.10.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
 					"kategorie": "baustein-fehlt"
 				},
 				{
@@ -4408,7 +4423,7 @@
 					"test": "Fokus ist im Hochkontrastmodus sichtbar",
 					"runs": [],
 					"grund": "baustein-fehlt",
-					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"note": "[baustein-fehlt] Base UI 1.10.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
 					"kategorie": "baustein-fehlt"
 				},
 				{
@@ -4416,7 +4431,7 @@
 					"test": "Keine axe-Funde (geladen, nach der Wahl, nach dem Monatswechsel)",
 					"runs": [],
 					"grund": "baustein-fehlt",
-					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"note": "[baustein-fehlt] Base UI 1.10.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
 					"kategorie": "baustein-fehlt"
 				},
 				{
@@ -4424,7 +4439,7 @@
 					"test": "Alle Texte deutsch",
 					"runs": [],
 					"grund": "baustein-fehlt",
-					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"note": "[baustein-fehlt] Base UI 1.10.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
 					"kategorie": "baustein-fehlt"
 				},
 				{
@@ -4432,7 +4447,7 @@
 					"test": "Kein seitliches Scrollen bei 320 Pixeln",
 					"runs": [],
 					"grund": "baustein-fehlt",
-					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"note": "[baustein-fehlt] Base UI 1.10.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
 					"kategorie": "baustein-fehlt"
 				},
 				{
@@ -4440,7 +4455,7 @@
 					"test": "Keine Konsolenfehler",
 					"runs": [],
 					"grund": "baustein-fehlt",
-					"note": "[baustein-fehlt] Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
+					"note": "[baustein-fehlt] Base UI 1.10.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.",
 					"kategorie": "baustein-fehlt"
 				},
 				{

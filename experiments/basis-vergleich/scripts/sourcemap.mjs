@@ -32,7 +32,7 @@ const VARIANTS = [
 async function analyse() {
 	const servers = [startPreview(4391)];
 	await bereit([4391]);
-	const browser = await chromium.launch();
+	const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 	const out = {};
 	try {
 		for (const v of VARIANTS) {

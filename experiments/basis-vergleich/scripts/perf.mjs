@@ -110,7 +110,7 @@ if (nurAusgabe) {
 async function messen() {
 	const servers = VARIANTS.map((v) => startPreview(v.port, v.dist));
 	await bereit(VARIANTS.map((v) => v.port));
-	const browser = await chromium.launch();
+	const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 	const ergebnis = {};
 	try {
 		for (const scenario of SCENARIOS) {

@@ -1,7 +1,7 @@
 /** Anwendung von Dialog auf fink. Prüfstand, zählt nicht zum Aufwand. */
 import { useRef, useState } from 'react';
 import { FinkButton, FinkDialog } from '@fink-ui/react';
-import type { HTMLKolDialogElement } from '@public-ui/react-v19';
+import type { HTMLKolDialogElement } from '@public-ui/react';
 import { DIALOG } from '../../dialog/vorgabe';
 import { log } from '../../ereignis';
 

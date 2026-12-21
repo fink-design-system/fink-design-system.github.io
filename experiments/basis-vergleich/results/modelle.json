@@ -1,27 +1,27 @@
 {
-	"stand": "2026-12-11",
-	"finkTag": "v0.1.12",
-	"kolibri": 7542,
-	"finkOverrides": 181,
-	"kolibriMitOverrides": 7723,
-	"anzeigeAdoptiertA": 1952,
+	"stand": "2026-12-21",
+	"finkTag": "v0.9.2",
+	"kolibri": 8588,
+	"finkOverrides": 189,
+	"kolibriMitOverrides": 8777,
+	"anzeigeAdoptiertA": 2283,
 	"eingabeErsatz": 2340,
 	"A": {
-		"react-aria": 11238,
-		"lion": 11960,
-		"ark": 11553,
-		"base-ui": 11417
+		"react-aria": 12055,
+		"lion": 12777,
+		"ark": 12370,
+		"base-ui": 12262
 	},
 	"B": {
-		"react-aria": 13061,
-		"lion": 13463,
-		"ark": 13159,
-		"base-ui": 13015
+		"react-aria": 14275,
+		"lion": 14677,
+		"ark": 14373,
+		"base-ui": 14257
 	},
 	"C": {
-		"react-aria": 10576,
-		"lion": 11328,
-		"ark": 10771,
-		"base-ui": 10635
+		"react-aria": 11062,
+		"lion": 11814,
+		"ark": 11257,
+		"base-ui": 11149
 	}
 }

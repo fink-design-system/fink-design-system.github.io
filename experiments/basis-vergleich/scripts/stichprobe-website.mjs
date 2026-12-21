@@ -26,11 +26,11 @@ const sterne = lies('sterne.json');
 const paarUmfang = lies('paar-umfang.json');
 
 const VERSIONEN = {
-	fink: `Fink 0.1.12 (KoliBri 5.0.0-beta.7)`,
+	fink: `Fink 0.9.2 (KoliBri 5.0.0-rc.0)`,
 	'react-aria': 'React Aria 1.23.0',
-	lion: 'Lion 0.28.1',
+	lion: 'Lion 0.29.0',
 	ark: 'Ark UI 5.40.3',
-	'base-ui': 'Base UI 1.9.0',
+	'base-ui': 'Base UI 1.10.0',
 };
 
 const kb = (n) => Math.round(n / 1024);

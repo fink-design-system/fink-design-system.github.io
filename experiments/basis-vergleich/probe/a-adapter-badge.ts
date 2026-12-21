@@ -1,1 +1,1 @@
-import { KolBadge } from '@public-ui/react-v19'; console.log(KolBadge);
+import { KolBadge } from '@public-ui/react'; console.log(KolBadge);

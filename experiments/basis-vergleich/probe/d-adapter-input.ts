@@ -1,1 +1,1 @@
-import { KolInputText } from '@public-ui/react-v19'; console.log(KolInputText);
+import { KolInputText } from '@public-ui/react'; console.log(KolInputText);

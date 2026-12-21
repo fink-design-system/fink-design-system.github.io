@@ -1,20 +1,23 @@
-# Experiment: zwei Fink-Komponenten auf drei Basen
-
-> **Aktueller Messstand: 11.12.2026, Fink 0.1.12 (KoliBri 5.0.0-beta.7), React Aria 1.23.0, Lion 0.28.1,
-> Ark UI 5.40.3, Base UI 1.9.0, gebaut mit Vite 8.4.2.** Vorheriger Stand (07.12.2026, Fink 0.1.8, Vite 7) im Git-Verlauf. Er steht in [STICHPROBE.md](STICHPROBE.md), in `results/` und im Bericht
+> **Aktueller Messstand: 21.12.2026, Fink 0.9.2 (KoliBri 5.0.0-rc.0), React Aria 1.23.0, Lion 0.29.0,
+> Ark UI 5.40.3, Base UI 1.10.0, gebaut mit Vite 8.4.2.** Er steht in [STICHPROBE.md](STICHPROBE.md), in `results/` und im Bericht
 > [HEADLESS-REPORT.md](HEADLESS-REPORT.md). Der Bericht ist vorerst nicht auf der Website veröffentlicht; die
 > Seite bleibt als `website/src/pages/ReuseHeadless.tsx` ohne Route und Verlinkung erhalten (Daten in
 > `website/src/site/headless-ergebnis.ts`, erzeugt mit `scripts/stichprobe-website.mjs`). Die übrigen Berichte ([ERGEBNIS.md](ERGEBNIS.md), [PERF.md](PERF.md),
 > [SOURCEMAP.md](SOURCEMAP.md), [VERLAUF.md](VERLAUF.md), [KERN-VERGLEICH.md](KERN-VERGLEICH.md)) sind ältere
-> Messstände (Fink 0.1.1 und früher) und nur noch Orientierung.
+> Messstände und nur noch Orientierung, soweit sie nicht unten als neu gemessen genannt sind.
+>
+> Seit Fink 0.9 liegt die Gestaltung der eigenen Komponenten zum Teil im Theme-Paket (Schlüssel `FINK-<TAG>` in
+> `packages/theme-default`). Die Zählung rechnet diesen Theme-Anteil der Komponente zu (`scripts/fink-theme-anteil.mjs`);
+> die Tokens für Nachbauten und Seitenrahmen erzeugt `node scripts/fink-tokens.mjs` als `src/shared/fink-tokens.css`.
+> Fehlt der Browser der gepinnten Playwright-Version, nimmt der Prüfstand mit `PW_CHROMIUM=<Pfad>` einen anderen Chromium.
 >
 > Das Experiment gehört nicht zum pnpm-Workspace des Repositorys. Installieren mit
 > `pnpm install --ignore-workspace` im Experiment-Verzeichnis. Die gezählten Fink-Quellen liegen im privaten
 > Fink-Monorepo und sind hier nicht eingecheckt, nur die gezählten Werte. Die Stichprobe liest sie per
-> `git show` am Tag `FINK_TAG` (Vorgabe `v0.1.12`) aus einem Klon unter `FINK_REPO`, die älteren Skripte aus
+> `git show` am Tag `FINK_TAG` (Vorgabe `v0.9.2`) aus einem Klon unter `FINK_REPO`, die älteren Skripte aus
 > `FINK_SRC`; Vorgabe ist jeweils ein Klon des privaten Repositorys `component-library` neben diesem Repository.
 >
-> Ablauf der Stichprobe: `pnpm stichprobe:build`, drei Prüfläufe `LAUF=1..3 pnpm stichprobe:test`, dann
+> Ablauf der Stichprobe: `node scripts/fink-tokens.mjs`, `pnpm stichprobe:build`, drei Prüfläufe `LAUF=1..3 pnpm stichprobe:test`, dann
 > `node scripts/je-seite-bauen.mjs` (jede Messseite als eigener Build nach `dist-je-seite`, damit keine Seite Code
 > einer anderen mitlädt), `pnpm stichprobe:messen`, `pnpm stichprobe:hochrechnung`, `node scripts/stichprobe-modelle.mjs`,
 > `NUR_KOLIBRI=1 node scripts/ein-theme-messen.mjs`, `node scripts/stichprobe-website.mjs` und zuletzt

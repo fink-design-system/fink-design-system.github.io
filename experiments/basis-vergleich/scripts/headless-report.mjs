@@ -60,7 +60,7 @@ const html = renderToStaticMarkup(React.createElement(ReuseHeadless));
 const daten = readFileSync(resolve(website, 'src/site/headless-ergebnis.ts'), 'utf8');
 const stand = daten.match(/stand: '([^']+)'/)[1];
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 const page = await browser.newPage();
 await page.setContent(`<!doctype html><html lang="de"><body>${html}</body></html>`);
 const markdown = await page.evaluate(() => {

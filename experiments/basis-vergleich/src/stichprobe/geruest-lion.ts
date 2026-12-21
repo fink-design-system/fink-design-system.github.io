@@ -3,7 +3,7 @@
  * src/stichprobe/<Komponente>/lion.ts.
  */
 import { html, render, type TemplateResult } from 'lit';
-import '@fink-ui/components/dist/fink/tokens.css';
+import '../shared/fink-tokens.css';
 import '../shared/page.css';
 
 export function lionSeite(titel: string, bereich: string, inhalt: TemplateResult) {

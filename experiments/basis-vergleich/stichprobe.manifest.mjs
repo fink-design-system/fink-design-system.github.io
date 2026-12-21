@@ -111,7 +111,7 @@ export const VARIANTEN = {
 
 /** Fehlt der Bibliothek ein Baustein für die Komponente, steht hier der Grund (kein Nachbau, kein Messwert). */
 export const FEHLT = {
-	calendar: { 'base-ui': 'Base UI 1.9.0 liefert keine Datumswahl; ein Kalender wäre vollständig selbst zu bauen.' },
+	calendar: { 'base-ui': 'Base UI 1.10.0 liefert keine Datumswahl; ein Kalender wäre vollständig selbst zu bauen.' },
 };
 
 const zähle = (dateien) => (dateien.length ? dateien.map((d) => `stichprobe/${d}`) : []);

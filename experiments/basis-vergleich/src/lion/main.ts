@@ -1,5 +1,5 @@
 /** Prüfstand der Variante Lion. Zählt nicht zum Aufwand. */
-import '@fink-ui/components/dist/fink/tokens.css';
+import '../shared/fink-tokens.css';
 import '../shared/page.css';
 import './styles.css';
 import { html, render } from 'lit';

@@ -3,7 +3,7 @@ import { axeSauber, ausnahme, ereignisse, fuer, fokusSichtbar, keinSeitlichesScr
 
 const GEWAEHLT = 'Montag, 16. März 2026';
 const GESPERRT = 'Samstag, 21. März 2026';
-const FEHLT = 'Base UI 1.9.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.';
+const FEHLT = 'Base UI 1.10.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.';
 
 /** Der Tag über seinen Namen: Fink, Lion und Ark nennen „Montag, 16. März 2026“, React Aria hängt „ausgewählt“ an. */
 const tag = (page: Page, name: string) => page.getByLabel(new RegExp(`${name}($|,| )`)).first();

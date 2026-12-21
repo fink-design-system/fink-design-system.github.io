@@ -102,7 +102,7 @@ for (const v of VARIANTS) bauen(v);
 
 const servers = VARIANTS.map((v) => startPreview(v.port, v.dist));
 await bereit(VARIANTS.map((v) => v.port));
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 const raw = {};
 try {
 	for (const scenario of SCENARIOS) {
