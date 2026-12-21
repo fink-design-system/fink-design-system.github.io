@@ -1,10 +1,10 @@
 > **Aktueller Messstand: 21.12.2026, Fink 0.9.2 (KoliBri 5.0.0-rc.0), React Aria 1.23.0, Lion 0.29.0,
 > Ark UI 5.40.3, Base UI 1.10.0, gebaut mit Vite 8.4.2.** Er steht in [STICHPROBE.md](STICHPROBE.md), in `results/` und im Bericht
-> [HEADLESS-REPORT.md](HEADLESS-REPORT.md). Der Bericht ist vorerst nicht auf der Website veröffentlicht; die
-> Seite bleibt als `website/src/pages/ReuseHeadless.tsx` ohne Route und Verlinkung erhalten (Daten in
-> `website/src/site/headless-ergebnis.ts`, erzeugt mit `scripts/stichprobe-website.mjs`). Die übrigen Berichte ([ERGEBNIS.md](ERGEBNIS.md), [PERF.md](PERF.md),
-> [SOURCEMAP.md](SOURCEMAP.md), [VERLAUF.md](VERLAUF.md), [KERN-VERGLEICH.md](KERN-VERGLEICH.md)) sind ältere
-> Messstände und nur noch Orientierung, soweit sie nicht unten als neu gemessen genannt sind.
+> [HEADLESS-REPORT.md](HEADLESS-REPORT.md), veröffentlicht auf der Website unter `#/reuse/headless`
+> (`website/src/pages/ReuseHeadless.tsx`, Daten in `website/src/site/headless-ergebnis.ts`, erzeugt mit
+> `scripts/stichprobe-website.mjs`). Am selben Tag neu gemessen sind [PERF.md](PERF.md), [SOURCEMAP.md](SOURCEMAP.md)
+> und [VERLAUF.md](VERLAUF.md) (Reports Performance und Zusammensetzung). [ERGEBNIS.md](ERGEBNIS.md) und
+> [KERN-VERGLEICH.md](KERN-VERGLEICH.md) sind ältere Messstände und nur noch Orientierung.
 >
 > Seit Fink 0.9 liegt die Gestaltung der eigenen Komponenten zum Teil im Theme-Paket (Schlüssel `FINK-<TAG>` in
 > `packages/theme-default`). Die Zählung rechnet diesen Theme-Anteil der Komponente zu (`scripts/fink-theme-anteil.mjs`);

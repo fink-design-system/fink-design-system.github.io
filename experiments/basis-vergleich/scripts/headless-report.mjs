@@ -1,5 +1,5 @@
 /**
- * Erzeugt HEADLESS-REPORT.md aus der (unveröffentlichten) Seite website/src/pages/ReuseHeadless.tsx, deutsche Fassung,
+ * Erzeugt HEADLESS-REPORT.md aus der Seite website/src/pages/ReuseHeadless.tsx, deutsche Fassung,
  * mit den Daten aus website/src/site/headless-ergebnis.ts (vorher `node scripts/stichprobe-website.mjs`).
  *
  * Ablauf: esbuild bündelt die Seite, die Fink-Bausteine sind durch schlichtes HTML ersetzt (Seitenkopf → Überschrift

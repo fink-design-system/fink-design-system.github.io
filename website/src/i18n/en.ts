@@ -1,6 +1,7 @@
 import { a11y } from './en/a11y';
 import { composition } from './en/composition';
 import { gettingStarted } from './en/getting-started';
+import { headless } from './en/headless';
 import { migration } from './en/migration';
 import { performance } from './en/performance';
 import { site } from './en/site';
@@ -18,12 +19,13 @@ export const en: Record<string, string> = {
 	...composition,
 	...performance,
 	...migration,
+	...headless,
 	...a11y,
 	...themes,
 	...gettingStarted,
 	...starters,
 	...componentsIndex,
-	// Der Headless-Report (en/headless.ts) ist vorerst nicht eingebunden; diese Wörter nutzen auch andere Seiten.
+	// Allgemeine Wörter, die mehrere Seiten nutzen.
 	keine: 'none',
 	React: 'React',
 	Komponente: 'Component',
