@@ -17,8 +17,8 @@ export const site3: Record<string, string> = {
 	Komponente: 'Component',
 	'keine eigene Komponente': 'no dedicated component',
 	Methode: 'Method',
-	'Stand der Vergleichssysteme: MUI 7 (inklusive MUI X), Vuetify 3, Material Design 3, Carbon v11, Ant Design 5.':
-		'Versions compared: MUI 7 (including MUI X), Vuetify 3, Material Design 3, Carbon v11, Ant Design 5.',
+	'Stand der Vergleichssysteme (21.12.2026, Namen gegen die npm-Pakete geprüft): MUI 9 (inklusive MUI X), Vuetify 4, Material Design 3, Carbon v11, Ant Design 6.':
+		'Versions compared (21 Dec 2026, names checked against the npm packages): MUI 9 (including MUI X), Vuetify 4, Material Design 3, Carbon v11, Ant Design 6.',
 	'„Teilweise“ heißt: Die Aufgabe ist lösbar, aber nicht mit gleichem Umfang (z. B. Tooltips nur an KoliBri-Bedienelementen).':
 		'“Partial” means the task can be solved, but not to the same extent (e.g. tooltips only on KoliBri controls).',
 	'„Fehlt“ markiert bewusst offene Punkte für die nächsten Ausbaustufen.': '“Missing” deliberately marks open items for the next expansion steps.',

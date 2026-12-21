@@ -1,8 +1,8 @@
 /**
  * Komponentenabdeckung im Vergleich mit verbreiteten Design-Systemen, geordnet nach Verbreitung.
  * Stufe 1 kommt in fast jeder Anwendung vor, Stufe 3 nur in spezialisierten Oberflächen.
- * Namen der Vergleichssysteme sind die offiziellen Komponentennamen (Stand: MUI 7 inkl. MUI X,
- * Vuetify 3, Material Design 3, Carbon v11, Ant Design 5); „null“ heißt: keine eigene Komponente.
+ * Namen der Vergleichssysteme sind die offiziellen Komponentennamen (Stand 21.12.2026: MUI 9 inkl. MUI X,
+ * Vuetify 4, Material Design 3, Carbon v11, Ant Design 6); „null“ heißt: keine eigene Komponente.
  */
 export type Coverage = 'kolibri' | 'fink' | 'partial' | 'missing';
 
@@ -327,7 +327,7 @@ export const benchmark: BenchmarkRow[] = [
 		fink: ['fink-split-button'],
 		coverage: 'kolibri',
 		mui: 'Button Group (split)',
-		vuetify: null,
+		vuetify: 'v-split-btn',
 		m3: 'Split button',
 		carbon: 'Combo button',
 		ant: 'Dropdown.Button',
@@ -395,7 +395,7 @@ export const benchmark: BenchmarkRow[] = [
 		fink: ['fink-file-upload'],
 		coverage: 'fink',
 		mui: null,
-		vuetify: 'v-file-input',
+		vuetify: 'v-file-input / v-file-upload',
 		m3: null,
 		carbon: 'File uploader',
 		ant: 'Upload',
@@ -418,7 +418,7 @@ export const benchmark: BenchmarkRow[] = [
 		fink: ['fink-avatar-group'],
 		coverage: 'fink',
 		mui: 'Avatar Group',
-		vuetify: null,
+		vuetify: 'v-avatar-group',
 		m3: null,
 		carbon: null,
 		ant: 'Avatar.Group',
@@ -477,7 +477,7 @@ export const benchmark: BenchmarkRow[] = [
 		fink: ['fink-input-color'],
 		coverage: 'kolibri',
 		mui: null,
-		vuetify: 'v-color-picker',
+		vuetify: 'v-color-picker / v-color-input',
 		m3: null,
 		carbon: null,
 		ant: 'ColorPicker',
@@ -566,7 +566,7 @@ export const benchmark: BenchmarkRow[] = [
 		coverage: 'partial',
 		note: 'Balken und Sparkline, keine Linien-/Kreisdiagramme',
 		mui: 'Charts (X)',
-		vuetify: null,
+		vuetify: 'v-pie / v-heatmap',
 		m3: null,
 		carbon: 'Charts',
 		ant: 'Ant Design Charts',
