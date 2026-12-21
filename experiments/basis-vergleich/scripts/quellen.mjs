@@ -38,7 +38,7 @@ export function classify(source) {
 		return ['Fink core', s.split('/').pop()];
 	}
 	if (name === '@fink-ui/react') return ['Fink React layer', s.split('/').pop()];
-	if (name === '@fink-ui/theme') return ['Fink theme', s.split('/').pop()];
+	if (name === '@fink-ui/theme' || name === '@fink-ui/theme-default') return ['Fink theme', s.split('/').pop()];
 	if (['react', 'react-dom', 'scheduler'].includes(name)) return ['React', name];
 	if (/^(react-aria|react-aria-components|react-stately|@react-aria\/|@react-stately\/|@react-types\/|@internationalized\/|@swc\/helpers|clsx|use-sync-external-store)/.test(name)) {
 		return ['React Aria library', name];

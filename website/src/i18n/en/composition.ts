@@ -1,8 +1,8 @@
 /** Englische Texte der Zusammensetzungs-Sektion auf der KoliBri-Nachnutzungs-Seite. */
 export const composition: Record<string, string> = {
 	Zusammensetzung: 'Composition',
-	'Anteile von KoliBri und Fink: KoliBri stellt das Innenleben – Semantik, Verhalten, Barrierefreiheit –, Fink legt Gestaltung und Anwendungsbausteine obendrauf. Komponentenzählungen entstehen bei jedem Build; die Byte-Herkunft stammt aus dem Basisvergleich vom 28.11.2026.':
-		'Shares of KoliBri and Fink: KoliBri provides the inner workings – semantics, behaviour, accessibility – and Fink adds design and application building blocks on top. Component counts are derived at every build; byte origins come from the baseline comparison of 28 Nov 2026.',
+	'Anteile von KoliBri und Fink: KoliBri stellt das Innenleben – Semantik, Verhalten, Barrierefreiheit –, Fink legt Gestaltung und Anwendungsbausteine obendrauf. Komponentenzählungen entstehen bei jedem Build; die Byte-Herkunft stammt aus dem Basisvergleich vom 21.12.2026 (Fink 0.9.2, KoliBri 5.0.0-rc.0).':
+		'Shares of KoliBri and Fink: KoliBri provides the internals – semantics, behaviour, accessibility – and Fink adds design and application building blocks on top. Component counts are produced on every build; the byte origin comes from the baseline comparison of 21 Dec 2026 (Fink 0.9.2, KoliBri 5.0.0-rc.0).',
 	'Komponenten-Herkunft': 'Component origin',
 	'KoliBri-Komponenten (direkt übernommen)': 'KoliBri components (adopted directly)',
 	'Fink-Komponenten mit KoliBri-Innenleben': 'Fink components built on KoliBri',
@@ -17,12 +17,12 @@ export const composition: Record<string, string> = {
 	'in Doku, Patterns, Kompositionen oder Fink verbaut': 'used in docs, patterns, compositions or Fink components',
 	'noch nicht eingesetzt': 'not used yet',
 	'Geladene Skripte nach Herkunft': 'Loaded script bytes by origin',
-	'Fink-Paket (Web-Components)': 'Fink package (web components)',
+	'Fink-Paket (Web-Components mit KoliBri-Kern)': 'Fink package (web components with KoliBri core)',
+	'Fink-Theme (theme-default)': 'Fink theme (theme-default)',
 	'React (Adapter)': 'React (adapter)',
 	'übrige Abhängigkeiten': 'other dependencies',
-	'KoliBri-Kern (JS-APIs)': 'KoliBri core (JS APIs)',
-	'Das Fink-Paket enthält die übernommenen KoliBri-Komponenten in kompilierter Form; ohne Source Maps sind seine Anteile über die Chunk-Namen zugeordnet.':
-		'The Fink package ships the adopted KoliBri components in compiled form; without source maps, its shares are attributed via chunk names.',
+	'Das Fink-Paket bündelt KoliBri-Kern und übernommene KoliBri-Komponenten in kompilierter Form; ohne Source Maps sind seine Anteile nur über die Chunk-Namen zuordenbar, der KoliBri-Kern lässt sich darin nicht getrennt ausweisen. Davon über Chunk-Namen als KoliBri-Komponenten erkannt: 16 KB.':
+		'The Fink package bundles the KoliBri core and the adopted KoliBri components in compiled form; without source maps its shares can only be attributed via chunk names, and the KoliBri core cannot be shown separately. Of this, 16 KB are identified as KoliBri components via chunk names.',
 	Gesamt: 'Total',
 	Reports: 'Reports',
 	'Aufbereitete Messungen des Basisvergleichs vom 28.11.2026 als eigene Seiten.':
