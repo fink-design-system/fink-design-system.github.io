@@ -3,44 +3,50 @@ import { t } from '../i18n';
 import { BarList } from '../site/BarList';
 
 /**
- * Messstand des Basisvergleichs vom 28.11.2026 (experiments/basis-vergleich), von Hand
+ * Messstand des Basisvergleichs vom 21.12.2026 (experiments/basis-vergleich), von Hand
  * übernommen – bei einem neuen Messstand hier nachziehen.
  */
 
 /** KoliBri-Einbindungsgröße je Version, gzip (results/verlauf.json): Kern, Default-Theme, ein Badge. */
 const verlaufRows = [
-	{ label: '4.0.3', value: 151, tone: 'neutral' },
-	{ label: '4.1.4', value: 979, tone: 'neutral' },
-	{ label: '4.2.1', value: 1193, tone: 'neutral' },
-	{ label: '4.3.0', value: 1196, tone: 'neutral' },
-	{ label: '4.4.0', value: 1830, tone: 'neutral' },
-	{ label: '4.5.0', value: 1941, tone: 'warning' },
-	{ label: '4.6.0', value: 213, tone: 'success' },
-	{ label: '4.7 rc0', value: 160, tone: 'success' },
-	{ label: '4.7 rc1', value: 159, tone: 'success' },
-	{ label: '4.7 rc2', value: 159, tone: 'success' },
-	{ label: '4.7 rc3', value: 159, tone: 'success' },
-	{ label: '5.0 beta2', value: 159, tone: 'success' },
-	{ label: '5.0 beta3', value: 159, tone: 'success' },
-	{ label: '5.0 beta4', value: 160, tone: 'success' },
+	{ label: '4.0.3', value: 147, tone: 'neutral' },
+	{ label: '4.1.4', value: 977, tone: 'neutral' },
+	{ label: '4.2.1', value: 1190, tone: 'neutral' },
+	{ label: '4.3.0', value: 1193, tone: 'neutral' },
+	{ label: '4.4.0', value: 1826, tone: 'neutral' },
+	{ label: '4.5.0', value: 1937, tone: 'warning' },
+	{ label: '4.6.0', value: 210, tone: 'success' },
+	{ label: '4.7 rc0', value: 157, tone: 'success' },
+	{ label: '4.7 rc1', value: 157, tone: 'success' },
+	{ label: '4.7 rc2', value: 157, tone: 'success' },
+	{ label: '4.7 rc3', value: 157, tone: 'success' },
+	{ label: '4.7.0', value: 128, tone: 'success' },
+	{ label: '5.0 beta2', value: 157, tone: 'success' },
+	{ label: '5.0 beta3', value: 157, tone: 'success' },
+	{ label: '5.0 beta4', value: 157, tone: 'success' },
+	{ label: '5.0 beta5', value: 150, tone: 'success' },
+	{ label: '5.0 beta6', value: 150, tone: 'success' },
+	{ label: '5.0 beta7', value: 121, tone: 'success' },
+	{ label: '5.0 beta8', value: 122, tone: 'success' },
+	{ label: '5.0 rc0', value: 124, tone: 'success' },
 ] as const;
 
 /** Renderzeit von 450 Elementen ohne Icons, Median aus 7 Läufen (results/perf.json). */
 const perfRenderRows = [
-	{ label: '4.5.0', value: 96, tone: 'neutral' },
-	{ label: '4.6.0', value: 94, tone: 'success' },
-	{ label: '4.7 rc1', value: 98, tone: 'success' },
-	{ label: '4.7 rc3', value: 110, tone: 'success' },
-	{ label: '5.0 beta4', value: 111, tone: 'success' },
+	{ label: '4.5.0', value: 384, tone: 'neutral' },
+	{ label: '4.6.0', value: 379, tone: 'success' },
+	{ label: '4.7.0', value: 363, tone: 'success' },
+	{ label: '5.0 beta4', value: 379, tone: 'success' },
+	{ label: '5.0 rc0', value: 361, tone: 'success' },
 ] as const;
 
 /** JS-Heap nach dem Rendern derselben 450 Elemente (results/perf.json). */
 const perfMemoryRows = [
-	{ label: '4.5.0', value: 50.3, tone: 'warning' },
+	{ label: '4.5.0', value: 50.4, tone: 'warning' },
 	{ label: '4.6.0', value: 8.5, tone: 'success' },
-	{ label: '4.7 rc1', value: 7.8, tone: 'success' },
-	{ label: '4.7 rc3', value: 7.6, tone: 'success' },
-	{ label: '5.0 beta4', value: 7.7, tone: 'success' },
+	{ label: '4.7.0', value: 6.3, tone: 'success' },
+	{ label: '5.0 beta4', value: 7.8, tone: 'success' },
+	{ label: '5.0 rc0', value: 6.2, tone: 'success' },
 ] as const;
 
 /** Report „Performance“: Einbindungsgröße, Renderzeit und Speicher der KoliBri-Versionen. */
@@ -53,7 +59,7 @@ export function ReusePerformance() {
 			<FinkPageHeader
 				_heading={t('Performance')}
 				_description={t(
-					'KoliBri pur, ohne Fink und React, real aufgerufen im Chromium (Basisvergleich vom 28.11.2026): Die aktuelle Generation lädt etwa zwölfmal weniger als der Höchststand 4.5.0, braucht einen Bruchteil des Speichers und rendert stabil. Zeitwerte sind Mediane aus 7 Läufen.',
+					'KoliBri pur, ohne Fink und React, real aufgerufen im Chromium (Basisvergleich vom 21.12.2026, bis 5.0.0-rc.0): Die aktuelle Generation lädt etwa sechzehnmal weniger als der Höchststand 4.5.0, braucht rund ein Achtel des Speichers und rendert stabil. Zeitwerte sind Mediane aus 7 Läufen.',
 				)}
 			/>
 
@@ -62,11 +68,17 @@ export function ReusePerformance() {
 			<BarList unit="KB" rows={[...verlaufRows]} />
 
 			<h2>{t('Rendern von 450 Elementen')}</h2>
-			<p className="section-intro">{t('Zeit vom Einfügen bis zum fertigen Zeichnen; mit Icons (900 Elemente) bleibt es durchgehend bei rund 195 ms.')}</p>
+			<p className="section-intro">
+				{t(
+					'Zeit vom Einfügen bis zum fertigen Zeichnen; mit Icons (900 Elemente) liegen alle Versionen in der Gegenmessung zwischen 781 und 837 ms. Absolute Zeiten gelten nur für diese Messmaschine.',
+				)}
+			</p>
 			<BarList unit="ms" rows={[...perfRenderRows]} />
 
 			<h2>{t('JS-Speicher nach dem Rendern')}</h2>
-			<p className="section-intro">{t('Belegter JavaScript-Heap nach dem Rendern derselben 450 Elemente; seit 4.6.0 rund sechsmal weniger.')}</p>
+			<p className="section-intro">
+				{t('Belegter JavaScript-Heap nach dem Rendern derselben 450 Elemente; 5.0.0-rc.0 braucht rund achtmal weniger als 4.5.0.')}
+			</p>
 			<BarList unit="MB" rows={[...perfMemoryRows]} />
 			<p className="small muted">
 				{t(

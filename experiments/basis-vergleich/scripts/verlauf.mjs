@@ -1,6 +1,6 @@
 /**
  * Verlaufsmessung: die minimale KoliBri-Integrationsseite (kolibri-core.html, Kern, Default-Theme, ein Badge)
- * auf jeder KoliBri-Version von 4.0.3 bis 5.0.0-beta.4. Nicht die npm-Paketgröße, sondern der reale
+ * auf jeder KoliBri-Version von 4.0.3 bis 5.0.0-rc.0. Nicht die npm-Paketgröße, sondern der reale
  * Seitenaufruf: baut jede Version (PAGES=kolibri-core, KOLIBRI_BUILD=<Schlüssel>), serviert sie und summiert
  * Skripte, Stylesheets und Schriften, die der Chromium beim Aufruf lädt (gzip je Antwort). Zusätzlich geprüft,
  * ob das Badge real funktioniert (hydratisiert, sichtbare Beschriftung, Konsolenfehler gezählt).
@@ -78,7 +78,8 @@ async function seiteLaden(browser, url, pruefen = false) {
 		}
 	});
 	if (pruefen) {
-		page.on('console', (message) => message.type() === 'error' && konsolenfehler.push(message.text()));
+		// Die Anfrage des Browsers nach /favicon.ico ist kein Fehler der Seite.
+		page.on('console', (message) => message.type() === 'error' && !message.location().url.endsWith('/favicon.ico') && konsolenfehler.push(message.text()));
 		page.on('pageerror', (error) => konsolenfehler.push(error.message));
 	}
 	await page.goto(url, { waitUntil: 'networkidle', timeout: 120000 });
@@ -151,6 +152,12 @@ const VEROEFFENTLICHT = {
 	'5.0.0-beta.2': '2026-11-20',
 	'5.0.0-beta.3': '2026-11-25',
 	'5.0.0-beta.4': '2026-11-27',
+	'4.7.0': '2026-12-17',
+	'5.0.0-beta.5': '2026-12-06',
+	'5.0.0-beta.6': '2026-12-06',
+	'5.0.0-beta.7': '2026-12-10',
+	'5.0.0-beta.8': '2026-12-15',
+	'5.0.0-rc.0': '2026-12-17',
 };
 const datumKurz = (version) => (VEROEFFENTLICHT[version] ? new Date(VEROEFFENTLICHT[version]).toLocaleDateString('de-DE', { month: 'short', year: 'numeric' }) : '');
 

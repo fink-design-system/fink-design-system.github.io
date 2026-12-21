@@ -1,6 +1,6 @@
 # Renderzeit mit vielen Komponenten
 
-Stand 2026-11-28. Erzeugt mit `pnpm spike:perf`, nicht von Hand bearbeiten.
+Stand 2026-12-21. Erzeugt mit `pnpm spike:perf`, nicht von Hand bearbeiten.
 
 KoliBri pur (Kern, Default-Theme, ohne Fink), je Komponententyp 150 Elemente, Median aus 7 Läufen,
 Chromium ohne Drosselung. „Rendern“ ist die Zeit vom Einfügen bis alle Elemente fertig gezeichnet sind.
@@ -12,18 +12,18 @@ Streuspanne. Alle Diagramme: [results/dashboard.html](results/dashboard.html).
 
 ## Nur Komponenten ohne Icons (450 Elemente: kol-heading, kol-progress, kol-quote)
 
-| | 4.5.0 | 4.6.0 | 4.7.0-rc.1 | 4.7.0-rc.3 | 5.0.0-beta.4 |
+| | 4.5.0 | 4.6.0 | 4.7.0 | 5.0.0-beta.4 | 5.0.0-rc.0 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Rendern | 96 ms | 94 ms | 98 ms | 110 ms | 111 ms |
-| Stilberechnung | 11 ms | 12 ms | 11 ms | 11 ms | 11 ms |
-| Layout | 14 ms | 15 ms | 14 ms | 14 ms | 14 ms |
-| JS-Speicher | 50,3 MB | 8,5 MB | 7,8 MB | 7,6 MB | 7,7 MB |
+| Rendern | 384 ms | 379 ms | 363 ms | 379 ms | 361 ms |
+| Stilberechnung | 43 ms | 41 ms | 38 ms | 35 ms | 44 ms |
+| Layout | 56 ms | 46 ms | 47 ms | 50 ms | 43 ms |
+| JS-Speicher | 50,4 MB | 8,5 MB | 6,3 MB | 7,8 MB | 6,2 MB |
 
 ## Gemischt, mit und ohne Icons (900 Elemente: kol-heading, kol-progress, kol-quote, kol-button, kol-badge, kol-input-text)
 
-| | 4.5.0 | 4.6.0 | 4.7.0-rc.1 | 4.7.0-rc.3 | 5.0.0-beta.4 |
+| | 4.5.0 | 4.6.0 | 4.7.0 | 5.0.0-beta.4 | 5.0.0-rc.0 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Rendern | 196 ms | 195 ms | 193 ms | 193 ms | 195 ms |
-| Stilberechnung | 21 ms | 19 ms | 19 ms | 20 ms | 19 ms |
-| Layout | 22 ms | 24 ms | 21 ms | 21 ms | 22 ms |
-| JS-Speicher | 54,0 MB | 13,3 MB | 12,6 MB | 12,5 MB | 12,5 MB |
+| Rendern | 993 ms | 1.012 ms | 879 ms | 822 ms | 1.036 ms |
+| Stilberechnung | 81 ms | 86 ms | 76 ms | 74 ms | 90 ms |
+| Layout | 104 ms | 91 ms | 86 ms | 88 ms | 98 ms |
+| JS-Speicher | 54,2 MB | 13,5 MB | 11,3 MB | 12,8 MB | 11,2 MB |
