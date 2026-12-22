@@ -1,0 +1,1 @@
+var e={name:`bwst`,label:`Straßen Wasser Amt (bwst)`,description:`Offizielles KoliBri-Theme für das Straßen Wasser Amt (Styling 1:1 aus @public-ui/theme-bwst).`,source:`https://www.npmjs.com/package/@public-ui/theme-bwst`,brand:!0};export{e as t};

@@ -1,0 +1,1 @@
+var e={name:`kern`,label:`KERN UX`,description:`Offizielles KoliBri-Theme für KERN UX (Design-System Schleswig-Holstein; Styling 1:1 aus @public-ui/theme-kern, KERN_V2). Mit der freien Schrift Fira Sans.`,source:`https://www.npmjs.com/package/@public-ui/theme-kern`,brand:!0};export{e as t};

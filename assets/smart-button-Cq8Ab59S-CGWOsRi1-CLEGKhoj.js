@@ -1,0 +1,1 @@
+import{f as e}from"./base-web-component-DCcfBB3z-mkreQYjz-DDHByxoS.js";import{c as t}from"./prop.validators-R6LwDfRu-Dn2I3V2C-3U0InNsR.js";function n(e){let n=typeof e==`string`?t(e):e;if(typeof n==`object`&&n)return n;throw Error(`Invalid smart button: ${typeof e}`)}var r=e(`smartButton`,{_label:``},n);export{r as t};

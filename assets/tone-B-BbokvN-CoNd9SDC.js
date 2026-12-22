@@ -1,0 +1,1 @@
+var e=[`brand`,`danger`,`info`,`neutral`,`success`,`warning`],t=(t,n=`neutral`)=>e.includes(t)?t:n;export{t};

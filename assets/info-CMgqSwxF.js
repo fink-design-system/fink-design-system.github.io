@@ -1,0 +1,1 @@
+var e={name:`porsche`,label:`Porsche Design System`,description:`Stil-Adaption des Porsche Design System v4 (Token-Quelle: @porsche-design-system/components-js 4.10, stylesheets/variables.css). Keine Schriften, Logos oder Icons des Vorbilds; keine Verbindung zum Unternehmen.`,source:`https://designsystem.porsche.com`,brand:!0};export{e as t};

@@ -1,0 +1,1 @@
+var e={name:`desy`,label:`Zoll Design System`,description:`Offizielles KoliBri-Theme für das Design System der Deutschen Zollverwaltung (Styling 1:1 aus @public-ui/theme-desy).`,source:`https://www.npmjs.com/package/@public-ui/theme-desy`,brand:!0};export{e as t};

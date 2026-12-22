@@ -1,0 +1,1 @@
+var e={name:`six`,label:`SIX UI Library`,description:`Stil-Nachbau der SIX UI Library (Quelle: six-group/six-webcomponents, global/base/colors.css). SIX arbeitet mit rahmenlosen (Radius 0) Oberflächen; die Schrift Noto Sans ist frei verfügbar und bleibt erhalten.`,source:`https://github.com/six-group/six-webcomponents`,brand:!0};export{e as t};

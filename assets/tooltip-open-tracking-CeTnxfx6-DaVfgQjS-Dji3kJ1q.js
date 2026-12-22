@@ -1,0 +1,1 @@
+import{v as e}from"./theme-store-FK-mQkNE-DyctChpJ-CgNS-AjO.js";var t=e(`tooltips`,()=>({open:0})),n=()=>{t.open++},r=()=>{t.open=Math.max(0,t.open-1)},i=e=>{t.open>0&&e.preventDefault()},a=()=>t.open>0;export{n as i,a as n,r,i as t};

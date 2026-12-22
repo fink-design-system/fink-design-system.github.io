@@ -1,0 +1,1 @@
+var e=e=>new Set(Array.from(e.children,e=>e.getAttribute(`slot`)??``));export{e as t};
