@@ -222,6 +222,7 @@ const basisRows = [
 const PLAN = [
 	{
 		prio: 'F1',
+		issues: [],
 		an: 'Fink',
 		hebel:
 			'Die Fink-Schicht über KoliBri verschlanken: die Theme-Verwaltung nur laden, wenn eine Seite Themes wechselt, und die kleinen Zusatzmodule der Registrierung prüfen.',
@@ -233,6 +234,7 @@ const PLAN = [
 	},
 	{
 		prio: 'K1',
+		issues: [11956],
 		an: 'KoliBri',
 		hebel: 'Theme-Stile je Komponente nachladen statt das ganze Theme beim Registrieren.',
 		wirkung: t(
@@ -243,6 +245,7 @@ const PLAN = [
 	},
 	{
 		prio: 'K2',
+		issues: [11957],
 		an: 'KoliBri',
 		hebel: 'Datumswahl als Kernbaustein: Kalender-Raster mit Markierungen, Sperrtagen und Grenzen in kol-input-date.',
 		wirkung: t('Größter Eigenbaustein von Fink ({{fink}} Zeilen); React Aria, Lion und Ark UI liefern die Logik ({{min}} bis {{max}} Zeilen Nachbau).', {
@@ -254,23 +257,29 @@ const PLAN = [
 	},
 	{
 		prio: 'K3',
+		issues: [11658, 11659, 11661, 11662],
 		an: 'KoliBri',
 		hebel: 'Bedien-Bausteine aufnehmen, die Ark UI fertig mitbringt: Tag-Eingabe, Einmalcode, Segment-Auswahl, Splitter, Stepper, Tour, Bewertung, Karussell.',
-		wirkung: t('Finks zusammengesetzte Eingaben kosten {{zeilen}} eigene Zeilen in sechs Komponenten; die Issues #11658 bis #11662 sind offen.', {
-			zeilen: zahl(e.hochrechnung.arten.find((r) => r.art === 'eingabe')?.fink),
-		}),
+		wirkung: t(
+			'Finks zusammengesetzte Eingaben kosten {{zeilen}} eigene Zeilen in sechs Komponenten. Für Einmalcode, Segment-Auswahl, Bewertung und Splitter gibt es Issues; Tag-Eingabe, Stepper, Tour und Karussell haben keins.',
+			{
+				zeilen: zahl(e.hochrechnung.arten.find((r) => r.art === 'eingabe')?.fink),
+			},
+		),
 		status: 'gemessen (Zeilen)',
 	},
 	{
 		prio: 'K4',
+		issues: [11958],
 		an: 'KoliBri',
-		hebel: 'kol-input-file mit Drop-Zone und Dateiliste.',
+		hebel: 'kol-input-file um eine Dateiliste mit Entfernen je Datei und eine Größenbegrenzung ergänzen; Drag & Drop hat KoliBri schon.',
 		wirkung:
 			'Finks Datei-Upload legt 156 Zeilen Logik und 165 Zeilen CSS (Komponente und Theme) um fink-input-file; React Aria (DropZone, FileTrigger) und Lion (lion-input-file) bringen Drop-Zone und Dateiliste mit.',
 		status: 'gemessen',
 	},
 	{
 		prio: 'K5',
+		issues: [11959],
 		an: 'KoliBri',
 		hebel:
 			'Farbübergänge im Default-Theme entschärfen: color aus transition-property nehmen; Zustände, die Vorder- und Hintergrund tauschen, ohne oder mit höchstens 100 ms Übergang; bei prefers-reduced-motion: reduce überall transition: none.',
@@ -280,6 +289,7 @@ const PLAN = [
 	},
 	{
 		prio: 'K6',
+		issues: [11960],
 		an: 'KoliBri',
 		hebel: 'Prüfnachweise veröffentlichen: Screenreader-Matrix je Komponente und Abschluss des BITV-orientierten Verfahrens.',
 		wirkung: 'Heute ist „geprüft“ ein laufendes Verfahren, kein Nachweis je Komponente; React Aria dokumentiert Tests mit Screenreadern.',
@@ -287,6 +297,7 @@ const PLAN = [
 	},
 	{
 		prio: 'K7',
+		issues: [],
 		an: 'KoliBri',
 		hebel: 'Ökosystem stärken: Beispiele, Starter, Rezepte, Sichtbarkeit.',
 		wirkung: t('{{kolibri}} Sterne gegen {{min}} bis {{max}}.', { kolibri: zahl(sterne.fink), min: zahl(sterne.lion), max: zahl(sterne['react-aria']) }),
@@ -294,6 +305,7 @@ const PLAN = [
 	},
 	{
 		prio: 'K8',
+		issues: [11961],
 		an: 'KoliBri',
 		hebel: 'Idee: Fokus- und Tastaturmuster (Fokusfalle, Roving Tabindex) als exportierte Helfer.',
 		wirkung: 'Nicht gemessen.',
@@ -301,9 +313,9 @@ const PLAN = [
 	},
 	{
 		prio: 'K9',
+		issues: [10915],
 		an: 'KoliBri',
-		hebel:
-			'Badge-Farben aus dem Theme: kol-badge eine Variante (_variant) geben, deren Farben im Theme hinterlegt sind. Das Issue dazu (#9311) ist als nicht geplant geschlossen; der Hebel bräuchte einen neuen Anlauf.',
+		hebel: 'Badge-Farben aus dem Theme: kol-badge feste Farbkombinationen je Theme geben, wie es das Issue zur Trennung von Badge und Chip vorsieht.',
 		wirkung: t(
 			'kol-badge nimmt nur Hex-Werte oder Farbpaare an und setzt sie als Inline-Style; Theme-Farben und CSS-Variablen kommen nicht an. Fink löst seine Token-Farben deshalb zur Laufzeit auf (utils/resolve-color.ts, 56 Zeilen, genutzt von Chip, Avatar-Gruppe und Status), allein im Chip {{zeilen}} Zeilen. Mit Varianten fällt das weg.',
 			{ zeilen: zahl(paar.kolibriUmgehung) },
@@ -312,6 +324,7 @@ const PLAN = [
 	},
 	{
 		prio: 'K10',
+		issues: [11953],
 		an: 'KoliBri',
 		hebel:
 			'Fokus im Hochkontrastmodus vom gewählten Reiter unterscheidbar machen (kol-tabs): Der gewählte Reiter trägt dort schon ohne Fokus einen Rahmen, der wie die Fokusanzeige aussieht.',
@@ -320,6 +333,21 @@ const PLAN = [
 		status: 'gemessen',
 	},
 ] as const;
+
+/** Links auf KoliBri-Issues eines Hebels; ohne Issue ein Strich. */
+function IssueLinks({ nummern }: { nummern: readonly number[] }) {
+	if (nummern.length === 0) return <>–</>;
+	return (
+		<>
+			{nummern.map((n, i) => (
+				<span key={n}>
+					{i > 0 && ', '}
+					<a href={`https://github.com/public-ui/kolibri/issues/${n}`}>#{n}</a>
+				</span>
+			))}
+		</>
+	);
+}
 
 /** Tabelle mit Rollbereich und Kopfzeile; die erste Zelle jeder Zeile ist Zeilenkopf. */
 function Tabelle({ id, kopf, zeilen }: { id: string; kopf: string[]; zeilen: ReactNode[][] }) {
@@ -1086,13 +1114,13 @@ export function ReuseHeadless() {
 				<h2 id="headless-potenziale">{t('Optimierungsplan')}</h2>
 				<p className="section-intro">
 					{t(
-						'Die offenen Hebel, nach gemessener Wirkung sortiert und dem richtigen Adressaten zugeordnet: F für Fink, K für KoliBri. „Gemessen“ heißt in diesem Messlauf belegt, „geschätzt“ aus Paketinhalten abgeleitet, „gefolgert“ aus Code oder Regeln abgeleitet.',
+						'Die offenen Hebel, nach gemessener Wirkung sortiert und dem Ort zugeordnet, an dem sie zu beheben sind: F für Fink, K für KoliBri. KoliBri-Hebel werden nur in KoliBri behoben; die Spalte Issue verlinkt den Stand dort. „Gemessen“ heißt in diesem Messlauf belegt, „geschätzt“ aus Paketinhalten abgeleitet, „gefolgert“ aus Code oder Regeln abgeleitet.',
 					)}
 				</p>
 				<Tabelle
 					id="headless-potenziale"
-					kopf={[t('Prio'), t('Adressat'), t('Hebel'), t('Beleg und Wirkung'), t('Status')]}
-					zeilen={PLAN.map((p) => [p.prio, t(p.an), t(p.hebel), t(p.wirkung), t(p.status)])}
+					kopf={[t('Prio'), t('Adressat'), t('Hebel'), t('Beleg und Wirkung'), t('Status'), t('Issue')]}
+					zeilen={PLAN.map((p) => [p.prio, t(p.an), t(p.hebel), t(p.wirkung), t(p.status), <IssueLinks key="issues" nummern={p.issues} />])}
 				/>
 				<p className="section-intro">
 					<strong>{t('Erwartetes Bild:')}</strong>{' '}
