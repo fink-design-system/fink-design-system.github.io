@@ -73,6 +73,37 @@ pre {
 	gap: var(--fink-space-2);
 }
 
+/* Wortmarke „KoliBri powered“ (Vogel aus der Symbolschrift kolicons, Farbe folgt dem Text). */
+.kolibri-marke {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--fink-space-1);
+	flex-shrink: 0;
+	color: inherit;
+	text-decoration: none;
+}
+
+.kolibri-marke__vogel {
+	font-size: var(--fink-type-scale-xl);
+	line-height: 1;
+}
+
+.kolibri-marke__text {
+	font-weight: var(--fink-font-weight-bold);
+	font-size: var(--fink-type-scale-md);
+	line-height: var(--fink-space-5);
+	letter-spacing: -0.01em;
+}
+
+.kolibri-marke__zusatz {
+	font-weight: var(--fink-font-weight-bold);
+	font-size: var(--fink-type-scale-xs);
+	line-height: var(--fink-space-4);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	opacity: 0.68;
+}
+
 .version-pill {
 	padding: 0.1rem var(--fink-space-2);
 	border-radius: var(--fink-radius-md);
@@ -1241,7 +1272,8 @@ h6,
 
 /* Smartphone-Viewport: kompaktere Abstände, Kopfzeile ohne Versionsangabe und Avatar, Karten ohne große Vorschaufläche. */
 @media (max-width: 599px) {
-	.header-version {
+	.header-version,
+	.kolibri-marke {
 		display: none;
 	}
 

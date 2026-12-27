@@ -20,6 +20,7 @@ import { navigate, useRoute } from './router';
 import { readConsent, resetConsent, saveConsent, startTracking, type Consent } from './site/analytics';
 import { CookieBanner } from './site/CookieBanner';
 import { GitHubLink } from './site/GitHubLink';
+import { KolibriPowered } from './site/KolibriPowered';
 import { LanguageToggle } from './site/LanguageToggle';
 import { Logo } from './site/Logo';
 import { SchemeToggle } from './site/SchemeToggle';
@@ -157,6 +158,7 @@ export function App() {
 					<LanguageToggle />
 					<ThemeSwitcher />
 					<SchemeToggle />
+					<KolibriPowered />
 					<GitHubLink />
 				</div>
 				<FinkNav slot="nav" _label={t('Dokumentation')} _links={links} _hasIconsWhenExpanded />

@@ -1277,4 +1277,6 @@ export const site: Record<string, string> = {
 	'Zwischen 1.000 € und 100.000 €': 'Between €1,000 and €100,000',
 	'Zwischen 18 und 22 Uhr ist das Portal nicht erreichbar. Gespeicherte Entwürfe bleiben erhalten.':
 		'The portal is unavailable between 6 pm and 10 pm. Saved drafts are kept.',
+	'Gebaut mit KoliBri Web Components (public-ui.github.io)': 'Built with KoliBri web components (public-ui.github.io)',
+	'KoliBri powered (öffnet in neuem Tab)': 'KoliBri powered (opens in new tab)',
 };
