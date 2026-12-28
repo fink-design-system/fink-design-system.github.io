@@ -261,9 +261,11 @@ function TaskListDemo() {
 	]);
 	const complete = (id: string) =>
 		setTasks((list) => {
-			const next = list.map((t) => (t.id === id ? { ...t, status: 'done' as const } : t));
-			const open = next.filter((t) => t.id !== 'check' && t.status !== 'done').length;
-			return next.map((t) => (t.id === 'check' && t.status === 'blocked' && open === 0 ? { ...t, status: 'todo' as const, hint: undefined } : t));
+			const next = list.map((task) => (task.id === id ? { ...task, status: 'done' as const } : task));
+			const open = next.filter((task) => task.id !== 'check' && task.status !== 'done').length;
+			return next.map((task) =>
+				task.id === 'check' && task.status === 'blocked' && open === 0 ? { ...task, status: 'todo' as const, hint: undefined } : task,
+			);
 		});
 	return <FinkTaskList _tasks={tasks} onFinkTaskSelect={(e) => complete(e.detail)} />;
 }
@@ -299,7 +301,17 @@ export const formPatterns: PatternDefinition[] = [
 		problem: t('Formulare sind die häufigste Abbruchstelle; Unklarheit kostet Zeit und erzeugt Fehler.'),
 		when: ['Jede Dateneingabe.'],
 		avoid: ['Platzhalter statt Labels.', t('Mehrspaltige Formulare für nicht zusammengehörige Felder.')],
-		components: ['fink-form', 'fink-input-text', 'fink-input-email', 'fink-single-select', 'fink-details', 'fink-input-radio', 'fink-textarea', 'fink-button'],
+		components: [
+			'fink-form',
+			'fink-input-text',
+			'fink-input-email',
+			'fink-single-select',
+			'fink-details',
+			'fink-input-radio',
+			'fink-textarea',
+			'fink-button',
+			'fink-stack',
+		],
 		a11y: [t('Autocomplete-Attribute für persönliche Daten (WCAG 1.3.5).'), 'Pflichtfeld-Hinweis am Formularanfang (FinkForm _requiredText).'],
 		sources: [
 			{ system: 'MUI', name: 'Text Field / Form Control' },
@@ -308,18 +320,6 @@ export const formPatterns: PatternDefinition[] = [
 			{ system: 'Atlassian', name: 'Forms' },
 		],
 		demo: () => <FormLayoutDemo />,
-		code: {
-			react: `<FinkForm _requiredText>
-  <FinkInputText _label="Vorname" _required _autoComplete="given-name" />
-  <FinkInputEmail _label="E-Mail-Adresse" _required _hint="Für die Eingangsbestätigung" />
-  <FinkInputRadio _label="Bevorzugter Kontaktweg" _orientation="horizontal" _options={options} />
-  <FinkButton _label="Speichern" _variant="primary" _type="submit" />
-</FinkForm>`,
-			html: `<fink-form _required-text>
-  <fink-input-text _label="Vorname" _required _auto-complete="given-name"></fink-input-text>
-  <fink-button _label="Speichern" _variant="primary" _type="submit"></fink-button>
-</fink-form>`,
-		},
 	},
 	{
 		id: 'validation',
@@ -331,33 +331,13 @@ export const formPatterns: PatternDefinition[] = [
 		problem: t('Nutzende übersehen Fehler in langen Formularen oder verstehen nicht, wie sie sie beheben.'),
 		when: ['Validierung beim Absenden.', t('Formulare mit mehreren Feldern.')],
 		avoid: ['Fehler schon beim ersten Tippen anzeigen.', t('Fehlertexte ohne Lösungshinweis („Ungültig“).')],
-		components: ['fink-form', 'fink-input-text', 'fink-input-email'],
+		components: ['fink-form', 'fink-input-text', 'fink-input-email', 'fink-stack', 'fink-button'],
 		a11y: [t('Fehlerliste wird fokussiert und verlinkt auf das Feld (FinkForm _errorList).'), t('Fehlertext am Feld über aria-describedby verknüpft.')],
 		sources: [
 			{ system: 'GOV.UK', name: 'Recover from validation errors / Error summary' },
 			{ system: 'Carbon', name: 'Forms – validation' },
 		],
 		demo: () => <ValidationDemo />,
-		code: {
-			react: `<FinkForm
-  ref={formRef}
-  _errorList={submitted ? errors.map((e) => ({ message: e.text, selector: \`#field-\${e.field}\` })) : []}
-  _on={{
-    onSubmit: () => {
-      setSubmitted(true);
-      // FinkForm fokussiert die Fehlerzusammenfassung nicht selbst.
-      if (errors.length) void formRef.current?.focusErrorList();
-    },
-  }}
->
-  <FinkInputText
-    id="field-iban"
-    _label="IBAN"
-    _touched={submitted}
-    _msg={error ? { _type: 'error', _description: 'Geben Sie eine deutsche IBAN mit 22 Zeichen ein' } : undefined}
-  />
-</FinkForm>`,
-		},
 	},
 	{
 		id: 'login',
@@ -369,7 +349,17 @@ export const formPatterns: PatternDefinition[] = [
 		problem: t('Anmeldefehler frustrieren; Nutzende müssen wissen, was schiefging und wie es weitergeht.'),
 		when: [t('Geschützte Bereiche.')],
 		avoid: [t('Verraten, ob E-Mail oder Passwort falsch war (Sicherheit).'), t('Einfügen in Passwortfelder blockieren.')],
-		components: ['fink-form', 'fink-input-email', 'fink-input-password', 'fink-input-checkbox', 'fink-spin', 'fink-alert', 'fink-otp-input'],
+		components: [
+			'fink-form',
+			'fink-input-email',
+			'fink-input-password',
+			'fink-input-checkbox',
+			'fink-spin',
+			'fink-alert',
+			'fink-otp-input',
+			'fink-stack',
+			'fink-button',
+		],
 		a11y: [t('autocomplete="username"/"current-password" für Passwortmanager.'), 'Fehlermeldung als Alert angesagt.'],
 		sources: [
 			{ system: 'Carbon', name: 'Login pattern' },
@@ -377,15 +367,6 @@ export const formPatterns: PatternDefinition[] = [
 			{ system: 'MUI', name: 'Sign-in template' },
 		],
 		demo: () => <LoginDemo />,
-		code: {
-			react: `<FinkForm _on={{ onSubmit: login }}>
-  {error && <FinkAlert _type="error" _variant="card" _label="Anmeldung fehlgeschlagen" _alert>…</FinkAlert>}
-  <FinkInputEmail _label="E-Mail-Adresse" _autoComplete="username" />
-  <FinkInputPassword _label="Passwort" _autoComplete="current-password" />
-  <FinkButton _label="Anmelden" _variant="primary" _type="submit" _disabled={loading} />
-  <FinkSpin _show={loading} _label="Anmeldung läuft" />
-</FinkForm>`,
-		},
 	},
 	{
 		id: 'file-upload',
@@ -404,16 +385,6 @@ export const formPatterns: PatternDefinition[] = [
 			{ system: 'Ant Design', name: 'Upload (Dragger)' },
 		],
 		demo: () => <FinkFileUpload _label={t('Nachweise')} _hint={t('PDF oder JPG, höchstens 5 MB')} _accept=".pdf,.jpg,.jpeg" _maxSize={5 * 1024 * 1024} />,
-		code: {
-			react: `<FinkFileUpload
-  _label="Nachweise"
-  _hint="PDF oder JPG, höchstens 5 MB"
-  _accept=".pdf,.jpg,.jpeg"
-  _maxSize={5 * 1024 * 1024}
-  onFinkFilesChange={(e) => setFiles(e.detail)}
-/>`,
-			html: `<fink-file-upload _label="Nachweise" _accept=".pdf,.jpg" _max-size="5242880"></fink-file-upload>`,
-		},
 	},
 	{
 		id: 'dates',
@@ -425,7 +396,7 @@ export const formPatterns: PatternDefinition[] = [
 		problem: t('Ungültige oder unlogische Daten (Ende vor Beginn) führen zu Rückfragen.'),
 		when: [t('Termine, Fristen, Zeiträume.')],
 		avoid: [t('Kalender-Popups für bekannte Daten wie Geburtsdaten – dort Texteingabe.')],
-		components: ['fink-input-date', 'fink-calendar'],
+		components: ['fink-input-date', 'fink-calendar', 'fink-stack'],
 		a11y: [t('Natives Datumsfeld mit Tastaturbedienung; Fehler als Text.')],
 		sources: [
 			{ system: 'Material 3', name: 'Date pickers (range)' },
@@ -434,16 +405,6 @@ export const formPatterns: PatternDefinition[] = [
 			{ system: 'GOV.UK', name: 'Dates' },
 		],
 		demo: () => <DatesDemo />,
-		code: {
-			react: `<FinkInputDate _label="Beginn" _type="date" _min={today} _value={from} _on={{ onInput: (_e, v) => setFrom(v) }} />
-<FinkInputDate
-  _label="Ende"
-  _type="date"
-  _min={from}
-  _value={to}
-  _msg={to < from ? { _type: 'error', _description: 'Das Ende muss nach dem Beginn liegen.' } : undefined}
-/>`,
-		},
 	},
 	{
 		id: 'settings',
@@ -455,7 +416,7 @@ export const formPatterns: PatternDefinition[] = [
 		problem: t('Einstellungen sollen schnell geändert werden, ohne Speichern-Knopf zu suchen.'),
 		when: [t('Binäre Optionen mit sofortiger Wirkung.')],
 		avoid: [t('Switches in Formularen, die erst mit „Absenden“ wirken (dort Checkbox).')],
-		components: ['fink-input-checkbox', 'fink-panel'],
+		components: ['fink-input-checkbox', 'fink-panel', 'fink-stack'],
 		a11y: [t('Switch-Rolle mit Zustand.')],
 		sources: [
 			{ system: 'Material 3', name: 'Switch' },
@@ -463,17 +424,6 @@ export const formPatterns: PatternDefinition[] = [
 			{ system: 'Vuetify', name: 'v-switch' },
 		],
 		demo: () => <SettingsDemo />,
-		code: {
-			react: `<FinkPanel _heading="Benachrichtigungen">
-  <FinkInputCheckbox
-    _variant="switch"
-    _label="E-Mail bei Statusänderungen"
-    _checked={prefs.mail}
-    _on={{ onChange: (_e, v) => save({ mail: Boolean(v) }) }}
-  />
-</FinkPanel>`,
-			html: `<fink-input-checkbox _variant="switch" _label="E-Mail bei Statusänderungen" _checked></fink-input-checkbox>`,
-		},
 	},
 	{
 		id: 'task-list',
@@ -488,17 +438,6 @@ export const formPatterns: PatternDefinition[] = [
 		a11y: [t('Status als Text, gesperrte Aufgaben sind nicht als Link ausgezeichnet.')],
 		sources: [{ system: 'GOV.UK', name: 'Complete multiple tasks / Task list' }],
 		demo: () => <TaskListDemo />,
-		code: {
-			react: `<FinkTaskList
-  _tasks={[
-    { id: 'person', label: 'Persönliche Angaben', status: 'done' },
-    { id: 'docs', label: 'Nachweise hochladen', status: 'todo' },
-    { id: 'check', label: 'Prüfen und absenden', status: 'blocked' },
-  ]}
-  onFinkTaskSelect={(e) => openTask(e.detail)}
-/>`,
-			html: `<fink-task-list _tasks='[{"id":"docs","label":"Nachweise hochladen","status":"todo"}]'></fink-task-list>`,
-		},
 	},
 	{
 		id: 'help',
@@ -509,7 +448,7 @@ export const formPatterns: PatternDefinition[] = [
 		summary: t('Aufklappbare Antworten, Sternebewertung und Seitenfeedback.'),
 		problem: t('Häufige Fragen sollen ohne Kontaktaufnahme beantwortet und Lücken erkannt werden.'),
 		when: ['Hilfeseiten, Abschluss von Prozessen.'],
-		components: ['fink-accordion', 'fink-rating', 'fink-feedback'],
+		components: ['fink-accordion', 'fink-rating', 'fink-feedback', 'fink-stack'],
 		a11y: [t('Accordion-Überschriften auf korrekter Ebene.'), 'Bewertung als Radiogruppe.'],
 		sources: [
 			{ system: 'MUI', name: 'Accordion / Rating' },
@@ -517,13 +456,5 @@ export const formPatterns: PatternDefinition[] = [
 			{ system: 'Carbon', name: 'Disclosures' },
 		],
 		demo: () => <HelpDemo />,
-		code: {
-			react: `<FinkAccordion _label="Wer ist antragsberechtigt?" _level={3}>…</FinkAccordion>
-<FinkRating _label="Wie hilfreich fanden Sie die Antworten?" onFinkChange={(e) => rate(e.detail)} />
-<FinkFeedback onFinkFeedback={(e) => send(e.detail)} />`,
-			html: `<fink-accordion _label="Wer ist antragsberechtigt?">…</fink-accordion>
-<fink-rating _label="Wie hilfreich?"></fink-rating>
-<fink-feedback></fink-feedback>`,
-		},
 	},
 ];

@@ -2,7 +2,7 @@
  * Messwerte des Headless-Vergleichs, erzeugt aus dem Experiment experiments/basis-vergleich
  * (scripts/stichprobe-website.mjs, Quellen: results/stichprobe.json, hochrechnung.json, modelle.json, kolibri-pur.json,
  * adapter-probe.json, overrides.json, sterne.json und paar-umfang.json).
- * Stand 2026-12-21, Fink-Quellen am Tag v0.9.2. Nicht von Hand bearbeiten.
+ * Stand 2026-12-28, Fink-Quellen am Tag v0.10.1. Nicht von Hand bearbeiten.
  */
 
 export interface HeadlessErgebnis {
@@ -45,12 +45,12 @@ export interface HeadlessErgebnis {
 }
 
 export const headlessErgebnis: HeadlessErgebnis = {
-	stand: '2026-12-21',
-	finkTag: 'v0.9.2',
+	stand: '2026-12-28',
+	finkTag: 'v0.10.1',
 	versionen: {
-		fink: 'Fink 0.9.2 (KoliBri 5.0.0-rc.0)',
+		fink: 'Fink 0.10.1 (KoliBri 5.0.0)',
 		'react-aria': 'React Aria 1.23.0',
-		lion: 'Lion 0.29.0',
+		lion: 'Lion 0.29.1',
 		ark: 'Ark UI 5.40.3',
 		'base-ui': 'Base UI 1.10.0',
 	},
@@ -122,8 +122,8 @@ export const headlessErgebnis: HeadlessErgebnis = {
 			schriften: 0,
 		},
 		'stichprobe/input-text-fink': {
-			gesamt: 231,
-			ohneSchriften: 231,
+			gesamt: 232,
+			ohneSchriften: 232,
 			schriften: 0,
 		},
 		'stichprobe/input-text-react-aria': {
@@ -147,8 +147,8 @@ export const headlessErgebnis: HeadlessErgebnis = {
 			schriften: 0,
 		},
 		'stichprobe/dialog-fink': {
-			gesamt: 222,
-			ohneSchriften: 222,
+			gesamt: 223,
+			ohneSchriften: 223,
 			schriften: 0,
 		},
 		'stichprobe/dialog-react-aria': {
@@ -197,8 +197,8 @@ export const headlessErgebnis: HeadlessErgebnis = {
 			schriften: 0,
 		},
 		'stichprobe/table-stateful-fink': {
-			gesamt: 257,
-			ohneSchriften: 253,
+			gesamt: 259,
+			ohneSchriften: 254,
 			schriften: 5,
 		},
 		'stichprobe/table-stateful-react-aria': {
@@ -222,8 +222,8 @@ export const headlessErgebnis: HeadlessErgebnis = {
 			schriften: 0,
 		},
 		'stichprobe/calendar-fink': {
-			gesamt: 287,
-			ohneSchriften: 215,
+			gesamt: 288,
+			ohneSchriften: 216,
 			schriften: 72,
 		},
 		'stichprobe/calendar-react-aria': {
@@ -247,8 +247,8 @@ export const headlessErgebnis: HeadlessErgebnis = {
 			schriften: 0,
 		},
 		'stichprobe/alle-fink': {
-			gesamt: 287,
-			ohneSchriften: 283,
+			gesamt: 289,
+			ohneSchriften: 284,
 			schriften: 5,
 		},
 		'stichprobe/alle-react-aria': {
@@ -272,8 +272,8 @@ export const headlessErgebnis: HeadlessErgebnis = {
 			schriften: 0,
 		},
 		kolibri: {
-			gesamt: 322,
-			ohneSchriften: 251,
+			gesamt: 323,
+			ohneSchriften: 252,
 			schriften: 72,
 		},
 		'react-aria': {
@@ -456,7 +456,7 @@ export const headlessErgebnis: HeadlessErgebnis = {
 		},
 	},
 	overrides: {
-		zeilen: 189,
+		zeilen: 192,
 		eintraege: 14,
 	},
 	kolibriPur: {
@@ -465,8 +465,8 @@ export const headlessErgebnis: HeadlessErgebnis = {
 			'input-text': 273,
 			dialog: 258,
 			tabs: 245,
-			'table-stateful': 323,
-			alle: 365,
+			'table-stateful': 324,
+			alle: 366,
 		},
 		reactOhneLoader: {
 			leer: 137,
@@ -478,11 +478,11 @@ export const headlessErgebnis: HeadlessErgebnis = {
 		},
 		wc: {
 			leer: 101,
-			'input-text': 148,
-			dialog: 139,
+			'input-text': 149,
+			dialog: 140,
 			tabs: 130,
 			'table-stateful': 169,
-			alle: 196,
+			alle: 197,
 		},
 	},
 	paarUmfang: {
@@ -526,10 +526,10 @@ export const headlessErgebnis: HeadlessErgebnis = {
 		},
 	],
 	sterne: {
-		fink: 293,
-		'react-aria': 16164,
-		lion: 1981,
-		ark: 5524,
-		'base-ui': 11694,
+		fink: 296,
+		'react-aria': 16180,
+		lion: 1982,
+		ark: 5523,
+		'base-ui': 11766,
 	},
 } as const;

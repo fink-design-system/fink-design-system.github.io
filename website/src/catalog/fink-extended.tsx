@@ -175,23 +175,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 			{
 				title: t('Filter- und Eingabe-Chips'),
 				render: () => <ChipDemo />,
-				code: {
-					react: `const [active, setActive] = useState<string[]>([]);
-
-<FinkChip
-  _label="Klimaschutz"
-  _count={12}
-  _selected={active.includes('Klimaschutz')}
-  onFinkToggle={(e) => toggle('Klimaschutz', e.detail)}
-/>
-<FinkChip _label="Klimaschutz" _removable onFinkRemove={() => remove('Klimaschutz')} />`,
-					html: `<fink-chip _label="Klimaschutz" _count="12"></fink-chip>
-<fink-chip _label="Klimaschutz" _removable></fink-chip>
-
-<script type="module">
-  document.querySelector('fink-chip').addEventListener('finkToggle', (e) => console.log(e.detail));
-</script>`,
-				},
 			},
 		],
 	},
@@ -208,15 +191,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 			{
 				title: t('Massenaktionen'),
 				render: () => <SelectionBarDemo />,
-				code: {
-					react: `<FinkSelectionBar _count={selected.length} _itemLabel="Personen" onFinkClear={() => setSelected([])}>
-  <FinkButton _label="Exportieren" _icons="codicon codicon-export" />
-  <FinkButton _label="Deaktivieren" _variant="danger" />
-</FinkSelectionBar>`,
-					html: `<fink-selection-bar _count="3" _item-label="Personen">
-  <fink-button _label="Exportieren"></fink-button>
-</fink-selection-bar>`,
-				},
 			},
 		],
 	},
@@ -240,16 +214,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 						]}
 					/>
 				),
-				code: {
-					react: `<FinkSummaryList
-  _items={[
-    { key: 'Name', value: 'Erika Mustermann', actionLabel: 'Ändern' },
-    { key: 'Anschrift', value: 'Musterweg 4\\n10115 Berlin', actionLabel: 'Ändern' },
-  ]}
-  onFinkAction={(e) => goToQuestion(e.detail)}
-/>`,
-					html: `<fink-summary-list _items='[{"key":"Name","value":"Erika Mustermann","actionLabel":"Ändern"}]'></fink-summary-list>`,
-				},
 			},
 		],
 	},
@@ -286,15 +250,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 						]}
 					/>
 				),
-				code: {
-					react: `<FinkTimeline
-  _items={[
-    { title: 'Antrag bewilligt', date: '13.11.2026', tone: 'success', icon: 'codicon codicon-check' },
-    { title: 'Rückfrage gestellt', date: '05.11.2026', description: '…', tone: 'warning' },
-  ]}
-/>`,
-					html: `<fink-timeline _items='[{"title":"Antrag eingegangen","date":"03.11.2026"}]'></fink-timeline>`,
-				},
 			},
 		],
 	},
@@ -316,13 +271,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 						</div>
 					</FinkStack>
 				),
-				code: {
-					react: `<FinkSkeleton _variant="circle" _width="3.5rem" _label="Profil wird geladen" />
-<FinkSkeleton _lines={3} />
-<FinkSkeleton _variant="rect" _height="10rem" />`,
-					html: `<fink-skeleton _variant="circle" _width="3.5rem" _label="Profil wird geladen"></fink-skeleton>
-<fink-skeleton _lines="3"></fink-skeleton>`,
-				},
 			},
 		],
 	},
@@ -348,12 +296,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 						<FinkButton _label={t('Zur Übersicht')} />
 					</FinkResult>
 				),
-				code: {
-					react: `<FinkResult _variant="success" _heading="Antrag eingereicht" _reference="FD-2026-0143" _description="…">
-  <FinkButton _label="Zur Übersicht" />
-</FinkResult>`,
-					html: `<fink-result _variant="success" _heading="Antrag eingereicht" _reference="FD-2026-0143"></fink-result>`,
-				},
 			},
 			{
 				title: t('Seite nicht gefunden'),
@@ -367,7 +309,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 						<FinkButton _label={t('Zur Startseite')} _variant="primary" />
 					</FinkResult>
 				),
-				code: `<FinkResult _variant="not-found" _heading="Seite nicht gefunden" _description="…" />`,
 			},
 		],
 	},
@@ -411,9 +352,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 						<strong slot="brand">{t('Musterbehörde')}</strong>
 					</FinkFooter>
 				),
-				code: `<FinkFooter _columns={columns} _legal={legalLinks} _copyright="© 2026 Musterbehörde">
-  <strong slot="brand">Musterbehörde</strong>
-</FinkFooter>`,
 			},
 		],
 	},
@@ -431,16 +369,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 			{
 				title: t('Nachweise hochladen'),
 				render: () => <UploadDemo />,
-				code: {
-					react: `<FinkFileUpload
-  _label="Nachweise hochladen"
-  _hint="PDF, JPG oder PNG, höchstens 5 MB pro Datei"
-  _accept=".pdf,.jpg,.jpeg,.png"
-  _maxSize={5 * 1024 * 1024}
-  onFinkFilesChange={(e) => setFiles(e.detail)}
-/>`,
-					html: `<fink-file-upload _label="Nachweise hochladen" _accept=".pdf,.png" _max-size="5242880"></fink-file-upload>`,
-				},
 			},
 		],
 	},
@@ -464,17 +392,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 						]}
 					/>
 				),
-				code: {
-					react: `<FinkTaskList
-  _tasks={[
-    { id: 'person', label: 'Persönliche Angaben', status: 'done' },
-    { id: 'docs', label: 'Nachweise hochladen', status: 'todo' },
-    { id: 'check', label: 'Prüfen und absenden', status: 'blocked' },
-  ]}
-  onFinkTaskSelect={(e) => openTask(e.detail)}
-/>`,
-					html: `<fink-task-list _tasks='[{"id":"a","label":"Persönliche Angaben","status":"done"}]'></fink-task-list>`,
-				},
 			},
 		],
 	},
@@ -490,14 +407,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 			{
 				title: t('Einwilligung'),
 				render: () => <ConsentDemo />,
-				code: {
-					react: `<FinkConsentBanner onFinkConsent={(e) => saveConsent(e.detail)} />`,
-					html: `<fink-consent-banner></fink-consent-banner>
-<script type="module">
-  document.querySelector('fink-consent-banner')
-    .addEventListener('finkConsent', (e) => localStorage.setItem('consent', JSON.stringify(e.detail)));
-</script>`,
-				},
 			},
 		],
 	},
@@ -512,7 +421,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 			{
 				title: t('Seitenfeedback'),
 				render: () => <FeedbackDemo />,
-				code: `<FinkFeedback onFinkFeedback={(e) => sendFeedback(e.detail)} />`,
 			},
 		],
 	},
@@ -527,11 +435,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 			{
 				title: t('Bewerten und anzeigen'),
 				render: () => <RatingDemo />,
-				code: {
-					react: `<FinkRating _label="Wie zufrieden sind Sie?" _value={value} onFinkChange={(e) => setValue(e.detail)} />
-<FinkRating _label="Durchschnitt" _value={4} _readOnly />`,
-					html: `<fink-rating _label="Wie zufrieden sind Sie?" _value="4"></fink-rating>`,
-				},
 			},
 		],
 	},
@@ -546,18 +449,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 			{
 				title: t('Ansicht umschalten'),
 				render: () => <SegmentedDemo />,
-				code: {
-					react: `<FinkSegmented
-  _label="Ansicht"
-  _value={view}
-  _options={[
-    { value: 'list', label: 'Liste', icon: 'codicon codicon-list-unordered' },
-    { value: 'cards', label: 'Kacheln', icon: 'codicon codicon-layout' },
-  ]}
-  onFinkChange={(e) => setView(e.detail)}
-/>`,
-					html: `<fink-segmented _label="Ansicht" _value="list" _options='[{"value":"list","label":"Liste"},{"value":"cards","label":"Kacheln"}]'></fink-segmented>`,
-				},
 			},
 		],
 	},
@@ -575,17 +466,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 			{
 				title: t('Mobile Hauptnavigation'),
 				render: () => <BottomNavDemo />,
-				code: {
-					react: `<FinkBottomNav
-  _value={tab}
-  _items={[
-    { id: 'home', label: 'Start', icon: 'codicon codicon-home' },
-    { id: 'inbox', label: 'Postfach', icon: 'codicon codicon-mail', badge: 3 },
-  ]}
-  onFinkChange={(e) => setTab(e.detail)}
-/>`,
-					html: `<fink-bottom-nav _value="home" _items='[{"id":"home","label":"Start","icon":"codicon codicon-home"}]'></fink-bottom-nav>`,
-				},
 			},
 		],
 	},
@@ -620,16 +500,6 @@ export const finkExtendedEntries: CatalogEntry[] = [
 						]}
 					/>
 				),
-				code: {
-					react: `<FinkCodeBlock
-  _lineNumbers
-  _tabs={[
-    { label: 'React', language: 'tsx', filename: 'App.tsx', code: reactCode },
-    { label: 'Web Component', language: 'html', code: htmlCode },
-  ]}
-/>`,
-					html: `<fink-code-block _language="bash" _code="pnpm add @fink-ui/react"></fink-code-block>`,
-				},
 			},
 		],
 	},

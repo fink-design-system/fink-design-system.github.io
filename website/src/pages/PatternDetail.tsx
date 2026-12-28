@@ -52,7 +52,7 @@ export function PatternDetail({ id }: { id: string }) {
 
 			<p className="lead">{pattern.problem}</p>
 
-			<Demo title={t('Live-Beispiel')} code={pattern.code} plain={pattern.plain} codeOpen>
+			<Demo title={t('Live-Beispiel')} snippet={`pattern/${pattern.id}`} plain={pattern.plain} codeOpen>
 				{pattern.demo()}
 			</Demo>
 
@@ -116,7 +116,7 @@ export function PatternDetail({ id }: { id: string }) {
 				<h2 id="install">{t('Einbindung')}</h2>
 				<CodeBlock
 					code={{
-						bash: 'pnpm add @fink-ui/react @public-ui/components',
+						bash: 'pnpm add @fink-ui/react @fink-ui/theme-default',
 						react: `import { ${[...new Set(pattern.components.map((tag) => tag.replace(/(^|-)([a-z])/g, (_m, _d, c: string) => c.toUpperCase())))].join(', ')} } from '@fink-ui/react';`,
 					}}
 				/>

@@ -68,8 +68,6 @@ interface Def {
 	doc?: string;
 	title: string;
 	render: () => ReactNode;
-	react: string;
-	html: string;
 }
 
 const entry = (d: Def): CatalogEntry => ({
@@ -80,7 +78,7 @@ const entry = (d: Def): CatalogEntry => ({
 	icon: d.icon,
 	summary: d.summary,
 	docsUrl: `${DOCS}/${d.doc ?? d.tag.replace('fink-', '')}`,
-	demos: [{ title: d.title, render: d.render, code: { react: d.react, html: d.html } }],
+	demos: [{ title: d.title, render: d.render }],
 });
 
 function DrawerDemo() {
@@ -161,8 +159,6 @@ const defs: Def[] = [
 				<FinkAbbr _label="Barrierefreie-Informationstechnik-Verordnung">BITV</FinkAbbr> 2.0.
 			</p>
 		),
-		react: `<FinkAbbr _label="Web Content Accessibility Guidelines">WCAG</FinkAbbr>`,
-		html: `<fink-abbr _label="Web Content Accessibility Guidelines">WCAG</fink-abbr>`,
 	},
 	{
 		tag: 'fink-breadcrumb',
@@ -180,8 +176,6 @@ const defs: Def[] = [
 				]}
 			/>
 		),
-		react: `<FinkBreadcrumb _label="Brotkrumen" _links={[{ _label: 'Start', _href: '/' }, { _label: 'Komponenten', _href: '/components' }]} />`,
-		html: `<fink-breadcrumb _label="Brotkrumen"></fink-breadcrumb>`,
 	},
 	{
 		tag: 'fink-button-link',
@@ -194,8 +188,6 @@ const defs: Def[] = [
 				{t('Ihre Anschrift ist hinterlegt.')} <FinkButtonLink _label={t('Ändern')} />
 			</p>
 		),
-		react: `<FinkButtonLink _label="Ändern" _on={{ onClick: edit }} />`,
-		html: `<fink-button-link _label="Ändern"></fink-button-link>`,
 	},
 	{
 		tag: 'fink-combobox',
@@ -205,8 +197,6 @@ const defs: Def[] = [
 		title: t('Autovervollständigung'),
 		doc: 'combobox',
 		render: () => <FinkCombobox _label={t('Stadt')} _suggestions={['Berlin', 'Bremen', 'Bonn', 'Dresden', 'Düsseldorf']} _hasClearButton />,
-		react: `<FinkCombobox _label="Stadt" _suggestions={['Berlin', 'Bremen', 'Bonn']} _hasClearButton />`,
-		html: `<fink-combobox _label="Stadt" _has-clear-button></fink-combobox>`,
 	},
 	{
 		tag: 'fink-details',
@@ -215,8 +205,6 @@ const defs: Def[] = [
 		summary: t('Ausklappbarer Zusatzinhalt auf Basis von details/summary.'),
 		title: t('Zusatzinformation'),
 		render: () => <FinkDetails _label={t('Warum fragen wir das?')}>{t('Die Angabe brauchen wir, um die Förderhöhe zu berechnen.')}</FinkDetails>,
-		react: `<FinkDetails _label="Warum fragen wir das?">…</FinkDetails>`,
-		html: `<fink-details _label="Warum fragen wir das?">…</fink-details>`,
 	},
 	{
 		tag: 'fink-drawer',
@@ -225,8 +213,6 @@ const defs: Def[] = [
 		summary: t('Seitliches oder unteres Panel (Side/Bottom Sheet) mit Fokusfalle.'),
 		title: t('Filter-Drawer'),
 		render: () => <DrawerDemo />,
-		react: `<FinkDrawer _label="Filter" _open={open} _align="right" _hasCloser _on={{ onClose: () => setOpen(false) }}>…</FinkDrawer>`,
-		html: `<fink-drawer _label="Filter" _align="right" _has-closer></fink-drawer>`,
 	},
 	{
 		tag: 'fink-form',
@@ -239,8 +225,6 @@ const defs: Def[] = [
 				<FinkInputText id="form-demo-name" _label={t('Name')} _required _touched _msg={{ _type: 'error', _description: t('Geben Sie Ihren Namen ein') }} />
 			</FinkForm>
 		),
-		react: `<FinkForm _requiredText _errorList={[{ message: 'Geben Sie Ihren Namen ein', selector: '#name' }]}>…</FinkForm>`,
-		html: `<fink-form _required-text>…</fink-form>`,
 	},
 	{
 		tag: 'fink-heading',
@@ -255,8 +239,6 @@ const defs: Def[] = [
 				<FinkHeading _label={t('Ebene 4')} _level={4} />
 			</FinkStack>
 		),
-		react: `<FinkHeading _label="Ebene 2" _level={2} _secondaryHeadline="mit Unterzeile" />`,
-		html: `<fink-heading _label="Ebene 2" _level="2"></fink-heading>`,
 	},
 	{
 		tag: 'fink-icon',
@@ -272,10 +254,6 @@ const defs: Def[] = [
 				<FinkIcon _icons="codicon codicon-heart" _label="" />
 			</FinkStack>
 		),
-		react: `<FinkIcon _icons="codicon codicon-home" _label="Start" />
-<FinkIcon _icons="codicon codicon-star-full" _label="Favorit" />
-<FinkIcon _icons="codicon codicon-heart" _label="" /> {/* dekorativ */}`,
-		html: `<fink-icon _icons="codicon codicon-home" _label="Start"></fink-icon>`,
 	},
 	{
 		tag: 'fink-image',
@@ -284,8 +262,6 @@ const defs: Def[] = [
 		summary: t('Bild mit Pflicht-Alternativtext, srcset und Lazy Loading.'),
 		title: t('Illustration'),
 		render: () => <FinkImage _src={ILLUSTRATION} _alt={t('Illustration einer Profilkarte')} style={{ maxWidth: '20rem' }} />,
-		react: `<FinkImage _src="/img/karte.svg" _alt="Illustration einer Profilkarte" _loading="lazy" />`,
-		html: `<fink-image _src="/img/karte.svg" _alt="Illustration einer Profilkarte"></fink-image>`,
 	},
 	{
 		tag: 'fink-input-checkbox',
@@ -301,8 +277,6 @@ const defs: Def[] = [
 				<FinkInputCheckbox _label={t('Button')} _variant="button" />
 			</FinkStack>
 		),
-		react: `<FinkInputCheckbox _label="Switch" _variant="switch" _checked />`,
-		html: `<fink-input-checkbox _label="Switch" _variant="switch" _checked></fink-input-checkbox>`,
 	},
 	{
 		tag: 'fink-input-color',
@@ -312,8 +286,6 @@ const defs: Def[] = [
 		title: t('Farbe wählen'),
 		doc: 'input-color',
 		render: () => <FinkInputColor _label={t('Markenfarbe')} _value="#3b2fc9" />,
-		react: `<FinkInputColor _label="Markenfarbe" _value="#3b2fc9" />`,
-		html: `<fink-input-color _label="Markenfarbe" _value="#3b2fc9"></fink-input-color>`,
 	},
 	{
 		tag: 'fink-input-date',
@@ -329,8 +301,6 @@ const defs: Def[] = [
 				<FinkInputDate _label={t('Monat')} _type="month" _value="2026-11" />
 			</div>
 		),
-		react: `<FinkInputDate _label="Datum" _type="date" _min="2026-01-01" />`,
-		html: `<fink-input-date _label="Datum" _type="date"></fink-input-date>`,
 	},
 	{
 		tag: 'fink-input-email',
@@ -340,8 +310,6 @@ const defs: Def[] = [
 		title: t('E-Mail-Adresse'),
 		doc: 'input-email',
 		render: () => <FinkInputEmail _label={t('E-Mail-Adresse')} _autoComplete="email" _placeholder={t('name@example.org')} />,
-		react: `<FinkInputEmail _label="E-Mail-Adresse" _autoComplete="email" />`,
-		html: `<fink-input-email _label="E-Mail-Adresse" _auto-complete="email"></fink-input-email>`,
 	},
 	{
 		tag: 'fink-input-file',
@@ -351,8 +319,6 @@ const defs: Def[] = [
 		title: t('Datei wählen'),
 		doc: 'input-file',
 		render: () => <FinkInputFile _label={t('Nachweis')} _accept=".pdf" _hint={t('PDF, höchstens 10 MB')} />,
-		react: `<FinkInputFile _label="Nachweis" _accept=".pdf" _multiple />`,
-		html: `<fink-input-file _label="Nachweis" _accept=".pdf"></fink-input-file>`,
 	},
 	{
 		tag: 'fink-input-number',
@@ -362,8 +328,6 @@ const defs: Def[] = [
 		title: t('Betrag'),
 		doc: 'input-number',
 		render: () => <FinkInputNumber _label={t('Fördersumme in Euro')} _min={1000} _max={50000} _step={500} _value={12500} />,
-		react: `<FinkInputNumber _label="Fördersumme in Euro" _min={1000} _max={50000} _step={500} />`,
-		html: `<fink-input-number _label="Fördersumme in Euro" _min="1000" _max="50000"></fink-input-number>`,
 	},
 	{
 		tag: 'fink-input-password',
@@ -373,8 +337,6 @@ const defs: Def[] = [
 		title: t('Passwort'),
 		doc: 'input-password',
 		render: () => <FinkInputPassword _label={t('Passwort')} _autoComplete="new-password" _hint={t('Mindestens 12 Zeichen')} />,
-		react: `<FinkInputPassword _label="Passwort" _autoComplete="new-password" />`,
-		html: `<fink-input-password _label="Passwort"></fink-input-password>`,
 	},
 	{
 		tag: 'fink-input-radio',
@@ -384,8 +346,6 @@ const defs: Def[] = [
 		title: t('Auswahl'),
 		doc: 'input-radio',
 		render: () => <FinkInputRadio _label={t('Förderprogramm')} _options={OPTIONS} _value="dig" />,
-		react: `<FinkInputRadio _label="Förderprogramm" _options={options} _value="dig" />`,
-		html: `<fink-input-radio _label="Förderprogramm"></fink-input-radio>`,
 	},
 	{
 		tag: 'fink-input-range',
@@ -395,8 +355,6 @@ const defs: Def[] = [
 		title: t('Regler'),
 		doc: 'input-range',
 		render: () => <FinkInputRange _label={t('Bearbeitungsdauer in Tagen')} _min={1} _max={30} _value={10} />,
-		react: `<FinkInputRange _label="Bearbeitungsdauer in Tagen" _min={1} _max={30} />`,
-		html: `<fink-input-range _label="Bearbeitungsdauer in Tagen" _min="1" _max="30"></fink-input-range>`,
 	},
 	{
 		tag: 'fink-input-text',
@@ -406,8 +364,6 @@ const defs: Def[] = [
 		title: t('Textfeld'),
 		doc: 'input-text',
 		render: () => <FinkInputText _label={t('Aktenzeichen')} _hint={t('Steht auf dem Bescheid')} _hasCounter _maxLength={16} />,
-		react: `<FinkInputText _label="Aktenzeichen" _hint="Steht auf dem Bescheid" _hasCounter _maxLength={16} />`,
-		html: `<fink-input-text _label="Aktenzeichen" _has-counter _max-length="16"></fink-input-text>`,
 	},
 	{
 		tag: 'fink-kolibri',
@@ -416,8 +372,6 @@ const defs: Def[] = [
 		summary: t('KoliBri-Logo, z. B. für „Gebaut mit KoliBri“.'),
 		title: t('Logo'),
 		render: () => <FinkKolibri _labeled style={{ width: '10rem' }} />,
-		react: `<FinkKolibri _labeled />`,
-		html: `<fink-kolibri _labeled></fink-kolibri>`,
 	},
 	{
 		tag: 'fink-link',
@@ -431,8 +385,6 @@ const defs: Def[] = [
 				<FinkLink _href="https://public-ui.github.io" _label={t('Externer Link')} _target="_blank" />
 			</FinkStack>
 		),
-		react: `<FinkLink _href="https://public-ui.github.io" _label="Externer Link" _target="_blank" />`,
-		html: `<fink-link _href="https://public-ui.github.io" _label="Externer Link" _target="_blank"></fink-link>`,
 	},
 	{
 		tag: 'fink-link-button',
@@ -441,8 +393,6 @@ const defs: Def[] = [
 		summary: t('Semantisch ein Link, optisch ein Button – für Navigation mit Button-Optik.'),
 		title: t('Navigation als Button'),
 		render: () => <FinkLinkButton _href="#/compositions" _label={t('Kompositionen ansehen')} _variant="primary" _icons="codicon codicon-play" />,
-		react: `<FinkLinkButton _href="/compositions" _label="Kompositionen ansehen" _variant="primary" />`,
-		html: `<fink-link-button _href="/compositions" _label="Kompositionen ansehen" _variant="primary"></fink-link-button>`,
 	},
 	{
 		tag: 'fink-meter',
@@ -456,8 +406,6 @@ const defs: Def[] = [
 				<FinkMeter _label={t('Klimaschutz')} _value={95} _min={0} _max={100} _low={50} _high={90} _optimum={60} _unit="%" />
 			</FinkStack>
 		),
-		react: `<FinkMeter _label="Digitalisierung" _value={72} _min={0} _max={100} _low={50} _high={90} _optimum={60} _unit="%" />`,
-		html: `<fink-meter _label="Digitalisierung" _value="72" _min="0" _max="100" _unit="%"></fink-meter>`,
 	},
 	{
 		tag: 'fink-nav',
@@ -485,8 +433,6 @@ const defs: Def[] = [
 				/>
 			</div>
 		),
-		react: `<FinkNav _label="Bereiche" _hasCompactButton _links={links} />`,
-		html: `<fink-nav _label="Bereiche" _has-compact-button></fink-nav>`,
 	},
 	{
 		tag: 'fink-pagination',
@@ -495,8 +441,6 @@ const defs: Def[] = [
 		summary: t('Seitennavigation mit Seitengröße und Sprung an Anfang und Ende.'),
 		title: t('Seiten'),
 		render: () => <PaginationDemo />,
-		react: `<FinkPagination _label="Seiten" _page={page} _max={120} _pageSize={10} _on={{ onChangePage: (_e, p) => setPage(p) }} />`,
-		html: `<fink-pagination _label="Seiten" _page="2" _max="120" _page-size="10"></fink-pagination>`,
 	},
 	{
 		tag: 'fink-popover-button',
@@ -509,8 +453,6 @@ const defs: Def[] = [
 				<p style={{ margin: 0, padding: 'var(--fink-space-3)', maxWidth: '18rem' }}>{t('Die Frist kann einmalig um 14 Tage verlängert werden.')}</p>
 			</FinkPopoverButton>
 		),
-		react: `<FinkPopoverButton _label="Hinweis anzeigen" _icons="codicon codicon-info">…</FinkPopoverButton>`,
-		html: `<fink-popover-button _label="Hinweis anzeigen">…</fink-popover-button>`,
 	},
 	{
 		tag: 'fink-quote',
@@ -526,8 +468,6 @@ const defs: Def[] = [
 				_variant="block"
 			/>
 		),
-		react: `<FinkQuote _quote="…" _label="KoliBri – Vision" _href="https://public-ui.github.io" _variant="block" />`,
-		html: `<fink-quote _quote="…" _label="KoliBri – Vision" _href="https://public-ui.github.io" _variant="block"></fink-quote>`,
 	},
 	{
 		tag: 'fink-select',
@@ -536,8 +476,6 @@ const defs: Def[] = [
 		summary: t('Native Auswahlliste, auch mit Mehrfachauswahl.'),
 		title: t('Mehrfachauswahl'),
 		render: () => <FinkSelect _label={t('Programme')} _options={OPTIONS} _multiple _rows={3} _value={['dig']} />,
-		react: `<FinkSelect _label="Programme" _options={options} _multiple _rows={3} />`,
-		html: `<fink-select _label="Programme" _multiple _rows="3"></fink-select>`,
 	},
 	{
 		tag: 'fink-single-select',
@@ -547,8 +485,6 @@ const defs: Def[] = [
 		title: t('Einfachauswahl'),
 		doc: 'single-select',
 		render: () => <FinkSingleSelect _label={t('Programm')} _options={OPTIONS} _hasClearButton _placeholder={t('Bitte wählen')} />,
-		react: `<FinkSingleSelect _label="Programm" _options={options} _hasClearButton />`,
-		html: `<fink-single-select _label="Programm" _has-clear-button></fink-single-select>`,
 	},
 	{
 		tag: 'fink-skip-nav',
@@ -565,8 +501,6 @@ const defs: Def[] = [
 				]}
 			/>
 		),
-		react: `<FinkSkipNav _label="Sprunglinks" _links={[{ _label: 'Zum Inhalt', _href: '#main' }]} />`,
-		html: `<fink-skip-nav _label="Sprunglinks"></fink-skip-nav>`,
 	},
 	{
 		tag: 'fink-spin',
@@ -575,8 +509,6 @@ const defs: Def[] = [
 		summary: t('Ladeanzeige als Kreis oder Punkte mit Ansage für Screenreader.'),
 		title: t('Ladeanzeigen'),
 		render: () => <SpinDemo />,
-		react: `<FinkSpin _show={loading} _label="Daten werden geladen" _variant="cycle" />`,
-		html: `<fink-spin _show _label="Daten werden geladen"></fink-spin>`,
 	},
 	{
 		tag: 'fink-split-button',
@@ -592,8 +524,6 @@ const defs: Def[] = [
 				</div>
 			</FinkSplitButton>
 		),
-		react: `<FinkSplitButton _label="Speichern" _variant="primary">…</FinkSplitButton>`,
-		html: `<fink-split-button _label="Speichern" _variant="primary">…</fink-split-button>`,
 	},
 	{
 		tag: 'fink-table-stateless',
@@ -602,8 +532,6 @@ const defs: Def[] = [
 		summary: t('Darstellende Tabelle ohne eigenen Zustand – Sortierung und Paging steuert die Anwendung.'),
 		title: t('Einfache Tabelle'),
 		render: () => <FinkTableStateless _label={t('Budgets 2026')} _headers={TABLE_HEADERS} _data={TABLE_DATA} />,
-		react: `<FinkTableStateless _label="Budgets 2026" _headers={{ horizontal: [[{ label: 'Programm', key: 'program' }]] }} _data={rows} />`,
-		html: `<fink-table-stateless _label="Budgets 2026"></fink-table-stateless>`,
 	},
 	{
 		tag: 'fink-textarea',
@@ -612,8 +540,6 @@ const defs: Def[] = [
 		summary: t('Mehrzeilige Eingabe mit Zähler und automatischer Höhe.'),
 		title: t('Mehrzeilig'),
 		render: () => <FinkTextarea _label={t('Beschreibung')} _rows={3} _hasCounter _maxLength={280} _adjustHeight />,
-		react: `<FinkTextarea _label="Beschreibung" _rows={3} _hasCounter _maxLength={280} _adjustHeight />`,
-		html: `<fink-textarea _label="Beschreibung" _rows="3" _has-counter></fink-textarea>`,
 	},
 	{
 		tag: 'fink-toolbar',
@@ -622,8 +548,6 @@ const defs: Def[] = [
 		summary: t('Werkzeugleiste mit Pfeiltasten-Navigation (roving tabindex).'),
 		title: t('Tabellenaktionen'),
 		render: () => <ToolbarDemo />,
-		react: `<FinkToolbar _label="Tabellenaktionen" _items={[{ type: 'button', _label: 'Exportieren' }, { type: 'hr' }, { type: 'link', _label: 'Hilfe', _href: '/hilfe' }]} />`,
-		html: `<fink-toolbar _label="Tabellenaktionen"></fink-toolbar>`,
 	},
 	{
 		tag: 'fink-tree',
@@ -640,14 +564,6 @@ const defs: Def[] = [
 				<FinkTreeItem _label={t('Konto')} _href="#/components/fink-tree" />
 			</FinkTree>
 		),
-		react: `<FinkTree _label="Themen">
-  <FinkTreeItem _label="Antrag" _href="/antrag" _open>
-    <FinkTreeItem _label="Nachweise" _href="/antrag/nachweise" _active />
-  </FinkTreeItem>
-</FinkTree>`,
-		html: `<fink-tree _label="Themen">
-  <fink-tree-item _label="Antrag" _href="/antrag" _open></fink-tree-item>
-</fink-tree>`,
 	},
 	{
 		tag: 'fink-version',
@@ -656,8 +572,6 @@ const defs: Def[] = [
 		summary: t('Versionskennzeichnung als Badge.'),
 		title: t('Version'),
 		render: () => <FinkVersion _label="0.1.0" />,
-		react: `<FinkVersion _label="0.1.0" />`,
-		html: `<fink-version _label="0.1.0"></fink-version>`,
 	},
 ];
 

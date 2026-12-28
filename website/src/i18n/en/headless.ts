@@ -284,11 +284,9 @@ export const headless: Record<string, string> = {
 	'gemessen (Theme), Wirkung geschätzt': 'measured (theme), effect estimated',
 	'Größter Eigenbaustein von Fink ({{fink}} Zeilen); React Aria, Lion und Ark UI liefern die Logik ({{min}} bis {{max}} Zeilen Nachbau).':
 		"Fink's largest own building block ({{fink}} lines); React Aria, Lion and Ark UI ship the logic ({{min}} to {{max}} lines to rebuild).",
-	'Finks zusammengesetzte Eingaben kosten {{zeilen}} eigene Zeilen in sechs Komponenten; die Issues #11658 bis #11662 sind offen.':
-		"Fink's composite inputs cost {{zeilen}} lines of its own code in six components; issues #11658 to #11662 are open.",
+	'Finks zusammengesetzte Eingaben kosten {{zeilen}} eigene Zeilen in sechs Komponenten. Für Einmalcode, Segment-Auswahl, Bewertung und Splitter gibt es Issues; Tag-Eingabe, Stepper, Tour und Karussell haben keins.':
+		'Fink’s composite inputs cost {{zeilen}} lines of own code across six components. One-time code, segmented choice, rating and splitter have issues; tag input, stepper, tour and carousel have none.',
 	'{{kolibri}} Sterne gegen {{min}} bis {{max}}.': '{{kolibri}} stars against {{min}} to {{max}}.',
-	'Welche Basis trägt ein Design System wie Fink? KoliBri wird gegen vier Headless-Bibliotheken gestellt — React Aria, Lion, Ark UI und Base UI, jede in ihrer neuesten Fassung. Fünf Komponenten aus fünf interaktiven Arten werden je Basis als Baustein mit denselben Eigenschaften nachgebaut, in denselben Fink-Tokens, mit demselben Prüfstand und drei Messläufen ohne Wiederholungen. Alle Zahlen stammen aus einem Messlauf vom {{stand}} mit Fink {{fink}}.':
-		'Which base carries a design system like Fink? KoliBri is set against four headless libraries — React Aria, Lion, Ark UI and Base UI, each in its latest release. Five components from five interactive kinds are rebuilt per base as building blocks with the same properties, in the same Fink tokens, with the same test bench and three runs without retries. All figures come from one measurement run on {{stand}} with Fink {{fink}}.',
 	'Die Spielregeln: Die Vorgabe ist das Verhalten der Fink-Komponente. Alle Nachbauten übernehmen dieselben deutschen Texte und dieselbe Tastaturbedienung und stehen in den Fink-Tokens. Gezählt wird der Baustein (Logik, Gestaltung, interne Bedienwörter), nicht die anwendende Seite und keine Tests; der Code wird erst nach einheitlicher Formatierung gezählt, und der Fink-Code am selben Tag wie die geladenen Pakete ({{tag}}).':
 		'The rules: the specification is the behaviour of the Fink component. All rebuilds adopt the same German texts and the same keyboard operation and use the Fink tokens. What counts is the building block (logic, styling, internal control words), not the consuming page and no tests; code is counted only after uniform formatting, and the Fink code at the same tag as the loaded packages ({{tag}}).',
 	'Versionen:': 'Versions:',
@@ -428,8 +426,8 @@ export const headless: Record<string, string> = {
 		'Focus in high-contrast mode: on the selected tab of kol-tabs the focus cannot be told apart from the selection — the only check that fails in all three runs, and it hits KoliBri, not the headless rebuilds (K10).',
 	'Langsame Farbübergänge: Das Default-Theme blendet Hintergrund, Text und Rahmen gleichzeitig über 0,5 s; tauscht ein Zustand Vorder- und Hintergrund, kann der Kontrast im Übergang kurz einbrechen (K5).':
 		'Slow colour transitions: the default theme fades background, text and border simultaneously over 0.5 s; if a state swaps foreground and background, the contrast can briefly drop during the transition (K5).',
-	'Die offenen Hebel, nach gemessener Wirkung sortiert und dem richtigen Adressaten zugeordnet: F für Fink, K für KoliBri. „Gemessen“ heißt in diesem Messlauf belegt, „geschätzt“ aus Paketinhalten abgeleitet, „gefolgert“ aus Code oder Regeln abgeleitet.':
-		'The open levers, sorted by measured effect and assigned to the right addressee: F for Fink, K for KoliBri. “Measured” means backed by this measurement run, “estimated” derived from package contents, “inferred” derived from code or rules.',
+	'Die offenen Hebel, nach gemessener Wirkung sortiert und dem Ort zugeordnet, an dem sie zu beheben sind: F für Fink, K für KoliBri. KoliBri-Hebel werden nur in KoliBri behoben; die Spalte Issue verlinkt den Stand dort. „Gemessen“ heißt in diesem Messlauf belegt, „geschätzt“ aus Paketinhalten abgeleitet, „gefolgert“ aus Code oder Regeln abgeleitet.':
+		'The open levers, sorted by measured effect and assigned to the place where they are to be fixed: F for Fink, K for KoliBri. KoliBri levers are fixed only in KoliBri; the Issue column links their status there. “Measured” means backed by this measurement run, “estimated” derived from package contents, “inferred” derived from code or rules.',
 	'Eine volle Fink-Seite lädt heute {{fink}}. KoliBri pur lädt mit demselben React-Adapter {{react}}, ohne Lazy-Loader {{ohne}}, als Web Components {{wc}}. F1 zielt auf den Abstand zwischen Fink und KoliBri pur, K1 auf das Theme, das jede KoliBri-Seite vorab lädt. Zum Vergleich: React Aria {{aria}}, Ark UI {{ark}}, Base UI {{base}}, Lion {{lion}}.':
 		'A full Fink page loads {{fink}} today. Plain KoliBri loads {{react}} with the same React adapter, {{ohne}} without the lazy loader, {{wc}} as web components. F1 targets the gap between Fink and plain KoliBri, K1 the theme every KoliBri page loads up front. For comparison: React Aria {{aria}}, Ark UI {{ark}}, Base UI {{base}}, Lion {{lion}}.',
 	'Die Waage in einem Bild: KoliBri spart {{min}} bis {{max}} Zeilen eigenen Code und kostet dafür, mit einem Theme als Web Components gemessen, {{kbMin}} bis {{kbMax}} KB mehr auf einer vollen Seite und hat die kleinste Gemeinde; die feste innere Struktur ist gewollt, sie macht Barrierefreiheit verbindlich. Die Headless-Basen kaufen Lade-Größe, tiefere Widget-Logik und freies DOM mit dem Aufwand, Gestaltung, Hochkontrastmodus und Anzeige-Bausteine selbst zu bauen und auf Dauer zu pflegen und zu verantworten. Fink {{version}} lädt auf derselben Seite {{fink}}; {{schicht}} davon entfallen auf die Fink-Schicht — der größte offene Hebel bei Fink selbst (F1).':
@@ -444,4 +442,51 @@ export const headless: Record<string, string> = {
 		'Fink on KoliBri versus React Aria, Lion, Ark UI and Base UI: effort, delivery and recommendation from the experiment.',
 	'Die Fink-Schicht über KoliBri verschlanken: die Theme-Verwaltung nur laden, wenn eine Seite Themes wechselt, und die kleinen Zusatzmodule der Registrierung prüfen.':
 		'Slim down the Fink layer on top of KoliBri: load theme management only when a page switches themes, and review the small additional modules of the registration.',
+	Issue: 'Issue',
+	'kol-input-file um eine Dateiliste mit Entfernen je Datei und eine Größenbegrenzung ergänzen; Drag & Drop hat KoliBri schon.':
+		'Extend kol-input-file with a file list with per-file removal and a size limit; KoliBri already has drag and drop.',
+	'Finks Datei-Upload legt 156 Zeilen Logik und 165 Zeilen CSS (Komponente und Theme) um fink-input-file; React Aria (DropZone, FileTrigger) und Lion (lion-input-file) bringen Drop-Zone und Dateiliste mit.':
+		'Fink’s file upload wraps fink-input-file in 156 lines of logic and 165 lines of CSS (component and theme); React Aria (DropZone, FileTrigger) and Lion (lion-input-file) ship drop zone and file list.',
+	'62 Regeln im Default-Theme setzen transition-property: background-color, color, border-color mit 0,5 s; prefers-reduced-motion greift im Theme an 2 Stellen (gemessen). Tauscht ein Zustand Vorder- und Hintergrundfarbe, laufen beide Farben gleichzeitig ineinander und können in der Mitte fast gleich hell sein (gefolgert); eingeschwungen ist der Kontrast einwandfrei.':
+		'62 rules in the default theme set transition-property: background-color, color, border-color at 0.5 s; prefers-reduced-motion applies in 2 places in the theme (measured). If a state swaps foreground and background colour, both colours blend at the same time and can be almost equally bright midway (inferred); once settled, the contrast is fine.',
+	'gemessen (Regeln), Wirkung gefolgert': 'measured (rules), effect inferred',
+	'Badge-Farben aus dem Theme: kol-badge feste Farbkombinationen je Theme geben, wie es das Issue zur Trennung von Badge und Chip vorsieht.':
+		'Badge colours from the theme: give kol-badge fixed colour combinations per theme, as the issue on splitting badge and chip plans.',
+	'Fokus im Hochkontrastmodus vom gewählten Reiter unterscheidbar machen (kol-tabs): Der gewählte Reiter trägt dort schon ohne Fokus einen Rahmen, der wie die Fokusanzeige aussieht.':
+		'Make focus distinguishable from the selected tab in high-contrast mode (kol-tabs): there the selected tab already carries a border that looks like the focus indicator, even without focus.',
+	'Die Fokus-Prüfung der Tabs scheitert auf KoliBri in allen drei Läufen: Mit erzwungenen Farben sind die Bildausschnitte des gewählten Reiters vor und nach dem Fokus gleich. KoliBri pur mit dem Default-Theme zeigt dasselbe; Fink erbt es. Alle vier Headless-Nachbauten bestehen die Prüfung.':
+		'The tabs focus check fails on KoliBri in all three runs: with forced colours the image crops of the selected tab are identical before and after focus. Plain KoliBri with the default theme shows the same; Fink inherits it. All four headless rebuilds pass the check.',
+	'Welche Basis trägt ein Design System wie Fink? KoliBri wird gegen React Aria, Lion, Ark UI und Base UI gestellt.':
+		'Which base carries a design system like Fink? KoliBri is compared with React Aria, Lion, Ark UI and Base UI.',
+	'Ergebnis mit vollem Funktionsumfang': 'Result with the full feature set',
+	'{{anzahl}} Komponenten sind auf React Aria, Lion, Ark UI und Base UI mit dem Funktionsumfang von KoliBri 5.0.0 und Fink 0.10.1 nachgebaut, je Basis mit denselben Prüfungen in drei Läufen. Messstand {{stand}}. Die frühere Stichprobe mit Teilumfang steht eingeklappt am Ende.':
+		'{{anzahl}} components are rebuilt on React Aria, Lion, Ark UI and Base UI with the feature set of KoliBri 5.0.0 and Fink 0.10.1, with the same checks on every base in three runs. Measured {{stand}}. The earlier sample with a partial feature set is collapsed at the end.',
+	Nachgebaut: 'Rebuilt',
+	'{{anzahl}} Komponenten × 4 Basen': '{{anzahl}} components × 4 bases',
+	'Eigene Zeilen für 97, Headless': 'Own lines for 97, headless',
+	'Eigene Zeilen heute auf KoliBri': 'Own lines on KoliBri today',
+	'Hochrechnung auf {{alle}} Komponenten': 'Projection to {{alle}} components',
+	'Die Headless-Werte sind geschätzt: je Art der Mittelwert der gemessenen Komponenten mal Anzahl. Der Fink-Wert von {{fink}} Zeilen ist gezählt (eigene Fink-Komponenten; die übernommenen kosten 0). Beide Zahlen sind deshalb nur grob vergleichbar.':
+		'The headless figures are estimates: per kind, the mean of the measured components times their number. The Fink figure of {{fink}} lines is counted (Fink’s own components; adopted ones cost 0). The two are therefore only roughly comparable.',
+	'Eigene Zeilen (Mittel)': 'Own lines (mean)',
+	Spanne: 'Range',
+	'KB gzip (Schätzung)': 'KB gzip (estimate)',
+	'Überlagerungen, Datensammlungen und Datumswahl haben nur je einen Messwert. Bei den einfachen Elementen enthält input-text die gemeinsame Formularlogik, was den Mittelwert eher anhebt. Die KB sind linear aus dem Zuwachs je Baustein gerechnet und eher zu hoch.':
+		'Overlays, data collections and date picking have only one measurement each. Among the simple elements, input-text carries the shared form logic, which tends to raise the mean. KB figures are extrapolated linearly from the increase per block and tend to be too high.',
+	'Eigene Codezeilen je Komponente': 'Own lines of code per component',
+	'Geladen mit allen Komponenten auf einer Seite (KB gzip)': 'Loaded with all components on one page (KB gzip)',
+	'Leere Seite': 'Empty page',
+	Zuwachs: 'Increase',
+	Zusammen: 'Total',
+	'Prüfungen: in allen drei Läufen bestanden': 'Checks: passed in all three runs',
+	'Befunde und Abweichungen': 'Findings and deviations',
+	'KoliBri und Fink: Mit Info-Popover trägt der Name des Felds und des Kästchens den Knopf mit. Die Seitenmarkierung der Paginierung sitzt nicht auf dem Knopf. Im Hochkontrastmodus sieht der Fokus auf dem gewählten Reiter wie die Auswahl aus. Beim Umschalten eines Kästchens per Tastatur wird onClick nicht aufgerufen. Die Tag-Eingabe von Fink leert das Feld manchmal nicht.':
+		'KoliBri and Fink: with an info popover, the accessible name of field and checkbox includes the button. The current-page marker of pagination is not on the button. In forced colours, focus on the selected tab looks like the selection. Toggling a checkbox by keyboard does not call onClick. Fink’s tag input sometimes does not clear the field.',
+	'Headless: React Aria führt die Tabelle als Raster, Pfeiltasten wandern über Zeilen. Base UI springt in der Combobox mit Pos1 und Ende nicht in der Liste. Lion, Ark UI und Base UI haben keinen Tabellen-Baustein.':
+		'Headless: React Aria treats the table as a grid, arrow keys move across rows. Base UI’s combobox does not jump within the list with Home and End. Lion, Ark UI and Base UI have no table building block.',
+	'Grenzen: Die Prüfungen stammen aus dem Experiment und erlauben an einzelnen Stellen Toleranzen je Basis. Nur Chromium, keine Screenreader. Fink und dieser Bericht entstehen im Umfeld des KoliBri-Teams.':
+		'Limits: the checks were written within the experiment and allow tolerances per base in places. Chromium only, no screen readers. Fink and this report are produced in the orbit of the KoliBri team.',
+	'Mit vollem Funktionsumfang liegt der Nachbau aller {{alle}} Komponenten auf einer Headless-Basis bei geschätzt {{min}} bis {{max}} eigenen Zeilen, der KoliBri-Weg heute bei {{fink}}. Lion braucht am wenigsten eigenen Code. Beim Gewicht lädt die Seite mit allen Komponenten auf den Headless-Basen weniger als mit Fink.':
+		'With the full feature set, rebuilding all {{alle}} components on a headless base takes an estimated {{min}} to {{max}} own lines, against {{fink}} on the KoliBri path today. Lion needs the least own code. By weight, the page with all components loads less on the headless bases than with Fink.',
+	'Frühere Stichprobe mit Teilumfang (Code- und Aufwandszahlen überholt)': 'Earlier sample with a partial feature set (code and effort figures superseded)',
 };

@@ -206,14 +206,14 @@ function CalendarDemo() {
 
 const SLIDES = [
 	{
-		title: 'Digitalisierung im Mittelstand',
-		text: 'Bis zu 50.000 € für digitale Prozesse und IT-Sicherheit.',
+		title: t('Digitalisierung im Mittelstand'),
+		text: t('Bis zu 50.000 € für digitale Prozesse und IT-Sicherheit.'),
 		icon: 'codicon codicon-rocket',
 		tone: 'primary',
 	},
-	{ title: 'Klimaschutz in Kommunen', text: 'Zuschüsse für Energieeffizienz und erneuerbare Wärme.', icon: 'codicon codicon-globe', tone: 'success' },
-	{ title: 'Kultur vor Ort', text: 'Projektförderung für Vereine und freie Träger.', icon: 'codicon codicon-symbol-color', tone: 'warning' },
-	{ title: 'Innovation & Forschung', text: 'Verbundprojekte mit Hochschulen ab 100.000 €.', icon: 'codicon codicon-beaker', tone: 'info' },
+	{ title: t('Klimaschutz in Kommunen'), text: t('Zuschüsse für Energieeffizienz und erneuerbare Wärme.'), icon: 'codicon codicon-globe', tone: 'success' },
+	{ title: t('Kultur vor Ort'), text: t('Projektförderung für Vereine und freie Träger.'), icon: 'codicon codicon-symbol-color', tone: 'warning' },
+	{ title: t('Innovation & Forschung'), text: t('Verbundprojekte mit Hochschulen ab 100.000 €.'), icon: 'codicon codicon-beaker', tone: 'info' },
 ];
 
 function CarouselDemo() {
@@ -222,8 +222,8 @@ function CarouselDemo() {
 			{SLIDES.map((slide) => (
 				<div key={slide.title} className="slide-card" style={{ '--tone': `var(--fink-color-${slide.tone})` } as CSSProperties}>
 					<span className={`slide-icon ${slide.icon}`} aria-hidden="true"></span>
-					<h3>{t(slide.title)}</h3>
-					<p>{t(slide.text)}</p>
+					<h3>{slide.title}</h3>
+					<p>{slide.text}</p>
 				</div>
 			))}
 		</FinkCarousel>
@@ -231,13 +231,13 @@ function CarouselDemo() {
 }
 
 const PROGRAMS = [
-	{ id: 'digi', label: 'Digitalisierung im Mittelstand', description: 'bis 50.000 €' },
-	{ id: 'klima', label: 'Klimaschutz in Kommunen', description: 'bis 250.000 €' },
-	{ id: 'kultur', label: 'Kultur vor Ort', description: 'bis 20.000 €' },
-	{ id: 'inno', label: 'Innovation & Forschung', description: 'ab 100.000 €' },
-	{ id: 'bildung', label: 'Bildung digital', description: 'bis 30.000 €' },
-	{ id: 'mobil', label: 'Mobilität im ländlichen Raum', description: 'bis 80.000 €', disabled: true },
-	{ id: 'gesund', label: 'Gesundheit im Quartier', description: 'bis 40.000 €' },
+	{ id: 'digi', label: t('Digitalisierung im Mittelstand'), description: t('bis 50.000 €') },
+	{ id: 'klima', label: t('Klimaschutz in Kommunen'), description: t('bis 250.000 €') },
+	{ id: 'kultur', label: t('Kultur vor Ort'), description: t('bis 20.000 €') },
+	{ id: 'inno', label: t('Innovation & Forschung'), description: t('ab 100.000 €') },
+	{ id: 'bildung', label: t('Bildung digital'), description: t('bis 30.000 €') },
+	{ id: 'mobil', label: t('Mobilität im ländlichen Raum'), description: t('bis 80.000 €'), disabled: true },
+	{ id: 'gesund', label: t('Gesundheit im Quartier'), description: t('bis 40.000 €') },
 ];
 
 function TransferDemo() {
@@ -248,7 +248,7 @@ function TransferDemo() {
 				_label={t('Programme für das Referat')}
 				_sourceLabel={t('Alle Programme')}
 				_targetLabel={t('Referat 1')}
-				_items={PROGRAMS.map((p) => ({ ...p, label: t(p.label), description: t(p.description) }))}
+				_items={PROGRAMS}
 				_value={value}
 				onFinkChange={(e) => setValue(e.detail)}
 			/>
@@ -292,14 +292,14 @@ function TocDemo() {
 			/>
 			<div className="toc-demo-text" tabIndex={0} role="region" aria-label={t('Beispieltext mit Abschnitten')}>
 				{[
-					['toc-voraussetzungen', 'Voraussetzungen'],
-					['toc-unterlagen', 'Unterlagen'],
-					['toc-fristen', 'Fristen'],
-					['toc-antrag', 'Antrag stellen'],
-					['toc-bescheid', 'Nach dem Bescheid'],
+					['toc-voraussetzungen', t('Voraussetzungen')],
+					['toc-unterlagen', t('Unterlagen')],
+					['toc-fristen', t('Fristen')],
+					['toc-antrag', t('Antrag stellen')],
+					['toc-bescheid', t('Nach dem Bescheid')],
 				].map(([id, label]) => (
 					<section key={id}>
-						<h3 id={id}>{t(label)}</h3>
+						<h3 id={id}>{label}</h3>
 						<p className="muted">
 							{t('Beispieltext zum Abschnitt. Das Inhaltsverzeichnis hebt den Abschnitt hervor, der gerade im sichtbaren Bereich liegt.')}
 						</p>
@@ -350,12 +350,12 @@ const art = (sky: string, hill: string, sun: string, height = 600) =>
 	)}`;
 
 const IMAGES = [
-	{ src: art('#9fb7ff', '#3b2fc9', '#ffd58a'), alt: 'Hügel im Morgenlicht', title: 'Rathausplatz', subtitle: 'Eröffnung 2026', cols: 2, rows: 2 },
-	{ src: art('#a5e3b7', '#0b6b4f', '#fff3c4', 900), alt: 'Grüne Hügel', title: 'Stadtpark', subtitle: 'Klimaschutz' },
-	{ src: art('#ffd1a8', '#9a4500', '#ffef9e', 500), alt: 'Abendstimmung', title: 'Kulturnacht', subtitle: 'Kultur vor Ort' },
-	{ src: art('#c9a7ff', '#5b2fa8', '#ffe1f0', 760), alt: 'Violette Landschaft', title: 'Innovationszentrum', subtitle: 'Forschung', cols: 2 },
-	{ src: art('#8cc4ff', '#0b5cad', '#e6f4ff', 640), alt: 'Blaue Berge', title: 'Hafen', subtitle: 'Mobilität' },
-	{ src: art('#ffab91', '#b4232c', '#fff0e6', 820), alt: 'Rote Hügel', title: 'Bürgeramt Musterstadt', subtitle: 'Service' },
+	{ src: art('#9fb7ff', '#3b2fc9', '#ffd58a'), alt: t('Hügel im Morgenlicht'), title: t('Rathausplatz'), subtitle: t('Eröffnung 2026'), cols: 2, rows: 2 },
+	{ src: art('#a5e3b7', '#0b6b4f', '#fff3c4', 900), alt: t('Grüne Hügel'), title: t('Stadtpark'), subtitle: t('Klimaschutz') },
+	{ src: art('#ffd1a8', '#9a4500', '#ffef9e', 500), alt: t('Abendstimmung'), title: t('Kulturnacht'), subtitle: t('Kultur vor Ort') },
+	{ src: art('#c9a7ff', '#5b2fa8', '#ffe1f0', 760), alt: t('Violette Landschaft'), title: t('Innovationszentrum'), subtitle: t('Forschung'), cols: 2 },
+	{ src: art('#8cc4ff', '#0b5cad', '#e6f4ff', 640), alt: t('Blaue Berge'), title: t('Hafen'), subtitle: t('Mobilität') },
+	{ src: art('#ffab91', '#b4232c', '#fff0e6', 820), alt: t('Rote Hügel'), title: t('Bürgeramt Musterstadt'), subtitle: t('Service') },
 ];
 
 function ImageListDemo() {
@@ -372,11 +372,7 @@ function ImageListDemo() {
 				]}
 				onFinkChange={(e) => setVariant(e.detail as typeof variant)}
 			/>
-			<FinkImageList
-				_label={t('Projekte aus der Förderung')}
-				_variant={variant}
-				_items={IMAGES.map((img) => ({ ...img, alt: t(img.alt), title: t(img.title), subtitle: t(img.subtitle) }))}
-			/>
+			<FinkImageList _label={t('Projekte aus der Förderung')} _variant={variant} _items={IMAGES} />
 		</FinkStack>
 	);
 }
@@ -520,27 +516,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 			{
 				title: t('Navigationsliste und Nachrichtenliste'),
 				render: () => <ListDemo />,
-				code: {
-					react: `<FinkList
-  _label="Postfach-Ordner"
-  _selectable
-  _value={folder}
-  onFinkSelect={(e) => setFolder(e.detail)}
-  _items={[
-    { id: 'inbox', label: 'Eingang', icon: 'codicon codicon-inbox', badge: 4 },
-    { id: 'drafts', label: 'Entwürfe', icon: 'codicon codicon-edit', meta: '2' },
-  ]}
-/>
-
-<FinkList
-  _label="Nachrichten"
-  _dividers
-  _lines={2}
-  _items={[{ id: 'm1', label: 'Rückfrage', description: '…', avatar: { label: 'Jonas Weber' }, meta: '09:14' }]}
-/>`,
-					html: `<fink-list _label="Ordner" _selectable _value="inbox"
-  _items='[{"id":"inbox","label":"Eingang","icon":"codicon codicon-inbox","badge":4}]'></fink-list>`,
-				},
 			},
 		],
 	},
@@ -558,20 +533,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 			{
 				title: t('Aktionen und Ansichtsoptionen'),
 				render: () => <MenuDemo />,
-				code: {
-					react: `<FinkMenu
-  _label="Aktionen"
-  _icons="codicon codicon-chevron-down"
-  _items={[
-    { type: 'heading', label: 'Antrag' },
-    { id: 'edit', label: 'Bearbeiten', icon: 'codicon codicon-edit', shortcut: 'E' },
-    { type: 'divider' },
-    { id: 'delete', label: 'Löschen', icon: 'codicon codicon-trash', danger: true },
-  ]}
-  onFinkSelect={(e) => run(e.detail)}
-/>`,
-					html: `<fink-menu _label="Aktionen" _items='[{"id":"edit","label":"Bearbeiten"},{"type":"divider"},{"id":"delete","label":"Löschen","danger":true}]'></fink-menu>`,
-				},
 			},
 		],
 	},
@@ -589,16 +550,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 			{
 				title: t('Schlagworte mit Vorschlägen'),
 				render: () => <TagInputDemo />,
-				code: {
-					react: `<FinkTagInput
-  _label="Schlagworte"
-  _value={tags}
-  _options={['Digitalisierung', 'Klimaschutz', 'KI', 'Kultur']}
-  _max={5}
-  onFinkChange={(e) => setTags(e.detail)}
-/>`,
-					html: `<fink-tag-input _label="Schlagworte" _options='["Digitalisierung","Klimaschutz"]'></fink-tag-input>`,
-				},
 			},
 		],
 	},
@@ -619,10 +570,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 						<FinkAvatarGroup _label={t('Referat 1')} _items={PEOPLE} _max={6} _size="large" />
 					</FinkStack>
 				),
-				code: {
-					react: `<FinkAvatarGroup _label="Bearbeitende" _items={people} _max={4} />`,
-					html: `<fink-avatar-group _label="Bearbeitende" _max="4" _items='[{"label":"Erika Mustermann"},{"label":"Jonas Weber"}]'></fink-avatar-group>`,
-				},
 			},
 		],
 	},
@@ -649,13 +596,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 						</FinkStack>
 					</FinkStack>
 				),
-				code: {
-					react: `<FinkDivider />
-<FinkDivider _label="oder" />
-<FinkDivider _label="Ältere Einträge" _align="start" />
-<FinkDivider _orientation="vertical" />`,
-					html: `<fink-divider _label="oder"></fink-divider>`,
-				},
 			},
 		],
 	},
@@ -673,20 +613,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 			{
 				title: t('FAB, Extended FAB und Speed Dial'),
 				render: () => <FabDemo />,
-				code: {
-					react: `<FinkFab _label="Neuer Antrag" onFinkClick={create} />
-<FinkFab _label="Neuer Antrag" _extended _icons="codicon codicon-edit" />
-<FinkFab
-  _label="Erstellen"
-  _position="bottom-end"
-  _actions={[
-    { id: 'application', label: 'Antrag', icon: 'codicon codicon-file-add' },
-    { id: 'message', label: 'Nachricht', icon: 'codicon codicon-mail' },
-  ]}
-  onFinkSelect={(e) => create(e.detail)}
-/>`,
-					html: `<fink-fab _label="Neuer Antrag" _position="bottom-end"></fink-fab>`,
-				},
 			},
 		],
 	},
@@ -704,18 +630,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 			{
 				title: t('Fördersumme und Bearbeitungszeit'),
 				render: () => <RangeDemo />,
-				code: {
-					react: `<FinkRangeSlider
-  _label="Fördersumme"
-  _min={0}
-  _max={250000}
-  _step={5000}
-  _unit="€"
-  _value={range}
-  onFinkChange={(e) => setRange(e.detail)}
-/>`,
-					html: `<fink-range-slider _label="Fördersumme" _min="0" _max="250000" _value="[20000,120000]" _unit="€"></fink-range-slider>`,
-				},
 			},
 		],
 	},
@@ -736,18 +650,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 			{
 				title: t('Termin mit freien Tagen'),
 				render: () => <CalendarDemo />,
-				code: {
-					react: `<FinkCalendar
-  _label="Termin wählen"
-  _value={date}
-  _min="2026-11-14"
-  _disableWeekends
-  _markers={['2026-11-16', '2026-11-18']}
-  _markerLabel="freie Termine"
-  onFinkChange={(e) => setDate(e.detail)}
-/>`,
-					html: `<fink-calendar _label="Termin wählen" _disable-weekends _markers='["2026-11-16"]' _marker-label="freie Termine"></fink-calendar>`,
-				},
 			},
 		],
 	},
@@ -765,15 +667,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 			{
 				title: t('Förderprogramme'),
 				render: () => <CarouselDemo />,
-				code: {
-					react: `<FinkCarousel _label="Aktuelle Förderprogramme" _perView={2} _autoplay={6000}>
-  {programs.map((p) => <ProgramCard key={p.id} {...p} />)}
-</FinkCarousel>`,
-					html: `<fink-carousel _label="Förderprogramme">
-  <article>…</article>
-  <article>…</article>
-</fink-carousel>`,
-				},
 			},
 		],
 	},
@@ -793,7 +686,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 						<FinkKbd _keys="?" />.
 					</p>
 				),
-				code: { react: `<FinkKbd _keys="Strg+K" />`, html: `<fink-kbd _keys="Strg+K"></fink-kbd>` },
 			},
 		],
 	},
@@ -810,10 +702,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 			{
 				title: t('Im Fluss (Demo)'),
 				render: () => <FinkBackToTop _position="inline" />,
-				code: {
-					react: `<FinkBackToTop _threshold={600} _target="h1" />`,
-					html: `<fink-back-to-top _threshold="600"></fink-back-to-top>`,
-				},
 			},
 		],
 	},
@@ -831,17 +719,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 			{
 				title: t('Programme einem Referat zuordnen'),
 				render: () => <TransferDemo />,
-				code: {
-					react: `<FinkTransferList
-  _label="Programme für das Referat"
-  _sourceLabel="Alle Programme"
-  _targetLabel="Referat 1"
-  _items={programs}
-  _value={selected}
-  onFinkChange={(e) => setSelected(e.detail)}
-/>`,
-					html: `<fink-transfer-list _label="Programme" _items='[{"id":"a","label":"Digitalisierung"}]'></fink-transfer-list>`,
-				},
 			},
 		],
 	},
@@ -859,15 +736,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 			{
 				title: t('SMS-Code und Wiederherstellungscode'),
 				render: () => <OtpDemo />,
-				code: {
-					react: `<FinkOtpInput
-  _label="Bestätigungscode"
-  _hint="Code an +49 151 ••• 42 gesendet"
-  _error={error}
-  onFinkComplete={(e) => verify(e.detail)}
-/>`,
-					html: `<fink-otp-input _label="Bestätigungscode" _length="6"></fink-otp-input>`,
-				},
 			},
 		],
 	},
@@ -884,10 +752,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 			{
 				title: t('Seitenverzeichnis mit Scrollspy'),
 				render: () => <TocDemo />,
-				code: {
-					react: `<FinkToc _selector="main h2[id], main h3[id]" _sticky />`,
-					html: `<fink-toc _selector="main h2[id]" _sticky></fink-toc>`,
-				},
 			},
 		],
 	},
@@ -905,11 +769,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 			{
 				title: t('Verlauf in einer Tabelle'),
 				render: () => <SparklineDemo />,
-				code: {
-					react: `<FinkSparkline _label="Anträge pro Woche" _values={[12, 18, 15, 22, 28]} _showValue />
-<FinkSparkline _label="Anträge pro Woche" _values={values} _type="bar" _tone="success" />`,
-					html: `<fink-sparkline _label="Anträge pro Woche" _values="[12,18,15,22,28]"></fink-sparkline>`,
-				},
 			},
 		],
 	},
@@ -927,17 +786,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 			{
 				title: t('Galerie mit drei Anordnungen'),
 				render: () => <ImageListDemo />,
-				code: {
-					react: `<FinkImageList
-  _label="Projekte aus der Förderung"
-  _variant="quilted"
-  _items={[
-    { src: '/rathaus.jpg', alt: 'Rathausplatz bei der Eröffnung', title: 'Rathausplatz', cols: 2, rows: 2 },
-    { src: '/park.jpg', alt: 'Stadtpark im Sommer', title: 'Stadtpark' },
-  ]}
-/>`,
-					html: `<fink-image-list _label="Projekte" _variant="masonry" _items='[{"src":"/a.jpg","alt":"…","title":"…"}]'></fink-image-list>`,
-				},
 			},
 		],
 	},
@@ -955,18 +803,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 			{
 				title: t('Einführung in drei Schritten'),
 				render: () => <TourDemo />,
-				code: {
-					react: `<FinkTour
-  _label="Neu im Förderportal"
-  _open={open}
-  _steps={[
-    { target: '#search', title: 'Alles finden', description: 'Suchen Sie nach Aktenzeichen …' },
-    { target: '#new', title: 'Antrag anlegen', description: 'Hier starten Sie einen neuen Antrag.' },
-  ]}
-  onFinkClose={() => setOpen(false)}
-/>`,
-					html: `<fink-tour _label="Neu im Förderportal" _steps='[{"target":"#search","title":"Alles finden","description":"…"}]'></fink-tour>`,
-				},
 			},
 		],
 	},
@@ -987,13 +823,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 			{
 				title: t('10.000 Anträge'),
 				render: () => <VirtualDemo />,
-				code: {
-					react: `<FinkVirtualList _label="Alle Anträge" _items={applications} _itemHeight={56} _height="22rem" onFinkSelect={(e) => open(e.detail)} />`,
-					html: `<fink-virtual-list _label="Alle Anträge" _height="22rem"></fink-virtual-list>
-<script type="module">
-  document.querySelector('fink-virtual-list')._items = items;
-</script>`,
-				},
 			},
 		],
 	},
@@ -1038,18 +867,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 						/>
 					</div>
 				),
-				code: {
-					react: `<FinkBarChart
-  _label="Bewilligte Mittel 2026"
-  _unit="Tsd. €"
-  _sorted
-  _data={[
-    { label: 'Klimaschutz', value: 1240, tone: 'success' },
-    { label: 'Digitalisierung', value: 860 },
-  ]}
-/>`,
-					html: `<fink-bar-chart _label="Bewilligte Mittel" _unit="Tsd. €" _data='[{"label":"Klimaschutz","value":1240}]'></fink-bar-chart>`,
-				},
 			},
 		],
 	},
@@ -1065,17 +882,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 			{
 				title: t('Löschen und Archivieren'),
 				render: () => <PopconfirmDemo />,
-				code: {
-					react: `<FinkPopconfirm
-  _label="Löschen"
-  _icons="codicon codicon-trash"
-  _variant="danger"
-  _danger
-  _question="Entwurf wirklich löschen?"
-  onFinkConfirm={remove}
-/>`,
-					html: `<fink-popconfirm _label="Löschen" _question="Entwurf wirklich löschen?" _danger></fink-popconfirm>`,
-				},
 			},
 		],
 	},
@@ -1094,14 +900,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 			{
 				title: t('Meldungen nachladen'),
 				render: () => <InfiniteDemo />,
-				code: {
-					react: `<FinkInfiniteScroll _loading={loading} _done={!hasMore} _count={items.length} onFinkLoad={loadMore}>
-  <FinkList _label="Meldungen" _items={items} />
-</FinkInfiniteScroll>`,
-					html: `<fink-infinite-scroll>
-  <ul>…</ul>
-</fink-infinite-scroll>`,
-				},
 			},
 		],
 	},
@@ -1116,16 +914,6 @@ export const finkMoreEntries: CatalogEntry[] = [
 			{
 				title: t('Liste und Detail'),
 				render: () => <SplitterDemo />,
-				code: {
-					react: `<FinkSplitter _label="Breite der Liste" _value={size} onFinkResize={(e) => setSize(e.detail)}>
-  <div slot="start">…</div>
-  <div slot="end">…</div>
-</FinkSplitter>`,
-					html: `<fink-splitter _value="40">
-  <div slot="start">…</div>
-  <div slot="end">…</div>
-</fink-splitter>`,
-				},
 			},
 		],
 	},

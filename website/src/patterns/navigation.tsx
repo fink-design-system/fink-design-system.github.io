@@ -204,40 +204,20 @@ export const navigationPatterns: PatternDefinition[] = [
 		problem: t('Nutzende brauchen auf jeder Seite Orientierung (wo bin ich, wer bin ich) und denselben Zugang zu globalen Funktionen.'),
 		when: [t('Jede Anwendung mit mehr als einer Seite.'), 'Globale Aktionen wie Suche, Benachrichtigungen, Konto.'],
 		avoid: [t('Seitenspezifische Aktionen in die App Bar legen – sie gehören in den Page Header.')],
-		components: ['fink-app-shell', 'fink-nav', 'fink-popover-button', 'fink-button', 'fink-version', 'fink-footer'],
+		components: ['fink-app-shell', 'fink-nav', 'fink-popover-button', 'fink-button', 'fink-version', 'fink-footer', 'fink-page-header'],
 		a11y: [
 			'Sprunglink „Zum Inhalt springen“ als erstes fokussierbares Element.',
 			'Landmarks: header, nav (benannt), main, footer.',
 			t('Icon-Buttons haben ein Label, das als Tooltip erscheint.'),
 		],
 		sources: [
-			{ system: 'Material 3', name: 'Top app bar' },
+			{ system: 'Material 3', name: 'App bars' },
 			{ system: 'MUI', name: 'App Bar' },
 			{ system: 'Vuetify', name: 'v-app-bar / v-app' },
 			{ system: 'Carbon', name: 'Global header' },
 		],
 		plain: true,
 		demo: () => <AppBarDemo />,
-		code: {
-			react: `<FinkAppShell _label="Bürgerportal">
-  <Logo slot="brand" />
-  <div slot="actions">
-    <FinkButton _label="Suche" _hideLabel _icons="codicon codicon-search" _variant="ghost" />
-    <FinkPopoverButton _label="Konto" _hideLabel _icons="codicon codicon-account" _variant="ghost">
-      <FinkButton _label="Abmelden" _variant="ghost" />
-    </FinkPopoverButton>
-  </div>
-  <FinkNav slot="nav" _label="Bereiche" _links={links} />
-  <FinkPageHeader _heading="Übersicht" />
-  <FinkFooter slot="footer" _legal={legal} />
-</FinkAppShell>`,
-			html: `<fink-app-shell _label="Bürgerportal">
-  <img slot="brand" src="logo.svg" alt="" />
-  <fink-button slot="actions" _label="Suche" _hide-label _icons="codicon codicon-search"></fink-button>
-  <fink-nav slot="nav" _label="Bereiche"></fink-nav>
-  <fink-page-header _heading="Übersicht"></fink-page-header>
-</fink-app-shell>`,
-		},
 	},
 	{
 		id: 'nav-drawer',
@@ -249,13 +229,13 @@ export const navigationPatterns: PatternDefinition[] = [
 		problem: t('Viele gleichrangige Bereiche müssen dauerhaft erreichbar sein, ohne Inhaltsfläche zu verschwenden.'),
 		when: [t('5 oder mehr Hauptbereiche.'), t('Zweite Navigationsebene nötig.'), t('Desktop und Tablet.')],
 		avoid: [t('Auf Smartphones – dort Bottom Navigation oder ausklappbares Panel nutzen.')],
-		components: ['fink-nav', 'fink-tree', 'fink-app-shell'],
+		components: ['fink-nav', 'fink-tree', 'fink-tree-item'],
 		a11y: [
 			t('Aktive Seite mit aria-current kennzeichnen (FinkNav: _active).'),
 			t('Im eingeklappten Zustand bleiben die Labels als Tooltip und für Screenreader erhalten.'),
 		],
 		sources: [
-			{ system: 'Material 3', name: 'Navigation drawer / Navigation rail' },
+			{ system: 'Material 3', name: 'Navigation rail' },
 			{ system: 'MUI', name: 'Drawer' },
 			{ system: 'Vuetify', name: 'v-navigation-drawer (rail)' },
 		],
@@ -271,25 +251,6 @@ export const navigationPatterns: PatternDefinition[] = [
 				</FinkTree>
 			</div>
 		),
-		code: {
-			react: `<FinkNav
-  _label="Hauptnavigation"
-  _hasCompactButton
-  _hasIconsWhenExpanded
-  _collapsible
-  _links={[
-    { _label: 'Dashboard', _href: '#/', _icons: 'codicon codicon-dashboard', _active: true },
-    { _label: 'Anträge', _icons: 'codicon codicon-files', _children: [
-      { _label: 'Offen', _href: '#/open' },
-      { _label: 'Archiv', _href: '#/archive' },
-    ] },
-  ]}
-/>`,
-			html: `<fink-nav _label="Hauptnavigation" _has-compact-button _collapsible></fink-nav>
-<script type="module">
-  document.querySelector('fink-nav')._links = [{ _label: 'Dashboard', _href: '#/' }];
-</script>`,
-		},
 	},
 	{
 		id: 'bottom-nav',
@@ -309,18 +270,6 @@ export const navigationPatterns: PatternDefinition[] = [
 			{ system: 'Vuetify', name: 'v-bottom-navigation' },
 		],
 		demo: () => <BottomNavDemo />,
-		code: {
-			react: `<FinkBottomNav
-  _value={tab}
-  onFinkChange={(e) => setTab(e.detail)}
-  _items={[
-    { id: 'home', label: 'Start', icon: 'codicon codicon-home' },
-    { id: 'inbox', label: 'Postfach', icon: 'codicon codicon-mail', badge: 2 },
-    { id: 'profile', label: 'Profil', icon: 'codicon codicon-account' },
-  ]}
-/>`,
-			html: `<fink-bottom-nav _value="home" _items='[{"id":"home","label":"Start","icon":"codicon codicon-home"}]'></fink-bottom-nav>`,
-		},
 	},
 	{
 		id: 'breadcrumbs',
@@ -354,20 +303,6 @@ export const navigationPatterns: PatternDefinition[] = [
 				/>
 			</FinkPageHeader>
 		),
-		code: {
-			react: `<FinkPageHeader _heading="Antrag FD-2026-0142">
-  <FinkBreadcrumb
-    slot="breadcrumb"
-    _label="Brotkrumen"
-    _links={[
-      { _label: 'Start', _href: '/', _icons: 'codicon codicon-home', _hideLabel: true },
-      { _label: 'Anträge', _href: '/antraege' },
-      { _label: 'FD-2026-0142', _href: '/antraege/0142' },
-    ]}
-  />
-</FinkPageHeader>`,
-			html: `<fink-breadcrumb _label="Brotkrumen"></fink-breadcrumb>`,
-		},
 	},
 	{
 		id: 'tabs',
@@ -388,22 +323,6 @@ export const navigationPatterns: PatternDefinition[] = [
 			{ system: 'Carbon', name: 'Tabs' },
 		],
 		demo: () => <TabsDemo />,
-		code: {
-			react: `<FinkTabs
-  _label="Antragsdetails"
-  _selected={selected}
-  _on={{ onSelect: (_e, index) => setSelected(index) }}
-  _tabs={[{ _label: 'Übersicht' }, { _label: 'Dokumente (3)' }, { _label: 'Verlauf' }]}
->
-  <div>…</div>
-  <div>…</div>
-  <div>…</div>
-</FinkTabs>`,
-			html: `<fink-tabs _label="Antragsdetails" _tabs='[{"_label":"Übersicht"},{"_label":"Verlauf"}]'>
-  <div>…</div>
-  <div>…</div>
-</fink-tabs>`,
-		},
 	},
 	{
 		id: 'pagination',
@@ -415,7 +334,7 @@ export const navigationPatterns: PatternDefinition[] = [
 		problem: t('Hunderte Einträge auf einmal laden langsam und überfordern.'),
 		when: [t('Listen und Tabellen mit mehr als ca. 25 Einträgen.')],
 		avoid: [t('Feeds, bei denen die Position egal ist (dort „Mehr laden“).')],
-		components: ['fink-pagination'],
+		components: ['fink-pagination', 'fink-stack'],
 		a11y: [t('Bereichsangabe („Einträge 41–60 von 248“) als Live-Region.'), t('Aktuelle Seite mit aria-current.')],
 		sources: [
 			{ system: 'MUI', name: 'Pagination / TablePagination' },
@@ -423,16 +342,6 @@ export const navigationPatterns: PatternDefinition[] = [
 			{ system: 'Carbon', name: 'Pagination' },
 		],
 		demo: () => <PaginationDemo />,
-		code: {
-			react: `<FinkPagination
-  _label="Seiten der Ergebnisliste"
-  _page={page}
-  _max={248}
-  _pageSize={20}
-  _on={{ onChangePage: (_e, value) => setPage(value) }}
-/>`,
-			html: `<fink-pagination _label="Seiten" _page="1" _max="248" _page-size="20"></fink-pagination>`,
-		},
 	},
 	{
 		id: 'stepper',
@@ -444,7 +353,7 @@ export const navigationPatterns: PatternDefinition[] = [
 		problem: t('Lange Formulare schrecken ab; Nutzende wollen wissen, wie weit sie sind.'),
 		when: ['3–6 aufeinander aufbauende Schritte.'],
 		avoid: [t('Unabhängige Teilaufgaben in beliebiger Reihenfolge (dort Task List).')],
-		components: ['fink-stepper', 'fink-button'],
+		components: ['fink-stepper', 'fink-button', 'fink-stack'],
 		a11y: [t('Aktueller Schritt mit aria-current="step", Status je Schritt vorgelesen.')],
 		sources: [
 			{ system: 'MUI', name: 'Stepper' },
@@ -453,15 +362,6 @@ export const navigationPatterns: PatternDefinition[] = [
 			{ system: 'GOV.UK', name: 'Step by step navigation' },
 		],
 		demo: () => <StepperDemo />,
-		code: {
-			react: `<FinkStepper
-  _steps={['Konto', 'Angaben', 'Nachweise', 'Prüfen']}
-  _current={current}
-  _clickable
-  onFinkStepChange={(e) => setCurrent(e.detail)}
-/>`,
-			html: `<fink-stepper _steps='["Konto","Angaben","Nachweise","Prüfen"]' _current="2" _clickable></fink-stepper>`,
-		},
 	},
 	{
 		id: 'menus',
@@ -473,7 +373,7 @@ export const navigationPatterns: PatternDefinition[] = [
 		problem: t('Zu viele gleichzeitig sichtbare Aktionen machen die Oberfläche unruhig.'),
 		when: [t('Eine Hauptaktion mit Varianten (Split Button).'), t('Seltene Aktionen pro Objekt (Überlaufmenü).')],
 		avoid: [t('Die wichtigste Aktion im Menü verstecken.')],
-		components: ['fink-split-button', 'fink-menu', 'fink-popover-button', 'fink-button'],
+		components: ['fink-split-button', 'fink-menu', 'fink-popover-button', 'fink-button', 'fink-stack'],
 		a11y: [t('Menüs öffnen mit Enter/Leertaste, schließen mit Escape; der Fokus kehrt zum Auslöser zurück.')],
 		sources: [
 			{ system: 'Material 3', name: 'Menus' },
@@ -482,24 +382,5 @@ export const navigationPatterns: PatternDefinition[] = [
 			{ system: 'Carbon', name: 'Menu buttons (overflow menu)' },
 		],
 		demo: () => <MenuDemo />,
-		code: {
-			react: `<FinkSplitButton _label="Speichern" _variant="primary" _on={{ onClick: save }}>
-  <FinkButton _label="Als Entwurf speichern" _variant="ghost" />
-</FinkSplitButton>
-
-<FinkMenu
-  _label="Weitere Aktionen"
-  _hideLabel
-  _icons="codicon codicon-kebab-vertical"
-  _items={[
-    { id: 'duplicate', label: 'Duplizieren', icon: 'codicon codicon-copy' },
-    { type: 'divider' },
-    { id: 'delete', label: 'Löschen', icon: 'codicon codicon-trash', danger: true },
-  ]}
-  onFinkSelect={(e) => run(e.detail)}
-/>`,
-			html: `<fink-menu _label="Weitere Aktionen" _hide-label _icons="codicon codicon-kebab-vertical"
-  _items='[{"id":"duplicate","label":"Duplizieren"},{"type":"divider"},{"id":"delete","label":"Löschen","danger":true}]'></fink-menu>`,
-		},
 	},
 ];

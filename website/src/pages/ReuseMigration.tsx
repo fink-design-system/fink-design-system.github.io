@@ -2,7 +2,7 @@ import { FinkPageHeader } from '@fink-ui/react';
 import { t } from '../i18n';
 import { DocTable } from '../site/DocTable';
 
-/** Die 1:1-Komponenten nach Gruppen, Stand Fink 0.9.2 mit KoliBri 5.0.0-rc.0 (docs/components-mapping.md, gegen die installierte KoliBri-Version geprüft); bei einem neuen Mapping-Stand hier nachziehen. */
+/** Die 1:1-Komponenten nach Gruppen, Stand Fink 0.10.1 mit KoliBri 5.0.0 (docs/components-mapping.md, gegen die installierte KoliBri-Version geprüft); bei einem neuen Mapping-Stand hier nachziehen. */
 const kolibriGroups = [
 	{ group: 'Aktionen', tags: 'fink-button, fink-button-link, fink-link, fink-link-button, fink-split-button, fink-popover-button, fink-toolbar' },
 	{
@@ -18,9 +18,9 @@ const kolibriGroups = [
 	{ group: 'Überlagerungen', tags: 'fink-dialog, fink-drawer, fink-modal (veraltet)' },
 ] as const;
 
-/** Umstiegstabelle nach docs/migration.md, Pakete und Theme-Anmeldung auf Fink 0.9.2 nachgezogen. */
+/** Umstiegstabelle nach docs/migration.md, Pakete und Theme-Anmeldung auf Fink 0.10.1 nachgezogen. */
 const vorherNachher = [
-	{ vorher: 'KoliBri 4.7.0-rc.1', nachher: 'KoliBri 5.0.0-rc.0' },
+	{ vorher: 'KoliBri 4.7.0-rc.1', nachher: 'KoliBri 5.0.0' },
 	{ vorher: 'KoliBri-Elemente kol-* (<kol-button>)', nachher: 'alle Elemente fink-* (<fink-button>)' },
 	{ vorher: 'React KolButton', nachher: 'React, Vue und Angular FinkButton' },
 	{
@@ -50,7 +50,7 @@ export function ReuseMigration() {
 			<FinkPageHeader
 				_heading={t('Migration & Mapping')}
 				_description={t(
-					'Das Lösungskonzept hinter der Zusammensetzung: Was KoliBri erfüllt, bleibt 1:1 KoliBri und wird nur unter dem Präfix fink- registriert – Anwendungen sehen nie kol-*. Eigene Komponenten entstehen nur für echte Lücken. Stand 21.12.2026: Fink 0.9.2, KoliBri 5.0.0-rc.0.',
+					'Das Lösungskonzept hinter der Zusammensetzung: Was KoliBri erfüllt, bleibt 1:1 KoliBri und wird nur unter dem Präfix fink- registriert – Anwendungen sehen nie kol-*. Eigene Komponenten entstehen nur für echte Lücken. Stand 28.12.2026: Fink 0.10.1, KoliBri 5.0.0.',
 				)}
 			/>
 
@@ -80,7 +80,7 @@ export function ReuseMigration() {
 				</ul>
 				<p className="section-intro">
 					{t(
-						'Stand des Mappings (Fink 0.9.2, KoliBri 5.0.0-rc.0): 50 Komponenten 1:1 unter dem Fink-Präfix, dazu 47 eigene Fink-Komponenten (Kompositionen, Muster-Bausteine, Layout-Primitive). Die Live-Zählung mit Nutzung aller Komponenten steht auf der Übersichtsseite.',
+						'Stand des Mappings (Fink 0.10.1, KoliBri 5.0.0): 50 Komponenten 1:1 unter dem Fink-Präfix, dazu 47 eigene Fink-Komponenten (Kompositionen, Muster-Bausteine, Layout-Primitive). Die Live-Zählung mit Nutzung aller Komponenten steht auf der Übersichtsseite.',
 					)}
 				</p>
 			</section>

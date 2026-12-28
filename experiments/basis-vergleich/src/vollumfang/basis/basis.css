@@ -1,0 +1,57 @@
+/* Gemeinsame Gestaltung aller Nachbauten: Knopf, Tooltip, nur vorgelesener Text. */
+.vu-nurlesen {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.vu-knopf {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--fink-space-1);
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0 var(--fink-space-2);
+	border: var(--fink-border-width) solid var(--fink-color-primary);
+	border-radius: var(--fink-radius-sm);
+	background: var(--fink-color-light);
+	color: var(--fink-color-primary);
+	font: inherit;
+	cursor: pointer;
+}
+
+.vu-knopf:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+.vu-knopf:focus-visible {
+	outline: 3px solid var(--fink-color-primary);
+	outline-offset: 2px;
+}
+
+.vu-tipp,
+div.tf-tipp[role='tooltip'] {
+	z-index: 20;
+	max-width: 16rem;
+	padding: var(--fink-space-1) var(--fink-space-2);
+	border: var(--fink-border-width) solid var(--fink-color-subtle);
+	border-radius: var(--fink-radius-sm);
+	background: var(--fink-color-light);
+	color: var(--fink-color-text);
+	font-family: var(--fink-font-family);
+}
+
+@media (forced-colors: active) {
+	.vu-knopf {
+		border-color: ButtonBorder;
+	}
+
+	.vu-knopf:focus-visible {
+		outline-color: Highlight;
+	}
+}

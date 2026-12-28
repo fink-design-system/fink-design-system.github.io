@@ -1,0 +1,47 @@
+.al {
+	display: flex;
+	gap: var(--fink-space-2);
+	align-items: flex-start;
+	font-family: var(--fink-font-family);
+	color: var(--fink-color-text);
+}
+
+.al--card {
+	padding: var(--fink-space-3);
+	border: 2px solid currentColor;
+	border-radius: var(--fink-radius-sm);
+	background: var(--fink-color-light);
+}
+
+.al--msg {
+	padding-inline-start: var(--fink-space-2);
+	border-inline-start: 4px solid var(--fink-color-primary);
+}
+
+.al--error,
+.al--warning {
+	border-color: var(--fink-color-danger);
+}
+
+.al--error .al-zeichen,
+.al--warning .al-zeichen {
+	color: var(--fink-color-danger);
+}
+
+.al-mitte {
+	display: grid;
+	flex: 1;
+	min-width: 0;
+	gap: var(--fink-space-1);
+}
+
+.al-titel {
+	margin: 0;
+	font-size: 1rem;
+}
+
+@media (forced-colors: active) {
+	.al {
+		border-color: CanvasText;
+	}
+}

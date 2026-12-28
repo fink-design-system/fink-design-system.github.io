@@ -1,12 +1,12 @@
 {
-	"stand": "2026-12-21",
-	"fink": "0.9.2",
+	"stand": "2026-12-28",
+	"fink": "0.10.1",
 	"methode": "Export overrides aus @fink-ui/theme-default/dist/info-*.mjs ohne die Schlüssel FINK-* (Gestaltung der eigenen Komponenten, zählt dort), je Eintrag mit prettier (CSS) formatiert, ohne Leer- und Kommentarzeilen (probe/overrides-zaehlen.mjs)",
-	"zeilen": 189,
+	"zeilen": 192,
 	"eintraege": 14,
 	"je": {
 		"KOL-INPUT-CHECKBOX": 45,
-		"GLOBAL": 24,
+		"GLOBAL": 27,
 		"KOL-BUTTON": 19,
 		"KOL-TABLE-STATELESS": 17,
 		"KOL-TABLE-STATEFUL": 17,

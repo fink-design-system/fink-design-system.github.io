@@ -1,0 +1,55 @@
+.cb-zeile {
+	display: flex;
+	gap: var(--fink-space-2);
+	align-items: center;
+}
+
+.cb-zeile > .tf-zeile {
+	flex: 1;
+}
+
+.cb-flaeche {
+	z-index: 200;
+	min-width: var(--trigger-width, var(--anchor-width, 16rem));
+	max-height: 16rem;
+	overflow: auto;
+	border: var(--fink-border-width) solid var(--fink-color-subtle);
+	border-radius: var(--fink-radius-sm);
+	background: var(--fink-color-light);
+	color: var(--fink-color-text);
+	font-family: var(--fink-font-family);
+}
+
+.cb-liste {
+	outline: none;
+}
+
+.cb-option {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 var(--fink-space-3);
+	cursor: pointer;
+}
+
+.cb-option[data-focused],
+.cb-option[data-highlighted],
+.cb-option[active] {
+	background: var(--fink-color-primary);
+	color: var(--fink-color-light);
+}
+
+.cb-option mark {
+	background: transparent;
+	color: inherit;
+	font-weight: var(--fink-font-weight-bold);
+}
+
+@media (forced-colors: active) {
+	.cb-option[data-focused],
+	.cb-option[data-highlighted],
+	.cb-option[active] {
+		outline: 2px solid Highlight;
+		outline-offset: -2px;
+	}
+}

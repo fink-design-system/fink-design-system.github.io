@@ -324,6 +324,8 @@ export async function findObscuredFocus(page: Page): Promise<Finding[]> {
 		};
 		for (const focusable of tabbables) {
 			focusable.focus({ preventScroll: false });
+			// focus() scrollt ein iframe nicht in den sichtbaren Bereich; sonst lägen nur zufällige Randpunkte im Viewport.
+			if (focusable.localName === 'iframe') focusable.scrollIntoView({ block: 'nearest' });
 			const el = visualOf(focusable);
 			const r = el.getBoundingClientRect();
 			if (r.width < 1 || r.height < 1) continue;

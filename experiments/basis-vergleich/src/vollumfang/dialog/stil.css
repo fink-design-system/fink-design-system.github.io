@@ -1,0 +1,91 @@
+.dg {
+	box-sizing: border-box;
+	max-width: calc(100vw - 2rem);
+	max-height: calc(100vh - 2rem);
+	overflow: auto;
+	padding: var(--fink-space-5);
+	border: var(--fink-border-width) solid var(--fink-color-mute-variant);
+	border-radius: var(--fink-radius-lg);
+	background: var(--fink-color-light);
+	box-shadow: var(--fink-elevation-3);
+	font-family: var(--fink-font-family);
+	color: var(--fink-color-text);
+}
+
+.dg-inneres {
+	outline: none;
+}
+
+.dg-kopf {
+	display: flex;
+	gap: var(--fink-space-3);
+	align-items: center;
+	justify-content: space-between;
+}
+
+.dg-titel {
+	margin: 0;
+}
+
+div.dg-hintergrund {
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgb(0 0 0 / 0.4);
+}
+
+.dg-lage {
+	position: fixed;
+	inset: 0;
+	z-index: 101;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.dg-lage--offen {
+	pointer-events: none;
+}
+
+.dg-lage--offen > .dg {
+	pointer-events: auto;
+}
+
+.dg-mitte {
+	position: fixed;
+	z-index: 101;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+
+@media (forced-colors: active) {
+	.dg {
+		border: 2px solid CanvasText;
+	}
+}
+
+/* Lion: Der native Rahmen um die Überlagerung hat sonst keine Fläche und gilt als unsichtbar. */
+fink-lion-dialog-voll > dialog[open] {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	border: 0;
+	background: transparent;
+}
+
+fink-lion-dialog-voll > dialog[open][aria-modal='false'],
+fink-lion-dialog-voll > dialog[open][aria-modal='false'] .overlays__overlay-container {
+	pointer-events: none;
+}
+
+fink-lion-dialog-voll > dialog[open][aria-modal='false'] .dg {
+	pointer-events: auto;
+}

@@ -113,7 +113,7 @@ function TasksPage({ draft, go }: { draft: Draft; go: (p: Page) => void }) {
 			hint: draft.files.length ? `${draft.files.length} Datei(en)` : t('Kostenvoranschlag oder Angebot'),
 		},
 	];
-	const ready = tasks.every((t) => t.status === 'done');
+	const ready = tasks.every((task) => task.status === 'done');
 	tasks.push({
 		id: 'check',
 		label: t('Antworten prüfen und absenden'),

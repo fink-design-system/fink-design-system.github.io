@@ -1,13 +1,17 @@
 {
-	"stand": "2026-12-21",
+	"stand": "2026-12-28",
 	"loaded": {
 		"kolibri": {
-			"name": "Fink 0.9.2 (KoliBri 5.0.0-rc.0)",
+			"name": "Fink 0.10.1 (KoliBri 5.0.0)",
 			"groups": {
 				"other": {
-					"bytes": 41899,
-					"gzip": 18349.126428553525,
+					"bytes": 41891,
+					"gzip": 18365.781852883625,
 					"items": {
+						"[unmapped]": {
+							"bytes": 40631,
+							"gzip": 17620.781852883625
+						},
 						"assets/modulepreload-polyfill-P2Xu9kJm.js": {
 							"bytes": 670,
 							"gzip": 389
@@ -15,20 +19,16 @@
 						"assets/rolldown-runtime-Dl_DZoUm.js": {
 							"bytes": 590,
 							"gzip": 356
-						},
-						"[unmapped]": {
-							"bytes": 40639,
-							"gzip": 17604.126428553525
 						}
 					}
 				},
 				"variant code": {
 					"bytes": 1266,
-					"gzip": 795.362794802849,
+					"gzip": 792.9691496130872,
 					"items": {
 						"kolibri/main.tsx": {
 							"bytes": 904,
-							"gzip": 492.2930273609885
+							"gzip": 489.8993821712268
 						},
 						"shared/config.ts": {
 							"bytes": 362,
@@ -65,94 +65,94 @@
 					}
 				},
 				"Fink core": {
-					"bytes": 349338,
-					"gzip": 97293.76871881096,
+					"bytes": 350952,
+					"gzip": 97848.81884401123,
 					"items": {
 						"themes.mjs": {
 							"bytes": 529,
-							"gzip": 76.6213167808394
+							"gzip": 76.90517756591385
 						},
 						"index-4ksx57np.js": {
 							"bytes": 35826,
-							"gzip": 5189.102637032802
+							"gzip": 5208.32682698758
 						},
 						"color-scheme-DUO9h0uv.js": {
 							"bytes": 496,
-							"gzip": 71.84153709507815
+							"gzip": 72.1076901185128
 						},
-						"theme-host-dFgx8kHZ.js": {
+						"theme-host-1ZR076Kz.js": {
 							"bytes": 11999,
-							"gzip": 1737.9568621045216
+							"gzip": 1744.3955115565223
 						},
-						"app-globals-XVU4RAV0.js": {
+						"app-globals-wWC5kM4s.js": {
 							"bytes": 3011,
-							"gzip": 436.118685873549
+							"gzip": 437.73438497347183
 						},
 						"loader.js": {
 							"bytes": 6810,
-							"gzip": 986.3727169707303
+							"gzip": 990.0269550545809
 						},
 						"index.js": {
 							"bytes": 309,
-							"gzip": 44.756118875764415
+							"gzip": 44.9219279165735
 						},
 						"index-KQw2tIyE.js": {
 							"bytes": 52264,
-							"gzip": 7570.012287776542
+							"gzip": 7598.0570894232915
 						},
-						"aria-current-service-Cdl7xZHt-B2GHDUHf.js": {
+						"aria-current-service-Cdl7xZHt-yqBYfMht.js": {
 							"bytes": 244,
-							"gzip": 185.5860349127182
+							"gzip": 186.1945137157107
 						},
-						"theme-store-FK-mQkNE-DyctChpJ.js": {
-							"bytes": 57783,
-							"gzip": 21022.781160974115
-						},
-						"bootstrap-BwR0ryEw-cp2vVy91.js": {
+						"bootstrap-BtIFe5fW-C_0LUA4T.js": {
 							"bytes": 967,
 							"gzip": 550.1515613099772
 						},
-						"i18n-CyzeDxXi-CKfBK3XM.js": {
+						"i18n-CyzeDxXi-Dl3WPEIR.js": {
 							"bytes": 7151,
-							"gzip": 2511.718925585857
+							"gzip": 2512.6989173632996
+						},
+						"index-WzpIA8Zb.js": {
+							"bytes": 13999,
+							"gzip": 3851.7436849433134
 						},
 						"component-names-DK_O5IIF-DK_O5IIF.js": {
 							"bytes": 1751,
 							"gzip": 754.8713670613563
 						},
-						"index-DpVI8wvA.js": {
-							"bytes": 13999,
-							"gzip": 3851.7436849433134
-						},
-						"bem-registry-DAjsZGEp-xCcLZmLS.js": {
-							"bytes": 11515,
-							"gzip": 2564.7000599880025
+						"bem-registry-D-s84g04-B5eOnAmu.js": {
+							"bytes": 11546,
+							"gzip": 2572.685641025641
 						},
 						"events-BIT-JUP2-BIT-JUP2.js": {
 							"bytes": 813,
 							"gzip": 427.7519466073415
 						},
-						"tooltip-open-tracking-CeTnxfx6-DaVfgQjS.js": {
+						"theme-store-FK-mQkNE-DPkgTeUT.js": {
+							"bytes": 57778,
+							"gzip": 21018.14692502106
+						},
+						"tooltip-open-tracking-CeTnxfx6-HoamfyJL.js": {
 							"bytes": 139,
-							"gzip": 114.86495176848874
+							"gzip": 116.20578778135048
 						},
-						"prop.validators-R6LwDfRu-Dn2I3V2C.js": {
+						"prop.validators-R6LwDfRu-z8BFKpuN.js": {
 							"bytes": 3265,
-							"gzip": 1533.73989406189
+							"gzip": 1535.5603568441595
 						},
-						"index.m-Cvv8SZKF-1vkOuvrR.js": {
+						"index.m-Cvv8SZKF-CCMAauAj.js": {
 							"bytes": 3957,
-							"gzip": 1563.366156090445
+							"gzip": 1564.328227571116
 						},
-						"index-C427PGvu.js": {
-							"bytes": 40216,
-							"gzip": 4505.011809673151
+						"index-FN2L8RAU.js": {
+							"bytes": 40575,
+							"gzip": 4539.102081461152
 						},
-						"devtools-BkNXOSmP-DJSE1hDA.js": {
+						"devtools-c-M4JnhL-Bdw3PnkG.js": {
 							"bytes": 1813,
-							"gzip": 987.6548791405551
+							"gzip": 988.4664279319607
 						},
-						"dev.utils--5VVTWi5-BbQE4t7V.js": {
+						"dev.utils-DHy9IVOs-C27DbVOm.js": {
 							"bytes": 1476,
 							"gzip": 910.0544378698224
 						},
@@ -160,61 +160,65 @@
 							"bytes": 325,
 							"gzip": 235.31645569620255
 						},
+						"base-web-component-fljmJx7N-BJfX22Pk.js": {
+							"bytes": 19023,
+							"gzip": 6667.193802413582
+						},
+						"validators-CdZW1pBc-DMfkefno.js": {
+							"bytes": 113,
+							"gzip": 99.50170648464164
+						},
+						"label-hints-Ct0rn5Yt-DnZczIVO.js": {
+							"bytes": 294,
+							"gzip": 227.1536842105263
+						},
+						"component-DR4o8Vmq-B9lWta80.js": {
+							"bytes": 287,
+							"gzip": 208.76862123613313
+						},
 						"tslib.es6-QNbPBOk5-DQVO_XFF.js": {
 							"bytes": 655,
 							"gzip": 392.82225237449114
 						},
-						"component-DC6wOMi1-ChgMo4_V.js": {
-							"bytes": 2031,
-							"gzip": 1074.7866165926937
-						},
-						"i18n--eLi9sJ5-CoRmeYer.js": {
+						"i18n--eLi9sJ5-NHK48JOc.js": {
 							"bytes": 57,
-							"gzip": 52.082352941176474
+							"gzip": 53.2
 						},
-						"component-CnWgdeAC-CytLyAfo.js": {
-							"bytes": 1258,
-							"gzip": 722.3728423475259
-						},
-						"component-CuypETS6-BgrPiOev.js": {
+						"component-BnqNoK-f-DTY8R7fx.js": {
 							"bytes": 365,
-							"gzip": 256.2019230769231
+							"gzip": 258.7087912087912
 						},
-						"base-web-component-DCcfBB3z-mkreQYjz.js": {
-							"bytes": 19023,
-							"gzip": 6670.112037226427
+						"component-DShHwqZ5-FSoh9A_-.js": {
+							"bytes": 2082,
+							"gzip": 1105.4743890190828
 						},
-						"component-Doq-CBJk-B9j7q1qY.js": {
-							"bytes": 287,
-							"gzip": 207.85895404120444
+						"component-bpMhnO_5-DtNBZ9EW.js": {
+							"bytes": 1258,
+							"gzip": 727.439585730725
 						},
-						"label-with-expert-slot-D5eewisR-CdVlGU8e.js": {
+						"component-C9Sw4t1I-DEkUk196.js": {
+							"bytes": 3255,
+							"gzip": 1660.4453441295545
+						},
+						"disabled-7sqV1twh-BZQfvx4d.js": {
+							"bytes": 25,
+							"gzip": 25.13736263736264
+						},
+						"label-with-expert-slot-BJwM7Alv-ihPV-ZZk.js": {
 							"bytes": 34,
 							"gzip": 27.957831325301203
 						},
-						"validators-3sPO0Fu9-D3-hIu6w.js": {
-							"bytes": 113,
-							"gzip": 99.1160409556314
-						},
-						"label-hints-tspcLzM3-iqiZxHo_.js": {
-							"bytes": 294,
-							"gzip": 224.05894736842103
-						},
-						"disabled-BqOwvNwr-tCQ5oHZm.js": {
-							"bytes": 25,
-							"gzip": 24.725274725274726
-						},
-						"component-CeI5MpLw-DaacYWiW.js": {
-							"bytes": 3255,
-							"gzip": 1666.4689265536724
-						},
-						"id-DDju5Guz-CsN9jO4L.js": {
+						"id-D-EN7A6n-CtnbTKKA.js": {
 							"bytes": 19,
-							"gzip": 19.558823529411764
+							"gzip": 19.894117647058824
 						},
-						"controller-B-YSiKZm-BfigmJG6.js": {
+						"item-DAWHQdgZ-e5nlOagK.js": {
+							"bytes": 972,
+							"gzip": 565.3469387755102
+						},
+						"controller-m2l19eYI-BJ-Sluqb.js": {
 							"bytes": 1403,
-							"gzip": 732.2744656917885
+							"gzip": 735.4308211473566
 						},
 						"element-interaction-xTk01Fsn-CJTEL7R3.js": {
 							"bytes": 1065,
@@ -224,205 +228,201 @@
 							"bytes": 1927,
 							"gzip": 978.6335078534031
 						},
-						"item-CWoE2x8D-ChCJgnKJ.js": {
-							"bytes": 972,
-							"gzip": 561.0076530612246
-						},
-						"label-lang-segment-DJbAKnsl-Dnjd50sE.js": {
+						"label-lang-segment-Bv21xVDj-Nagu-JYS.js": {
 							"bytes": 38,
-							"gzip": 33.18115942028985
+							"gzip": 33.45652173913044
+						},
+						"behavior-Cv-WUvQA-DAr0Iwu7.js": {
+							"bytes": 21145,
+							"gzip": 8002.049963092822
 						},
 						"aria-labelledby-DqJY_4G--DqJY_4G-.js": {
 							"bytes": 421,
 							"gzip": 291.8486055776892
 						},
-						"behavior-DlhFtnGs-D1V7legR.js": {
-							"bytes": 21145,
-							"gzip": 7993.270437350065
+						"input-container-CaIWURSf-CzY8cIBt.js": {
+							"bytes": 1616,
+							"gzip": 863.5767195767195
 						},
-						"resolve-props-6qC2Jfne-DVl3zyqL.js": {
-							"bytes": 923,
-							"gzip": 471.8741168914579
+						"api-BkBP1fhU-DKFNf9vR.js": {
+							"bytes": 10342,
+							"gzip": 3861.9411269974767
 						},
-						"behavior-DWBe-rUt-BSc6t09Y.js": {
+						"behavior-Xi6d0NFM-oqG7yo6A.js": {
 							"bytes": 3895,
-							"gzip": 1612.315265230484
+							"gzip": 1618.7012987012986
 						},
-						"api-BvwpwL83-jI2JDGsA.js": {
-							"bytes": 9979,
-							"gzip": 3814.8885416666667
-						},
-						"item-BLQoRL51-CVoS-kw6.js": {
-							"bytes": 1961,
-							"gzip": 985.9957138147049
-						},
-						"label-CXexHgsI-D88kuPQX.js": {
+						"label-C6OVbR_f-rcf6wnYS.js": {
 							"bytes": 38,
-							"gzip": 32.19108280254777
+							"gzip": 31.949044585987263
 						},
-						"component-CofB0Uri-CwhCnFYx.js": {
-							"bytes": 2647,
-							"gzip": 1126.067268763625
+						"resolve-props-Cg-YVNiZ-C7QUbhoI.js": {
+							"bytes": 923,
+							"gzip": 475.1784793814433
 						},
-						"component-B2oKcau2-BiiZp5AL.js": {
+						"item-CYubmLEo-DPWFNMK_.js": {
+							"bytes": 1961,
+							"gzip": 987.9353775140125
+						},
+						"component-CNGMFPJc-CQmYetk8.js": {
 							"bytes": 1726,
-							"gzip": 877.1001256807708
+							"gzip": 882.1617092584835
 						},
-						"input-CU_cQ_LM-CMUFM0fs.js": {
-							"bytes": 614,
-							"gzip": 373.00640439158275
-						},
-						"default-input-props-9pXb6-cE-BumsAOv-.js": {
-							"bytes": 186,
-							"gzip": 153.3684210526316
-						},
-						"Heading-D5n1ek3l-Dp4awqGZ.js": {
+						"Heading-BhRg9F4p-CSlWTO3Y.js": {
 							"bytes": 927,
-							"gzip": 459.2828784119107
+							"gzip": 461.5831265508685
+						},
+						"input-Ws5pVqbi-aXX-Ml9U.js": {
+							"bytes": 614,
+							"gzip": 374.1299176578225
+						},
+						"default-input-props-DKk4My_1-DCqhUQ0v.js": {
+							"bytes": 186,
+							"gzip": 156.63157894736844
+						},
+						"component-x7Zs6917-Bf6sdEre.js": {
+							"bytes": 3462,
+							"gzip": 1427.451564828614
 						},
 						"validity-CXK-CgJf-CXK-CgJf.js": {
 							"bytes": 397,
 							"gzip": 190.9936974789916
 						},
-						"input-container-DmDWMleA-C9Wnvu-W.js": {
-							"bytes": 1616,
-							"gzip": 860.726631393298
-						},
-						"base-web-component-B7SB1mtJ-CmLBSdER.js": {
-							"bytes": 4958,
-							"gzip": 1685.85055957867
-						},
-						"suggestions-BzFYJoNU-BIYmZmqD.js": {
-							"bytes": 201,
-							"gzip": 152.5575539568345
-						},
-						"required-BIcEaqZN-8nFhxYA4.js": {
+						"multiple-BfK-b3ix-B22Kd-Dm.js": {
 							"bytes": 25,
-							"gzip": 25.000000000000004
+							"gzip": 24.725274725274726
 						},
-						"smart-button-Cq8Ab59S-CGWOsRi1.js": {
+						"required-Bv4Q5VAp-Bhyo_1gA.js": {
+							"bytes": 25,
+							"gzip": 25.274725274725277
+						},
+						"smart-button-CMFJaJII-DPejU8vy.js": {
 							"bytes": 166,
-							"gzip": 135.62371134020617
-						},
-						"read-only-bc7uc5ik-DIfUPgs9.js": {
-							"bytes": 25,
-							"gzip": 25.136612021857925
+							"gzip": 135.19587628865978
 						},
 						"access-and-short-key-ijzCZfHm-ijzCZfHm.js": {
 							"bytes": 92,
 							"gzip": 89.48633879781421
 						},
-						"placeholder-CmVti-M9-DuzM9Bom.js": {
+						"placeholder-LT1ChNts-BN7o9Zm5.js": {
 							"bytes": 32,
-							"gzip": 30.666666666666664
+							"gzip": 31.333333333333332
 						},
-						"spell-check-f_wikFAY-DZA6jDIK.js": {
-							"bytes": 31,
-							"gzip": 30.837696335078533
+						"read-only-DOck2UHU-Bux3-9IP.js": {
+							"bytes": 25,
+							"gzip": 25.27322404371585
 						},
-						"value-string-B3P0BFMK-uwhz4lqS.js": {
+						"suggestions-Cxt_2PmQ-D5Z0WYwp.js": {
+							"bytes": 201,
+							"gzip": 152.5575539568345
+						},
+						"value-string-jVY8QCd--DmAwTjtI.js": {
 							"bytes": 26,
-							"gzip": 25.86096256684492
+							"gzip": 26
 						},
-						"suggestions-v-RR34Hs-C2P2Pqoz.js": {
-							"bytes": 360,
-							"gzip": 262.0408163265306
+						"spell-check-DswegSH3-020ltUGO.js": {
+							"bytes": 31,
+							"gzip": 30.67539267015707
 						},
-						"behavior-BMYvN1A9-LS_iDbdS.js": {
+						"base-web-component-ComTOkM4-CsiAHNBv.js": {
+							"bytes": 4958,
+							"gzip": 1695.6425279789335
+						},
+						"behavior-BfrjqJt5-CEkF8tWj.js": {
 							"bytes": 3367,
-							"gzip": 1181.1653225806451
+							"gzip": 1185.6908602150538
+						},
+						"suggestions-BxavFOVO-r8LeN1jg.js": {
+							"bytes": 360,
+							"gzip": 263.8775510204082
 						},
 						"resolve-color-_MqLZXcg.js": {
 							"bytes": 1406,
 							"gzip": 768.110067114094
 						},
-						"multiple-49eMHjsQ-CdeydN1N.js": {
-							"bytes": 25,
-							"gzip": 24.725274725274726
-						},
 						"hex-color-C94uZFBs-C94uZFBs.js": {
 							"bytes": 234,
 							"gzip": 193.10679611650485
 						},
-						"component-CZMlUEDo-BVP6hjGS.js": {
-							"bytes": 568,
-							"gzip": 343.6194415718718
-						},
-						"color-QbA4Svtx-BNvXp1fJ.js": {
+						"color-DJi-jsv5-CqkmK04J.js": {
 							"bytes": 894,
-							"gzip": 414.3862660944206
+							"gzip": 416.6884120171674
 						},
-						"contrast-D_2A7yW--ziPct-iS.js": {
+						"contrast-D_2A7yW--ByVwUYDw.js": {
 							"bytes": 974,
-							"gzip": 496.88832487309645
+							"gzip": 498.53637901861254
+						},
+						"component-BJB2C350-CWAmAvKE.js": {
+							"bytes": 568,
+							"gzip": 347.7311271975181
 						}
 					}
 				},
 				"Fink theme": {
-					"bytes": 370069,
-					"gzip": 53601.46328878725,
+					"bytes": 372244,
+					"gzip": 54116.23992031387,
 					"items": {
-						"info-CWZqhi6U.mjs": {
-							"bytes": 48518,
-							"gzip": 7027.43487253831
+						"info-loGZURL1.mjs": {
+							"bytes": 49680,
+							"gzip": 7222.399284451039
 						},
 						"index.mjs": {
-							"bytes": 321545,
-							"gzip": 46573.15936539698
+							"bytes": 322558,
+							"gzip": 46892.968365417844
 						},
 						"auto.mjs": {
 							"bytes": 6,
-							"gzip": 0.8690508519565905
+							"gzip": 0.8722704449820096
 						}
 					}
 				},
 				"Fink React layer": {
 					"bytes": 6057,
-					"gzip": 877.3068350501782,
+					"gzip": 880.5570142093387,
 					"items": {
 						"index.mjs": {
 							"bytes": 6057,
-							"gzip": 877.3068350501782
+							"gzip": 880.5570142093387
 						}
 					}
 				},
 				"Fink components": {
 					"bytes": 9820,
-					"gzip": 4466.298269881802,
+					"gzip": 4460.807667872192,
 					"items": {
-						"fink-tag-input": {
-							"bytes": 2981,
-							"gzip": 1467.7123244929796
-						},
 						"fink-file-upload": {
 							"bytes": 5303,
-							"gzip": 2263.6743807629723
+							"gzip": 2262.715602965106
+						},
+						"fink-tag-input": {
+							"bytes": 2981,
+							"gzip": 1464.9219968798752
 						},
 						"fink-chip": {
 							"bytes": 1536,
-							"gzip": 734.9115646258504
+							"gzip": 733.1700680272108
 						}
 					}
 				},
 				"KoliBri components": {
-					"bytes": 58798,
-					"gzip": 16536.54017313282,
+					"bytes": 59201,
+					"gzip": 16606.850643222297,
 					"items": {
-						"kol-input-text": {
-							"bytes": 20979,
-							"gzip": 5781.364810466286
-						},
 						"kol-icon": {
-							"bytes": 2247,
-							"gzip": 935.7707495429617
+							"bytes": 2273,
+							"gzip": 938.5077870336835
 						},
 						"kol-input-file": {
-							"bytes": 22200,
-							"gzip": 5968.935483870968
+							"bytes": 22356,
+							"gzip": 5995.700753325854
+						},
+						"kol-input-text": {
+							"bytes": 21095,
+							"gzip": 5802.7975296277755
 						},
 						"kol-badge": {
-							"bytes": 13372,
-							"gzip": 3850.469129252603
+							"bytes": 13477,
+							"gzip": 3869.844573234984
 						}
 					}
 				}
@@ -435,17 +435,17 @@
 					"bytes": 2055,
 					"gzip": 1028.153168628725,
 					"items": {
-						"assets/rolldown-runtime-Dl_DZoUm.js": {
-							"bytes": 590,
-							"gzip": 356
+						"assets/modulepreload-polyfill-P2Xu9kJm.js": {
+							"bytes": 670,
+							"gzip": 389
 						},
 						"[unmapped]": {
 							"bytes": 795,
 							"gzip": 283.1531686287251
 						},
-						"assets/modulepreload-polyfill-P2Xu9kJm.js": {
-							"bytes": 670,
-							"gzip": 389
+						"assets/rolldown-runtime-Dl_DZoUm.js": {
+							"bytes": 590,
+							"gzip": 356
 						}
 					}
 				},
@@ -528,43 +528,17 @@
 		"lion": {
 			"name": "Lion",
 			"groups": {
-				"variant code": {
-					"bytes": 12282,
-					"gzip": 3721.308187583137,
-					"items": {
-						"shared/config.ts": {
-							"bytes": 362,
-							"gzip": 303.06976744186045
-						},
-						"lion/tag-input.ts": {
-							"bytes": 5713,
-							"gzip": 1466.986151358374
-						},
-						"lion/file-upload.ts": {
-							"bytes": 4226,
-							"gzip": 1085.1537678348482
-						},
-						"lion/main.ts": {
-							"bytes": 809,
-							"gzip": 207.7353048221468
-						},
-						"shared/texts.ts": {
-							"bytes": 1172,
-							"gzip": 658.363196125908
-						}
-					}
-				},
 				"other": {
 					"bytes": 3344,
-					"gzip": 1273.9060598363103,
+					"gzip": 1271.7248240793858,
 					"items": {
-						"[unmapped]": {
-							"bytes": 2674,
-							"gzip": 884.9060598363103
-						},
 						"assets/modulepreload-polyfill-P2Xu9kJm.js": {
 							"bytes": 670,
 							"gzip": 389
+						},
+						"[unmapped]": {
+							"bytes": 2674,
+							"gzip": 882.7248240793858
 						}
 					}
 				},
@@ -578,43 +552,69 @@
 						}
 					}
 				},
+				"variant code": {
+					"bytes": 12282,
+					"gzip": 3722.7015848729925,
+					"items": {
+						"shared/texts.ts": {
+							"bytes": 1172,
+							"gzip": 658.363196125908
+						},
+						"shared/config.ts": {
+							"bytes": 362,
+							"gzip": 303.06976744186045
+						},
+						"lion/tag-input.ts": {
+							"bytes": 5713,
+							"gzip": 1467.7267988013346
+						},
+						"lion/file-upload.ts": {
+							"bytes": 4226,
+							"gzip": 1085.7016369218343
+						},
+						"lion/main.ts": {
+							"bytes": 809,
+							"gzip": 207.8401855820549
+						}
+					}
+				},
 				"Lit": {
 					"bytes": 19250,
-					"gzip": 4943.021777288412,
+					"gzip": 4945.517394875844,
 					"items": {
 						"@lit/reactive-element": {
 							"bytes": 7181,
-							"gzip": 1843.9397081926277
+							"gzip": 1844.8706707845936
 						},
 						"lit-html": {
 							"bytes": 11337,
-							"gzip": 2911.1188513827915
+							"gzip": 2912.5886080886976
 						},
 						"lit-element": {
 							"bytes": 732,
-							"gzip": 187.9632177129931
+							"gzip": 188.05811600255154
 						}
 					}
 				},
 				"Lion dependencies": {
 					"bytes": 43262,
-					"gzip": 13262.334526079285,
+					"gzip": 13265.392921637991,
 					"items": {
 						"@open-wc/dedupe-mixin": {
 							"bytes": 193,
-							"gzip": 49.55860794891758
+							"gzip": 49.58362894602793
 						},
 						"@bundled-es-modules/message-format": {
 							"bytes": 21827,
-							"gzip": 5604.744744564892
+							"gzip": 5607.574450802858
 						},
 						"singleton-manager": {
 							"bytes": 643,
-							"gzip": 165.1097663790363
+							"gzip": 165.19312648858008
 						},
 						"@open-wc/scoped-elements": {
 							"bytes": 928,
-							"gzip": 238.2921667181115
+							"gzip": 238.41247493219646
 						},
 						"@popperjs/core": {
 							"bytes": 19671,
@@ -623,44 +623,44 @@
 					}
 				},
 				"Lion library": {
-					"bytes": 162821,
-					"gzip": 42149.881358562205,
+					"bytes": 163823,
+					"gzip": 42402.075877103234,
 					"items": {
 						"core": {
 							"bytes": 8191,
-							"gzip": 2103.287863780228
+							"gzip": 2104.3497652689884
 						},
 						"form-core": {
 							"bytes": 51992,
-							"gzip": 13427.23355962049
+							"gzip": 13433.95798500451
 						},
 						"localize": {
-							"bytes": 9360,
-							"gzip": 2403.4640953464695
+							"bytes": 9368,
+							"gzip": 2406.732828841397
 						},
 						"listbox": {
 							"bytes": 12893,
-							"gzip": 3310.6690791989354
+							"gzip": 3312.340559591389
 						},
 						"overlays": {
-							"bytes": 36621,
-							"gzip": 9403.553273043062
+							"bytes": 37360,
+							"gzip": 9598.15739597722
 						},
 						"combobox": {
 							"bytes": 16939,
-							"gzip": 4401.137711298051
+							"gzip": 4403.325946584192
 						},
 						"exports": {
 							"bytes": 122,
-							"gzip": 31.327202952165518
+							"gzip": 31.343019333758583
 						},
 						"button": {
 							"bytes": 4002,
-							"gzip": 1027.6349689718559
+							"gzip": 1028.1537981450974
 						},
 						"input-file": {
-							"bytes": 22701,
-							"gzip": 6041.573604350946
+							"bytes": 22956,
+							"gzip": 6083.714578356671
 						}
 					}
 				}
@@ -683,188 +683,188 @@
 			"components": [
 				"kol-table-stateful"
 			],
-			"total": 50995,
+			"total": 51055,
 			"icons": 0,
-			"styling": 50995,
-			"stylingGzip": 4461,
-			"pruned": 50995,
-			"prunedGzip": 4461
+			"styling": 51055,
+			"stylingGzip": 4465,
+			"pruned": 51055,
+			"prunedGzip": 4465
 		},
 		{
 			"components": [
 				"kol-table-stateless"
 			],
-			"total": 50995,
+			"total": 51055,
 			"icons": 0,
-			"styling": 50995,
-			"stylingGzip": 4461,
-			"pruned": 50995,
-			"prunedGzip": 4461
+			"styling": 51055,
+			"stylingGzip": 4465,
+			"pruned": 51055,
+			"prunedGzip": 4465
 		},
 		{
 			"components": [
 				"kol-input-checkbox"
 			],
-			"total": 39441,
+			"total": 39621,
 			"icons": 0,
-			"styling": 39441,
-			"stylingGzip": 3241,
-			"pruned": 39441,
-			"prunedGzip": 3241
+			"styling": 39621,
+			"stylingGzip": 3247,
+			"pruned": 39621,
+			"prunedGzip": 3247
 		},
 		{
 			"components": [
 				"kol-single-select"
 			],
-			"total": 26824,
+			"total": 26780,
 			"icons": 0,
-			"styling": 26824,
-			"stylingGzip": 2794,
-			"pruned": 26824,
-			"prunedGzip": 2794
+			"styling": 26780,
+			"stylingGzip": 2785,
+			"pruned": 26780,
+			"prunedGzip": 2785
 		},
 		{
 			"components": [
 				"kol-combobox"
 			],
-			"total": 25078,
+			"total": 25034,
 			"icons": 0,
-			"styling": 25078,
-			"stylingGzip": 2643,
-			"pruned": 25078,
-			"prunedGzip": 2643
+			"styling": 25034,
+			"stylingGzip": 2635,
+			"pruned": 25034,
+			"prunedGzip": 2635
 		},
 		{
 			"components": [
 				"kol-input-file"
 			],
-			"total": 24391,
+			"total": 24451,
 			"icons": 0,
-			"styling": 24391,
-			"stylingGzip": 2532,
-			"pruned": 24391,
-			"prunedGzip": 2532
+			"styling": 24451,
+			"stylingGzip": 2537,
+			"pruned": 24451,
+			"prunedGzip": 2537
 		},
 		{
 			"components": [
 				"kol-pagination"
 			],
-			"total": 23712,
+			"total": 23772,
 			"icons": 0,
-			"styling": 23712,
-			"stylingGzip": 2711,
-			"pruned": 23712,
-			"prunedGzip": 2711
+			"styling": 23772,
+			"stylingGzip": 2714,
+			"pruned": 23772,
+			"prunedGzip": 2714
 		},
 		{
 			"components": [
 				"kol-input-radio"
 			],
-			"total": 22898,
+			"total": 23060,
 			"icons": 0,
-			"styling": 22898,
-			"stylingGzip": 2272,
-			"pruned": 22898,
-			"prunedGzip": 2272
+			"styling": 23060,
+			"stylingGzip": 2279,
+			"pruned": 23060,
+			"prunedGzip": 2279
 		},
 		{
 			"components": [
 				"kol-select"
 			],
-			"total": 21382,
+			"total": 21442,
 			"icons": 0,
-			"styling": 21382,
-			"stylingGzip": 2487,
-			"pruned": 21382,
-			"prunedGzip": 2487
+			"styling": 21442,
+			"stylingGzip": 2490,
+			"pruned": 21442,
+			"prunedGzip": 2490
 		},
 		{
 			"components": [
 				"kol-textarea"
 			],
-			"total": 19430,
+			"total": 19490,
 			"icons": 0,
-			"styling": 19430,
-			"stylingGzip": 2358,
-			"pruned": 19430,
-			"prunedGzip": 2358
+			"styling": 19490,
+			"stylingGzip": 2362,
+			"pruned": 19490,
+			"prunedGzip": 2362
 		},
 		{
 			"components": [
 				"kol-input-number"
 			],
-			"total": 19406,
+			"total": 19466,
 			"icons": 0,
-			"styling": 19406,
-			"stylingGzip": 2376,
-			"pruned": 19406,
-			"prunedGzip": 2376
+			"styling": 19466,
+			"stylingGzip": 2382,
+			"pruned": 19466,
+			"prunedGzip": 2382
 		},
 		{
 			"components": [
 				"kol-input-date"
 			],
-			"total": 19017,
+			"total": 19077,
 			"icons": 0,
-			"styling": 19017,
-			"stylingGzip": 2325,
-			"pruned": 19017,
-			"prunedGzip": 2325
+			"styling": 19077,
+			"stylingGzip": 2331,
+			"pruned": 19077,
+			"prunedGzip": 2331
 		},
 		{
 			"components": [
 				"kol-input-email"
 			],
-			"total": 18902,
+			"total": 18962,
 			"icons": 0,
-			"styling": 18902,
-			"stylingGzip": 2291,
-			"pruned": 18902,
-			"prunedGzip": 2291
+			"styling": 18962,
+			"stylingGzip": 2296,
+			"pruned": 18962,
+			"prunedGzip": 2296
 		},
 		{
 			"components": [
 				"kol-input-password"
 			],
-			"total": 18902,
+			"total": 18962,
 			"icons": 0,
-			"styling": 18902,
-			"stylingGzip": 2291,
-			"pruned": 18902,
-			"prunedGzip": 2291
+			"styling": 18962,
+			"stylingGzip": 2296,
+			"pruned": 18962,
+			"prunedGzip": 2296
 		},
 		{
 			"components": [
 				"kol-input-text"
 			],
-			"total": 18902,
+			"total": 18962,
 			"icons": 0,
-			"styling": 18902,
-			"stylingGzip": 2291,
-			"pruned": 18902,
-			"prunedGzip": 2291
+			"styling": 18962,
+			"stylingGzip": 2296,
+			"pruned": 18962,
+			"prunedGzip": 2296
 		},
 		{
 			"components": [
 				"kol-input-range"
 			],
-			"total": 18693,
+			"total": 18753,
 			"icons": 0,
-			"styling": 18693,
-			"stylingGzip": 2276,
-			"pruned": 18693,
-			"prunedGzip": 2276
+			"styling": 18753,
+			"stylingGzip": 2282,
+			"pruned": 18753,
+			"prunedGzip": 2282
 		},
 		{
 			"components": [
 				"kol-input-color"
 			],
-			"total": 17676,
+			"total": 17736,
 			"icons": 0,
-			"styling": 17676,
-			"stylingGzip": 2135,
-			"pruned": 17676,
-			"prunedGzip": 2135
+			"styling": 17736,
+			"stylingGzip": 2141,
+			"pruned": 17736,
+			"prunedGzip": 2141
 		},
 		{
 			"components": [
@@ -892,12 +892,12 @@
 			"components": [
 				"kol-drawer"
 			],
-			"total": 8179,
+			"total": 8234,
 			"icons": 0,
-			"styling": 8179,
-			"stylingGzip": 1256,
-			"pruned": 8179,
-			"prunedGzip": 1256
+			"styling": 8234,
+			"stylingGzip": 1267,
+			"pruned": 8234,
+			"prunedGzip": 1267
 		},
 		{
 			"components": [

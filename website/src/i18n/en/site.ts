@@ -211,8 +211,8 @@ export const site: Record<string, string> = {
 	'Barrierefreie Bezeichnung der Schrittliste.': 'Accessible label of the step list.',
 	'Barrierefreie Bezeichnung.': 'Accessible label.',
 	'Barrierefreie Nutzung': 'Accessible use',
-	'Barrierefreier Button mit Varianten, Icons und Tooltip bei ausgeblendetem Label. Im Fink-Theme mit Pill-Form.':
-		'Accessible button with variants, icons and tooltip when the label is hidden. Pill-shaped in the Fink theme.',
+	'Barrierefreier Button mit Varianten, Icons und Tooltip bei ausgeblendetem Label.':
+		'Accessible button with variants, icons and tooltip when the label is hidden.',
 	Barrierefreiheit: 'Accessibility',
 	'Barrierefreiheit ist kein Feature.': 'Accessibility is not a feature.',
 	'Baut auf KoliBri:': 'Builds on KoliBri:',
@@ -395,8 +395,8 @@ export const site: Record<string, string> = {
 		'Email address or password is incorrect. After 5 failed attempts the account is locked for 15 minutes.',
 	'Eckenradius: {{radius}}px': 'Corner radius: {{radius}}px',
 	Eilantrag: 'Urgent application',
-	'Ein Paket, ein Stylesheet, ein Provider: KoliBri wird mit dem Fink-Theme als fink-* registriert, alle Komponenten stehen bereit.':
-		'One package, one stylesheet, one provider: KoliBri is registered as fink-* with the Fink theme, all components are ready.',
+	'Zwei Pakete, zwei Stylesheets, ein Provider: KoliBri wird mit dem Fink-Theme als fink-* registriert, alle Komponenten stehen bereit.':
+		'Two packages, two stylesheets, one provider: KoliBri is registered as fink-* with the Fink theme, all components are ready.',
 	'Ein Theme-Wechsel montiert die Oberfläche neu, die Daten bleiben erhalten.': 'Switching the theme remounts the interface; the data is kept.',
 	Einbindung: 'Installation',
 	'Eine barrierefreie Komponentenbibliothek für jedes Design System, gebaut auf KoliBri.':
@@ -1279,4 +1279,10 @@ export const site: Record<string, string> = {
 		'The portal is unavailable between 6 pm and 10 pm. Saved drafts are kept.',
 	'Gebaut mit KoliBri Web Components (public-ui.github.io)': 'Built with KoliBri web components (public-ui.github.io)',
 	'KoliBri powered (öffnet in neuem Tab)': 'KoliBri powered (opens in new tab)',
+	'Meine Anwendung': 'My application',
+	'meldet das Fink-Theme an': 'registers the Fink theme',
+	'Name des Themes, dann CSS je KoliBri-Komponente: angehängt an die Styles von @public-ui/theme-default':
+		'theme name, then CSS per KoliBri component: appended to the styles of @public-ui/theme-default',
+	'{{title}} auf GitHub': '{{title}} on GitHub',
+	'Ereignisse; das Verhalten dazu steht im React-Beispiel.': 'Events; see the React example for the behaviour.',
 };
