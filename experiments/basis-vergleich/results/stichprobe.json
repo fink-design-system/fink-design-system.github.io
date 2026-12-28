@@ -1,6 +1,6 @@
 {
-	"stand": "2026-12-21",
-	"finkTag": "v0.9.2",
+	"stand": "2026-12-28",
+	"finkTag": "v0.10.1",
 	"code": {
 		"input-text": {
 			"fink": null,
@@ -272,27 +272,27 @@
 				"style": 139,
 				"files": [
 					{
-						"file": "fink@v0.9.2:components/calendar/calendar.tsx",
+						"file": "fink@v0.10.1:components/calendar/calendar.tsx",
 						"logic": 183,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.9.2:components/calendar/calendar.css",
+						"file": "fink@v0.10.1:components/calendar/calendar.css",
 						"logic": 0,
 						"style": 72
 					},
 					{
-						"file": "fink@v0.9.2:utils/shared.ts",
+						"file": "fink@v0.10.1:utils/shared.ts",
 						"logic": 15,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.9.2:theme-default FINK-CALENDAR",
+						"file": "fink@v0.10.1:theme-default FINK-CALENDAR",
 						"logic": 0,
 						"style": 67
 					},
 					{
-						"file": "fink@v0.9.2:i18n/locales.ts (deutsche Texte)",
+						"file": "fink@v0.10.1:i18n/locales.ts (deutsche Texte)",
 						"logic": 1,
 						"style": 0
 					}
@@ -362,57 +362,57 @@
 				"style": 206,
 				"files": [
 					{
-						"file": "fink@v0.9.2:components/tag-input/tag-input.tsx",
+						"file": "fink@v0.10.1:components/tag-input/tag-input.tsx",
 						"logic": 122,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.9.2:components/tag-input/tag-input.css",
+						"file": "fink@v0.10.1:components/tag-input/tag-input.css",
 						"logic": 0,
 						"style": 28
 					},
 					{
-						"file": "fink@v0.9.2:components/chip/chip.tsx",
+						"file": "fink@v0.10.1:components/chip/chip.tsx",
 						"logic": 77,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.9.2:components/chip/chip.css",
+						"file": "fink@v0.10.1:components/chip/chip.css",
 						"logic": 0,
 						"style": 7
 					},
 					{
-						"file": "fink@v0.9.2:components/file-upload/file-upload.tsx",
+						"file": "fink@v0.10.1:components/file-upload/file-upload.tsx",
 						"logic": 156,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.9.2:components/file-upload/file-upload.css",
+						"file": "fink@v0.10.1:components/file-upload/file-upload.css",
 						"logic": 0,
 						"style": 74
 					},
 					{
-						"file": "fink@v0.9.2:utils/resolve-color.ts",
+						"file": "fink@v0.10.1:utils/resolve-color.ts",
 						"logic": 56,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.9.2:utils/shared.ts",
+						"file": "fink@v0.10.1:utils/shared.ts",
 						"logic": 15,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.9.2:theme-default FINK-TAG-INPUT",
+						"file": "fink@v0.10.1:theme-default FINK-TAG-INPUT",
 						"logic": 0,
 						"style": 6
 					},
 					{
-						"file": "fink@v0.9.2:theme-default FINK-FILE-UPLOAD",
+						"file": "fink@v0.10.1:theme-default FINK-FILE-UPLOAD",
 						"logic": 0,
 						"style": 91
 					},
 					{
-						"file": "fink@v0.9.2:i18n/locales.ts (deutsche Texte)",
+						"file": "fink@v0.10.1:i18n/locales.ts (deutsche Texte)",
 						"logic": 23,
 						"style": 0
 					}
@@ -482,9 +482,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 16,
-			"gzip": 185228,
-			"skripte": 183501,
-			"styles": 1727,
+			"gzip": 185853,
+			"skripte": 184121,
+			"styles": 1732,
 			"schriften": 0
 		},
 		"stichprobe/leer-react-aria": {
@@ -537,9 +537,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 60,
-			"gzip": 236631,
-			"skripte": 234904,
-			"styles": 1727,
+			"gzip": 237704,
+			"skripte": 235972,
+			"styles": 1732,
 			"schriften": 0
 		},
 		"stichprobe/input-text-react-aria": {
@@ -559,8 +559,8 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 3,
-			"gzip": 30414,
-			"skripte": 28945,
+			"gzip": 30419,
+			"skripte": 28950,
 			"styles": 1469,
 			"schriften": 0
 		},
@@ -592,9 +592,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 49,
-			"gzip": 227318,
-			"skripte": 225591,
-			"styles": 1727,
+			"gzip": 228301,
+			"skripte": 226569,
+			"styles": 1732,
 			"schriften": 0
 		},
 		"stichprobe/dialog-react-aria": {
@@ -614,8 +614,8 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 2,
-			"gzip": 18592,
-			"skripte": 17123,
+			"gzip": 18753,
+			"skripte": 17284,
 			"styles": 1469,
 			"schriften": 0
 		},
@@ -647,9 +647,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 37,
-			"gzip": 216884,
-			"skripte": 215157,
-			"styles": 1727,
+			"gzip": 217584,
+			"skripte": 215852,
+			"styles": 1732,
 			"schriften": 0
 		},
 		"stichprobe/tabs-react-aria": {
@@ -702,10 +702,10 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 69,
-			"gzip": 263666,
-			"skripte": 257228,
-			"styles": 1727,
-			"schriften": 4711
+			"gzip": 264780,
+			"skripte": 258329,
+			"styles": 1732,
+			"schriften": 4719
 		},
 		"stichprobe/table-stateful-react-aria": {
 			"variante": "react-aria",
@@ -757,9 +757,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 40,
-			"gzip": 293951,
-			"skripte": 218835,
-			"styles": 1727,
+			"gzip": 294844,
+			"skripte": 219723,
+			"styles": 1732,
 			"schriften": 73389
 		},
 		"stichprobe/calendar-react-aria": {
@@ -779,8 +779,8 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 3,
-			"gzip": 25517,
-			"skripte": 24048,
+			"gzip": 25521,
+			"skripte": 24052,
 			"styles": 1469,
 			"schriften": 0
 		},
@@ -812,10 +812,10 @@
 			"paar": false,
 			"alle": true,
 			"anfragen": 87,
-			"gzip": 294331,
-			"skripte": 287893,
-			"styles": 1727,
-			"schriften": 4711
+			"gzip": 295650,
+			"skripte": 289199,
+			"styles": 1732,
+			"schriften": 4719
 		},
 		"stichprobe/alle-react-aria": {
 			"variante": "react-aria",
@@ -834,8 +834,8 @@
 			"paar": false,
 			"alle": true,
 			"anfragen": 3,
-			"gzip": 43765,
-			"skripte": 42296,
+			"gzip": 43945,
+			"skripte": 42476,
 			"styles": 1469,
 			"schriften": 0
 		},
@@ -867,9 +867,9 @@
 			"paar": true,
 			"alle": false,
 			"anfragen": 74,
-			"gzip": 330132,
-			"skripte": 255016,
-			"styles": 1727,
+			"gzip": 331188,
+			"skripte": 256067,
+			"styles": 1732,
 			"schriften": 73389
 		},
 		"react-aria": {
@@ -889,8 +889,8 @@
 			"paar": true,
 			"alle": false,
 			"anfragen": 6,
-			"gzip": 66762,
-			"skripte": 65157,
+			"gzip": 67017,
+			"skripte": 65412,
 			"styles": 1605,
 			"schriften": 0
 		}

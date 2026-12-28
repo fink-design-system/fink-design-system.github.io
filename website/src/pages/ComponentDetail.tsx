@@ -57,8 +57,8 @@ export function ComponentDetail({ id }: { id: string }) {
 				</aside>
 			)}
 
-			{entry.demos.map((demo) => (
-				<Demo key={demo.title} title={demo.title} code={demo.code} plain={demo.plain}>
+			{entry.demos.map((demo, index) => (
+				<Demo key={demo.title} title={demo.title} snippet={`${entry.id}/${index}`} plain={demo.plain}>
 					{demo.render()}
 				</Demo>
 			))}

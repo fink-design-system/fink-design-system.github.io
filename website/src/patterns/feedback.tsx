@@ -210,7 +210,7 @@ export const feedbackPatterns: PatternDefinition[] = [
 		problem: t('Wichtige Hinweise müssen sichtbar sein, ohne die Arbeit zu blockieren.'),
 		when: ['Wartungshinweise, Systemstatus, Kontextmeldungen, Einwilligungen.'],
 		avoid: [t('Mehrere Banner übereinander.')],
-		components: ['fink-alert', 'fink-consent-banner'],
+		components: ['fink-alert', 'fink-consent-banner', 'fink-stack', 'fink-button'],
 		a11y: [t('Schließbare Banner mit Label „Schließen“.'), 'Einwilligungsoptionen gleichwertig, ohne Vorauswahl.'],
 		sources: [
 			{ system: 'MUI', name: 'Alert' },
@@ -219,16 +219,6 @@ export const feedbackPatterns: PatternDefinition[] = [
 			{ system: 'GOV.UK', name: 'Cookie banner' },
 		],
 		demo: () => <BannersDemo />,
-		code: {
-			react: `<FinkAlert _type="warning" _variant="card" _label="Wartungsarbeiten am 20.11." _hasCloser
-  _on={{ onClose: dismiss }}>
-  Zwischen 18 und 22 Uhr ist das Portal nicht erreichbar.
-</FinkAlert>
-<FinkAlert _type="info" _variant="msg">Als Entwurf gespeichert.</FinkAlert>
-<FinkConsentBanner onFinkConsent={(e) => saveConsent(e.detail)} />`,
-			html: `<fink-alert _type="warning" _variant="card" _label="Wartungsarbeiten" _has-closer>…</fink-alert>
-<fink-consent-banner></fink-consent-banner>`,
-		},
 	},
 	{
 		id: 'dialogs',
@@ -240,7 +230,7 @@ export const feedbackPatterns: PatternDefinition[] = [
 		problem: t('Unumkehrbare Aktionen dürfen nicht versehentlich ausgelöst werden.'),
 		when: [t('Löschen, endgültiges Absenden, Kostenpflichtiges.')],
 		avoid: [t('Dialoge für Informationen ohne Entscheidung.'), 'Dialog in Dialog.'],
-		components: ['fink-dialog', 'fink-button', 'fink-input-text', 'fink-panel'],
+		components: ['fink-dialog', 'fink-button', 'fink-input-text', 'fink-panel', 'fink-stack'],
 		a11y: [t('Fokusfalle, Escape schließt, Fokus kehrt zum Auslöser zurück (HTML dialog).'), 'Konkreter Aktionsname statt „OK“.'],
 		sources: [
 			{ system: 'Material 3', name: 'Dialogs' },
@@ -249,16 +239,6 @@ export const feedbackPatterns: PatternDefinition[] = [
 			{ system: 'Carbon', name: 'Dialogs – danger modal' },
 		],
 		demo: () => <DialogDemo />,
-		code: {
-			react: `const ref = useRef<HTMLKolDialogElement>(null);
-
-<FinkButton _label="Konto löschen" _variant="danger" _on={{ onClick: () => ref.current?.openModal() }} />
-<FinkDialog ref={ref} _label="Konto endgültig löschen?" _variant="card">
-  <FinkInputText _label="Geben Sie LÖSCHEN ein, um zu bestätigen" … />
-  <FinkButton _label="Abbrechen" _on={{ onClick: () => ref.current?.closeModal() }} />
-  <FinkButton _label="Endgültig löschen" _variant="danger" _disabled={!confirmed} />
-</FinkDialog>`,
-		},
 	},
 	{
 		id: 'empty-states',
@@ -269,7 +249,7 @@ export const feedbackPatterns: PatternDefinition[] = [
 		summary: t('Erste Nutzung, keine Treffer, alles erledigt – jeweils mit Erklärung und nächstem Schritt.'),
 		problem: t('Leere Bereiche wirken wie Fehler und lassen Nutzende ratlos zurück.'),
 		when: ['Listen ohne Inhalt, Suchen ohne Treffer, erledigte Aufgaben.'],
-		components: ['fink-empty-state', 'fink-segmented', 'fink-button'],
+		components: ['fink-empty-state', 'fink-segmented', 'fink-button', 'fink-stack'],
 		a11y: [t('Überschrift erklärt den Zustand; Aktion als echter Button.')],
 		sources: [
 			{ system: 'Vuetify', name: 'v-empty-state' },
@@ -278,18 +258,6 @@ export const feedbackPatterns: PatternDefinition[] = [
 			{ system: 'Polaris', name: 'Empty state' },
 		],
 		demo: () => <EmptyStatesDemo />,
-		code: {
-			react: `<FinkEmptyState
-  _heading="Noch keine Anträge"
-  _description="Hier erscheinen Ihre Anträge, sobald Sie den ersten gestellt haben."
-  _icons="codicon codicon-new-file"
->
-  <FinkButton _label="Ersten Antrag stellen" _variant="primary" />
-</FinkEmptyState>`,
-			html: `<fink-empty-state _heading="Noch keine Anträge" _icons="codicon codicon-new-file">
-  <fink-button _label="Ersten Antrag stellen" _variant="primary"></fink-button>
-</fink-empty-state>`,
-		},
 	},
 	{
 		id: 'loading',
@@ -300,7 +268,7 @@ export const feedbackPatterns: PatternDefinition[] = [
 		summary: t('Skeletons für Inhalte, Spinner für kurze Aktionen, Fortschrittsbalken für messbare Vorgänge.'),
 		problem: t('Wartezeiten ohne Rückmeldung wirken wie ein Absturz; springende Layouts stören.'),
 		when: ['Skeleton: Inhalte > 300 ms.', 'Spinner: kurze Aktionen.', 'Progress: Uploads, Exporte.'],
-		components: ['fink-skeleton', 'fink-spin', 'fink-progress'],
+		components: ['fink-skeleton', 'fink-spin', 'fink-progress', 'fink-stack', 'fink-button', 'fink-grid', 'fink-panel'],
 		a11y: [t('Ladezustand einmal ansagen (role="status"), nicht pro Platzhalter.'), 'Animation bei reduzierter Bewegung abschalten.'],
 		sources: [
 			{ system: 'MUI', name: 'Skeleton / Progress' },
@@ -309,19 +277,6 @@ export const feedbackPatterns: PatternDefinition[] = [
 			{ system: 'Carbon', name: 'Loading pattern' },
 		],
 		demo: () => <LoadingDemo />,
-		code: {
-			react: `{loading ? (
-  <>
-    <FinkSkeleton _variant="rect" _height="6rem" _label="Inhalte werden geladen" />
-    <FinkSkeleton _lines={2} />
-  </>
-) : (
-  <Content />
-)}
-<FinkSpin _show={saving} _label="Wird gespeichert" />
-<FinkProgress _label="Upload" _value={64} _max={100} _unit="%" />`,
-			html: `<fink-skeleton _variant="rect" _height="6rem" _label="Inhalte werden geladen"></fink-skeleton>`,
-		},
 	},
 	{
 		id: 'result-pages',
@@ -332,25 +287,12 @@ export const feedbackPatterns: PatternDefinition[] = [
 		summary: t('Abschluss mit Vorgangsnummer sowie 404, „Dienst nicht verfügbar“ und allgemeine Fehler.'),
 		problem: t('Nach dem Absenden brauchen Nutzende Gewissheit; bei Fehlern einen Ausweg.'),
 		when: ['Ende von Transaktionen.', 'Technische Fehlerseiten.'],
-		components: ['fink-result', 'fink-button'],
+		components: ['fink-result', 'fink-button', 'fink-stack', 'fink-segmented'],
 		a11y: [t('Seitentitel und h1 benennen das Ergebnis.'), t('Vorgangsnummer als Text, nicht nur als Bild.')],
 		sources: [
 			{ system: 'GOV.UK', name: 'Confirmation pages / Page not found / Service unavailable' },
 			{ system: 'Ant Design', name: 'Result' },
 		],
 		demo: () => <ResultDemo />,
-		code: {
-			react: `<FinkResult
-  _variant="success"
-  _heading="Antrag eingereicht"
-  _reference="FD-2026-0143"
-  _description="Sie erhalten eine Bestätigung per E-Mail."
->
-  <FinkButton _label="Zur Übersicht" _variant="primary" />
-</FinkResult>
-
-<FinkResult _variant="not-found" _heading="Seite nicht gefunden" />`,
-			html: `<fink-result _variant="success" _heading="Antrag eingereicht" _reference="FD-2026-0143"></fink-result>`,
-		},
 	},
 ];

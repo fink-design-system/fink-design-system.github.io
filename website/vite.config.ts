@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import { snippets } from './snippets/index.mjs';
 
 /*
  * light-dark() darf nicht heruntertransformiert werden: Ein Downlevel ersetzt es durch
@@ -11,7 +12,7 @@ const modernCss = ['chrome123', 'edge123', 'firefox120', 'safari17.5'];
 export default defineConfig({
 	// Für GitHub Pages: Basis-Pfad des Repos, z. B. /fink/ (per Umgebungsvariable aus dem Workflow).
 	base: process.env.FINK_BASE ?? '/',
-	plugins: [react()],
+	plugins: [snippets(), react()],
 	build: {
 		target: 'es2022',
 		cssTarget: modernCss,

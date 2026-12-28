@@ -31,16 +31,16 @@
 		]
 	},
 	"ein-theme/table-stateful": {
-		"gesamt": 323,
-		"ohneSchriften": 323,
+		"gesamt": 324,
+		"ohneSchriften": 324,
 		"schriften": 0,
 		"gerendert": [
 			"kol-table-stateful"
 		]
 	},
 	"ein-theme/alle": {
-		"gesamt": 365,
-		"ohneSchriften": 365,
+		"gesamt": 366,
+		"ohneSchriften": 366,
 		"schriften": 0,
 		"gerendert": [
 			"kol-input-text",
@@ -57,16 +57,16 @@
 		"gerendert": []
 	},
 	"ein-theme-wc/input-text": {
-		"gesamt": 148,
-		"ohneSchriften": 148,
+		"gesamt": 149,
+		"ohneSchriften": 149,
 		"schriften": 0,
 		"gerendert": [
 			"kol-input-text"
 		]
 	},
 	"ein-theme-wc/dialog": {
-		"gesamt": 139,
-		"ohneSchriften": 139,
+		"gesamt": 140,
+		"ohneSchriften": 140,
 		"schriften": 0,
 		"gerendert": [
 			"kol-button",
@@ -90,8 +90,8 @@
 		]
 	},
 	"ein-theme-wc/alle": {
-		"gesamt": 196,
-		"ohneSchriften": 196,
+		"gesamt": 197,
+		"ohneSchriften": 197,
 		"schriften": 0,
 		"gerendert": [
 			"kol-input-text",

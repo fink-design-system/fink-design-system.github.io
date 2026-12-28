@@ -118,24 +118,25 @@ export function Home() {
 					{t('Schnellstart')}
 				</h2>
 				<p className="section-intro">
-					{t('Ein Paket, ein Stylesheet, ein Provider: KoliBri wird mit dem Fink-Theme als fink-* registriert, alle Komponenten stehen bereit.')}
+					{t('Zwei Pakete, zwei Stylesheets, ein Provider: KoliBri wird mit dem Fink-Theme als fink-* registriert, alle Komponenten stehen bereit.')}
 				</p>
 				<CodeBlock
-					label="Schnellstart"
-					code={`pnpm add @fink-ui/react @public-ui/components
+					code={{
+						react: `import '@fink-ui/react/fink.css';
+import '@fink-ui/theme-default/fink.css';
+import '@fink-ui/theme-default/auto'; // ${t('meldet das Fink-Theme an')}
+import { FinkButton, FinkPageHeader, FinkProvider } from '@fink-ui/react';
+import { createRoot } from 'react-dom/client';
 
-// main.tsx
-import '@fink-ui/react/fink.css';
-import { FinkProvider, FinkPageHeader, FinkButton } from '@fink-ui/react';
-import { t } from '../i18n';
-
-createRoot(root).render(
+createRoot(document.getElementById('root')!).render(
   <FinkProvider defaultColorScheme="system">
-    <FinkPageHeader _heading="Meine Anwendung">
-      <FinkButton slot="actions" _label="Los geht's" _variant="primary" />
+    <FinkPageHeader _heading="${t('Meine Anwendung')}">
+      <FinkButton slot="actions" _label="${t('Speichern')}" _variant="primary" />
     </FinkPageHeader>
   </FinkProvider>,
-);`}
+);`,
+						bash: 'pnpm add @fink-ui/react @fink-ui/theme-default',
+					}}
 				/>
 			</section>
 

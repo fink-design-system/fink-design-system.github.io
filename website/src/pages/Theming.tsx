@@ -296,23 +296,18 @@ export function ThemingContent() {
 					)}
 				</p>
 				<CodeBlock
-					label="Theme-Definition"
-					code={`export const FINK: typeof DEFAULT = (patch) =>
-  DEFAULT((_name, map, options, features) => {
-    const merged = { ...map };
-    for (const [key, css] of Object.entries(overrides)) {
-      // KoliBri-Komponenten kommen als Fragment-Liste: Overrides als letztes Fragment
-      const value = merged[key];
-      merged[key] = Array.isArray(value) ? [...value, css] : \`\${value ?? ''}\\n\${css}\`;
-    }
-    return patch('fink', merged, options, features);
-  });
+					language="ts"
+					filename="theme.ts"
+					code={`import { createTheme } from '@fink-ui/theme-default';
 
-// overrides['KOL-BUTTON']
+// ${t('Name des Themes, dann CSS je KoliBri-Komponente: angehängt an die Styles von @public-ui/theme-default')}
+export const FINK = createTheme('fink', {
+  'KOL-BUTTON': \`
 @layer kol-theme-component {
-  :host { --border-radius: var(--fink-radius-pill); }
+  :host { --border-radius: var(--fink-radius-md); }
   .kol-button { font-weight: var(--fink-font-weight-medium); }
-}`}
+}\`,
+});`}
 				/>
 			</section>
 		</>

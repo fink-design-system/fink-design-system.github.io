@@ -1,18 +1,18 @@
 # Woher die Größe kommt
 
-Stand 2026-12-21. Erzeugt mit `pnpm spike:sourcemap`, nicht von Hand bearbeiten.
+Stand 2026-12-28. Erzeugt mit `pnpm spike:sourcemap`, nicht von Hand bearbeiten.
 
 Beim Seitenaufruf geladene Skripte, per Source Map ihrer Herkunft zugeordnet. Minifiziert in KB. „gzip“ ist der Anteil an der gzip-Größe des jeweiligen Chunks.
 Das npm-Paket `@fink-ui/components` liefert keine Source Maps; seine Chunks sind über die Dateinamen zugeordnet (Fink-Komponenten, KoliBri-Komponenten, übriger Stencil-Kern) und deshalb gröber gruppiert.
 
 ## Übersicht
 
-| Herkunft | Fink 0.9.2 (KoliBri 5.0.0-rc.0) (gzip) | React Aria (gzip) | Lion (gzip) |
+| Herkunft | Fink 0.10.1 (KoliBri 5.0.0) (gzip) | React Aria (gzip) | Lion (gzip) |
 | --- | ---: | ---: | ---: |
-| Fink core | 95 | – | – |
+| Fink core | 96 | – | – |
 | React Aria library | – | 92 | – |
 | React | 66 | 66 | – |
-| Fink theme | 52 | – | – |
+| Fink theme | 53 | – | – |
 | Lion library | – | – | 41 |
 | other | 18 | 1 | 1,2 |
 | KoliBri components | 16 | – | – |
@@ -22,15 +22,15 @@ Das npm-Paket `@fink-ui/components` liefert keine Source Maps; seine Chunks sind
 | variant code | 0,8 | 2,2 | 3,6 |
 | Vite runtime | 0,9 | – | 0,9 |
 | Fink React layer | 0,9 | – | – |
-| **Summe** | **254** | **161** | **65** |
+| **Summe** | **255** | **161** | **65** |
 
-## Fink 0.9.2 (KoliBri 5.0.0-rc.0): Einträge je Herkunft
+## Fink 0.10.1 (KoliBri 5.0.0): Einträge je Herkunft
 
-- **Fink core**: 341 KB minifiziert, 95 KB gzip. theme-store-FK-mQkNE-DyctChpJ.js 21, behavior-DlhFtnGs-D1V7legR.js 7,8, index-KQw2tIyE.js 7,4, base-web-component-DCcfBB3z-mkreQYjz.js 6,5, index-4ksx57np.js 5,1, index-C427PGvu.js 4,4, index-DpVI8wvA.js 3,8, api-BvwpwL83-jI2JDGsA.js 3,7, bem-registry-DAjsZGEp-xCcLZmLS.js 2,5, i18n-CyzeDxXi-CKfBK3XM.js 2,5, theme-host-dFgx8kHZ.js 1,7, base-web-component-B7SB1mtJ-CmLBSdER.js 1,6, … (72 Einträge)
+- **Fink core**: 343 KB minifiziert, 96 KB gzip. theme-store-FK-mQkNE-DPkgTeUT.js 21, behavior-Cv-WUvQA-DAr0Iwu7.js 7,8, index-KQw2tIyE.js 7,4, base-web-component-fljmJx7N-BJfX22Pk.js 6,5, index-4ksx57np.js 5,1, index-FN2L8RAU.js 4,4, api-BkBP1fhU-DKFNf9vR.js 3,8, index-WzpIA8Zb.js 3,8, bem-registry-D-s84g04-B5eOnAmu.js 2,5, i18n-CyzeDxXi-Dl3WPEIR.js 2,5, theme-host-1ZR076Kz.js 1,7, base-web-component-ComTOkM4-CsiAHNBv.js 1,7, … (72 Einträge)
 - **React**: 213 KB minifiziert, 66 KB gzip. react-dom 62, react 2,5, scheduler 1,1
-- **Fink theme**: 361 KB minifiziert, 52 KB gzip. index.mjs 45, info-CWZqhi6U.mjs 6,9, auto.mjs 0
+- **Fink theme**: 364 KB minifiziert, 53 KB gzip. index.mjs 46, info-loGZURL1.mjs 7,1, auto.mjs 0
 - **other**: 41 KB minifiziert, 18 KB gzip. [unmapped] 17, assets/modulepreload-polyfill-P2Xu9kJm.js 0,4, assets/rolldown-runtime-Dl_DZoUm.js 0,3
-- **KoliBri components**: 57 KB minifiziert, 16 KB gzip. kol-input-file 5,8, kol-input-text 5,6, kol-badge 3,8, kol-icon 0,9
+- **KoliBri components**: 58 KB minifiziert, 16 KB gzip. kol-input-file 5,9, kol-input-text 5,7, kol-badge 3,8, kol-icon 0,9
 - **Fink components**: 9,6 KB minifiziert, 4,4 KB gzip. fink-file-upload 2,2, fink-tag-input 1,4, fink-chip 0,7
 - **Vite runtime**: 1,7 KB minifiziert, 0,9 KB gzip. preload-helper-DdBB-4Xk.js 0,9
 - **Fink React layer**: 5,9 KB minifiziert, 0,9 KB gzip. index.mjs 0,9
@@ -45,7 +45,7 @@ Das npm-Paket `@fink-ui/components` liefert keine Source Maps; seine Chunks sind
 
 ## Lion: Einträge je Herkunft
 
-- **Lion library**: 159 KB minifiziert, 41 KB gzip. form-core 13, overlays 9,2, input-file 5,9, combobox 4,3, listbox 3,2, localize 2,3, core 2,1, button 1, exports 0
+- **Lion library**: 160 KB minifiziert, 41 KB gzip. form-core 13, overlays 9,4, input-file 5,9, combobox 4,3, listbox 3,2, localize 2,4, core 2,1, button 1, exports 0
 - **Lion dependencies**: 42 KB minifiziert, 13 KB gzip. @popperjs/core 7, @bundled-es-modules/message-format 5,5, @open-wc/scoped-elements 0,2, singleton-manager 0,2, @open-wc/dedupe-mixin 0
 - **Lit**: 19 KB minifiziert, 4,8 KB gzip. lit-html 2,8, @lit/reactive-element 1,8, lit-element 0,2
 - **variant code**: 12 KB minifiziert, 3,6 KB gzip. lion/tag-input.ts 1,4, lion/file-upload.ts 1,1, shared/texts.ts 0,6, shared/config.ts 0,3, lion/main.ts 0,2
@@ -65,15 +65,15 @@ Unkomprimiert in KB. „icons“ ist mitgeliefertes Icon-CSS (Font Awesome, Codi
 | kol-single-select | 26 | 0 | 26 | 2,7 | 26 | 2,7 |
 | kol-combobox | 24 | 0 | 24 | 2,6 | 24 | 2,6 |
 | kol-input-file | 24 | 0 | 24 | 2,5 | 24 | 2,5 |
-| kol-pagination | 23 | 0 | 23 | 2,6 | 23 | 2,6 |
-| kol-input-radio | 22 | 0 | 22 | 2,2 | 22 | 2,2 |
+| kol-pagination | 23 | 0 | 23 | 2,7 | 23 | 2,7 |
+| kol-input-radio | 23 | 0 | 23 | 2,2 | 23 | 2,2 |
 | kol-select | 21 | 0 | 21 | 2,4 | 21 | 2,4 |
 | kol-textarea | 19 | 0 | 19 | 2,3 | 19 | 2,3 |
 | kol-input-number | 19 | 0 | 19 | 2,3 | 19 | 2,3 |
 | kol-input-date | 19 | 0 | 19 | 2,3 | 19 | 2,3 |
-| kol-input-email | 18 | 0 | 18 | 2,2 | 18 | 2,2 |
-| kol-input-password | 18 | 0 | 18 | 2,2 | 18 | 2,2 |
-| kol-input-text | 18 | 0 | 18 | 2,2 | 18 | 2,2 |
+| kol-input-email | 19 | 0 | 19 | 2,2 | 19 | 2,2 |
+| kol-input-password | 19 | 0 | 19 | 2,2 | 19 | 2,2 |
+| kol-input-text | 19 | 0 | 19 | 2,2 | 19 | 2,2 |
 | kol-input-range | 18 | 0 | 18 | 2,2 | 18 | 2,2 |
 | kol-input-color | 17 | 0 | 17 | 2,1 | 17 | 2,1 |
 | kol-toolbar | 10 | 0 | 10 | 1,1 | 10 | 1,1 |
@@ -103,4 +103,4 @@ Unkomprimiert in KB. „icons“ ist mitgeliefertes Icon-CSS (Font Awesome, Codi
 | kol-tree | 0,2 | 0 | 0,2 | 0,2 | 0,2 | 0,2 |
 | kol-abbr | 0,1 | 0 | 0,1 | 0,1 | 0,1 | 0,1 |
 | kol-quote | 0,1 | 0 | 0,1 | 0,1 | 0,1 | 0,1 |
-| **Summe** | **642** | **119** | **524** | **63** | **525** | **63** |
+| **Summe** | **643** | **119** | **525** | **63** | **526** | **64** |

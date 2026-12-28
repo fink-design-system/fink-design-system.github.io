@@ -108,14 +108,6 @@ export const finkEntries: CatalogEntry[] = [
 						<FinkPageHeader _heading={t('Übersicht')} _description={t('Inhalt der Anwendung erscheint im Hauptbereich.')} _level={2} />
 					</FinkAppShell>
 				),
-				code: `<FinkAppShell _label="Bürgerportal">
-  <Logo slot="brand" />
-  <div slot="actions">
-    <FinkButton _label="Benachrichtigungen" _hideLabel _icons="codicon codicon-bell" _variant="ghost" />
-  </div>
-  <FinkNav slot="nav" _label="Bereiche" _links={links} />
-  <FinkPageHeader _heading="Übersicht" />
-</FinkAppShell>`,
 			},
 		],
 	},
@@ -151,12 +143,6 @@ export const finkEntries: CatalogEntry[] = [
 						<FinkButton slot="actions" _label={t('Bewilligen')} _variant="primary" _icons="codicon codicon-check" />
 					</FinkPageHeader>
 				),
-				code: `<FinkPageHeader _heading="Antrag FD-2026-0142" _description="…">
-  <FinkBreadcrumb slot="breadcrumb" _label="Brotkrumen" _links={links} />
-  <FinkStatus slot="meta" _label="In Prüfung" _tone="info" />
-  <FinkButton slot="actions" _label="Rückfrage stellen" />
-  <FinkButton slot="actions" _label="Bewilligen" _variant="primary" />
-</FinkPageHeader>`,
 			},
 		],
 	},
@@ -196,11 +182,6 @@ export const finkEntries: CatalogEntry[] = [
 						/>
 					</FinkGrid>
 				),
-				code: `<FinkGrid _min="14rem">
-  <FinkStatCard _label="Offene Anträge" _value="128" _trend={12.5} _trendLabel="ggü. Vormonat" _icons="codicon codicon-inbox" />
-  <FinkStatCard _label="Bewilligt" _value="1,84 Mio. €" _trend={4.2} _tone="success" _icons="codicon codicon-pass" />
-  <FinkStatCard _label="Ø Bearbeitungszeit" _value="9,3 Tage" _trend={-8} _trendInverted _tone="warning" _icons="codicon codicon-watch" />
-</FinkGrid>`,
 			},
 		],
 	},
@@ -224,12 +205,6 @@ export const finkEntries: CatalogEntry[] = [
 						<FinkStatus _label={t('Archiviert')} _tone="neutral" />
 					</FinkStack>
 				),
-				code: `<FinkStatus _label="Neu" _tone="brand" />
-<FinkStatus _label="In Prüfung" _tone="info" />
-<FinkStatus _label="Bewilligt" _tone="success" />
-<FinkStatus _label="Rückfrage" _tone="warning" />
-<FinkStatus _label="Abgelehnt" _tone="danger" />
-<FinkStatus _label="Archiviert" _tone="neutral" />`,
 			},
 		],
 	},
@@ -254,9 +229,6 @@ export const finkEntries: CatalogEntry[] = [
 						<FinkButton _label={t('Neuen Antrag anlegen')} _icons="codicon codicon-add" />
 					</FinkEmptyState>
 				),
-				code: `<FinkEmptyState _heading="Keine Anträge gefunden" _description="…">
-  <FinkButton _label="Filter zurücksetzen" _variant="primary" />
-</FinkEmptyState>`,
 			},
 		],
 	},
@@ -272,14 +244,6 @@ export const finkEntries: CatalogEntry[] = [
 			{
 				title: t('Interaktiver Ablauf'),
 				render: () => <StepperDemo />,
-				code: `const [current, setCurrent] = useState(1);
-
-<FinkStepper
-  _steps={['Antragsteller', 'Vorhaben', 'Finanzierung', 'Prüfen & Absenden']}
-  _current={current}
-  _clickable
-  onFinkStepChange={(event) => setCurrent(event.detail)}
-/>`,
 			},
 		],
 	},
@@ -309,11 +273,6 @@ export const finkEntries: CatalogEntry[] = [
 						<span slot="footer">{t('Zuletzt aktualisiert vor 2 Stunden')}</span>
 					</FinkPanel>
 				),
-				code: `<FinkPanel _heading="Ansprechpersonen" _description="…">
-  <FinkButton slot="actions" _label="Bearbeiten" _variant="tertiary" />
-  …Inhalt…
-  <span slot="footer">Zuletzt aktualisiert vor 2 Stunden</span>
-</FinkPanel>`,
 			},
 		],
 	},
@@ -340,8 +299,6 @@ export const finkEntries: CatalogEntry[] = [
 						</FinkStack>
 					</FinkStack>
 				),
-				code: `<FinkStack _gap="2">…</FinkStack>
-<FinkStack _direction="row" _gap="4" _align="center">…</FinkStack>`,
 			},
 		],
 	},
@@ -362,9 +319,6 @@ export const finkEntries: CatalogEntry[] = [
 						))}
 					</FinkGrid>
 				),
-				code: `<FinkGrid _min="10rem" _gap="3">
-  {items.map((item) => <Tile key={item.id} {...item} />)}
-</FinkGrid>`,
 			},
 		],
 	},

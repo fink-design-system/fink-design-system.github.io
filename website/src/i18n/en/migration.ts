@@ -1,8 +1,8 @@
 /** Englische Texte der Migration-&-Mapping-Unterseite der KoliBri-Nachnutzung. */
 export const migration: Record<string, string> = {
 	'Migration & Mapping': 'Migration & mapping',
-	'Das Lösungskonzept hinter der Zusammensetzung: Was KoliBri erfüllt, bleibt 1:1 KoliBri und wird nur unter dem Präfix fink- registriert – Anwendungen sehen nie kol-*. Eigene Komponenten entstehen nur für echte Lücken. Stand 21.12.2026: Fink 0.9.2, KoliBri 5.0.0-rc.0.':
-		'The solution concept behind the composition: whatever KoliBri covers stays 1:1 KoliBri and is only registered under the fink- prefix – applications never see kol-*. Own components exist only for real gaps. As of 21 Dec 2026: Fink 0.9.2, KoliBri 5.0.0-rc.0.',
+	'Das Lösungskonzept hinter der Zusammensetzung: Was KoliBri erfüllt, bleibt 1:1 KoliBri und wird nur unter dem Präfix fink- registriert – Anwendungen sehen nie kol-*. Eigene Komponenten entstehen nur für echte Lücken. Stand 28.12.2026: Fink 0.10.1, KoliBri 5.0.0.':
+		'The solution concept behind the composition: whatever KoliBri covers stays 1:1 KoliBri and is only registered under the fink- prefix – applications never see kol-*. Own components exist only for real gaps. As of 28 Dec 2026: Fink 0.10.1, KoliBri 5.0.0.',
 	Lösungskonzept: 'Solution concept',
 	'1:1 übernehmen: Der Global Script in @fink-ui/components registriert alle KoliBri-Komponenten mit transformTagName kol-* → fink-*. Props und Verhalten bleiben unverändert KoliBri; im DOM heißen sie fink-*, in React, Vue und Angular Fink* (FinkButton).':
 		'Adopt 1:1: the global script in @fink-ui/components registers every KoliBri component with transformTagName kol-* → fink-*. Props and behaviour stay unchanged KoliBri; in the DOM they are named fink-*, in React, Vue and Angular Fink* (FinkButton).',
@@ -12,8 +12,8 @@ export const migration: Record<string, string> = {
 		'Collisions fail the build: own components must not take a name KoliBri uses (rename-exports.mjs, kolibri-angular.mjs). If KoliBri closes a gap later, the own component is renamed or removed.',
 	'Eigene Komponenten nur für Lücken: Für alles Interaktive nutzen sie die KoliBri-Bausteine, nie rohe <button>, <a> oder <input>, wenn KoliBri das Element hat. Welche das sind, zeigt die Matrix auf der Übersichtsseite.':
 		'Own components only for gaps: for everything interactive they use the KoliBri building blocks, never raw <button>, <a> or <input> when KoliBri provides the element. The matrix on the overview page shows which those are.',
-	'Stand des Mappings (Fink 0.9.2, KoliBri 5.0.0-rc.0): 50 Komponenten 1:1 unter dem Fink-Präfix, dazu 47 eigene Fink-Komponenten (Kompositionen, Muster-Bausteine, Layout-Primitive). Die Live-Zählung mit Nutzung aller Komponenten steht auf der Übersichtsseite.':
-		'Mapping as of Fink 0.9.2 (KoliBri 5.0.0-rc.0): 50 components 1:1 under the Fink prefix, plus 47 own Fink components (compositions, pattern building blocks, layout primitives). The live count with usage of all components is on the overview page.',
+	'Stand des Mappings (Fink 0.10.1, KoliBri 5.0.0): 50 Komponenten 1:1 unter dem Fink-Präfix, dazu 47 eigene Fink-Komponenten (Kompositionen, Muster-Bausteine, Layout-Primitive). Die Live-Zählung mit Nutzung aller Komponenten steht auf der Übersichtsseite.':
+		'Mapping as of Fink 0.10.1 (KoliBri 5.0.0): 50 components 1:1 under the Fink prefix, plus 47 own Fink components (compositions, pattern building blocks, layout primitives). The live count with usage of all components is on the overview page.',
 	'KoliBri 1:1 unter dem Fink-Präfix': 'KoliBri 1:1 under the Fink prefix',
 	'Gruppiert nach Aufgabe; fink-modal ist in KoliBri veraltet, wird aber weiter registriert und steht nur zur Vollständigkeit in der Liste.':
 		'Grouped by purpose; fink-modal is deprecated in KoliBri but still registered, and is listed only for completeness.',

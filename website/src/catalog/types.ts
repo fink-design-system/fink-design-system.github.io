@@ -1,11 +1,10 @@
 import type { ReactNode } from 'react';
-import type { CodeVariants } from '../site/CodeBlock';
 
 export type Layer = 'fink' | 'kolibri';
 
+/** Den Code zur Demo erzeugt das Plugin in website/snippets aus `render`; er steht deshalb nicht hier. */
 export interface DemoDefinition {
 	title: string;
-	code: string | CodeVariants;
 	render: () => ReactNode;
 	plain?: boolean;
 }

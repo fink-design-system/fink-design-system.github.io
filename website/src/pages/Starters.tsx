@@ -1,8 +1,6 @@
 import { FinkGrid, FinkLink } from '@fink-ui/react';
 import { t } from '../i18n';
-
-/** Quellcode der Vorlagen im Repository der Bibliothek. */
-export const TEMPLATES_URL = 'https://github.com/fink-design-system/component-library/tree/develop/packages/create-app/templates';
+import { SourceToggle } from '../site/SourceToggle';
 
 interface Starter {
 	id: string;
@@ -29,7 +27,11 @@ const starters: Starter[] = [
 	{ id: 'astro', title: 'Astro', summary: t('Statisches fink-*-HTML, registriert per Seiten-Script.') },
 ];
 
-const sampleUrl = (id: string) => `${import.meta.env.BASE_URL}samples/${id}/`;
+/** Live-Vorschau einer Vorlage. */
+export const sampleUrl = (id: string) => `${import.meta.env.BASE_URL}samples/${id}/`;
+
+/** Quellcode der Vorlage, aus der die Vorschau gebaut ist; er kommt aus dem installierten Paket @fink-ui/create-app. */
+const loadSource = (id: string) => import('virtual:starters').then((module) => module.default[id]);
 
 /** Die Starter-Galerie ohne Seitenkopf – eingebettet in Getting Started. */
 export function StarterGallery() {
@@ -43,8 +45,8 @@ export function StarterGallery() {
 					<iframe className="starter-frame" src={sampleUrl(s.id)} title={t('Vorschau des Starters {{name}}', { name: s.title })} loading="lazy" />
 					<span className="starter-links">
 						<FinkLink _href={sampleUrl(s.id)} _label={t('In neuem Tab öffnen')} _target="_blank" />
-						<FinkLink _href={`${TEMPLATES_URL}/${s.id}`} _label={t('Quellcode')} _target="_blank" />
 					</span>
+					<SourceToggle name={s.title} load={() => loadSource(s.id)} />
 				</article>
 			))}
 		</FinkGrid>

@@ -39,13 +39,12 @@ import { CompositionShell } from '../CompositionShell';
 import { createStore } from '../createStore';
 
 const BASE = '/compositions/hilfe';
-const CATEGORIES: Article['category'][] = ['Antrag', 'Konto', 'Zahlung', 'Technik'];
-const CATEGORY_LABEL: Record<Article['category'], string> = { Antrag: t('Antrag'), Konto: t('Konto'), Zahlung: t('Zahlung'), Technik: t('Technik') };
+const CATEGORIES = [t('Antrag'), t('Konto'), t('Zahlung'), t('Technik')];
 const CATEGORY_ICON: Record<Article['category'], string> = {
-	Antrag: 'codicon codicon-file',
-	Konto: 'codicon codicon-account',
-	Zahlung: 'codicon codicon-credit-card',
-	Technik: 'codicon codicon-tools',
+	[t('Antrag')]: 'codicon codicon-file',
+	[t('Konto')]: 'codicon codicon-account',
+	[t('Zahlung')]: 'codicon codicon-credit-card',
+	[t('Technik')]: 'codicon codicon-tools',
 };
 const PAGE_SIZE = 4;
 
@@ -83,7 +82,7 @@ function StartView() {
 				</h2>
 				<FinkGrid _min="13rem">
 					{CATEGORIES.map((category) => (
-						<FinkCard key={category} _label={CATEGORY_LABEL[category]} _level={3}>
+						<FinkCard key={category} _label={category} _level={3}>
 							<FinkStack _gap="3">
 								<span className={`pattern-icon ${CATEGORY_ICON[category]}`} aria-hidden="true"></span>
 								<span className="muted small">{t('{{count}} Artikel', { count: articles.filter((a) => a.category === category).length })}</span>
@@ -169,7 +168,7 @@ function ArticleList() {
 					{CATEGORIES.map((c) => (
 						<FinkChip
 							key={c}
-							_label={CATEGORY_LABEL[c]}
+							_label={c}
 							_count={articles.filter((a) => a.category === c).length}
 							_selected={state.categories.includes(c)}
 							onFinkToggle={(e) => update({ categories: e.detail ? [...state.categories, c] : state.categories.filter((x) => x !== c) })}
@@ -202,7 +201,7 @@ function ArticleList() {
 							<li key={a.id}>
 								<FinkLink _href={`#${BASE}/artikel/${a.id}`} _label={a.title} />
 								<span className="muted small">
-									{CATEGORY_LABEL[a.category]} · {t('{{count}} Min. Lesezeit', { count: a.minutes })} · {a.excerpt}
+									{a.category} · {t('{{count}} Min. Lesezeit', { count: a.minutes })} · {a.excerpt}
 								</span>
 							</li>
 						))}
@@ -251,7 +250,7 @@ function ArticleDetail({ id }: { id: string }) {
 					_label={t('Brotkrumen')}
 					_links={[
 						{ _label: t('Hilfe-Center'), _href: `#${BASE}` },
-						{ _label: CATEGORY_LABEL[article.category], _href: `#${BASE}/artikel` },
+						{ _label: article.category, _href: `#${BASE}/artikel` },
 						{ _label: article.title, _href: `#${BASE}/artikel/${article.id}` },
 					]}
 				/>
@@ -273,7 +272,7 @@ function ArticleDetail({ id }: { id: string }) {
 					<FinkPanel _heading={t('Alle Themen')}>
 						<FinkTree _label={t('Themenbaum')}>
 							{CATEGORIES.map((category) => (
-								<FinkTreeItem key={category} _label={CATEGORY_LABEL[category]} _href={`#${BASE}/artikel`} _open={category === article.category}>
+								<FinkTreeItem key={category} _label={category} _href={`#${BASE}/artikel`} _open={category === article.category}>
 									{articles
 										.filter((a) => a.category === category)
 										.map((a) => (

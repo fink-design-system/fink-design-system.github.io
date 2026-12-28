@@ -19,7 +19,7 @@ import { ART_FOLGE, ARTEN, BESTAND, KOMPONENTEN, PAAR, VARIANTEN } from '../stic
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
 const finkRepo = process.env.FINK_REPO ?? resolve(root, '../../../component-library');
-const FINK_TAG = process.env.FINK_TAG ?? 'v0.9.2';
+const FINK_TAG = process.env.FINK_TAG ?? 'v0.10.1';
 const gitShow = promisify(execFile);
 const messung = JSON.parse(readFileSync(resolve(root, 'results/stichprobe.json'), 'utf8'));
 
