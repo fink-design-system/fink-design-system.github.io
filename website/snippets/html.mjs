@@ -50,13 +50,10 @@ const component = (tag) => ({ children, ref, ...props }) => {
 	table.push(own);
 	return createElement(tag, { 'data-snippet': table.length - 1, ...native }, children);
 };
-${names
-	.map((name) =>
-		/^Fink[A-Z]/.test(name)
-			? `export const ${name} = component(${JSON.stringify(kebab(name).slice(1))});`
-			: `export const ${name} = () => { throw new Error(${JSON.stringify(`${name} ist in Demos nicht vorgesehen`)}); };`,
-	)
-	.join('\n')}`;
+const unsupported = () => {
+	throw new Error('In Demos sind aus @fink-ui/react nur Komponenten vorgesehen');
+};
+${names.map((name) => `export const ${name} = ${/^Fink[A-Za-z]+$/.test(name) ? `component('${kebab(name).slice(1)}')` : 'unsupported'};`).join('\n')}`;
 	},
 });
 
