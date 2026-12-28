@@ -345,7 +345,7 @@ export const dataPatterns: PatternDefinition[] = [
 		components: ['fink-segmented', 'fink-card', 'fink-grid', 'fink-stack'],
 		a11y: [t('Radiogruppe mit Pfeiltasten-Navigation.'), 'Wahl beibehalten (z. B. localStorage).'],
 		sources: [
-			{ system: 'Material 3', name: 'Segmented buttons' },
+			{ system: 'Material 3', name: 'Button groups (connected)' },
 			{ system: 'MUI', name: 'Toggle Button' },
 			{ system: 'Vuetify', name: 'v-btn-toggle' },
 		],

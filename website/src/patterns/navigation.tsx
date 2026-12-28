@@ -211,7 +211,7 @@ export const navigationPatterns: PatternDefinition[] = [
 			t('Icon-Buttons haben ein Label, das als Tooltip erscheint.'),
 		],
 		sources: [
-			{ system: 'Material 3', name: 'Top app bar' },
+			{ system: 'Material 3', name: 'App bars' },
 			{ system: 'MUI', name: 'App Bar' },
 			{ system: 'Vuetify', name: 'v-app-bar / v-app' },
 			{ system: 'Carbon', name: 'Global header' },
@@ -235,7 +235,7 @@ export const navigationPatterns: PatternDefinition[] = [
 			t('Im eingeklappten Zustand bleiben die Labels als Tooltip und für Screenreader erhalten.'),
 		],
 		sources: [
-			{ system: 'Material 3', name: 'Navigation drawer / Navigation rail' },
+			{ system: 'Material 3', name: 'Navigation rail' },
 			{ system: 'MUI', name: 'Drawer' },
 			{ system: 'Vuetify', name: 'v-navigation-drawer (rail)' },
 		],
