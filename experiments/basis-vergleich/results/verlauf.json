@@ -1,5 +1,5 @@
 {
-	"stand": "2026-12-21",
+	"stand": "2026-12-28",
 	"methode": "reale Seitenaufrufe im Chromium, Skripte/Stylesheets/Schriften je Antwort komprimiert: gzip und Brotli (nachgerechnet, Stufe 5); Integrationsseite kolibri-core.html auf Ausgabe geprüft",
 	"versionen": [
 		{
@@ -154,6 +154,32 @@
 				"minifiziert": 1195258,
 				"gzip": 160964,
 				"brotli": 114360,
+				"gezeichnet": "ja",
+				"konsolenfehler": 0
+			}
+		},
+		{
+			"key": "4.8",
+			"version": "4.8.0",
+			"dist": "dist-einzeln/kolibri-core-4.8",
+			"integration": {
+				"anfragen": 26,
+				"minifiziert": 915338,
+				"gzip": 130754,
+				"brotli": 105590,
+				"gezeichnet": "ja",
+				"konsolenfehler": 0
+			}
+		},
+		{
+			"key": "5.0",
+			"version": "5.0.0",
+			"dist": "dist-einzeln/kolibri-core-5.0",
+			"integration": {
+				"anfragen": 26,
+				"minifiziert": 904536,
+				"gzip": 126519,
+				"brotli": 102449,
 				"gezeichnet": "ja",
 				"konsolenfehler": 0
 			}

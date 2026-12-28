@@ -1402,6 +1402,11 @@ h6,
 	}
 }
 
+/* Hat keine Vorschau-Spalte wie die Katalogkarten auf schmalen Viewports. */
+.starter-card > * {
+	grid-column: 1;
+}
+
 .starter-card > fink-button {
 	justify-self: start;
 }

@@ -1,8 +1,8 @@
 /** Englische Texte der Zusammensetzungs-Sektion auf der KoliBri-Nachnutzungs-Seite. */
 export const composition: Record<string, string> = {
 	Zusammensetzung: 'Composition',
-	'Anteile von KoliBri und Fink: KoliBri stellt das Innenleben – Semantik, Verhalten, Barrierefreiheit –, Fink legt Gestaltung und Anwendungsbausteine obendrauf. Komponentenzählungen entstehen bei jedem Build; die Byte-Herkunft stammt aus dem Basisvergleich vom 21.12.2026 (Fink 0.9.2, KoliBri 5.0.0-rc.0).':
-		'Shares of KoliBri and Fink: KoliBri provides the internals – semantics, behaviour, accessibility – and Fink adds design and application building blocks on top. Component counts are produced on every build; the byte origin comes from the baseline comparison of 21 Dec 2026 (Fink 0.9.2, KoliBri 5.0.0-rc.0).',
+	'Anteile von KoliBri und Fink: KoliBri stellt das Innenleben – Semantik, Verhalten, Barrierefreiheit –, Fink legt Gestaltung und Anwendungsbausteine obendrauf. Komponentenzählungen entstehen bei jedem Build; die Byte-Herkunft stammt aus dem Basisvergleich vom 28.12.2026 (Fink 0.10.1, KoliBri 5.0.0).':
+		'Shares of KoliBri and Fink: KoliBri provides the internals – semantics, behaviour, accessibility – and Fink adds design and application building blocks on top. Component counts are produced on every build; the byte origin comes from the baseline comparison of 28 Dec 2026 (Fink 0.10.1, KoliBri 5.0.0).',
 	'Komponenten-Herkunft': 'Component origin',
 	'KoliBri-Komponenten (direkt übernommen)': 'KoliBri components (adopted directly)',
 	'Fink-Komponenten mit KoliBri-Innenleben': 'Fink components built on KoliBri',
@@ -29,12 +29,12 @@ export const composition: Record<string, string> = {
 		'Prepared measurements from the baseline comparison of 28 Nov 2026, on dedicated pages.',
 	'Anteile von KoliBri und Fink – in Komponenten, in der Abdeckung der Vergleichsmatrix und in den geladenen Bytes.':
 		'Shares of KoliBri and Fink – in components, in comparison-matrix coverage and in loaded bytes.',
-	'Einbindungsgröße, Renderzeit und JS-Speicher der KoliBri-Versionen von 4.0.3 bis 5.0.0-rc.0.':
-		'Bundle size, render time and JS memory of the KoliBri versions from 4.0.3 to 5.0.0-rc.0.',
+	'Einbindungsgröße, Renderzeit und JS-Speicher der KoliBri-Versionen von 4.0.3 bis 5.0.0.':
+		'Bundle size, render time and JS memory of the KoliBri versions from 4.0.3 to 5.0.0.',
 	'Report öffnen': 'Open report',
 	'← Zurück zur Übersicht': '← Back to overview',
-	'Der Basisvergleich vom 21.12.2026 (Fink 0.9.2, KoliBri 5.0.0-rc.0) und die Abdeckung der Vergleichsmatrix, als eigene Seiten.':
-		'The baseline comparison of 21 Dec 2026 (Fink 0.9.2, KoliBri 5.0.0-rc.0) and the comparison-matrix coverage, on dedicated pages.',
+	'Der Basisvergleich vom 28.12.2026 (Fink 0.10.1, KoliBri 5.0.0) und die Abdeckung der Vergleichsmatrix, als eigene Seiten.':
+		'The baseline comparison of 28 Dec 2026 (Fink 0.10.1, KoliBri 5.0.0) and the comparison-matrix coverage, on dedicated pages.',
 	'Die komplette Abdeckungsmatrix gegen MUI, Vuetify, Material 3, Carbon und Ant Design.':
 		'The complete coverage matrix against MUI, Vuetify, Material 3, Carbon and Ant Design.',
 };

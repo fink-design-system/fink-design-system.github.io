@@ -10,10 +10,10 @@ import { headlessErgebnis } from '../site/headless-ergebnis';
  */
 
 const e = headlessErgebnis;
-/** Fink- und KoliBri-Fassung des Messstands, aus den erzeugten Daten (z. B. „0.9.2“ und „5.0.0-rc.0“). */
+/** Fink- und KoliBri-Fassung des Messstands, aus den erzeugten Daten (z. B. „0.10.1“ und „5.0.0“). */
 const finkVersion = e.finkTag.replace(/^v/, '');
 const kolibriVersion = e.versionen.fink.match(/KoliBri ([^)]+)\)/)?.[1] ?? '';
-/** Default-Theme allein, gzip: Probe probe/h-theme-default.ts mit probe/statisch.cjs (Vite 7.3.8), KoliBri 5.0.0-rc.0, 21.12.2026. */
+/** Default-Theme allein, gzip: Probe probe/h-theme-default.ts mit probe/statisch.cjs (Vite 7.3.8), KoliBri 5.0.0, 28.12.2026. */
 const THEME_KB = 61;
 
 const VARIANTEN = [

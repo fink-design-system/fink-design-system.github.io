@@ -1,7 +1,7 @@
 /**
  * Komponentenabdeckung im Vergleich mit verbreiteten Design-Systemen, geordnet nach Verbreitung.
  * Stufe 1 kommt in fast jeder Anwendung vor, Stufe 3 nur in spezialisierten Oberflächen.
- * Namen der Vergleichssysteme sind die offiziellen Komponentennamen (Stand 21.12.2026: MUI 9 inkl. MUI X,
+ * Namen der Vergleichssysteme sind die offiziellen Komponentennamen (Stand 28.12.2026: MUI 9 inkl. MUI X,
  * Vuetify 4, Material Design 3, Carbon v11, Ant Design 6); „null“ heißt: keine eigene Komponente.
  */
 export type Coverage = 'kolibri' | 'fink' | 'partial' | 'missing';

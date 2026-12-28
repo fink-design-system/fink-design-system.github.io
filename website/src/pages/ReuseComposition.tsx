@@ -7,16 +7,16 @@ import { kolibriTags, usedCount } from '../site/kolibriUsage';
 import { SegmentBar } from '../site/SegmentBar';
 
 /**
- * Messstand des Basisvergleichs vom 21.12.2026 (experiments/basis-vergleich), von Hand
+ * Messstand des Basisvergleichs vom 28.12.2026 (experiments/basis-vergleich), von Hand
  * übernommen – bei einem neuen Messstand hier nachziehen.
  */
 
 /** Geladene Skripte der Fink-Prüfseite nach Herkunft, gzip (results/sourcemap.json). Das Fink-Paket liefert keine Source Maps – seine Anteile sind über die Chunk-Namen zugeordnet. */
 const byteOrigin = [
-	{ label: 'Fink-Paket (Web-Components mit KoliBri-Kern)', value: 115, tone: 'primary' },
+	{ label: 'Fink-Paket (Web-Components mit KoliBri-Kern)', value: 116, tone: 'primary' },
 	{ label: 'React (Adapter)', value: 66, tone: 'info' },
-	{ label: 'Fink-Theme (theme-default)', value: 52, tone: 'success' },
-	{ label: 'übrige Abhängigkeiten', value: 21, tone: 'neutral' },
+	{ label: 'Fink-Theme (theme-default)', value: 53, tone: 'success' },
+	{ label: 'übrige Abhängigkeiten', value: 20, tone: 'neutral' },
 ] as const;
 
 /** Report „Zusammensetzung“: Anteile von KoliBri und Fink in Komponenten, Matrix und Bytes. */
@@ -32,7 +32,7 @@ export function ReuseComposition() {
 			<FinkPageHeader
 				_heading={t('Zusammensetzung')}
 				_description={t(
-					'Anteile von KoliBri und Fink: KoliBri stellt das Innenleben – Semantik, Verhalten, Barrierefreiheit –, Fink legt Gestaltung und Anwendungsbausteine obendrauf. Komponentenzählungen entstehen bei jedem Build; die Byte-Herkunft stammt aus dem Basisvergleich vom 21.12.2026 (Fink 0.9.2, KoliBri 5.0.0-rc.0).',
+					'Anteile von KoliBri und Fink: KoliBri stellt das Innenleben – Semantik, Verhalten, Barrierefreiheit –, Fink legt Gestaltung und Anwendungsbausteine obendrauf. Komponentenzählungen entstehen bei jedem Build; die Byte-Herkunft stammt aus dem Basisvergleich vom 28.12.2026 (Fink 0.10.1, KoliBri 5.0.0).',
 				)}
 			/>
 

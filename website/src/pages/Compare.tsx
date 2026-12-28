@@ -148,7 +148,7 @@ export function Compare() {
 				<ul className="prose">
 					<li>
 						{t(
-							'Stand der Vergleichssysteme (21.12.2026, Namen gegen die npm-Pakete geprüft): MUI 9 (inklusive MUI X), Vuetify 4, Material Design 3, Carbon v11, Ant Design 6.',
+							'Stand der Vergleichssysteme (28.12.2026, Namen gegen die npm-Pakete geprüft): MUI 9 (inklusive MUI X), Vuetify 4, Material Design 3, Carbon v11, Ant Design 6.',
 						)}
 					</li>
 					<li>{t('„Teilweise“ heißt: Die Aufgabe ist lösbar, aber nicht mit gleichem Umfang (z. B. Tooltips nur an KoliBri-Bedienelementen).')}</li>
