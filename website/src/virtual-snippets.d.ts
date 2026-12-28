@@ -12,3 +12,13 @@ declare module 'virtual:starters' {
 	const starters: Record<string, import('@fink-ui/react').FinkCodeTab[]>;
 	export default starters;
 }
+
+declare module 'virtual:compositions/de' {
+	const compositions: Record<string, import('@fink-ui/react').FinkCodeTab[]>;
+	export default compositions;
+}
+
+declare module 'virtual:compositions/en' {
+	const compositions: Record<string, import('@fink-ui/react').FinkCodeTab[]>;
+	export default compositions;
+}

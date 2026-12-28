@@ -2,7 +2,7 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import ts from 'typescript';
-import { createSnippets } from '../snippets/index.mjs';
+import { compositionSources, createSnippets } from '../snippets/index.mjs';
 import { expect, test } from './fixtures';
 import { openRoute } from './helpers';
 
@@ -51,6 +51,13 @@ for (const language of ['de', 'en'] as const) {
 	});
 }
 
+test('Kompositionen zeigen ihren Quellcode mit den Texten der Sprache', async () => {
+	const compositions = await compositionSources(root, 'en');
+	expect(Object.keys(compositions).sort()).toEqual(['benutzer', 'buerger-app', 'foerderportal', 'hilfe', 'konto', 'online-antrag']);
+	const untranslated = Object.values(compositions).flatMap((tabs) => tabs.filter(({ code }) => /\bt\('|\/i18n'/.test(code)).map(({ filename }) => filename));
+	expect(untranslated).toEqual([]);
+});
+
 /** Alle fink-*-Elemente eines Bereichs mit dem Text, den sie anzeigen (inklusive Shadow DOM). */
 const describeStage = (page: Page, selector: string) =>
 	page.locator(selector).evaluate((stage) => {
@@ -71,7 +78,7 @@ test('Web-Component-Code zeigt dasselbe wie das Live-Beispiel', async ({ page })
 	const snippets = await createSnippets(root, 'de');
 	const routes = new Map<string, { index: number; html: string }[]>();
 	for (const [key, { html }] of Object.entries(snippets)) {
-		if (!html || ANIMATED.includes(key)) continue;
+		if (ANIMATED.includes(key)) continue;
 		const [id, rest] = key.split('/');
 		const route = id === 'pattern' ? `/patterns/${rest}` : `/components/${id}`;
 		routes.set(route, [...(routes.get(route) ?? []), { index: id === 'pattern' ? 0 : Number(rest), html }]);

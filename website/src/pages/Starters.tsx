@@ -1,6 +1,6 @@
-import { FinkButton, FinkCodeBlock, FinkGrid, FinkLink, type FinkCodeTab } from '@fink-ui/react';
-import { useState } from 'react';
+import { FinkGrid, FinkLink } from '@fink-ui/react';
 import { t } from '../i18n';
+import { SourceToggle } from '../site/SourceToggle';
 
 interface Starter {
 	id: string;
@@ -31,26 +31,7 @@ const starters: Starter[] = [
 export const sampleUrl = (id: string) => `${import.meta.env.BASE_URL}samples/${id}/`;
 
 /** Quellcode der Vorlage, aus der die Vorschau gebaut ist; er kommt aus dem installierten Paket @fink-ui/create-app. */
-function StarterSource({ id, title }: { id: string; title: string }) {
-	const [open, setOpen] = useState(false);
-	const [tabs, setTabs] = useState<FinkCodeTab[]>();
-	const toggle = () => {
-		setOpen(!open);
-		if (!tabs) void import('virtual:starters').then((module) => setTabs(module.default[id]));
-	};
-	return (
-		<>
-			<FinkButton
-				_label={open ? t('Code von {{name}} ausblenden', { name: title }) : t('Code von {{name}} anzeigen', { name: title })}
-				_icons="codicon codicon-code"
-				_variant="tertiary"
-				_ariaExpanded={open}
-				_on={{ onClick: toggle }}
-			/>
-			{open && tabs && <FinkCodeBlock _tabs={tabs} _maxHeight="32rem" />}
-		</>
-	);
-}
+const loadSource = (id: string) => import('virtual:starters').then((module) => module.default[id]);
 
 /** Die Starter-Galerie ohne Seitenkopf – eingebettet in Getting Started. */
 export function StarterGallery() {
@@ -65,7 +46,7 @@ export function StarterGallery() {
 					<span className="starter-links">
 						<FinkLink _href={sampleUrl(s.id)} _label={t('In neuem Tab öffnen')} _target="_blank" />
 					</span>
-					<StarterSource id={s.id} title={s.title} />
+					<SourceToggle name={s.title} load={() => loadSource(s.id)} />
 				</article>
 			))}
 		</FinkGrid>

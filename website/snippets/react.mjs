@@ -91,6 +91,7 @@ const print = (node, module, { language, translate }) => {
 		return entry?.local && isI18n(entry.from);
 	};
 	const visit = (child) => {
+		if (ts.isImportDeclaration(child)) return;
 		if (ts.isCallExpression(child) && ts.isIdentifier(child.expression) && child.expression.text === 't' && fromI18n('t')) {
 			const key = literalText(child.arguments[0]);
 			if (key === undefined) fail(child, 't() braucht in Demos einen festen Text; Daten schon bei der Definition übersetzen');
@@ -119,7 +120,8 @@ const print = (node, module, { language, translate }) => {
 			return;
 		}
 		if (ts.isIdentifier(child) && fromI18n(child.text) && !ts.isPropertyAccessExpression(child.parent)) {
-			if (child.text === 'locale') edits.push([child.getStart(), child.getEnd(), quote(language === 'en' ? 'en-GB' : 'de-DE')]);
+			if (child.text === 'language') edits.push([child.getStart(), child.getEnd(), quote(language)]);
+			else if (child.text === 'locale') edits.push([child.getStart(), child.getEnd(), quote(language === 'en' ? 'en-GB' : 'de-DE')]);
 			else fail(child, `${child.text} aus i18n ist in Demos nicht vorgesehen`);
 			return;
 		}
@@ -209,7 +211,73 @@ const build = (render, module, context) => {
 		);
 	}
 	const nodes = [body, ...statements.keys()];
-	return { code: [imports, ...parts].filter(Boolean).join('\n\n'), classes: classNames(nodes) };
+	return {
+		code: [imports, ...parts].filter(Boolean).join('\n\n'),
+		classes: classNames(nodes),
+		assignments: assignments([[body, module], ...statements], context),
+	};
+};
+
+/** Anfangswert eines Hooks: useState(x) → x, useMemo(() => x) → x; andere Ausdrücke unverändert. */
+const initialValue = (node) => {
+	if (!ts.isCallExpression(node) || !ts.isIdentifier(node.expression)) return node;
+	if (node.expression.text === 'useState') return node.arguments[0];
+	if (node.expression.text === 'useMemo' && ts.isArrowFunction(node.arguments[0]) && !ts.isBlock(node.arguments[0].body)) return unwrap(node.arguments[0].body);
+	return node;
+};
+
+/**
+ * JavaScript, das Eigenschaften einer Demo aus ihrem Quelltext setzt – für Werte, die sich nicht als Attribut schreiben
+ * lassen (Funktionen, Massendaten). `targets`: [{ component, name, element }], `element` ist der Ausdruck für das Element.
+ */
+const assignments = (nodes, context) => (targets) => {
+	const parts = new Map();
+	const assigned = targets.map(({ component, name, element }) => {
+		const found = [];
+		for (const [root, module] of nodes) {
+			const visit = (node) => {
+				if (ts.isJsxAttribute(node) && node.name.getText() === name && node.parent.parent.tagName.getText() === component)
+					found.push([node.initializer.expression, module]);
+				ts.forEachChild(node, visit);
+			};
+			visit(root);
+		}
+		if (found.length !== 1) throw new Error(`${component}.${name}: ${found.length} Stellen im Beispiel, genau eine erwartet`);
+		const [[expression, module]] = found;
+		// Werte aus der Komponente selbst: der Ausgangszustand, den das HTML zeigt.
+		const locals = new Map();
+		for (let node = expression.parent; node; node = node.parent) {
+			if (!ts.isBlock(node)) continue;
+			for (const statement of node.statements.filter(ts.isVariableStatement)) {
+				for (const { name: target, initializer } of statement.declarationList.declarations) {
+					const local = ts.isArrayBindingPattern(target) ? target.elements[0].name : target;
+					if (initializer && ts.isIdentifier(local)) locals.set(local.text, initialValue(initializer));
+				}
+			}
+		}
+		const used = new Map();
+		const add = (node) => {
+			for (const local of references(node)) {
+				if (!locals.has(local) || used.has(local)) continue;
+				const value = locals.get(local);
+				used.set(local, undefined);
+				add(value);
+				used.delete(local);
+				used.set(local, value);
+			}
+		};
+		add(expression);
+		const { statements, packages } = collect([expression, ...used.values()], module);
+		if ([...packages.values()].some((names) => [...names.values()].some((type) => !type))) throw new Error(`${component}.${name} braucht Importe`);
+		for (const [statement, owner] of [...statements].sort(([a, x], [b, y]) => x.file.localeCompare(y.file) || a.pos - b.pos))
+			parts.set(statement, print(statement, owner, context).replace(/^((?:\/\*[\s\S]*?\*\/\s*)?)export /, '$1'));
+		for (const [local, value] of used) parts.set(value, `const ${local} = ${print(value, module, context)};`);
+		return `${element}.${name} = ${print(expression, module, context)};`;
+	});
+	return ts
+		.transpileModule([...parts.values(), ...assigned].join('\n'), { compilerOptions: { target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext } })
+		.outputText.replace(/^"use strict";\s*/, '')
+		.trim();
 };
 
 /** Alle Wörter aus className, auch aus Ausdrücken. */
@@ -236,7 +304,7 @@ const textProperty = (object, name) => {
 };
 
 /**
- * Schlüssel → { code, classes } für alle Demos einer Datei. Schlüssel: `<Eintrag>/<Nummer der Demo>` im Katalog,
+ * Schlüssel → { code, classes, assignments } für alle Demos einer Datei. Schlüssel: `<Eintrag>/<Nummer der Demo>` im Katalog,
  * `pattern/<id>` in den Patterns (siehe src/site/snippets.ts).
  */
 export const reactSnippets = (file, context) => {
@@ -262,6 +330,12 @@ export const reactSnippets = (file, context) => {
 	};
 	visit(module.source);
 	return result;
+};
+
+/** Quelltext einer ganzen Datei, Texte in der Sprache; ohne den Import von i18n, den der Code dann nicht mehr braucht. */
+export const fileSource = (file, context) => {
+	const module = loadModule(file);
+	return print(module.source, module, context).replace(/^import \{[^}]*\} from '[./]*\/i18n';\n/m, '');
 };
 
 export const resetModules = () => modules.clear();

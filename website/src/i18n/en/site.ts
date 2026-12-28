@@ -1281,6 +1281,6 @@ export const site: Record<string, string> = {
 	'meldet das Fink-Theme an': 'registers the Fink theme',
 	'Name des Themes, dann CSS je KoliBri-Komponente: angehängt an die Styles von @public-ui/theme-default':
 		'theme name, then CSS per KoliBri component: appended to the styles of @public-ui/theme-default',
-	'Quellcode: {{title}}': 'Source code: {{title}}',
+	'{{title}} auf GitHub': '{{title}} on GitHub',
 	'Ereignisse; das Verhalten dazu steht im React-Beispiel.': 'Events; see the React example for the behaviour.',
 };

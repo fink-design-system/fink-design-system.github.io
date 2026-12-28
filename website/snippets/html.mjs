@@ -16,6 +16,9 @@ const I18N = '\0fink-i18n-stub';
 const kebab = (name) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 const escapeAttribute = (text, quoteChar) => text.replace(/&/g, '&amp;').replaceAll(quoteChar, quoteChar === '"' ? '&quot;' : '&#39;');
 
+/** Größere Daten (virtuelle Liste mit 10.000 Einträgen) zeigt der Code so, wie die Demo sie erzeugt. */
+const MAX_ATTRIBUTE = 5_000;
+
 /** Funktionen in Listen und Objekten lassen sich nicht als Attribut schreiben. */
 const hasFunction = (value) => typeof value === 'function' || (value !== null && typeof value === 'object' && Object.values(value).some(hasFunction));
 
@@ -75,12 +78,15 @@ const attribute = (info, name, value) => {
 	return `${key}="${escapeAttribute(String(value), '"')}"`;
 };
 
-const toHtml = (markup, table, attributes, note) => {
+const pascal = (tag) => tag.replace(/(^|-)([a-z])/g, (_match, _dash, letter) => letter.toUpperCase());
+
+/** `assignments`: erzeugt Zuweisungen aus dem Quelltext der Demo (react.mjs), für Funktionen und Massendaten. */
+const toHtml = (markup, table, attributes, note, assignments) => {
 	const properties = [];
+	const fromSource = [];
 	const events = new Map();
 	const handlers = new Map();
 	const counts = new Map();
-	let unsupported = false;
 	const add = (map, tag, name) => map.set(tag, (map.get(tag) ?? new Set()).add(name));
 	const html = markup.replace(/<([\w-]+) data-snippet="(\d+)"/g, (_match, tag, index) => {
 		const position = counts.get(tag) ?? 0;
@@ -90,7 +96,7 @@ const toHtml = (markup, table, attributes, note) => {
 			if (value === undefined || value === null) continue;
 			if (name.startsWith('onFink')) add(events, tag, name[2].toLowerCase() + name.slice(3));
 			else if (name === '_on') Object.keys(value).forEach((key) => value[key] && add(handlers, tag, key));
-			else if (hasFunction(value)) unsupported = true;
+			else if (hasFunction(value) || (typeof value === 'object' && JSON.stringify(value).length > MAX_ATTRIBUTE)) fromSource.push([tag, position, name]);
 			else {
 				const text = attribute(attributes.get(tag)?.get(kebab(name)), name, value);
 				if (text === undefined) properties.push([tag, position, name, value]);
@@ -99,11 +105,10 @@ const toHtml = (markup, table, attributes, note) => {
 		}
 		return [`<${tag}`, ...list].join(' ');
 	});
-	if (unsupported) return undefined;
-	const script = properties.map(([tag, position, name, value]) => {
-		const element = counts.get(tag) === 1 ? `document.querySelector('${tag}')` : `document.querySelectorAll('${tag}')[${position}]`;
-		return `${element}.${name} = ${JSON.stringify(value)};`;
-	});
+	const element = (tag, position) => (counts.get(tag) === 1 ? `document.querySelector('${tag}')` : `document.querySelectorAll('${tag}')[${position}]`);
+	const script = properties.map(([tag, position, name, value]) => `${element(tag, position)}.${name} = ${JSON.stringify(value)};`);
+	if (fromSource.length)
+		script.push(assignments(fromSource.map(([tag, position, name]) => ({ component: pascal(tag), name, element: element(tag, position) }))));
 	const tags = [...new Set([...events.keys(), ...handlers.keys()])];
 	if (tags.length) script.push(`// ${note}`);
 	for (const tag of tags) {
@@ -115,12 +120,9 @@ const toHtml = (markup, table, attributes, note) => {
 	return script.length ? `${html}\n\n<script type="module">\n${script.join('\n')}\n</script>` : html;
 };
 
-/**
- * `html`: Schlüssel → HTML für alle Demos in Katalog und Patterns; ohne Eintrag, wenn eine Demo Funktionen in Daten braucht.
- * `translate`: Texte der Website in der Sprache.
- */
-export const htmlSnippets = async (root, language) => {
-	const server = await createServer({
+/** Vite nur für das Laden der Website-Module, mit Platzhaltern für @fink-ui/react und i18n. */
+const startServer = (root, language) =>
+	createServer({
 		root,
 		configFile: false,
 		logLevel: 'error',
@@ -132,12 +134,33 @@ export const htmlSnippets = async (root, language) => {
 		ssr: { noExternal: ['@fink-ui/react'] },
 		plugins: [stubPlugin(root, language), react()],
 	});
+
+const loadTranslate = async (server, language) => {
+	const { en } = await server.ssrLoadModule('/src/i18n/en.ts');
+	return (text) => (language === 'en' && en[text]) || text;
+};
+
+/** Texte der Website in der Sprache: (deutscher Text) => Text. */
+export const translator = async (root, language) => {
+	const server = await startServer(root, language);
+	try {
+		return await loadTranslate(server, language);
+	} finally {
+		await server.close();
+	}
+};
+
+/**
+ * `html`: Schlüssel → Funktion (assignments) => HTML für alle Demos in Katalog und Patterns.
+ * `translate`: Texte der Website in der Sprache.
+ */
+export const htmlSnippets = async (root, language) => {
+	const server = await startServer(root, language);
 	try {
 		const { table } = await server.ssrLoadModule('@fink-ui/react');
 		const { catalog } = await server.ssrLoadModule('/src/catalog/index.ts');
 		const { patterns } = await server.ssrLoadModule('/src/patterns/index.ts');
-		const { en } = await server.ssrLoadModule('/src/i18n/en.ts');
-		const translate = (text) => (language === 'en' && en[text]) || text;
+		const translate = await loadTranslate(server, language);
 		const note = translate('Ereignisse; das Verhalten dazu steht im React-Beispiel.');
 		const demos = [
 			...catalog.flatMap((entry) => entry.demos.map((demo, index) => [`${entry.id}/${index}`, demo.render])),
@@ -149,8 +172,9 @@ export const htmlSnippets = async (root, language) => {
 		for (const [key, render] of demos) {
 			table.length = 0;
 			// Als Komponente rendern, damit auch Hooks in der Pfeilfunktion funktionieren.
-			const html = toHtml(renderToStaticMarkup(createElement(() => render())), table, attributes, note);
-			if (html) result.set(key, html);
+			const markup = renderToStaticMarkup(createElement(() => render()));
+			const rendered = [...table];
+			result.set(key, (assignments) => toHtml(markup, rendered, attributes, note, assignments));
 		}
 		return { html: result, translate };
 	} finally {

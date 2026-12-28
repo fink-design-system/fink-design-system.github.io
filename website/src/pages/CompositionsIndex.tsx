@@ -1,8 +1,12 @@
 import { FinkGrid, FinkLink, FinkPageHeader } from '@fink-ui/react';
 import { compositions } from '../compositions';
-import { t } from '../i18n';
+import { language, t } from '../i18n';
 import { patterns } from '../patterns';
 import { REPO_URL } from '../site/GitHubLink';
+import { SourceToggle } from '../site/SourceToggle';
+
+/** Quellcode der Kompositionen mit den Texten der Sprache, erzeugt aus src/compositions (website/snippets). */
+const loadSource = async (id: string) => (await (language === 'en' ? import('virtual:compositions/en') : import('virtual:compositions/de'))).default[id];
 
 export function CompositionsIndex() {
 	return (
@@ -32,9 +36,10 @@ export function CompositionsIndex() {
 								})}
 							</span>
 						</a>
+						<SourceToggle name={c.title} load={() => loadSource(c.id)} />
 						<FinkLink
 							_href={`${REPO_URL}/tree/develop/website/src/compositions/${c.id}`}
-							_label={t('Quellcode: {{title}}', { title: c.title })}
+							_label={t('{{title}} auf GitHub', { title: c.title })}
 							_target="_blank"
 						/>
 					</div>

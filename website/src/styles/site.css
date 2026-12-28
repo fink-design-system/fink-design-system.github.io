@@ -1381,8 +1381,14 @@ h6,
 /* Komposition: Karte und darunter der Link zu ihrem Quellcode. */
 .composition-entry {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	grid-template-rows: 1fr auto;
 	gap: var(--fink-space-2);
+	height: 100%;
+}
+
+.composition-entry > fink-button {
+	justify-self: start;
 }
 
 /* Starter-Galerie: Karte ohne Hover-Anhebung, Vorschau der statisch gebauten Samples im iframe. */
@@ -1392,6 +1398,7 @@ h6,
 }
 
 /* Mit offenem Quellcode über die ganze Zeile, sonst ist der Code in der schmalen Karte kaum lesbar. */
+.composition-entry:has(fink-code-block),
 .starter-card:has(fink-code-block) {
 	grid-column: 1 / -1;
 }
