@@ -6,27 +6,31 @@ Welche Basis trägt ein Design System wie Fink? KoliBri wird gegen React Aria, L
 
 12 Komponenten sind auf React Aria, Lion, Ark UI und Base UI mit dem Funktionsumfang von KoliBri 5.0.0 und Fink 0.10.1 nachgebaut, je Basis mit denselben Prüfungen in drei Läufen. Messstand 2026-12-28. Die frühere Stichprobe mit Teilumfang steht eingeklappt am Ende.
 
+KoliBri besteht 141 von 155 Prüfungen, Fink 165 von 180, die Nachbauten je nach Basis 178 bis 180 von 180. Dieser Abstand ist kein neutraler Vergleich: Die Nachbauten sind gegen genau diese Prüfungen entwickelt, KoliBri und Fink wurden unverändert geprüft. Die Fehlschläge stehen unten, die Fehler von KoliBri mit ihrem Issue; drei der Prüfungen betreffen dokumentiertes Verhalten.
+
 - **Nachgebaut:** 12 Komponenten × 4 Basen
 
-- **Eigene Zeilen für 97, Headless:** 19.000 – 24.000
+- **Eigene Zeilen für 97, Headless (geschätzt):** 19.000 – 24.000
 
-- **Eigene Zeilen heute auf KoliBri:** 8.588
+- **Eigene Zeilen heute auf KoliBri (gezählt):** 8.588
+
+- **Prüfungen bestanden, KoliBri:** 141 von 155
 
 ## Hochrechnung auf 97 Komponenten
 
-Mit vollem Funktionsumfang liegt der Nachbau aller 97 Komponenten auf einer Headless-Basis bei geschätzt 19.000 bis 24.000 eigenen Zeilen, der KoliBri-Weg heute bei 8.588. Lion braucht am wenigsten eigenen Code. Beim Gewicht lädt die Seite mit den 12 nachgebauten Komponenten auf jeder Headless-Basis weniger als mit Fink. Der Vorsprung kommt bei React Aria fast nur aus der kleineren leeren Seite; je weiterem Baustein wächst React Aria stärker als Fink.
+Mit vollem Funktionsumfang liegt der Nachbau aller 97 Komponenten auf einer Headless-Basis bei geschätzt 19.000 bis 24.000 eigenen Zeilen, der KoliBri-Weg heute bei 8.588. Lion braucht am wenigsten eigenen Code. Beim Gewicht lädt die Seite mit den 12 nachgebauten Komponenten auf jeder Headless-Basis weniger als mit Fink. Der Vorsprung kommt bei React Aria fast nur aus der kleineren leeren Seite.
 
 Die Headless-Werte sind geschätzt: je Art der Mittelwert der gemessenen Komponenten mal Anzahl. Der Fink-Wert von 8.588 Zeilen ist gezählt (eigene Fink-Komponenten; die übernommenen kosten 0). Beide Zahlen sind deshalb nur grob vergleichbar.
 
-| Basis          | Eigene Zeilen (Mittel) | Spanne          | Zuwachs KB gzip (Schätzung) |
-| -------------- | ---------------------- | --------------- | --------------------------- |
-| Fink (KoliBri) | 8.588                  | gezählt         | 815                         |
-| React Aria     | 24.000                 | 21.200 – 28.300 | 890                         |
-| Lion           | 19.000                 | 15.900 – 23.400 | 496                         |
-| Ark UI         | 23.600                 | 20.600 – 28.100 | 519                         |
-| Base UI        | 23.200                 | 20.300 – 27.500 | 361                         |
+| Basis          | Eigene Zeilen (Mittel) | Spanne          | Zuwachs KB gzip (Schätzung) | Mit leerer Seite |
+| -------------- | ---------------------- | --------------- | --------------------------- | ---------------- |
+| Fink (KoliBri) | 8.588                  | gezählt         | 815                         | 997              |
+| React Aria     | 24.000                 | 21.200 – 28.300 | 890                         | 959              |
+| Lion           | 19.000                 | 15.900 – 23.400 | 496                         | 504              |
+| Ark UI         | 23.600                 | 20.600 – 28.100 | 519                         | 588              |
+| Base UI        | 23.200                 | 20.300 – 27.500 | 361                         | 429              |
 
-Überlagerungen, Datensammlungen und Datumswahl haben nur je einen Messwert. Bei den einfachen Elementen enthält input-text die gemeinsame Formularlogik, was den Mittelwert eher anhebt. Die KB sind der Zuwachs gegenüber der leeren Seite, linear aus dem Zuwachs je Baustein gerechnet und eher zu hoch. Die leere Seite kommt dazu, bei Fink 181,5 KB, bei React Aria 68,6 KB.
+Die Zeilen sind eher zu hoch geschätzt: input-text enthält die gemeinsame Formularlogik und geht in den Mittelwert für 18 Komponenten ein. Zählt es nur einmal, sind es 17.300 bis 22.300 Zeilen. Überlagerungen, Datensammlungen und Datumswahl haben nur je einen Messwert; allein die Tabelle steht für 24 bis 27 % der Summe. Die KB sind linear aus dem Zuwachs je Baustein gerechnet und eher zu hoch. Der Abstand zwischen React Aria und Fink hängt davon ab, mit welcher der 12 Komponenten die Rechnung beginnt (hier input-text). Samt leerer Seite bleibt React Aria in 11 von 12 Fällen leichter.
 
 ## Eigene Codezeilen je Komponente
 
@@ -36,14 +40,16 @@ Die Headless-Werte sind geschätzt: je Art der Mittelwert der gemessenen Kompone
 | `button`         | 0              | 242        | 211  | 242    | 242     |
 | `input-checkbox` | 0              | 305        | 283  | 307    | 308     |
 | `combobox`       | 0              | 174        | 193  | 179    | 181     |
-| `tag-input`      | 378            | 173        | 155  | 158    | 158     |
+| `tag-input`      | 180            | 173        | 155  | 158    | 158     |
 | `dialog`         | 0              | 214        | 138  | 214    | 203     |
 | `tabs`           | 0              | 215        | 140  | 208    | 205     |
 | `pagination`     | 0              | 190        | 133  | 249    | 190     |
 | `table-stateful` | 0              | 701        | 570  | 617    | 617     |
-| `calendar`       | 475            | 423        | 227  | 449    | 473     |
+| `calendar`       | 338            | 423        | 227  | 449    | 473     |
 | `alert`          | 0              | 100        | 65   | 100    | 100     |
 | `card`           | 0              | 98         | 54   | 98     | 98      |
+
+Gemeinsame Hilfsdateien kommen je Basis einmal dazu: 204 Zeilen bei Fink, 119 bis 127 bei den Nachbauten.
 
 ## Geladen mit allen Komponenten auf einer Seite (KB gzip)
 
@@ -76,22 +82,23 @@ Die Headless-Werte sind geschätzt: je Art der Mittelwert der gemessenen Kompone
 
 KoliBri ohne Fink besteht 141 von 155 Prüfungen, Fink 165 von 180. Fink scheitert an denselben Prüfungen wie KoliBri und zusätzlich an der eigenen Tag-Eingabe. Die gemeinsamen Fehlschläge treten in allen drei Läufen auf, der Fehler der Tag-Eingabe nur zeitweise.
 
-| Komponente                         | Befund                                                                                                                                                                 | Prüfungen |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| input-text, input-checkbox         | Der Info-Knopf wird Teil des Feldnamens, etwa „Vorname Info“, weil er im label-Element liegt.                                                                          | 2         |
-| input-text, input-checkbox, tabs   | Wird _hideLabel nachträglich gesetzt, erscheint kein Tooltip.                                                                                                          | 3         |
-| button, input-text, input-checkbox | _syncValueBySelector überträgt den Wert nur im experimentellen Modus (so dokumentiert).                                                                                | 3         |
-| button                             | name und value kommen beim Absenden nicht im Formular an.                                                                                                              | 1         |
-| button                             | _inline hebt die Mindesthöhe von 44 Pixeln nicht auf.                                                                                                                  | 1         |
-| input-checkbox                     | onClick wird nie aufgerufen, weder mit der Maus noch mit der Tastatur.                                                                                                 | 1         |
-| input-text                         | Verlässt der Fokus das Feld über den Knopf im Feld, fehlt onBlur.                                                                                                      | 1         |
-| tabs                               | Im Hochkontrastmodus sieht der Fokus auf dem gewählten Reiter aus wie die Auswahl.                                                                                     | 1         |
-| pagination                         | aria-current sitzt auf einem umschließenden div statt auf dem Knopf.                                                                                                   | 1         |
-| tag-input                          | Folgt Enter oder Komma sofort auf die Eingabe, bleibt der Text zeitweise im Feld stehen (in 21 von 40 Wiederholungen). Das ist ein Fehler von Fink, nicht von KoliBri. | 1         |
+| Komponente                         | Befund                                                                                                                                                                 | Prüfungen | Issue  |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------ |
+| input-text, input-checkbox         | Der Info-Knopf wird Teil des Feldnamens, etwa „Vorname Info“, weil er im label-Element liegt.                                                                          | 2         | #12065 |
+| input-text, input-checkbox         | Wird _hideLabel nachträglich gesetzt, erscheint kein Tooltip.                                                                                                          | 2         | #12063 |
+| tabs                               | Werden _tabs oder _selected neu gesetzt, springt der Fokus in die Reiterleiste.                                                                                        | 1         | #12064 |
+| button, input-text, input-checkbox | _syncValueBySelector überträgt den Wert nur im experimentellen Modus (so dokumentiert).                                                                                | 3         | –      |
+| button                             | name und value kommen beim Absenden nicht im Formular an.                                                                                                              | 1         | #12067 |
+| button                             | _inline hebt die Mindesthöhe von 44 Pixeln nicht auf.                                                                                                                  | 1         | #11717 |
+| input-checkbox                     | onClick wird nie aufgerufen, weder mit der Maus noch mit der Tastatur.                                                                                                 | 1         | #12066 |
+| input-text                         | Verlässt der Fokus das Feld über den Knopf im Feld, fehlt onBlur.                                                                                                      | 1         | #12068 |
+| tabs                               | Im Hochkontrastmodus sieht der Fokus auf dem gewählten Reiter aus wie die Auswahl.                                                                                     | 1         | #11953 |
+| pagination                         | aria-current sitzt auf einem umschließenden div statt auf dem Knopf.                                                                                                   | 1         | #12069 |
+| tag-input                          | Folgt Enter oder Komma sofort auf die Eingabe, bleibt der Text zeitweise im Feld stehen (in 21 von 40 Wiederholungen). Das ist ein Fehler von Fink, nicht von KoliBri. | 1         | –      |
 
 ## Befunde und Abweichungen
 
-- Headless: React Aria führt die Tabelle als Raster, Pfeiltasten wandern über Zeilen; die Prüfung zum Blättern schwankt zwischen den Läufen, in früheren Läufen auch die zur Auswahl. Base UI springt in der Combobox mit Pos1 und Ende nicht in der Liste. Bei Lion kommen name und value des Knopfs beim Absenden nicht im Formular an. Lion, Ark UI und Base UI haben keinen Tabellen-Baustein.
+- Headless: React Aria besteht bei der Tabelle 15 / 17 Prüfungen. Es führt sie als Raster, Pfeiltasten wandern über Zeilen statt zwischen den Auswahlfeldern; das scheitert in jedem Lauf. Die Prüfung zum Blättern schwankt zwischen den Läufen, in früheren Läufen auch die zur Auswahl. Base UI springt in der Combobox mit Pos1 und Ende nicht in der Liste. Bei Lion kommen name und value des Knopfs beim Absenden nicht im Formular an. Lion, Ark UI und Base UI haben keinen Tabellen-Baustein.
 - Grenzen: Die Prüfungen stammen aus dem Experiment und erlauben an einzelnen Stellen Toleranzen je Basis. Nur Chromium, keine Screenreader. Fink und dieser Bericht entstehen im Umfeld des KoliBri-Teams.
 
 ## Frühere Stichprobe mit Teilumfang (Code- und Aufwandszahlen überholt)

@@ -34,7 +34,7 @@
 			"lion": 155,
 			"ark": 158,
 			"base-ui": 158,
-			"fink": 378
+			"fink": 180
 		},
 		"dialog": {
 			"react-aria": 214,
@@ -69,7 +69,7 @@
 			"lion": 227,
 			"ark": 449,
 			"base-ui": 473,
-			"fink": 475
+			"fink": 338
 		},
 		"alert": {
 			"react-aria": 100,
@@ -90,7 +90,8 @@
 		"react-aria": 119,
 		"lion": 122,
 		"ark": 127,
-		"base-ui": 125
+		"base-ui": 125,
+		"fink": 204
 	},
 	"gzip": {
 		"leer-fink": 185820,
@@ -5638,5 +5639,17 @@
 			"mittel": 23181,
 			"max": 27527
 		}
+	},
+	"ueberschaetzung": {
+		"react-aria": 1713,
+		"lion": 1665,
+		"ark": 1707,
+		"base-ui": 1710
+	},
+	"sammlungProzent": {
+		"react-aria": 26,
+		"lion": 27,
+		"ark": 24,
+		"base-ui": 24
 	}
 }

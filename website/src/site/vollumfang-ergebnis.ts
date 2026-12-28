@@ -8,31 +8,43 @@ export const vollumfang = {
 			mittel: 24000,
 			min: 21200,
 			max: 28300,
+			ohneFormular: 22300,
 			kb: 890,
+			kbGesamt: 959,
 		},
 		{
 			id: 'lion',
 			mittel: 19000,
 			min: 15900,
 			max: 23400,
+			ohneFormular: 17300,
 			kb: 496,
+			kbGesamt: 504,
 		},
 		{
 			id: 'ark',
 			mittel: 23600,
 			min: 20600,
 			max: 28100,
+			ohneFormular: 21900,
 			kb: 519,
+			kbGesamt: 588,
 		},
 		{
 			id: 'base-ui',
 			mittel: 23200,
 			min: 20300,
 			max: 27500,
+			ohneFormular: 21500,
 			kb: 361,
+			kbGesamt: 429,
 		},
 	],
 	finkKb: 815,
+	finkKbGesamt: 997,
+	ariaLeichter: 11,
+	sammlungProzent: [26, 27, 24, 24],
+	gemeinsam: [204, 119, 122, 127, 125],
 	bilanz: {
 		fink: {
 			alle: 180,
@@ -42,6 +54,24 @@ export const vollumfang = {
 			alle: 155,
 			bestanden: 141,
 		},
+		nachbauten: [
+			{
+				alle: 180,
+				bestanden: 178,
+			},
+			{
+				alle: 180,
+				bestanden: 179,
+			},
+			{
+				alle: 180,
+				bestanden: 180,
+			},
+			{
+				alle: 180,
+				bestanden: 179,
+			},
+		],
 	},
 	code: [
 		{
@@ -62,7 +92,7 @@ export const vollumfang = {
 		},
 		{
 			id: 'tag-input',
-			werte: [378, 173, 155, 158, 158],
+			werte: [180, 173, 155, 158, 158],
 		},
 		{
 			id: 'dialog',
@@ -82,7 +112,7 @@ export const vollumfang = {
 		},
 		{
 			id: 'calendar',
-			werte: [475, 423, 227, 449, 473],
+			werte: [338, 423, 227, 449, 473],
 		},
 		{
 			id: 'alert',
