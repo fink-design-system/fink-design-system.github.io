@@ -11,18 +11,11 @@ export function KolibriPowered() {
 			href={KOLIBRI_URL}
 			target="_blank"
 			rel="noreferrer noopener"
-			aria-label={t('KoliBri powered (öffnet in neuem Tab)')}
 			title={t('Gebaut mit KoliBri Web Components (public-ui.github.io)')}
 		>
 			<span className="kolibri-marke__vogel kolicon-kolibri" aria-hidden="true"></span>
-			<>
-				<span className="kolibri-marke__text" aria-hidden="true">
-					KoliBri
-				</span>
-				<span className="kolibri-marke__zusatz" aria-hidden="true">
-					powered
-				</span>
-			</>
+			<span className="kolibri-marke__text">KoliBri</span> <span className="kolibri-marke__zusatz">powered</span>{' '}
+			<span className="visually-hidden">{t('(öffnet in neuem Tab)')}</span>
 		</a>
 	);
 }
