@@ -43,9 +43,12 @@ export function name(p: Eigenschaften) {
 }
 
 export const marke = (p: Eigenschaften) => kuerzel(p.label, p as any);
-export const tippText = (p: Eigenschaften) => (p.hideLabel && klartext(p.label) ? [klartext(p.label), p.accessKey || p.shortKey].filter(Boolean).join(' ') : undefined);
+export const tippText = (p: Eigenschaften) =>
+	p.hideLabel && klartext(p.label) ? [klartext(p.label), p.accessKey || p.shortKey].filter(Boolean).join(' ') : undefined;
 export const klassen = (p: Eigenschaften) =>
-	['bt', p.variant && `bt--${p.variant}`, p.disabled && 'bt--aus', p.hideLabel && 'bt--ohne-label', p.inline ? 'bt--inline' : 'bt--allein'].filter(Boolean).join(' ');
+	['bt', p.variant && `bt--${p.variant}`, p.disabled && 'bt--aus', p.hideLabel && 'bt--ohne-label', p.inline ? 'bt--inline' : 'bt--allein']
+		.filter(Boolean)
+		.join(' ');
 
 /** Attribute des nativen Knopfs; „false“ und leere Werte entfallen. */
 export function attribute(p: Eigenschaften, id: string) {

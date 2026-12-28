@@ -8,7 +8,12 @@ export function Baustein(p: KaestchenProps) {
 	const z = useKaestchen(p);
 	return (
 		<Rahmen p={p} z={z} Tipp={Hinweisblase} Info={Info}>
-			<Checkbox.Root className="cb-label" checked={z.halb ? 'indeterminate' : z.an} disabled={p.disabled} onCheckedChange={(d) => z.schalte(d.checked === true)}>
+			<Checkbox.Root
+				className="cb-label"
+				checked={z.halb ? 'indeterminate' : z.an}
+				disabled={p.disabled}
+				onCheckedChange={(d) => z.schalte(d.checked === true)}
+			>
 				<Checkbox.Control className="cb-kasten">
 					<Zeichen p={p} z={z} />
 				</Checkbox.Control>

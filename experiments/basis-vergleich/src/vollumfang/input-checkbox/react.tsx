@@ -1,6 +1,6 @@
 /** Von den React-Basen geteilt: Zustand, Ereignisse, Meldungen und Methoden. */
 import { useEffect, useId, useImperativeHandle, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
-import { aria, attribute, klassen, modellwert, zeichen, type Eigenschaften } from './logik';
+import { aria, attribute, klassen, modellwert, sendeMitEnter, zeichen, type Eigenschaften } from './logik';
 import { TEXTE, ereignisse, gleicheAb, klartext, kuerzel, meldungsZeichen, methoden } from '../input-text/logik';
 import { setzeAttribute } from '../button/logik';
 import type { Tipp } from '../input-text/teile';
@@ -21,12 +21,21 @@ export function useKaestchen(p: KaestchenProps) {
 	const stand = useRef(an);
 	stand.current = an;
 	const feld = () => wurzel.current?.querySelector<HTMLInputElement>('input[type="checkbox"]');
-	const e = useMemo(() => ereignisse(() => wurzel.current, () => aktuell.current as any, () => setBeruehrt(true), setImFokus), []);
+	const e = useMemo(
+		() =>
+			ereignisse(
+				() => wurzel.current,
+				() => aktuell.current as any,
+				() => setBeruehrt(true),
+				setImFokus,
+			),
+		[],
+	);
 
 	useEffect(() => setAn(!!p.checked), [p.checked]);
 	useEffect(() => setHalb(!!p.indeterminate), [p.indeterminate]);
 	useEffect(() => setBeruehrt(!!p.touched), [p.touched]);
-	useEffect(() => gleicheAb(p.syncValueBySelector, String(modellwert(p, an) ?? '')), [p.syncValueBySelector, an]);
+	useEffect(() => gleicheAb(p.syncValueBySelector, String(modellwert(p, an) ?? '')), [p.syncValueBySelector, p.value, an]);
 	useEffect(() => {
 		const el = feld()!;
 		el.indeterminate = halb;
@@ -41,16 +50,12 @@ export function useKaestchen(p: KaestchenProps) {
 			['focusin', nur(e.focus)],
 			['focusout', e.blur],
 			['click', nur((ev) => aktuell.current.on?.onClick?.(ev))],
-			['keydown', nur((ev) => aktuell.current.on?.onKeyDown?.(ev))],
+			['keydown', nur((ev) => (aktuell.current.on?.onKeyDown?.(ev), sendeMitEnter(ev)))],
 		];
 		lauscher.forEach(([n, f]) => el.addEventListener(n, f));
 		return () => lauscher.forEach(([n, f]) => el.removeEventListener(n, f));
 	}, [e]);
-	useImperativeHandle(
-		p.ref,
-		() => ({ ...methoden(feld), getValue: () => modellwert(aktuell.current, stand.current) }),
-		[],
-	);
+	useImperativeHandle(p.ref, () => ({ ...methoden(feld), getValue: () => modellwert(aktuell.current, stand.current) }), []);
 
 	/** Von der Basis gerufen, wenn das Kästchen umgeschaltet wird. */
 	const schalte = (neu: boolean) => {
@@ -115,7 +120,10 @@ export function Rahmen({ p, z, Tipp, Info, children }: { p: KaestchenProps; z: Z
 				{p.infoPopover && !z.expert && <Info p={{ infoPopover: p.infoPopover }} />}
 			</div>
 			{a.m && (
-				<div role={!p.hideMsg && (a.m._alert ?? (z.beruehrt && !z.imFokus)) ? 'alert' : undefined} className={p.hideMsg ? 'tf-nurlesen' : `tf-meldung tf-meldung--${a.m._type}`}>
+				<div
+					role={!p.hideMsg && (a.m._alert ?? (z.beruehrt && !z.imFokus)) ? 'alert' : undefined}
+					className={p.hideMsg ? 'tf-nurlesen' : `tf-meldung tf-meldung--${a.m._type}`}
+				>
 					<span aria-hidden="true">{meldungsZeichen(a.m._type)} </span>
 					<span className="tf-nurlesen">{TEXTE.imFeld(klartext(p.label))}</span>
 					<span id={`${z.id}-msg`}>{a.m._description}</span>

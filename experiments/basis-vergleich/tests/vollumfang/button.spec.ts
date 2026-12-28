@@ -1,11 +1,19 @@
 import { expect, test, type Page } from '@playwright/test';
-import { ereignisse, fokusSichtbar, je, methode, namen, setze } from './helfer';
+import { ereignisse, fokusSichtbar, istKolibri, je, methode, namen, setze } from './helfer';
 
 /** Oberkanten sichtbarer Tooltips: der Beschriftungstext außerhalb der verborgenen Beschriftung. */
 const tooltip = (page: Page, text: string) =>
-	page.getByText(text, { exact: true }).evaluateAll(
-		(els) => els.filter((e) => e.getBoundingClientRect().width > 2 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[class*="nurlesen"], .bt--ohne-label .bt-text, .kol-span__label--hide-label')).length,
-	);
+	page
+		.getByText(text, { exact: true })
+		.evaluateAll(
+			(els) =>
+				els.filter(
+					(e) =>
+						e.getBoundingClientRect().width > 2 &&
+						getComputedStyle(e).visibility !== 'hidden' &&
+						!e.closest('[class*="nurlesen"], .bt--ohne-label .bt-text, .kol-span__label--hide-label'),
+				).length,
+		);
 const knopf = (page: Page, name: string | RegExp = /Speichern/) => page.getByRole('button', { name });
 
 je(
@@ -67,7 +75,7 @@ je(
 			await expect(knopf(page, /Speichern/)).toHaveAccessibleName('Speichern');
 		});
 
-		test('type submit sendet das Formular, name und value', async ({ page }) => {
+		test('type submit sendet das Formular, name am Knopf, kein onClick', async ({ page }) => {
 			await page.evaluate(() => {
 				const f = document.createElement('form');
 				const app = document.querySelector('#app')!;
@@ -79,18 +87,28 @@ je(
 				});
 			});
 			await setze(page, { type: 'submit', name: 'aktion', value: 'a', neu: 1 });
+			await expect(knopf(page)).toHaveAttribute('name', 'aktion');
 			await knopf(page).click();
 			await expect.poll(() => page.evaluate(() => !!(window as any).gesendet)).toBe(true);
+			expect(await namen(page)).not.toContain('onClick');
 		});
 
-		test('icons und inline und variant', async ({ page }) => {
-			await setze(page, { icons: { left: 'icon-a', right: { icon: 'icon-b', label: 'Extern' } }, inline: true, variant: 'primary' });
+		test('icons und variant', async ({ page }) => {
+			await setze(page, { icons: { left: 'icon-a', right: { icon: 'icon-b', label: 'Extern' } }, variant: 'primary' });
 			await expect(page.locator('.icon-a')).toHaveCount(1);
 			await expect(page.getByRole('img', { name: 'Extern' })).toHaveCount(1);
+			await expect(page.locator('[class*="primary"]').first()).toBeAttached();
+		});
+
+		test('inline hebt die Mindestgröße von 44 Pixeln auf', async ({ page }) => {
+			const hoehe = async () => (await knopf(page).boundingBox())!.height;
+			expect(await hoehe()).toBeGreaterThanOrEqual(44);
+			await setze(page, { inline: true });
+			await expect.poll(hoehe).toBeLessThan(44);
 		});
 
 		test('syncValueBySelector überträgt beim Klick', async ({ page }) => {
-			test.fail(id === 'fink', '[abweichung] KoliBri überträgt nur im experimentellen Modus.');
+			test.fail(istKolibri(id), '[abweichung] KoliBri überträgt nur im experimentellen Modus.');
 			await page.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<input id="ziel" aria-label="Ziel">'));
 			await setze(page, { value: 'neu', syncValueBySelector: '#ziel' });
 			await knopf(page).click();

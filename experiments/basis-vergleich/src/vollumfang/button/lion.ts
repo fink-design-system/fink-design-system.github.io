@@ -29,6 +29,8 @@ export class FinkLionKnopf extends HTMLElement {
 			this.frei = [...this.childNodes];
 			this.knopf.className = 'bt-knopf';
 			this.knopf.addEventListener('click', (e) => {
+				// Wie bei KoliBri: submit und reset wirken nur auf das Formular.
+				if ((this.werte.type ?? 'button') !== 'button') return;
 				gleicheAb(this.werte.syncValueBySelector, String(this.werte.value ?? ''));
 				this.werte.on?.onClick?.(e, this.werte.value);
 			});
@@ -48,15 +50,24 @@ export class FinkLionKnopf extends HTMLElement {
 		const s = symbole(p.icons);
 		const zeichen = (seite: keyof typeof s) =>
 			s[seite]
-				? html`<i class="bt-symbol bt-symbol--${seite} ${s[seite]!.icon}" style=${Object.entries(s[seite]!.style ?? {}).map(([k, v]) => `${k}:${v}`).join(';')} role=${s[seite]!.label ? 'img' : nothing} aria-label=${s[seite]!.label ?? nothing} aria-hidden=${s[seite]!.label ? nothing : 'true'}></i>`
+				? html`<i
+						class="bt-symbol bt-symbol--${seite} ${s[seite]!.icon}"
+						style=${Object.entries(s[seite]!.style ?? {})
+							.map(([k, v]) => `${k}:${v}`)
+							.join(';')}
+						role=${s[seite]!.label ? 'img' : nothing}
+						aria-label=${s[seite]!.label ?? nothing}
+						aria-hidden=${s[seite]!.label ? nothing : 'true'}
+					></i>`
 				: nothing;
 		const k = marke(p);
 		const taste = p.accessKey || p.shortKey;
 		this.className = klassen(p);
 		render(
-			html`${zeichen('top')}<span class="bt-zeile">${zeichen('left')}<span class="bt-text">${p.label === '' ? this.frei : html`${k.vor}${k.marke ? html`<u>${k.marke}</u>` : nothing}${k.nach}`}</span>${taste && (k.anhang || p.hideLabel)
-				? html`<kbd class="bt-taste" aria-hidden="true">${taste}</kbd>`
-				: nothing}${zeichen('right')}</span>${zeichen('bottom')}`,
+			html`${zeichen('top')}<span class="bt-zeile"
+					>${zeichen('left')}<span class="bt-text">${p.label === '' ? this.frei : html`${k.vor}${k.marke ? html`<u>${k.marke}</u>` : nothing}${k.nach}`}</span
+					>${taste && (k.anhang || p.hideLabel) ? html`<kbd class="bt-taste" aria-hidden="true">${taste}</kbd>` : nothing}${zeichen('right')}</span
+				>${zeichen('bottom')}`,
 			this.knopf,
 		);
 		const { type, role, ...rest } = attribute(p, this.beschreibung.id);

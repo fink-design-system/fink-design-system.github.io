@@ -10,7 +10,15 @@ export type KnopfProps = Eigenschaften & { ref?: Ref<{ getValue: () => unknown; 
 function Inhalt({ p }: { p: KnopfProps }) {
 	const s = symbole(p.icons);
 	const zeichen = (seite: keyof typeof s) =>
-		s[seite] && <i className={`bt-symbol bt-symbol--${seite} ${s[seite]!.icon}`} style={s[seite]!.style} role={s[seite]!.label ? 'img' : undefined} aria-label={s[seite]!.label} aria-hidden={s[seite]!.label ? undefined : true} />;
+		s[seite] && (
+			<i
+				className={`bt-symbol bt-symbol--${seite} ${s[seite]!.icon}`}
+				style={s[seite]!.style}
+				role={s[seite]!.label ? 'img' : undefined}
+				aria-label={s[seite]!.label}
+				aria-hidden={s[seite]!.label ? undefined : true}
+			/>
+		);
 	const k = marke(p);
 	const taste = p.accessKey || p.shortKey;
 	return (
@@ -58,6 +66,8 @@ export function useKnopf(p: KnopfProps) {
 	}, []);
 	// Über Reacts onClick: React Aria löst bei Tastatur keinen nativen Klick am Lauscher vorbei aus.
 	const klick = (e: { nativeEvent: Event }) => {
+		// Wie bei KoliBri: submit und reset wirken nur auf das Formular.
+		if ((p.type ?? 'button') !== 'button') return;
 		gleicheAb(p.syncValueBySelector, String(p.value ?? ''));
 		p.on?.onClick?.(e.nativeEvent, p.value);
 	};

@@ -1,15 +1,7 @@
-overrides:
-  '@public-ui/components': 5.0.0-beta.7
-  '@public-ui/react-v19': 5.0.0-beta.7
 allowBuilds:
   esbuild: true
 minimumReleaseAgeExclude:
   - '@ark-ui/react@5.40.3'
-  - '@fink-ui/components@0.1.12'
-  - '@fink-ui/react@0.1.12'
-  - '@public-ui/components@5.0.0-beta.7'
-  - '@public-ui/react-v19@5.0.0-beta.7'
-  - '@public-ui/theme-default@5.0.0-beta.7'
   - '@zag-js/accordion@1.49.2'
   - '@zag-js/anatomy@1.49.2'
   - '@zag-js/angle-slider@1.49.2'

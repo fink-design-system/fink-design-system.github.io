@@ -2,7 +2,98 @@
 
 # Headless-Vergleich
 
-Welche Basis trägt ein Design System wie Fink? KoliBri wird gegen vier Headless-Bibliotheken gestellt — React Aria, Lion, Ark UI und Base UI, jede in ihrer neuesten Fassung. Fünf Komponenten aus fünf interaktiven Arten werden je Basis als Baustein mit denselben Eigenschaften nachgebaut, in denselben Fink-Tokens, mit demselben Prüfstand und drei Messläufen ohne Wiederholungen. Alle Zahlen stammen aus einem Messlauf vom 2026-12-28 mit Fink 0.10.1.
+Welche Basis trägt ein Design System wie Fink? KoliBri wird gegen React Aria, Lion, Ark UI und Base UI gestellt.
+
+12 Komponenten sind auf React Aria, Lion, Ark UI und Base UI mit dem Funktionsumfang von KoliBri 5.0.0 und Fink 0.10.1 nachgebaut, je Basis mit denselben Prüfungen in drei Läufen. Messstand 2026-12-28. Die frühere Stichprobe mit Teilumfang steht eingeklappt am Ende.
+
+- **Nachgebaut:** 12 Komponenten × 4 Basen
+
+- **Eigene Zeilen für 97, Headless:** 19.000 – 24.000
+
+- **Eigene Zeilen heute auf KoliBri:** 8.588
+
+## Hochrechnung auf 97 Komponenten
+
+Mit vollem Funktionsumfang liegt der Nachbau aller 97 Komponenten auf einer Headless-Basis bei geschätzt 19.000 bis 24.000 eigenen Zeilen, der KoliBri-Weg heute bei 8.588. Lion braucht am wenigsten eigenen Code. Beim Gewicht lädt die Seite mit den 12 nachgebauten Komponenten auf jeder Headless-Basis weniger als mit Fink. Der Vorsprung kommt bei React Aria nur aus der kleineren leeren Seite: Je weiterem Baustein wächst React Aria stärker als Fink.
+
+Die Headless-Werte sind geschätzt: je Art der Mittelwert der gemessenen Komponenten mal Anzahl. Der Fink-Wert von 8.588 Zeilen ist gezählt (eigene Fink-Komponenten; die übernommenen kosten 0). Beide Zahlen sind deshalb nur grob vergleichbar.
+
+| Basis          | Eigene Zeilen (Mittel) | Spanne          | Zuwachs KB gzip (Schätzung) |
+| -------------- | ---------------------- | --------------- | --------------------------- |
+| Fink (KoliBri) | 8.588                  | gezählt         | 814                         |
+| React Aria     | 24.000                 | 21.200 – 28.300 | 890                         |
+| Lion           | 19.000                 | 15.900 – 23.400 | 496                         |
+| Ark UI         | 23.600                 | 20.600 – 28.100 | 519                         |
+| Base UI        | 23.200                 | 20.300 – 27.500 | 361                         |
+
+Überlagerungen, Datensammlungen und Datumswahl haben nur je einen Messwert. Bei den einfachen Elementen enthält input-text die gemeinsame Formularlogik, was den Mittelwert eher anhebt. Die KB sind der Zuwachs gegenüber der leeren Seite, linear aus dem Zuwachs je Baustein gerechnet und eher zu hoch. Die leere Seite kommt dazu, bei Fink 181,5 KB, bei React Aria 68,6 KB.
+
+## Eigene Codezeilen je Komponente
+
+| Komponente       | Fink (KoliBri) | React Aria | Lion | Ark UI | Base UI |
+| ---------------- | -------------- | ---------- | ---- | ------ | ------- |
+| `input-text`     | 0              | 616        | 580  | 616    | 617     |
+| `button`         | 0              | 242        | 211  | 242    | 242     |
+| `input-checkbox` | 0              | 298        | 281  | 305    | 306     |
+| `combobox`       | 0              | 174        | 193  | 179    | 181     |
+| `tag-input`      | 378            | 173        | 155  | 158    | 158     |
+| `dialog`         | 0              | 214        | 138  | 214    | 203     |
+| `tabs`           | 0              | 215        | 140  | 208    | 205     |
+| `pagination`     | 0              | 190        | 133  | 249    | 190     |
+| `table-stateful` | 0              | 701        | 570  | 617    | 617     |
+| `calendar`       | 475            | 423        | 227  | 449    | 473     |
+| `alert`          | 0              | 100        | 65   | 100    | 100     |
+| `card`           | 0              | 98         | 54   | 98     | 98      |
+
+## Geladen mit allen Komponenten auf einer Seite (KB gzip)
+
+| Basis          | Leere Seite | Zuwachs | Zusammen |
+| -------------- | ----------- | ------- | -------- |
+| Fink (KoliBri) | 181,5       | 138,4   | 320      |
+| React Aria     | 68,6        | 133,9   | 203      |
+| Lion           | 7,3         | 80      | 87       |
+| Ark UI         | 68,5        | 94,1    | 163      |
+| Base UI        | 67,7        | 81,4    | 149      |
+
+## Prüfungen: in allen drei Läufen bestanden
+
+| Komponente       | Fink  | KoliBri | React Aria | Lion  | Ark UI | Base UI |
+| ---------------- | ----- | ------- | ---------- | ----- | ------ | ------- |
+| `input-text`     | 29/33 | 29/33   | 33/33      | 33/33 | 33/33  | 33/33   |
+| `button`         | 13/15 | 13/15   | 15/15      | 15/15 | 15/15  | 15/15   |
+| `input-checkbox` | 16/20 | 16/20   | 20/20      | 20/20 | 20/20  | 20/20   |
+| `combobox`       | 16/16 | 16/16   | 16/16      | 16/16 | 16/16  | 15/16   |
+| `tag-input`      | 9/11  | –       | 11/11      | 11/11 | 11/11  | 11/11   |
+| `dialog`         | 11/11 | 11/11   | 11/11      | 11/11 | 11/11  | 11/11   |
+| `tabs`           | 13/15 | 13/15   | 15/15      | 15/15 | 15/15  | 15/15   |
+| `pagination`     | 10/11 | 10/11   | 11/11      | 11/11 | 11/11  | 11/11   |
+| `table-stateful` | 17/17 | 17/17   | 14/17      | 17/17 | 17/17  | 17/17   |
+| `calendar`       | 14/14 | –       | 14/14      | 14/14 | 14/14  | 14/14   |
+| `alert`          | 8/8   | 8/8     | 8/8        | 8/8   | 8/8    | 8/8     |
+| `card`           | 8/8   | 8/8     | 8/8        | 8/8   | 8/8    | 8/8     |
+
+## Wo KoliBri und Fink durchfallen
+
+KoliBri ohne Fink besteht 141 von 154 Prüfungen, Fink 164 von 179. Fink scheitert an denselben Prüfungen wie KoliBri und zusätzlich an der eigenen Tag-Eingabe. Alle Fehlschläge treten in allen drei Läufen auf.
+
+| Komponente                         | Befund                                                                                                                         | Prüfungen |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------- |
+| input-text, input-checkbox         | Der Info-Knopf wird Teil des Feldnamens, etwa „Vorname Info“, weil er im label-Element liegt.                                  | 2         |
+| input-text, input-checkbox, tabs   | Wird _hideLabel nachträglich gesetzt, erscheint kein Tooltip.                                                                  | 3         |
+| button, input-text, input-checkbox | _syncValueBySelector überträgt den Wert nur im experimentellen Modus (so dokumentiert).                                        | 3         |
+| button                             | _inline hebt die Mindesthöhe von 44 Pixeln nicht auf.                                                                          | 1         |
+| input-checkbox                     | onClick wird nie aufgerufen, weder mit der Maus noch mit der Tastatur.                                                         | 1         |
+| input-text                         | Verlässt der Fokus das Feld über den Knopf im Feld, fehlt onBlur.                                                              | 1         |
+| tabs                               | Im Hochkontrastmodus sieht der Fokus auf dem gewählten Reiter aus wie die Auswahl.                                             | 1         |
+| pagination                         | aria-current sitzt auf einem umschließenden div statt auf dem Knopf.                                                           | 1         |
+| tag-input                          | Folgt Enter oder Komma sofort auf die Eingabe, bleibt der Text im Feld stehen. Das ist ein Fehler von Fink, nicht von KoliBri. | 2         |
+
+## Befunde und Abweichungen
+
+- Headless: React Aria führt die Tabelle als Raster, Pfeiltasten wandern über Zeilen; zwei Prüfungen zu Auswahl und Blättern schwanken zwischen den Läufen. Base UI springt in der Combobox mit Pos1 und Ende nicht in der Liste. Lion, Ark UI und Base UI haben keinen Tabellen-Baustein.
+- Grenzen: Die Prüfungen stammen aus dem Experiment und erlauben an einzelnen Stellen Toleranzen je Basis. Nur Chromium, keine Screenreader. Fink und dieser Bericht entstehen im Umfeld des KoliBri-Teams.
+
+## Frühere Stichprobe mit Teilumfang (Code- und Aufwandszahlen überholt)
 
 - **Stichprobe:** 5 Komponenten × 5 Basen
 

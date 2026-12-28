@@ -6,11 +6,17 @@ export * from '../stichprobe/helfer';
 
 export const VARIANTEN = [
 	['fink', 'Fink'],
+	['kolibri', 'KoliBri'],
 	['react-aria', 'React Aria'],
 	['lion', 'Lion'],
 	['ark', 'Ark UI'],
 	['base-ui', 'Base UI'],
 ] as const;
+
+/** Eigene Fink-Komponenten: Dafür gibt es bei KoliBri keinen Baustein. */
+const NUR_FINK = ['tag-input', 'calendar'];
+/** Fink registriert KoliBris Bausteine unverändert; dokumentierte Abweichungen gelten für beide. */
+export const istKolibri = (id: string) => id === 'fink' || id === 'kolibri';
 
 export const setze = (page: Page, p: Record<string, unknown>) => page.evaluate((werte) => window.setze(werte), p);
 export const methode = (page: Page, name: string, ...args: unknown[]) => page.evaluate(async ([n, a]) => (window.feld as any)[n as string](...(a as unknown[])), [name, args] as const);
@@ -18,6 +24,7 @@ export const namen = async (page: Page) => (await ereignisse(page)).map((e) => e
 
 export function je(komponente: string, pruefungen: (id: string) => void, gesamt?: Record<string, unknown>, oeffnen?: string) {
 	for (const [id, name] of VARIANTEN) {
+		if (id === 'kolibri' && NUR_FINK.includes(komponente)) continue;
 		test.describe(name, () => {
 			let konsole: string[];
 			test.beforeEach(async ({ page }) => {
