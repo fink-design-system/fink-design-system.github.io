@@ -3,7 +3,7 @@ import { t } from '../i18n';
 /** Öffentliche KoliBri-Website hinter der Wortmarke. */
 const KOLIBRI_URL = 'https://public-ui.github.io';
 
-/** Wortmarke „KoliBri powered“ in der Kopfzeile, wie im Form.io-Showcase; unter 600 px blendet das CSS sie aus. */
+/** Wortmarke „KoliBri powered“ im Banner über dem Inhalt, wie im Form.io-Showcase. */
 export function KolibriPowered() {
 	return (
 		<a
