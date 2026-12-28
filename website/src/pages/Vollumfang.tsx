@@ -48,7 +48,7 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 				<h2 id="vu-hoch">{t('Hochrechnung auf {{alle}} Komponenten', { alle: v.komponenten })}</h2>
 				<p className="section-intro">
 					{t(
-						'Mit vollem Funktionsumfang liegt der Nachbau aller {{alle}} Komponenten auf einer Headless-Basis bei geschätzt {{min}} bis {{max}} eigenen Zeilen, der KoliBri-Weg heute bei {{fink}}. Lion braucht am wenigsten eigenen Code. Beim Gewicht lädt die Seite mit den {{anzahl}} nachgebauten Komponenten auf jeder Headless-Basis weniger als mit Fink. Der Vorsprung kommt bei React Aria nur aus der kleineren leeren Seite: Je weiterem Baustein wächst React Aria stärker als Fink.',
+						'Mit vollem Funktionsumfang liegt der Nachbau aller {{alle}} Komponenten auf einer Headless-Basis bei geschätzt {{min}} bis {{max}} eigenen Zeilen, der KoliBri-Weg heute bei {{fink}}. Lion braucht am wenigsten eigenen Code. Beim Gewicht lädt die Seite mit den {{anzahl}} nachgebauten Komponenten auf jeder Headless-Basis weniger als mit Fink. Der Vorsprung kommt bei React Aria fast nur aus der kleineren leeren Seite; je weiterem Baustein wächst React Aria stärker als Fink.',
 						{ alle: v.komponenten, anzahl, min: zahl(min), max: zahl(max), fink: zahl(fink) },
 					)}
 				</p>
@@ -97,7 +97,7 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 				<h2 id="vu-fehler">{t('Wo KoliBri und Fink durchfallen')}</h2>
 				<p className="section-intro">
 					{t(
-						'KoliBri ohne Fink besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}. Fink scheitert an denselben Prüfungen wie KoliBri und zusätzlich an der eigenen Tag-Eingabe. Alle Fehlschläge treten in allen drei Läufen auf.',
+						'KoliBri ohne Fink besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}. Fink scheitert an denselben Prüfungen wie KoliBri und zusätzlich an der eigenen Tag-Eingabe. Die gemeinsamen Fehlschläge treten in allen drei Läufen auf, der Fehler der Tag-Eingabe nur zeitweise.',
 						{ kb: v.bilanz.kolibri.bestanden, ka: v.bilanz.kolibri.alle, fb: v.bilanz.fink.bestanden, fa: v.bilanz.fink.alle },
 					)}
 				</p>
@@ -108,6 +108,7 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 						['input-text, input-checkbox', t('Der Info-Knopf wird Teil des Feldnamens, etwa „Vorname Info“, weil er im label-Element liegt.'), 2],
 						['input-text, input-checkbox, tabs', t('Wird _hideLabel nachträglich gesetzt, erscheint kein Tooltip.'), 3],
 						['button, input-text, input-checkbox', t('_syncValueBySelector überträgt den Wert nur im experimentellen Modus (so dokumentiert).'), 3],
+						['button', t('name und value kommen beim Absenden nicht im Formular an.'), 1],
 						['button', t('_inline hebt die Mindesthöhe von 44 Pixeln nicht auf.'), 1],
 						['input-checkbox', t('onClick wird nie aufgerufen, weder mit der Maus noch mit der Tastatur.'), 1],
 						['input-text', t('Verlässt der Fokus das Feld über den Knopf im Feld, fehlt onBlur.'), 1],
@@ -115,8 +116,10 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 						['pagination', t('aria-current sitzt auf einem umschließenden div statt auf dem Knopf.'), 1],
 						[
 							'tag-input',
-							t('Folgt Enter oder Komma sofort auf die Eingabe, bleibt der Text im Feld stehen. Das ist ein Fehler von Fink, nicht von KoliBri.'),
-							2,
+							t(
+								'Folgt Enter oder Komma sofort auf die Eingabe, bleibt der Text zeitweise im Feld stehen (in 21 von 40 Wiederholungen). Das ist ein Fehler von Fink, nicht von KoliBri.',
+							),
+							1,
 						],
 					]}
 				/>
@@ -127,7 +130,7 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 				<ul className="prose">
 					<li>
 						{t(
-							'Headless: React Aria führt die Tabelle als Raster, Pfeiltasten wandern über Zeilen; zwei Prüfungen zu Auswahl und Blättern schwanken zwischen den Läufen. Base UI springt in der Combobox mit Pos1 und Ende nicht in der Liste. Lion, Ark UI und Base UI haben keinen Tabellen-Baustein.',
+							'Headless: React Aria führt die Tabelle als Raster, Pfeiltasten wandern über Zeilen; die Prüfung zum Blättern schwankt zwischen den Läufen, in früheren Läufen auch die zur Auswahl. Base UI springt in der Combobox mit Pos1 und Ende nicht in der Liste. Bei Lion kommen name und value des Knopfs beim Absenden nicht im Formular an. Lion, Ark UI und Base UI haben keinen Tabellen-Baustein.',
 						)}
 					</li>
 					<li>

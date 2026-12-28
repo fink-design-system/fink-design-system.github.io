@@ -16,10 +16,10 @@
 			"fink": 0
 		},
 		"input-checkbox": {
-			"react-aria": 298,
-			"lion": 281,
-			"ark": 305,
-			"base-ui": 306,
+			"react-aria": 305,
+			"lion": 283,
+			"ark": 307,
+			"base-ui": 308,
 			"fink": 0
 		},
 		"combobox": {
@@ -94,87 +94,87 @@
 	},
 	"gzip": {
 		"leer-fink": 185820,
-		"alle-fink": 327536,
+		"alle-fink": 327714,
 		"input-text-fink": 238012,
-		"button-fink": 218641,
-		"input-checkbox-fink": 233625,
-		"combobox-fink": 236519,
-		"tag-input-fink": 239794,
-		"dialog-fink": 219717,
-		"tabs-fink": 217805,
-		"pagination-fink": 238382,
-		"table-stateful-fink": 260419,
-		"calendar-fink": 221750,
-		"alert-fink": 216691,
-		"card-fink": 217800,
+		"button-fink": 218706,
+		"input-checkbox-fink": 233667,
+		"combobox-fink": 236601,
+		"tag-input-fink": 239922,
+		"dialog-fink": 219772,
+		"tabs-fink": 217862,
+		"pagination-fink": 238394,
+		"table-stateful-fink": 260492,
+		"calendar-fink": 221738,
+		"alert-fink": 216685,
+		"card-fink": 217855,
 		"leer-kolibri": 140188,
-		"alle-kolibri": 263930,
+		"alle-kolibri": 263956,
 		"input-text-kolibri": 205338,
-		"button-kolibri": 193624,
-		"input-checkbox-kolibri": 203573,
-		"combobox-kolibri": 205610,
-		"dialog-kolibri": 194149,
-		"tabs-kolibri": 194631,
-		"pagination-kolibri": 205573,
-		"table-stateful-kolibri": 236188,
-		"alert-kolibri": 192901,
-		"card-kolibri": 194275,
+		"button-kolibri": 193652,
+		"input-checkbox-kolibri": 203599,
+		"combobox-kolibri": 205636,
+		"dialog-kolibri": 194176,
+		"tabs-kolibri": 194659,
+		"pagination-kolibri": 205600,
+		"table-stateful-kolibri": 236217,
+		"alert-kolibri": 192930,
+		"card-kolibri": 194302,
 		"leer-react-aria": 70224,
-		"alle-react-aria": 207347,
+		"alle-react-aria": 207418,
 		"input-text-react-aria": 107216,
-		"button-react-aria": 89645,
-		"input-checkbox-react-aria": 106847,
-		"combobox-react-aria": 136271,
-		"tag-input-react-aria": 133038,
-		"dialog-react-aria": 95549,
-		"tabs-react-aria": 106520,
-		"pagination-react-aria": 84070,
-		"table-stateful-react-aria": 147839,
-		"calendar-react-aria": 107662,
-		"alert-react-aria": 83721,
-		"card-react-aria": 83561,
+		"button-react-aria": 89669,
+		"input-checkbox-react-aria": 106925,
+		"combobox-react-aria": 136296,
+		"tag-input-react-aria": 133063,
+		"dialog-react-aria": 95573,
+		"tabs-react-aria": 106544,
+		"pagination-react-aria": 84095,
+		"table-stateful-react-aria": 147866,
+		"calendar-react-aria": 107687,
+		"alert-react-aria": 83744,
+		"card-react-aria": 83585,
 		"leer-lion": 7443,
-		"alle-lion": 89320,
+		"alle-lion": 89369,
 		"input-text-lion": 34199,
-		"button-lion": 15230,
-		"input-checkbox-lion": 37130,
-		"combobox-lion": 64839,
-		"tag-input-lion": 38168,
-		"dialog-lion": 21785,
-		"tabs-lion": 14829,
-		"pagination-lion": 12905,
-		"table-stateful-lion": 27775,
-		"calendar-lion": 28831,
-		"alert-lion": 12530,
-		"card-lion": 12316,
+		"button-lion": 15255,
+		"input-checkbox-lion": 37175,
+		"combobox-lion": 64865,
+		"tag-input-lion": 38194,
+		"dialog-lion": 21809,
+		"tabs-lion": 14853,
+		"pagination-lion": 12927,
+		"table-stateful-lion": 27800,
+		"calendar-lion": 28854,
+		"alert-lion": 12557,
+		"card-lion": 12341,
 		"leer-ark": 70106,
-		"alle-ark": 166508,
+		"alle-ark": 166549,
 		"input-text-ark": 110232,
-		"button-ark": 93077,
-		"input-checkbox-ark": 110983,
-		"combobox-ark": 120340,
-		"tag-input-ark": 111298,
-		"dialog-ark": 105300,
-		"tabs-ark": 97384,
-		"pagination-ark": 95543,
-		"table-stateful-ark": 112808,
-		"calendar-ark": 114560,
-		"alert-ark": 92709,
-		"card-ark": 92560,
+		"button-ark": 93101,
+		"input-checkbox-ark": 111030,
+		"combobox-ark": 120366,
+		"tag-input-ark": 111321,
+		"dialog-ark": 105324,
+		"tabs-ark": 97410,
+		"pagination-ark": 95567,
+		"table-stateful-ark": 112831,
+		"calendar-ark": 114586,
+		"alert-ark": 92738,
+		"card-ark": 92586,
 		"leer-base-ui": 69276,
-		"alle-base-ui": 152585,
+		"alle-base-ui": 152635,
 		"input-text-base-ui": 115586,
-		"button-base-ui": 100068,
-		"input-checkbox-base-ui": 114974,
-		"combobox-base-ui": 132572,
-		"tag-input-base-ui": 116684,
-		"dialog-base-ui": 106833,
-		"tabs-base-ui": 105616,
-		"pagination-base-ui": 99155,
-		"table-stateful-base-ui": 111929,
-		"calendar-base-ui": 74655,
-		"alert-base-ui": 98810,
-		"card-base-ui": 98622
+		"button-base-ui": 100093,
+		"input-checkbox-base-ui": 115024,
+		"combobox-base-ui": 132596,
+		"tag-input-base-ui": 116708,
+		"dialog-base-ui": 106859,
+		"tabs-base-ui": 105641,
+		"pagination-base-ui": 99178,
+		"table-stateful-base-ui": 111948,
+		"calendar-base-ui": 74681,
+		"alert-base-ui": 98838,
+		"card-base-ui": 98647
 	},
 	"pruefungen": {
 		"alert": {
@@ -478,6 +478,11 @@
 					true,
 					true
 				],
+				"type submit überträgt name und value": [
+					false,
+					false,
+					false
+				],
 				"icons und variant": [
 					true,
 					true,
@@ -555,6 +560,11 @@
 					true,
 					true
 				],
+				"type submit überträgt name und value": [
+					false,
+					false,
+					false
+				],
 				"icons und variant": [
 					true,
 					true,
@@ -628,6 +638,11 @@
 					true
 				],
 				"type submit sendet das Formular, name am Knopf, kein onClick": [
+					true,
+					true,
+					true
+				],
+				"type submit überträgt name und value": [
 					true,
 					true,
 					true
@@ -709,6 +724,11 @@
 					true,
 					true
 				],
+				"type submit überträgt name und value": [
+					false,
+					false,
+					false
+				],
 				"icons und variant": [
 					true,
 					true,
@@ -786,6 +806,11 @@
 					true,
 					true
 				],
+				"type submit überträgt name und value": [
+					true,
+					true,
+					true
+				],
 				"icons und variant": [
 					true,
 					true,
@@ -859,6 +884,11 @@
 					true
 				],
 				"type submit sendet das Formular, name am Knopf, kein onClick": [
+					true,
+					true,
+					true
+				],
+				"type submit überträgt name und value": [
 					true,
 					true,
 					true
@@ -4509,7 +4539,7 @@
 				],
 				"selection: Zeilen, alle, getSelection, onSelectionChange": [
 					true,
-					false,
+					true,
 					true
 				],
 				"selection: vorgewählt, gesperrt, Einfachauswahl": [
@@ -4523,8 +4553,8 @@
 					false
 				],
 				"pagination: Seiten, Seitengröße, Rückruf, Auswahl bleibt": [
-					true,
 					false,
+					true,
 					true
 				],
 				"paginationPosition": [
@@ -5312,9 +5342,9 @@
 					false
 				],
 				"Komma übernimmt, Schreibweise folgt dem Vorschlag": [
-					false,
-					false,
-					false
+					true,
+					true,
+					true
 				],
 				"Auswahl aus der Vorschlagsliste übernimmt sofort": [
 					true,
@@ -5590,22 +5620,22 @@
 	"hochrechnung": {
 		"react-aria": {
 			"min": 21192,
-			"mittel": 23964,
+			"mittel": 24006,
 			"max": 28308
 		},
 		"lion": {
 			"min": 15890,
-			"mittel": 18959.5,
+			"mittel": 18971.5,
 			"max": 23403
 		},
 		"ark": {
 			"min": 20562,
-			"mittel": 23572,
+			"mittel": 23584,
 			"max": 28070
 		},
 		"base-ui": {
 			"min": 20293,
-			"mittel": 23169,
+			"mittel": 23181,
 			"max": 27527
 		}
 	}

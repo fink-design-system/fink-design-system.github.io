@@ -5,6 +5,8 @@ declare global {
 	interface Window {
 		setze: (p: Record<string, unknown>) => void;
 		feld: unknown;
+		/** Ziel des letzten Ereignisses je Rückruf. */
+		ziele?: Record<string, EventTarget | null | undefined>;
 	}
 }
 

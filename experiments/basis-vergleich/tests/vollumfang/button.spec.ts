@@ -93,6 +93,22 @@ je(
 			expect(await namen(page)).not.toContain('onClick');
 		});
 
+		test('type submit überträgt name und value', async ({ page }) => {
+			await page.evaluate(() => {
+				const f = document.createElement('form');
+				const app = document.querySelector('#app')!;
+				document.body.append(f);
+				f.append(app);
+				f.addEventListener('submit', (e) => {
+					e.preventDefault();
+					(window as any).daten = Object.fromEntries(new FormData(f, e.submitter));
+				});
+			});
+			await setze(page, { type: 'submit', name: 'aktion', value: 'a', neu: 1 });
+			await knopf(page).click();
+			await expect.poll(() => page.evaluate(() => (window as any).daten)).toEqual({ aktion: 'a' });
+		});
+
 		test('icons und variant', async ({ page }) => {
 			await setze(page, { icons: { left: 'icon-a', right: { icon: 'icon-b', label: 'Extern' } }, variant: 'primary' });
 			await expect(page.locator('.icon-a')).toHaveCount(1);

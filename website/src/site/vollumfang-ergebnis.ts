@@ -32,14 +32,14 @@ export const vollumfang = {
 			kb: 361,
 		},
 	],
-	finkKb: 814,
+	finkKb: 815,
 	bilanz: {
 		fink: {
-			alle: 179,
-			bestanden: 164,
+			alle: 180,
+			bestanden: 165,
 		},
 		kolibri: {
-			alle: 154,
+			alle: 155,
 			bestanden: 141,
 		},
 	},
@@ -54,7 +54,7 @@ export const vollumfang = {
 		},
 		{
 			id: 'input-checkbox',
-			werte: [0, 298, 281, 305, 306],
+			werte: [0, 305, 283, 307, 308],
 		},
 		{
 			id: 'combobox',
@@ -97,12 +97,12 @@ export const vollumfang = {
 		{
 			id: 'fink',
 			leer: 181.5,
-			zuwachs: 138.4,
+			zuwachs: 138.6,
 		},
 		{
 			id: 'react-aria',
 			leer: 68.6,
-			zuwachs: 133.9,
+			zuwachs: 134,
 		},
 		{
 			id: 'lion',
@@ -112,7 +112,7 @@ export const vollumfang = {
 		{
 			id: 'ark',
 			leer: 68.5,
-			zuwachs: 94.1,
+			zuwachs: 94.2,
 		},
 		{
 			id: 'base-ui',
@@ -127,7 +127,7 @@ export const vollumfang = {
 		},
 		{
 			id: 'button',
-			werte: ['13/15', '13/15', '15/15', '15/15', '15/15', '15/15'],
+			werte: ['13/16', '13/16', '16/16', '15/16', '16/16', '16/16'],
 		},
 		{
 			id: 'input-checkbox',
@@ -139,7 +139,7 @@ export const vollumfang = {
 		},
 		{
 			id: 'tag-input',
-			werte: ['9/11', '–', '11/11', '11/11', '11/11', '11/11'],
+			werte: ['10/11', '–', '11/11', '11/11', '11/11', '11/11'],
 		},
 		{
 			id: 'dialog',
@@ -155,7 +155,7 @@ export const vollumfang = {
 		},
 		{
 			id: 'table-stateful',
-			werte: ['17/17', '17/17', '14/17', '17/17', '17/17', '17/17'],
+			werte: ['17/17', '17/17', '15/17', '17/17', '17/17', '17/17'],
 		},
 		{
 			id: 'calendar',

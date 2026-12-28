@@ -39,9 +39,14 @@ export interface Eigenschaften extends Pick<Textfeld, Gemeinsam> {
 /** Modellwert: angehakt der Wert (Vorgabe true), sonst null. */
 export const modellwert = (p: Eigenschaften, an: boolean) => (an ? (p.value === undefined ? true : p.value) : null);
 
-/** Enter auf dem Kästchen sendet das Formular; von selbst tut der Browser das nur bei Textfeldern. */
+/**
+ * Enter auf dem Kästchen sendet das Formular; von selbst tut der Browser das nur bei Textfeldern. Entschieden wird wie bei
+ * KoliBri erst nach dem Ereignis, damit preventDefault() auch von weiter außen wirkt.
+ */
 export function sendeMitEnter(e: KeyboardEvent) {
-	if (e.key === 'Enter') (e.target as HTMLInputElement).form?.requestSubmit();
+	if (e.key !== 'Enter' || e.isComposing) return;
+	const formular = (e.target as HTMLInputElement).form;
+	setTimeout(() => !e.defaultPrevented && formular?.requestSubmit());
 }
 
 export function zeichen(p: Eigenschaften, an: boolean, halb: boolean) {

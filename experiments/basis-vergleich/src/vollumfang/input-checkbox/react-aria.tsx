@@ -7,7 +7,12 @@ import { Beschriftung, Rahmen, Zeichen, useKaestchen, type KaestchenProps } from
 export function Baustein(p: KaestchenProps) {
 	const z = useKaestchen(p);
 	// Mit Maus oder Finger unterdrückt React Aria den nativen Klick am Kästchen; Tastatur und Hilfsmittel lösen ihn aus.
-	const klick = (e: { pointerType: string }) => /mouse|touch|pen/.test(e.pointerType) && p.on?.onClick?.(new MouseEvent('click'));
+	const klick = (e: { pointerType: string }) => {
+		if (!/mouse|touch|pen/.test(e.pointerType)) return;
+		const ev = new MouseEvent('click');
+		Object.defineProperty(ev, 'target', { value: z.wurzel.current!.querySelector('input[type="checkbox"]') });
+		p.on?.onClick?.(ev);
+	};
 	return (
 		<Rahmen p={p} z={z} Tipp={Hinweisblase} Info={Info}>
 			<Checkbox className="cb-label" isSelected={z.an} isIndeterminate={z.halb} isDisabled={p.disabled} onChange={z.schalte} onPress={klick}>

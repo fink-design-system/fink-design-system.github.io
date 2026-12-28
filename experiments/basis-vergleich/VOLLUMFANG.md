@@ -11,7 +11,7 @@ Stand 2026-12-28. KoliBri 5.0.0, Fink 0.10.1. Zwölf Komponenten auf vier Basen 
 | Ark UI | 23.600 | 20.600–28.100 | 5,0 | 519 |
 | Base UI | 23.200 | 20.300–27.500 | 3,3 | 361 |
 
-Fink: 0 eigene Zeilen für die übernommenen KoliBri-Komponenten, die eigenen Fink-Komponenten sind schon vorhanden. KB je weiterem Baustein: 7,9; bei 97 Bausteinen 814 KB (Schätzung).
+Fink: 0 eigene Zeilen für die übernommenen KoliBri-Komponenten, die eigenen Fink-Komponenten sind schon vorhanden. KB je weiterem Baustein: 8,0; bei 97 Bausteinen 815 KB (Schätzung).
 
 Zeilen: Mittelwert je Art mal Anzahl, Spanne aus kleinstem und größtem Messwert. KB: linear aus dem Zuwachs zwischen „nur input-text“ und „alle zwölf auf einer Seite“; das überschätzt eher, weil geteilter Code mit jeder Komponente weniger hinzukommt. Arten mit einem Messwert sind schwach belegt.
 
@@ -19,7 +19,7 @@ Zeilen: Mittelwert je Art mal Anzahl, Spanne aus kleinstem und größtem Messwer
 
 | Art (Anzahl) | Messwerte | React Aria | Lion | Ark UI | Base UI |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Einfache Bedien- und Formularelemente (18) | 3 | 385 (242–616) | 357 (211–580) | 388 (242–616) | 388 (242–617) |
+| Einfache Bedien- und Formularelemente (18) | 3 | 388 (242–616) | 358 (211–580) | 388 (242–616) | 389 (242–617) |
 | Zusammengesetzte Eingaben (10) | 2 | 174 (173–174) | 174 (155–193) | 169 (158–179) | 170 (158–181) |
 | Überlagerungen (9) | 1 (schwach) | 214 | 138 | 214 | 203 |
 | Navigation und Aufklapp-Struktur (12) | 2 | 203 (190–215) | 137 (133–140) | 229 (208–249) | 198 (190–205) |
@@ -33,7 +33,7 @@ Zeilen: Mittelwert je Art mal Anzahl, Spanne aus kleinstem und größtem Messwer
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | input-text | einfach | 0 | 616 | 580 | 616 | 617 |
 | button | einfach | 0 | 242 | 211 | 242 | 242 |
-| input-checkbox | einfach | 0 | 298 | 281 | 305 | 306 |
+| input-checkbox | einfach | 0 | 305 | 283 | 307 | 308 |
 | combobox | eingabe | 0 | 174 | 193 | 179 | 181 |
 | tag-input | eingabe | 378 | 173 | 155 | 158 | 158 |
 | dialog | overlay | 0 | 214 | 138 | 214 | 203 |
@@ -43,7 +43,7 @@ Zeilen: Mittelwert je Art mal Anzahl, Spanne aus kleinstem und größtem Messwer
 | calendar | datum | 475 | 423 | 227 | 449 | 473 |
 | alert | ruhe | 0 | 100 | 65 | 100 | 100 |
 | card | ruhe | 0 | 98 | 54 | 98 | 98 |
-| **Summe (12)** |  | 853 | 3444 | 2747 | 3435 | 3390 |
+| **Summe (12)** |  | 853 | 3451 | 2749 | 3437 | 3392 |
 | gemeinsame Hilfen (einmalig) |  | 0 | 119 | 122 | 127 | 125 |
 
 Ohne Leer- und Kommentarzeilen, einheitlich formatiert. Wiederverwendete Bausteine (etwa Dialog und Blätterung in der Tabelle) zählen nur bei ihrer eigenen Komponente.
@@ -53,18 +53,18 @@ Ohne Leer- und Kommentarzeilen, einheitlich formatiert. Wiederverwendete Baustei
 | Komponente | Fink | KoliBri ohne Lazy-Loader | React Aria | Lion | Ark UI | Base UI |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | input-text | 51,0 | 63,6 | 36,1 | 26,1 | 39,2 | 45,2 |
-| button | 32,1 | 52,2 | 19,0 | 7,6 | 22,4 | 30,1 |
-| input-checkbox | 46,7 | 61,9 | 35,8 | 29,0 | 39,9 | 44,6 |
-| combobox | 49,5 | 63,9 | 64,5 | 56,1 | 49,1 | 61,8 |
-| tag-input | 52,7 | – | 61,3 | 30,0 | 40,2 | 46,3 |
-| dialog | 33,1 | 52,7 | 24,7 | 14,0 | 34,4 | 36,7 |
-| tabs | 31,2 | 53,2 | 35,4 | 7,2 | 26,6 | 35,5 |
-| pagination | 51,3 | 63,9 | 13,5 | 5,3 | 24,8 | 29,2 |
+| button | 32,1 | 52,2 | 19,0 | 7,6 | 22,5 | 30,1 |
+| input-checkbox | 46,7 | 61,9 | 35,8 | 29,0 | 40,0 | 44,7 |
+| combobox | 49,6 | 63,9 | 64,5 | 56,1 | 49,1 | 61,8 |
+| tag-input | 52,8 | – | 61,4 | 30,0 | 40,2 | 46,3 |
+| dialog | 33,2 | 52,7 | 24,8 | 14,0 | 34,4 | 36,7 |
+| tabs | 31,3 | 53,2 | 35,5 | 7,2 | 26,7 | 35,5 |
+| pagination | 51,3 | 63,9 | 13,5 | 5,4 | 24,9 | 29,2 |
 | table-stateful | 72,9 | 93,8 | 75,8 | 19,9 | 41,7 | 41,7 |
 | calendar | 35,1 | – | 36,6 | 20,9 | 43,4 | 5,3 |
-| alert | 30,1 | 51,5 | 13,2 | 5,0 | 22,1 | 28,8 |
-| card | 31,2 | 52,8 | 13,0 | 4,8 | 21,9 | 28,7 |
-| **alle auf einer Seite** | 138,4 | 120,8 | 133,9 | 80,0 | 94,1 | 81,4 |
+| alert | 30,1 | 51,5 | 13,2 | 5,0 | 22,1 | 28,9 |
+| card | 31,3 | 52,8 | 13,0 | 4,8 | 22,0 | 28,7 |
+| **alle auf einer Seite** | 138,6 | 120,9 | 134,0 | 80,0 | 94,2 | 81,4 |
 | Grundlast (leere Seite) | 181,5 | 136,9 | 68,6 | 7,3 | 68,5 | 67,7 |
 
 ## Prüfungen: in allen drei Läufen bestanden
@@ -72,14 +72,14 @@ Ohne Leer- und Kommentarzeilen, einheitlich formatiert. Wiederverwendete Baustei
 | Komponente | Fink | KoliBri | React Aria | Lion | Ark UI | Base UI |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | input-text | 29/33 | 29/33 | 33/33 | 33/33 | 33/33 | 33/33 |
-| button | 13/15 | 13/15 | 15/15 | 15/15 | 15/15 | 15/15 |
+| button | 13/16 | 13/16 | 16/16 | 15/16 | 16/16 | 16/16 |
 | input-checkbox | 16/20 | 16/20 | 20/20 | 20/20 | 20/20 | 20/20 |
 | combobox | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 | 15/16 |
-| tag-input | 9/11 | – | 11/11 | 11/11 | 11/11 | 11/11 |
+| tag-input | 10/11 | – | 11/11 | 11/11 | 11/11 | 11/11 |
 | dialog | 11/11 | 11/11 | 11/11 | 11/11 | 11/11 | 11/11 |
 | tabs | 13/15 | 13/15 | 15/15 | 15/15 | 15/15 | 15/15 |
 | pagination | 10/11 | 10/11 | 11/11 | 11/11 | 11/11 | 11/11 |
-| table-stateful | 17/17 | 17/17 | 14/17 (2 wechselnd) | 17/17 | 17/17 | 17/17 |
+| table-stateful | 17/17 | 17/17 | 15/17 (1 wechselnd) | 17/17 | 17/17 | 17/17 |
 | calendar | 14/14 | – | 14/14 | 14/14 | 14/14 | 14/14 |
 | alert | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 |
 | card | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 |
@@ -92,6 +92,7 @@ Ohne Leer- und Kommentarzeilen, einheitlich formatiert. Wiederverwendete Baustei
 | input-text | onBlur auch beim Verlassen von einem Knopf des Bausteins aus | 0 von 3 | 0 von 3 |
 | input-text | infoPopover: Name des Felds bleibt | 0 von 3 | 0 von 3 |
 | input-text | syncValueBySelector überträgt den Wert | 0 von 3 | 0 von 3 |
+| button | type submit überträgt name und value | 0 von 3 | 0 von 3 |
 | button | inline hebt die Mindestgröße von 44 Pixeln auf | 0 von 3 | 0 von 3 |
 | button | syncValueBySelector überträgt beim Klick | 0 von 3 | 0 von 3 |
 | input-checkbox | onClick beim Klick | 0 von 3 | 0 von 3 |
@@ -99,7 +100,6 @@ Ohne Leer- und Kommentarzeilen, einheitlich formatiert. Wiederverwendete Baustei
 | input-checkbox | infoPopover: Name des Kästchens bleibt | 0 von 3 | 0 von 3 |
 | input-checkbox | syncValueBySelector überträgt den Wert | 0 von 3 | 0 von 3 |
 | tag-input | Enter übernimmt, meldet finkChange und sagt an | – | 0 von 3 |
-| tag-input | Komma übernimmt, Schreibweise folgt dem Vorschlag | – | 0 von 3 |
 | tabs | hideLabel nachträglich gesetzt: Tooltip bei Fokus | 0 von 3 | 0 von 3 |
 | tabs | Fokus ist im Hochkontrastmodus sichtbar | 0 von 3 | 0 von 3 |
 | pagination | aktuelle Seite trägt aria-current am Knopf | 0 von 3 | 0 von 3 |
@@ -107,7 +107,7 @@ Ohne Leer- und Kommentarzeilen, einheitlich formatiert. Wiederverwendete Baustei
 ## Abweichungen der Nachbauten
 
 - input-text: `infoPopover` als reiner Text statt Markdown; Icon-Schrift bringt die Anwendung mit (in den KB der Nachbauten nicht enthalten); `on` nur als Rückrufe ohne DOM-Ereignisse am Host; `msg` mit Zeichen statt Icon; `variant` nur als CSS-Klasse; Lion: Tooltips ohne Pfeil und Kollisionsvermeidung, `selectionStart`/`selectionEnd` als Eigenschaften.
-- button: Ark UI hat keinen Knopf-Baustein (nur die Fabrik `ark.button`). input-checkbox: bei Base UI natives Kästchen in `Field`, weil dessen Checkbox über ein `span` bedient wird.
+- button: Ark UI hat keinen Knopf-Baustein (nur die Fabrik `ark.button`). Lion sendet über einen eigenen Hilfsknopf ohne `name` und `value`, beide fehlen in den Formulardaten (Prüfung nicht bestanden). input-checkbox: bei Base UI natives Kästchen in `Field`, weil dessen Checkbox über ein `span` bedient wird.
 - combobox: Base UI springt mit Pos1/Ende nicht in der Liste (Prüfung nicht bestanden). Bei Base UI und Lion öffnet das erste Pfeil-ab nur; bei Base UI läuft der Umbruch über das Eingabefeld.
 - tag-input: Base UI mit eigener Liste, weil die Tag-Teile an das eigene Eingabefeld gebunden sind.
 - table-stateful: Lion, Ark UI und Base UI haben keinen Tabellen-Baustein, die Tabelle ist selbst gebaut. React Aria nutzt das Grid-Muster: Pfeiltasten wandern über Zeilen statt zwischen den Auswahlfeldern (Prüfung nicht bestanden), Feldnamen tragen den Zeilenkopf angehängt. Die Prüfungen zu Auswahl und Blättern schlagen gelegentlich fehl (Ursache nicht belegt).
@@ -121,12 +121,13 @@ KoliBri ohne Fink scheitert an denselben Prüfungen wie Fink. Nur die Fehler an 
 - `_infoPopover` (input-text, input-checkbox): Der Info-Knopf liegt im `<label>` und wird Teil des Namens, etwa „Vorname Info“. Öffnen und Schließen funktionieren.
 - `_hideLabel` nachträglich gesetzt (input-text, input-checkbox, tabs): Der Tooltip bleibt aus. Beim ersten Aufbau gesetzt, erscheint er.
 - `_syncValueBySelector` (button, input-text, input-checkbox): wirkt nur im experimentellen Modus, so ist es in KoliBri dokumentiert.
+- button: `type="submit"` löst das Absenden ohne den Knopf als Auslöser aus, `_name` und `_value` fehlen in den Formulardaten.
 - button: `_inline` hebt die Mindesthöhe von 44 Pixeln nicht auf.
 - input-checkbox: `onClick` wird nie aufgerufen, weder mit der Maus noch mit der Tastatur.
 - input-text: Beim Verlassen vom `smartButton` aus feuert kein `onBlur`.
 - pagination: `aria-current="page"` sitzt auf einem umschließenden `div`, nicht auf dem Knopf.
 - tabs: Im Hochkontrastmodus sieht der Fokus auf dem gewählten Tab aus wie die Auswahl.
-- fink-tag-input: Folgt Enter oder Komma sofort auf die Eingabe, bleibt der Text im Feld stehen. Ab 20 ms Pause wird geleert.
+- fink-tag-input: Folgt Enter oder Komma sofort auf die Eingabe, bleibt der Text zeitweise im Feld stehen (28.12.2026: 21 von 40 Wiederholungen). Ab 20 ms Pause wird geleert.
 
 ## Grenzen der Aussage
 

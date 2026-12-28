@@ -475,21 +475,22 @@ export const headless: Record<string, string> = {
 	Befund: 'Finding',
 	Prüfungen: 'Checks',
 	'Wo KoliBri und Fink durchfallen': 'Where KoliBri and Fink fail',
-	'KoliBri ohne Fink besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}. Fink scheitert an denselben Prüfungen wie KoliBri und zusätzlich an der eigenen Tag-Eingabe. Alle Fehlschläge treten in allen drei Läufen auf.':
-		'Plain KoliBri passes {{kb}} of {{ka}} checks, Fink {{fb}} of {{fa}}. Fink fails the same checks as KoliBri and, in addition, its own tag input. All failures occur in all three runs.',
+	'KoliBri ohne Fink besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}. Fink scheitert an denselben Prüfungen wie KoliBri und zusätzlich an der eigenen Tag-Eingabe. Die gemeinsamen Fehlschläge treten in allen drei Läufen auf, der Fehler der Tag-Eingabe nur zeitweise.':
+		'Plain KoliBri passes {{kb}} of {{ka}} checks, Fink {{fb}} of {{fa}}. Fink fails the same checks as KoliBri and, in addition, its own tag input. The shared failures occur in all three runs, the tag input fault only some of the time.',
 	'Der Info-Knopf wird Teil des Feldnamens, etwa „Vorname Info“, weil er im label-Element liegt.':
 		'The info button becomes part of the field name, for example “Vorname Info”, because it sits inside the label element.',
 	'Wird _hideLabel nachträglich gesetzt, erscheint kein Tooltip.': 'When _hideLabel is set after the first render, no tooltip appears.',
 	'_syncValueBySelector überträgt den Wert nur im experimentellen Modus (so dokumentiert).':
 		'_syncValueBySelector transfers the value only in experimental mode (documented that way).',
+	'name und value kommen beim Absenden nicht im Formular an.': 'name and value do not reach the form on submit.',
 	'_inline hebt die Mindesthöhe von 44 Pixeln nicht auf.': '_inline does not lift the minimum height of 44 pixels.',
 	'onClick wird nie aufgerufen, weder mit der Maus noch mit der Tastatur.': 'onClick is never called, neither by mouse nor by keyboard.',
 	'Verlässt der Fokus das Feld über den Knopf im Feld, fehlt onBlur.': 'When focus leaves the field via the button inside it, onBlur is missing.',
 	'Im Hochkontrastmodus sieht der Fokus auf dem gewählten Reiter aus wie die Auswahl.':
 		'In forced colours, focus on the selected tab looks like the selection.',
 	'aria-current sitzt auf einem umschließenden div statt auf dem Knopf.': 'aria-current sits on a wrapping div instead of the button.',
-	'Folgt Enter oder Komma sofort auf die Eingabe, bleibt der Text im Feld stehen. Das ist ein Fehler von Fink, nicht von KoliBri.':
-		'When Enter or comma follows the input immediately, the text stays in the field. This is a defect of Fink, not of KoliBri.',
+	'Folgt Enter oder Komma sofort auf die Eingabe, bleibt der Text zeitweise im Feld stehen (in 21 von 40 Wiederholungen). Das ist ein Fehler von Fink, nicht von KoliBri.':
+		'If Enter or a comma follows typing immediately, the text sometimes stays in the field (in 21 of 40 repetitions). This is a fault in Fink, not in KoliBri.',
 	'Überlagerungen, Datensammlungen und Datumswahl haben nur je einen Messwert. Bei den einfachen Elementen enthält input-text die gemeinsame Formularlogik, was den Mittelwert eher anhebt. Die KB sind der Zuwachs gegenüber der leeren Seite, linear aus dem Zuwachs je Baustein gerechnet und eher zu hoch. Die leere Seite kommt dazu, bei Fink {{fink}} KB, bei React Aria {{aria}} KB.':
 		'Overlays, data collections and date picking have only one measurement each. Among the simple elements, input-text carries the shared form logic, which tends to raise the mean. KB figures are the increase over the empty page, extrapolated linearly from the increase per block, and tend to be too high. The empty page comes on top, {{fink}} KB for Fink, {{aria}} KB for React Aria.',
 	'Eigene Codezeilen je Komponente': 'Own lines of code per component',
@@ -499,11 +500,11 @@ export const headless: Record<string, string> = {
 	Zusammen: 'Total',
 	'Prüfungen: in allen drei Läufen bestanden': 'Checks: passed in all three runs',
 	'Befunde und Abweichungen': 'Findings and deviations',
-	'Headless: React Aria führt die Tabelle als Raster, Pfeiltasten wandern über Zeilen; zwei Prüfungen zu Auswahl und Blättern schwanken zwischen den Läufen. Base UI springt in der Combobox mit Pos1 und Ende nicht in der Liste. Lion, Ark UI und Base UI haben keinen Tabellen-Baustein.':
-		'Headless: React Aria treats the table as a grid, arrow keys move across rows; two checks on selection and paging vary between runs. Base UI’s combobox does not jump within the list with Home and End. Lion, Ark UI and Base UI have no table building block.',
+	'Headless: React Aria führt die Tabelle als Raster, Pfeiltasten wandern über Zeilen; die Prüfung zum Blättern schwankt zwischen den Läufen, in früheren Läufen auch die zur Auswahl. Base UI springt in der Combobox mit Pos1 und Ende nicht in der Liste. Bei Lion kommen name und value des Knopfs beim Absenden nicht im Formular an. Lion, Ark UI und Base UI haben keinen Tabellen-Baustein.':
+		'Headless: React Aria treats the table as a grid, arrow keys move across rows; the paging check varies between runs, in earlier runs the selection check did too. Base UI’s combobox does not jump within the list with Home and End. With Lion, the button’s name and value do not reach the form on submit. Lion, Ark UI and Base UI have no table building block.',
 	'Grenzen: Die Prüfungen stammen aus dem Experiment und erlauben an einzelnen Stellen Toleranzen je Basis. Nur Chromium, keine Screenreader. Fink und dieser Bericht entstehen im Umfeld des KoliBri-Teams.':
 		'Limits: the checks were written within the experiment and allow tolerances per base in places. Chromium only, no screen readers. Fink and this report are produced in the orbit of the KoliBri team.',
-	'Mit vollem Funktionsumfang liegt der Nachbau aller {{alle}} Komponenten auf einer Headless-Basis bei geschätzt {{min}} bis {{max}} eigenen Zeilen, der KoliBri-Weg heute bei {{fink}}. Lion braucht am wenigsten eigenen Code. Beim Gewicht lädt die Seite mit den {{anzahl}} nachgebauten Komponenten auf jeder Headless-Basis weniger als mit Fink. Der Vorsprung kommt bei React Aria nur aus der kleineren leeren Seite: Je weiterem Baustein wächst React Aria stärker als Fink.':
-		'With the full feature set, rebuilding all {{alle}} components on a headless base takes an estimated {{min}} to {{max}} own lines, against {{fink}} on the KoliBri path today. Lion needs the least own code. By weight, the page with the {{anzahl}} rebuilt components loads less on every headless base than with Fink. For React Aria that lead comes only from the smaller empty page: with each further block React Aria grows more than Fink.',
+	'Mit vollem Funktionsumfang liegt der Nachbau aller {{alle}} Komponenten auf einer Headless-Basis bei geschätzt {{min}} bis {{max}} eigenen Zeilen, der KoliBri-Weg heute bei {{fink}}. Lion braucht am wenigsten eigenen Code. Beim Gewicht lädt die Seite mit den {{anzahl}} nachgebauten Komponenten auf jeder Headless-Basis weniger als mit Fink. Der Vorsprung kommt bei React Aria fast nur aus der kleineren leeren Seite; je weiterem Baustein wächst React Aria stärker als Fink.':
+		'With the full feature set, rebuilding all {{alle}} components on a headless base takes an estimated {{min}} to {{max}} own lines, against {{fink}} on the KoliBri path today. Lion needs the least own code. By weight, the page with the {{anzahl}} rebuilt components loads less on every headless base than with Fink. For React Aria that lead comes almost entirely from the smaller empty page; with each further block React Aria grows more than Fink.',
 	'Frühere Stichprobe mit Teilumfang (Code- und Aufwandszahlen überholt)': 'Earlier sample with a partial feature set (code and effort figures superseded)',
 };
