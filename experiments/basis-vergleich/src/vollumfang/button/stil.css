@@ -1,0 +1,85 @@
+.bt {
+	display: inline-block;
+	font-family: var(--fink-font-family);
+}
+
+.bt--allein {
+	display: block;
+}
+
+.bt-anker {
+	display: inline-block;
+}
+
+.bt-knopf {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--fink-space-1);
+	min-width: 44px;
+	min-height: 44px;
+	padding: var(--fink-space-2) var(--fink-space-3);
+	border: var(--fink-border-width) solid var(--fink-color-primary);
+	border-radius: var(--fink-radius-sm);
+	background: var(--fink-color-light);
+	color: var(--fink-color-primary);
+	font: inherit;
+	cursor: pointer;
+}
+
+.bt--primary .bt-knopf {
+	background: var(--fink-color-primary);
+	color: var(--fink-color-light);
+}
+
+.bt--secondary .bt-knopf {
+	border-color: var(--fink-color-subtle);
+	color: var(--fink-color-text);
+}
+
+.bt--danger .bt-knopf {
+	border-color: var(--fink-color-danger);
+	color: var(--fink-color-danger);
+}
+
+.bt--ghost .bt-knopf {
+	border-color: transparent;
+	background: transparent;
+}
+
+.bt--inline .bt-knopf {
+	min-height: 24px;
+	padding: 0 var(--fink-space-1);
+}
+
+.bt-zeile {
+	display: flex;
+	align-items: center;
+	gap: var(--fink-space-2);
+}
+
+.bt--ohne-label .bt-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.bt-knopf:is(:disabled, [aria-disabled='true']) {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.bt-knopf:focus-visible {
+	outline: 3px solid var(--fink-color-primary);
+	outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+	.bt-knopf:focus-visible {
+		outline: 3px solid Highlight;
+	}
+}

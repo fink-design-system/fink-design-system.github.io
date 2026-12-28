@@ -21,6 +21,8 @@ const NACHBAU = { 'react-aria': 'React Aria', lion: 'Lion', ark: 'Ark UI', 'base
 const NAMEN = { fink: 'Fink', kolibri: 'KoliBri ohne Lazy-Loader', ...NACHBAU };
 const KOMPONENTEN = [
 	['input-text', 'einfach'],
+	['button', 'einfach'],
+	['input-checkbox', 'einfach'],
 	['combobox', 'eingabe'],
 	['tag-input', 'eingabe', 'tagInput'],
 	['dialog', 'overlay'],
@@ -134,7 +136,7 @@ const spaltenBasen = Object.keys(NACHBAU);
 const tZeilen = tabelle(
 	['Komponente', 'Art', 'Fink', ...Object.values(NACHBAU)],
 	KOMPONENTEN.map(([k, art]) => [k, art, code[k].fink, ...spaltenBasen.map((v) => code[k][v])]).concat([
-		['**Summe (10)**', '', ...['fink', ...spaltenBasen].map((v) => KOMPONENTEN.reduce((n, [k]) => n + code[k][v], 0))],
+		[`**Summe (${KOMPONENTEN.length})**`, '', ...['fink', ...spaltenBasen].map((v) => KOMPONENTEN.reduce((n, [k]) => n + code[k][v], 0))],
 		['gemeinsame Hilfen (einmalig)', '', 0, ...spaltenBasen.map((v) => gemeinsam[v])],
 	]),
 );
@@ -199,7 +201,7 @@ writeFileSync(
 	resolve(root, 'VOLLUMFANG.md'),
 	`# Vergleich mit vollem Funktionsumfang
 
-Stand ${stand}. KoliBri 5.0.0, Fink 0.10.1. Zehn Komponenten auf vier Basen nachgebaut. Erzeugt mit \`node scripts/vollumfang-messen.mjs\` nach drei Prüfläufen.
+Stand ${stand}. KoliBri 5.0.0, Fink 0.10.1. Zwölf Komponenten auf vier Basen nachgebaut. Erzeugt mit \`node scripts/vollumfang-messen.mjs\` nach drei Prüfläufen.
 
 ## Hochrechnung auf ${gesamt} Komponenten
 
@@ -207,7 +209,7 @@ ${tHoch}
 
 Fink: 0 eigene Zeilen für die übernommenen KoliBri-Komponenten, die eigenen Fink-Komponenten sind schon vorhanden. KB je weiterem Baustein: ${de(finkZuwachs)}; bei ${gesamt} Bausteinen ${de(kb('input-text', 'fink') + finkZuwachs * (gesamt - 1), 0)} KB (Schätzung).
 
-Zeilen: Mittelwert je Art mal Anzahl, Spanne aus kleinstem und größtem Messwert. KB: linear aus dem Zuwachs zwischen „nur input-text“ und „alle zehn auf einer Seite“; das überschätzt eher, weil geteilter Code mit jeder Komponente weniger hinzukommt. Arten mit einem Messwert sind schwach belegt.
+Zeilen: Mittelwert je Art mal Anzahl, Spanne aus kleinstem und größtem Messwert. KB: linear aus dem Zuwachs zwischen „nur input-text“ und „alle zwölf auf einer Seite“; das überschätzt eher, weil geteilter Code mit jeder Komponente weniger hinzukommt. Arten mit einem Messwert sind schwach belegt.
 
 ## Je Art (Zeilen je Komponente: Mittel und Spanne)
 
