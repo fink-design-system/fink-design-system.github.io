@@ -92,7 +92,7 @@ export const kolibriEntries: CatalogEntry[] = [
 		tag: 'fink-button',
 		layer: 'kolibri',
 		icon: 'codicon codicon-debug-stop',
-		summary: t('Barrierefreier Button mit Varianten, Icons und Tooltip bei ausgeblendetem Label. Im Fink-Theme mit Pill-Form.'),
+		summary: t('Barrierefreier Button mit Varianten, Icons und Tooltip bei ausgeblendetem Label.'),
 		docsUrl: `${DOCS}/button`,
 		demos: [
 			{
@@ -108,10 +108,6 @@ export const kolibriEntries: CatalogEntry[] = [
 						<FinkButton _label={t('Deaktiviert')} _disabled />
 					</FinkStack>
 				),
-				code: `<FinkButton _label="Primär" _variant="primary" />
-<FinkButton _label="Sekundär" _variant="secondary" />
-<FinkButton _label="Löschen" _variant="danger" _icons="codicon codicon-trash" />
-<FinkButton _label="Einstellungen" _variant="ghost" _hideLabel _icons="codicon codicon-settings-gear" />`,
 			},
 		],
 	},
@@ -127,15 +123,6 @@ export const kolibriEntries: CatalogEntry[] = [
 			{
 				title: t('Formular mit Validierung'),
 				render: () => <FormDemo />,
-				code: `<FinkInputText
-  _label="Name der Organisation"
-  _required
-  _value={name}
-  _touched={touched}
-  _msg={invalid ? { _type: 'error', _description: 'Bitte mindestens 3 Zeichen eingeben.' } : undefined}
-  _on={{ onInput: (_e, value) => setName(String(value)), onBlur: () => setTouched(true) }}
-/>
-<FinkSingleSelect _label="Bundesland" _options={options} _value="BE" />`,
 			},
 		],
 	},
@@ -166,8 +153,6 @@ export const kolibriEntries: CatalogEntry[] = [
 						</FinkAlert>
 					</FinkStack>
 				),
-				code: `<FinkAlert _type="info" _variant="card" _label="Hinweis">Die Antragsfrist endet am 30.11.2026.</FinkAlert>
-<FinkAlert _type="warning" _variant="msg">Es fehlen noch zwei Nachweise.</FinkAlert>`,
 			},
 		],
 	},
@@ -190,10 +175,6 @@ export const kolibriEntries: CatalogEntry[] = [
 						<FinkBadge _label={t('Entwurf')} _color={tokens['color.mute'].light!} />
 					</FinkStack>
 				),
-				code: `import { tokens } from '@fink-ui/react';
-
-<FinkBadge _label="Digitalisierung" _color={tokens['color.primary'].light} />
-<FinkBadge _label="Klimaschutz" _color={tokens['color.success'].light} _icons="codicon codicon-globe" />`,
 			},
 		],
 	},
@@ -215,9 +196,6 @@ export const kolibriEntries: CatalogEntry[] = [
 						</FinkCard>
 					</div>
 				),
-				code: `<FinkCard _label="Förderprogramm Digitalisierung" _level={3} _hasCloser>
-  <p>Zuschüsse bis 50.000 € …</p>
-</FinkCard>`,
 			},
 		],
 	},
@@ -246,11 +224,6 @@ export const kolibriEntries: CatalogEntry[] = [
 						<div>{t('Eingang, Prüfung, Rückfrage – mit Zeitstempeln.')}</div>
 					</FinkTabs>
 				),
-				code: `<FinkTabs _label="Antragsdetails" _tabs={[{ _label: 'Übersicht' }, { _label: 'Dokumente' }, { _label: 'Verlauf' }]}>
-  <div>…</div>
-  <div>…</div>
-  <div>…</div>
-</FinkTabs>`,
 			},
 		],
 	},
@@ -281,18 +254,6 @@ export const kolibriEntries: CatalogEntry[] = [
 						}}
 					/>
 				),
-				code: `<FinkTableStateful
-  _label="Anträge"
-  _data={rows}
-  _headers={{
-    horizontal: [[
-      { label: 'Aktenzeichen', key: 'id', sortable: true },
-      { label: 'Antragsteller', key: 'name', sortable: true },
-      { label: 'Betrag', key: 'amount', textAlign: 'right', render: (_el, cell) => euro(cell.label) },
-      { label: 'Status', key: 'status' },
-    ]],
-  }}
-/>`,
 			},
 		],
 	},
@@ -308,10 +269,6 @@ export const kolibriEntries: CatalogEntry[] = [
 			{
 				title: t('Bestätigungsdialog'),
 				render: () => <DialogDemo />,
-				code: `const ref = useRef<HTMLKolDialogElement>(null);
-
-<FinkButton _label="Dialog öffnen" _on={{ onClick: () => ref.current?.openModal() }} />
-<FinkDialog ref={ref} _label="Antrag zurückziehen?" _variant="card">…</FinkDialog>`,
 			},
 		],
 	},
@@ -332,8 +289,6 @@ export const kolibriEntries: CatalogEntry[] = [
 						<FinkProgress _label={t('Vollständigkeit')} _value={3} _max={4} _unit="Schritte" _variant="cycle" />
 					</FinkStack>
 				),
-				code: `<FinkProgress _label="Upload" _value={64} _max={100} _unit="%" _variant="bar" />
-<FinkProgress _label="Vollständigkeit" _value={3} _max={4} _variant="cycle" />`,
 			},
 		],
 	},
@@ -356,7 +311,6 @@ export const kolibriEntries: CatalogEntry[] = [
 						<FinkAccordion _label={t('Welche Kosten sind förderfähig?')}>{t('Hard- und Software, Beratung sowie Schulungen.')}</FinkAccordion>
 					</FinkStack>
 				),
-				code: `<FinkAccordion _label="Wer ist antragsberechtigt?" _open>…</FinkAccordion>`,
 			},
 		],
 	},
@@ -378,7 +332,6 @@ export const kolibriEntries: CatalogEntry[] = [
 						<FinkAvatar _label={t('Ada Lovelace')} style={{ width: '4.5rem' }} />
 					</FinkStack>
 				),
-				code: `<FinkAvatar _label="Erika Mustermann" style={{ width: '2rem' }} />`,
 			},
 		],
 	},

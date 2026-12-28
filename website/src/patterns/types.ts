@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import type { CodeVariants } from '../site/CodeBlock';
 
 export type PatternCategory = 'Navigation & Struktur' | 'Suche & Daten' | 'Formulare & Eingabe' | 'Feedback & Status';
 
@@ -37,7 +36,7 @@ export interface PatternDefinition {
 	a11y: string[];
 	/** Vorbilder: Design System und dortiger Name. */
 	sources: Array<{ system: DesignSystemSource; name: string }>;
+	/** Live-Beispiel; den Code dazu erzeugt das Plugin in website/snippets daraus. */
 	demo: () => ReactNode;
-	code: CodeVariants;
 	plain?: boolean;
 }

@@ -1,8 +1,6 @@
-import { FinkGrid, FinkLink } from '@fink-ui/react';
+import { FinkButton, FinkCodeBlock, FinkGrid, FinkLink, type FinkCodeTab } from '@fink-ui/react';
+import { useState } from 'react';
 import { t } from '../i18n';
-
-/** Quellcode der Vorlagen im Repository der Bibliothek. */
-export const TEMPLATES_URL = 'https://github.com/fink-design-system/component-library/tree/develop/packages/create-app/templates';
 
 interface Starter {
 	id: string;
@@ -29,7 +27,30 @@ const starters: Starter[] = [
 	{ id: 'astro', title: 'Astro', summary: t('Statisches fink-*-HTML, registriert per Seiten-Script.') },
 ];
 
-const sampleUrl = (id: string) => `${import.meta.env.BASE_URL}samples/${id}/`;
+/** Live-Vorschau einer Vorlage. */
+export const sampleUrl = (id: string) => `${import.meta.env.BASE_URL}samples/${id}/`;
+
+/** Quellcode der Vorlage, aus der die Vorschau gebaut ist; er kommt aus dem installierten Paket @fink-ui/create-app. */
+function StarterSource({ id, title }: { id: string; title: string }) {
+	const [open, setOpen] = useState(false);
+	const [tabs, setTabs] = useState<FinkCodeTab[]>();
+	const toggle = () => {
+		setOpen(!open);
+		if (!tabs) void import('virtual:starters').then((module) => setTabs(module.default[id]));
+	};
+	return (
+		<>
+			<FinkButton
+				_label={open ? t('Code von {{name}} ausblenden', { name: title }) : t('Code von {{name}} anzeigen', { name: title })}
+				_icons="codicon codicon-code"
+				_variant="tertiary"
+				_ariaExpanded={open}
+				_on={{ onClick: toggle }}
+			/>
+			{open && tabs && <FinkCodeBlock _tabs={tabs} _maxHeight="32rem" />}
+		</>
+	);
+}
 
 /** Die Starter-Galerie ohne Seitenkopf – eingebettet in Getting Started. */
 export function StarterGallery() {
@@ -43,8 +64,8 @@ export function StarterGallery() {
 					<iframe className="starter-frame" src={sampleUrl(s.id)} title={t('Vorschau des Starters {{name}}', { name: s.title })} loading="lazy" />
 					<span className="starter-links">
 						<FinkLink _href={sampleUrl(s.id)} _label={t('In neuem Tab öffnen')} _target="_blank" />
-						<FinkLink _href={`${TEMPLATES_URL}/${s.id}`} _label={t('Quellcode')} _target="_blank" />
 					</span>
+					<StarterSource id={s.id} title={s.title} />
 				</article>
 			))}
 		</FinkGrid>

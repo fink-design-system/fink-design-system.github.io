@@ -16,5 +16,6 @@ export const starters: Record<string, string> = {
 	'Statisches fink-*-HTML, registriert per Seiten-Script.': 'Static fink-* HTML, registered by a page script.',
 	'Vorschau des Starters {{name}}': 'Preview of the {{name}} starter',
 	'In neuem Tab öffnen': 'Open in new tab',
-	Quellcode: 'Source code',
+	'Code von {{name}} anzeigen': 'Show {{name}} code',
+	'Code von {{name}} ausblenden': 'Hide {{name}} code',
 };

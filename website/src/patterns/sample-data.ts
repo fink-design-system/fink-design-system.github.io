@@ -51,7 +51,7 @@ export const people: Person[] = first.map((name, i) => ({
 export interface Article {
 	id: string;
 	title: string;
-	category: 'Antrag' | 'Konto' | 'Zahlung' | 'Technik';
+	category: string;
 	excerpt: string;
 	minutes: number;
 }
@@ -60,78 +60,84 @@ export const articles: Article[] = [
 	{
 		id: 'a1',
 		title: t('Antrag stellen: Schritt für Schritt'),
-		category: 'Antrag',
+		category: t('Antrag'),
 		excerpt: t('So reichen Sie Ihren Antrag online ein – mit Checkliste der nötigen Unterlagen.'),
 		minutes: 4,
 	},
 	{
 		id: 'a2',
 		title: t('Welche Nachweise brauche ich?'),
-		category: 'Antrag',
+		category: t('Antrag'),
 		excerpt: t('Übersicht über Nachweise je Förderprogramm und erlaubte Dateiformate.'),
 		minutes: 3,
 	},
 	{
 		id: 'a3',
 		title: t('Antragsfrist verpasst – was nun?'),
-		category: 'Antrag',
+		category: t('Antrag'),
 		excerpt: t('Wann eine Fristverlängerung möglich ist und wie Sie sie beantragen.'),
 		minutes: 2,
 	},
 	{
 		id: 'a4',
 		title: t('Passwort zurücksetzen'),
-		category: 'Konto',
+		category: t('Konto'),
 		excerpt: t('Neues Passwort per E-Mail-Link festlegen, auch ohne Zugriff auf das alte.'),
 		minutes: 2,
 	},
 	{
 		id: 'a5',
 		title: t('Zwei-Faktor-Anmeldung einrichten'),
-		category: 'Konto',
+		category: t('Konto'),
 		excerpt: t('Konto zusätzlich mit einer Authenticator-App schützen.'),
 		minutes: 5,
 	},
-	{ id: 'a6', title: t('E-Mail-Adresse ändern'), category: 'Konto', excerpt: t('Neue Adresse eintragen und per Bestätigungslink verifizieren.'), minutes: 2 },
+	{
+		id: 'a6',
+		title: t('E-Mail-Adresse ändern'),
+		category: t('Konto'),
+		excerpt: t('Neue Adresse eintragen und per Bestätigungslink verifizieren.'),
+		minutes: 2,
+	},
 	{
 		id: 'a7',
 		title: t('Wann wird die Förderung ausgezahlt?'),
-		category: 'Zahlung',
+		category: t('Zahlung'),
 		excerpt: t('Auszahlung nach Bewilligung und Mittelabruf – mit typischen Zeiträumen.'),
 		minutes: 3,
 	},
 	{
 		id: 'a8',
 		title: t('Bankverbindung ändern'),
-		category: 'Zahlung',
+		category: t('Zahlung'),
 		excerpt: t('IBAN aktualisieren; Änderungen gelten ab der nächsten Auszahlung.'),
 		minutes: 2,
 	},
 	{
 		id: 'a9',
 		title: t('Unterstützte Browser'),
-		category: 'Technik',
+		category: t('Technik'),
 		excerpt: t('Das Portal funktioniert mit aktuellen Versionen von Firefox, Chrome, Edge und Safari.'),
 		minutes: 1,
 	},
 	{
 		id: 'a10',
 		title: t('Upload schlägt fehl'),
-		category: 'Technik',
+		category: t('Technik'),
 		excerpt: t('Häufige Ursachen: Dateigröße über 10 MB, nicht erlaubtes Format, Verbindungsabbruch.'),
 		minutes: 2,
 	},
 	{
 		id: 'a11',
 		title: t('Barrierefreie Nutzung'),
-		category: 'Technik',
+		category: t('Technik'),
 		excerpt: t('Tastaturbedienung, Screenreader-Unterstützung und Leichte Sprache.'),
 		minutes: 3,
 	},
 	{
 		id: 'a12',
 		title: t('Bescheid herunterladen'),
-		category: 'Antrag',
+		category: t('Antrag'),
 		excerpt: t('Bescheide liegen als PDF im Postfach und bleiben 10 Jahre abrufbar.'),
 		minutes: 1,
 	},

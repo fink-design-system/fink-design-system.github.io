@@ -5,7 +5,7 @@ webbasierten Ansatz sind alle Komponenten robust wiederverwendbar: semantisch, i
 
 Dieses Repository enthält die Doku-Website ([fink-design-system.github.io](https://fink-design-system.github.io/)).
 Die Komponenten kommen aus npm. Die Starter-Galerie der Website baut die acht Vorlagen von
-[`@fink-ui/create-app`](https://github.com/fink-design-system/component-library/tree/develop/packages/create-app)
+[`@fink-ui/create-app`](https://www.npmjs.com/package/@fink-ui/create-app)
 (`website/scripts/build-samples.mjs`).
 
 | Ordner                 | Inhalt                                                                                                      |

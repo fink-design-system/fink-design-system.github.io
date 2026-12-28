@@ -1,6 +1,6 @@
 import { FinkCodeBlock, FinkLink, FinkPageHeader, type FinkCodeTab } from '@fink-ui/react';
 import { t } from '../i18n';
-import { StarterGallery, TEMPLATES_URL } from './Starters';
+import { sampleUrl, StarterGallery } from './Starters';
 
 const quickStart: FinkCodeTab[] = [
 	{
@@ -380,7 +380,7 @@ export function GettingStarted() {
 				<ul className="prose">
 					{templates.map(([id, label]) => (
 						<li key={id}>
-							<code>{id}</code> – <FinkLink _href={`${TEMPLATES_URL}/${id}`} _label={label} _target="_blank" />
+							<code>{id}</code> – <FinkLink _href={sampleUrl(id)} _label={label} _target="_blank" />
 						</li>
 					))}
 				</ul>
@@ -430,7 +430,7 @@ export function GettingStarted() {
 						{entry.samples.map(([label, path], index) => (
 							<span key={path}>
 								{index > 0 && ', '}
-								<FinkLink _href={`${TEMPLATES_URL}/${path}`} _label={label} _target="_blank" />
+								<FinkLink _href={sampleUrl(path)} _label={label} _target="_blank" />
 							</span>
 						))}
 					</p>
