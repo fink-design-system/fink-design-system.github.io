@@ -1,0 +1,24 @@
+import { arkSeite } from '../../stichprobe/geruest-ark';
+import { Textfeld } from '../input-text/ark';
+import { Anwendung } from './generisch';
+import { Anwendung as Feld } from './react';
+import { Baustein as B_alert } from '../alert/ark';
+import { Baustein as B_card } from '../card/ark';
+import { Baustein as B_pagination } from '../pagination/ark';
+import { Baustein as B_tabs } from '../tabs/ark';
+import { Baustein as B_dialog } from '../dialog/ark';
+import { Baustein as B_combobox } from '../combobox/ark';
+import { Baustein as B_tagInput } from '../tag-input/ark';
+import { Baustein as B_calendar } from '../calendar/ark';
+import { Baustein as B_tableStateful } from '../table-stateful/ark';
+import { pruef as alert } from './pruef/alert';
+import { pruef as card } from './pruef/card';
+import { pruef as pagination } from './pruef/pagination';
+import { pruef as tabs } from './pruef/tabs';
+import { pruef as dialog } from './pruef/dialog';
+import { pruef as combobox } from './pruef/combobox';
+import { pruef as tagInput } from './pruef/tag-input';
+import { pruef as calendar } from './pruef/calendar';
+import { pruef as tableStateful } from './pruef/table-stateful';
+
+arkSeite('Baustein', '', <><Feld feld={(p, expert) => <Textfeld {...(p as any)}>{expert}</Textfeld>} /><Anwendung pruef={alert} baustein={B_alert as any} /><Anwendung pruef={card} baustein={B_card as any} /><Anwendung pruef={pagination} baustein={B_pagination as any} /><Anwendung pruef={tabs} baustein={B_tabs as any} /><Anwendung pruef={dialog} baustein={B_dialog as any} /><Anwendung pruef={combobox} baustein={B_combobox as any} /><Anwendung pruef={tagInput} baustein={B_tagInput as any} /><Anwendung pruef={calendar} baustein={B_calendar as any} /><Anwendung pruef={tableStateful} baustein={B_tableStateful as any} /></>);

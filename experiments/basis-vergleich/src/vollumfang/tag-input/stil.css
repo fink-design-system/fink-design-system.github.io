@@ -1,0 +1,35 @@
+.ti {
+	display: grid;
+	gap: var(--fink-space-2);
+	font-family: var(--fink-font-family);
+	color: var(--fink-color-text);
+}
+
+.ti-liste {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--fink-space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ti-tag {
+	display: inline-flex;
+	gap: var(--fink-space-1);
+	align-items: center;
+	padding-inline-start: var(--fink-space-3);
+	border: var(--fink-border-width) solid var(--fink-color-subtle);
+	border-radius: var(--fink-radius-lg);
+}
+
+.ti-tag:focus-visible {
+	outline: 3px solid var(--fink-color-primary);
+	outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+	.ti-tag:focus-visible {
+		outline-color: Highlight;
+	}
+}

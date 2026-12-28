@@ -79,10 +79,10 @@ const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'EN-30
  * Keine axe-Funde im aktuellen Zustand (WCAG 2.2 AA, EN 301 549, best-practice). Regeln, die axe nicht
  * abschließend beurteilen kann, sind kein Fund, werden aber als Hinweis an die Prüfung gehängt.
  */
-export async function axeSauber(page: Page, zustand: string) {
+export async function axeSauber(page: Page, zustand: string, ohne: string[] = []) {
 	// Eingeschwungenen Zustand prüfen: CSS-Übergänge nach einem Klick (bis 0,5 s) abwarten, für alle Basen gleich.
 	await page.waitForTimeout(600);
-	const result = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
+	const result = await new AxeBuilder({ page }).withTags(AXE_TAGS).disableRules(ohne).analyze();
 	expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`), `axe-Funde im Zustand „${zustand}“`).toEqual([]);
 	if (result.incomplete.length > 0) {
 		test.info().annotations.push({ type: 'hinweis', description: `axe nicht abschließend beurteilt („${zustand}“): ${result.incomplete.map((r) => r.id).join(', ')}` });

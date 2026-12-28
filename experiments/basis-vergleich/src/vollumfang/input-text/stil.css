@@ -1,0 +1,174 @@
+/* Gestaltung des Textfelds aus den Fink-Tokens, für alle vier Basen dieselbe. */
+.tf {
+	display: grid;
+	gap: var(--fink-space-1);
+	font-family: var(--fink-font-family);
+	color: var(--fink-color-text);
+}
+
+.tf > div:not(.tf-zeile, [data-tf]),
+.tf .input-group {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--fink-space-1);
+}
+
+.tf .tf-kopf,
+.tf [data-tf='before'],
+.tf [data-tf='prefix'],
+.tf [data-tf='suffix'] {
+	display: flex;
+	gap: var(--fink-space-2);
+	align-items: center;
+}
+
+.tf-label,
+.tf [slot='label'] {
+	font-weight: var(--fink-font-weight-medium);
+}
+
+.tf--ohne-label .tf-label,
+.tf--ohne-label [slot='label'],
+.tf-nurlesen {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Pflichtzeichen nur fürs Auge: die Pflicht selbst meldet das Feld. */
+.tf--pflicht .tf-label::after,
+.tf--pflicht [slot='label']::after {
+	content: '*' / '';
+}
+
+.tf-label kbd,
+.tf [slot='label'] kbd {
+	margin-inline-start: var(--fink-space-1);
+}
+
+.tf-hinweis,
+.tf-zaehler {
+	display: block;
+	color: var(--fink-color-subtle);
+	font-size: var(--fink-type-scale-sm);
+}
+
+.tf-zaehler--zuviel {
+	color: var(--fink-color-danger);
+	font-weight: var(--fink-font-weight-bold);
+}
+
+.tf .tf-zeile,
+.tf .input-group__container {
+	display: flex;
+	gap: var(--fink-space-2);
+	align-items: center;
+	width: auto;
+}
+
+.tf-anker,
+.tf .input-group__input {
+	display: flex;
+	flex: 1;
+	min-width: 0;
+}
+
+.tf-anker:has(> .tf-knopf) {
+	flex: none;
+}
+
+.tf-eingabe {
+	flex: 1;
+	width: 100%;
+	min-width: 0;
+	box-sizing: border-box;
+	min-height: 44px;
+	padding: var(--fink-space-2) var(--fink-space-3);
+	border: var(--fink-border-width) solid var(--fink-color-subtle);
+	border-radius: var(--fink-radius-sm);
+	background: var(--fink-color-light);
+	color: var(--fink-color-text);
+	font: inherit;
+}
+
+.tf-eingabe[type='search']::-webkit-search-cancel-button {
+	display: none;
+}
+
+.tf-eingabe[aria-invalid='true'] {
+	border: 2px solid var(--fink-color-danger);
+}
+
+.tf-eingabe:disabled {
+	opacity: 0.5;
+}
+
+.tf-eingabe:read-only {
+	border-style: dashed;
+}
+
+.tf-eingabe:focus-visible,
+.tf-knopf:focus-visible {
+	outline: 3px solid var(--fink-color-primary);
+	outline-offset: 2px;
+}
+
+.tf-knopf {
+	min-width: 44px;
+	min-height: 44px;
+	border: var(--fink-border-width) solid var(--fink-color-primary);
+	border-radius: var(--fink-radius-sm);
+	background: var(--fink-color-light);
+	color: var(--fink-color-primary);
+	font: inherit;
+	cursor: pointer;
+}
+
+.tf-symbol {
+	font-style: normal;
+}
+
+.tf-meldung {
+	font-weight: var(--fink-font-weight-bold);
+}
+
+.tf-meldung--error,
+.tf-meldung--warning {
+	color: var(--fink-color-danger);
+}
+
+.tf-meldung--info,
+.tf-meldung--success,
+.tf-meldung--default {
+	color: var(--fink-color-text);
+}
+
+.tf-tipp,
+.tf-popover {
+	max-width: 16rem;
+	padding: var(--fink-space-2) var(--fink-space-3);
+	border: var(--fink-border-width) solid var(--fink-color-subtle);
+	border-radius: var(--fink-radius-sm);
+	background: var(--fink-color-light);
+	color: var(--fink-color-text);
+	font-family: var(--fink-font-family);
+}
+
+div.tf-tipp[role='tooltip'][class*='tf-tipp--'] {
+	position: absolute;
+}
+
+@media (forced-colors: active) {
+	.tf-eingabe,
+	.tf-knopf {
+		border-color: ButtonBorder;
+	}
+
+	.tf-eingabe:focus-visible,
+	.tf-knopf:focus-visible {
+		outline-color: Highlight;
+	}
+}

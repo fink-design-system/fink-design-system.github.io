@@ -1,0 +1,3797 @@
+{
+	"stand": "2026-12-28",
+	"code": {
+		"input-text": {
+			"react-aria": 616,
+			"lion": 580,
+			"ark": 616,
+			"base-ui": 617,
+			"fink": 0
+		},
+		"combobox": {
+			"react-aria": 174,
+			"lion": 193,
+			"ark": 179,
+			"base-ui": 181,
+			"fink": 0
+		},
+		"tag-input": {
+			"react-aria": 173,
+			"lion": 155,
+			"ark": 158,
+			"base-ui": 158,
+			"fink": 378
+		},
+		"dialog": {
+			"react-aria": 214,
+			"lion": 138,
+			"ark": 214,
+			"base-ui": 203,
+			"fink": 0
+		},
+		"tabs": {
+			"react-aria": 215,
+			"lion": 140,
+			"ark": 208,
+			"base-ui": 205,
+			"fink": 0
+		},
+		"pagination": {
+			"react-aria": 190,
+			"lion": 133,
+			"ark": 249,
+			"base-ui": 190,
+			"fink": 0
+		},
+		"table-stateful": {
+			"react-aria": 701,
+			"lion": 570,
+			"ark": 617,
+			"base-ui": 617,
+			"fink": 0
+		},
+		"calendar": {
+			"react-aria": 423,
+			"lion": 227,
+			"ark": 449,
+			"base-ui": 473,
+			"fink": 475
+		},
+		"alert": {
+			"react-aria": 100,
+			"lion": 65,
+			"ark": 100,
+			"base-ui": 100,
+			"fink": 0
+		},
+		"card": {
+			"react-aria": 98,
+			"lion": 54,
+			"ark": 98,
+			"base-ui": 98,
+			"fink": 0
+		}
+	},
+	"gemeinsam": {
+		"react-aria": 119,
+		"lion": 122,
+		"ark": 127,
+		"base-ui": 125
+	},
+	"gzip": {
+		"leer-fink": 185812,
+		"alle-fink": 319287,
+		"input-text-fink": 237957,
+		"combobox-fink": 236552,
+		"tag-input-fink": 239831,
+		"dialog-fink": 219705,
+		"tabs-fink": 217817,
+		"pagination-fink": 238391,
+		"table-stateful-fink": 260423,
+		"calendar-fink": 221731,
+		"alert-fink": 216693,
+		"card-fink": 217824,
+		"leer-kolibri": 139807,
+		"alle-kolibri": 259723,
+		"input-text-kolibri": 203355,
+		"combobox-kolibri": 203579,
+		"dialog-kolibri": 192901,
+		"tabs-kolibri": 193361,
+		"pagination-kolibri": 203611,
+		"table-stateful-kolibri": 234164,
+		"alert-kolibri": 191595,
+		"card-kolibri": 193037,
+		"leer-react-aria": 70224,
+		"alle-react-aria": 204866,
+		"input-text-react-aria": 107216,
+		"combobox-react-aria": 136271,
+		"tag-input-react-aria": 133038,
+		"dialog-react-aria": 95549,
+		"tabs-react-aria": 106520,
+		"pagination-react-aria": 84070,
+		"table-stateful-react-aria": 147839,
+		"calendar-react-aria": 107662,
+		"alert-react-aria": 83721,
+		"card-react-aria": 83561,
+		"leer-lion": 7443,
+		"alle-lion": 84598,
+		"input-text-lion": 34199,
+		"combobox-lion": 64839,
+		"tag-input-lion": 38168,
+		"dialog-lion": 21785,
+		"tabs-lion": 14829,
+		"pagination-lion": 12905,
+		"table-stateful-lion": 27775,
+		"calendar-lion": 28831,
+		"alert-lion": 12530,
+		"card-lion": 12316,
+		"leer-ark": 70106,
+		"alle-ark": 160828,
+		"input-text-ark": 110232,
+		"combobox-ark": 120340,
+		"tag-input-ark": 111298,
+		"dialog-ark": 105300,
+		"tabs-ark": 97384,
+		"pagination-ark": 95543,
+		"table-stateful-ark": 112808,
+		"calendar-ark": 114560,
+		"alert-ark": 92709,
+		"card-ark": 92560,
+		"leer-base-ui": 69276,
+		"alle-base-ui": 150089,
+		"input-text-base-ui": 115586,
+		"combobox-base-ui": 132572,
+		"tag-input-base-ui": 116684,
+		"dialog-base-ui": 106833,
+		"tabs-base-ui": 105616,
+		"pagination-base-ui": 99155,
+		"table-stateful-base-ui": 111929,
+		"calendar-base-ui": 74655,
+		"alert-base-ui": 98810,
+		"card-base-ui": 98622
+	},
+	"pruefungen": {
+		"alert": {
+			"Fink": {
+				"label und Inhalt, ohne Ebene keine Überschrift": [
+					true,
+					true,
+					true
+				],
+				"level macht die Beschriftung zur Überschrift": [
+					true,
+					true,
+					true
+				],
+				"type wird als Art vorgelesen": [
+					true,
+					true,
+					true
+				],
+				"variant card bekommt einen Rahmen": [
+					true,
+					true,
+					true
+				],
+				"alert: Alarmrolle für zehn Sekunden": [
+					true,
+					true,
+					true
+				],
+				"hasCloser: Knopf meldet onClose, Meldung bleibt": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"React Aria": {
+				"label und Inhalt, ohne Ebene keine Überschrift": [
+					true,
+					true,
+					true
+				],
+				"level macht die Beschriftung zur Überschrift": [
+					true,
+					true,
+					true
+				],
+				"type wird als Art vorgelesen": [
+					true,
+					true,
+					true
+				],
+				"variant card bekommt einen Rahmen": [
+					true,
+					true,
+					true
+				],
+				"alert: Alarmrolle für zehn Sekunden": [
+					true,
+					true,
+					true
+				],
+				"hasCloser: Knopf meldet onClose, Meldung bleibt": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Lion": {
+				"label und Inhalt, ohne Ebene keine Überschrift": [
+					true,
+					true,
+					true
+				],
+				"level macht die Beschriftung zur Überschrift": [
+					true,
+					true,
+					true
+				],
+				"type wird als Art vorgelesen": [
+					true,
+					true,
+					true
+				],
+				"variant card bekommt einen Rahmen": [
+					true,
+					true,
+					true
+				],
+				"alert: Alarmrolle für zehn Sekunden": [
+					true,
+					true,
+					true
+				],
+				"hasCloser: Knopf meldet onClose, Meldung bleibt": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Ark UI": {
+				"label und Inhalt, ohne Ebene keine Überschrift": [
+					true,
+					true,
+					true
+				],
+				"level macht die Beschriftung zur Überschrift": [
+					true,
+					true,
+					true
+				],
+				"type wird als Art vorgelesen": [
+					true,
+					true,
+					true
+				],
+				"variant card bekommt einen Rahmen": [
+					true,
+					true,
+					true
+				],
+				"alert: Alarmrolle für zehn Sekunden": [
+					true,
+					true,
+					true
+				],
+				"hasCloser: Knopf meldet onClose, Meldung bleibt": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Base UI": {
+				"label und Inhalt, ohne Ebene keine Überschrift": [
+					true,
+					true,
+					true
+				],
+				"level macht die Beschriftung zur Überschrift": [
+					true,
+					true,
+					true
+				],
+				"type wird als Art vorgelesen": [
+					true,
+					true,
+					true
+				],
+				"variant card bekommt einen Rahmen": [
+					true,
+					true,
+					true
+				],
+				"alert: Alarmrolle für zehn Sekunden": [
+					true,
+					true,
+					true
+				],
+				"hasCloser: Knopf meldet onClose, Meldung bleibt": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			}
+		},
+		"calendar": {
+			"Fink": {
+				"label, Monatsüberschrift, Raster mit Montag zuerst, Auswahl": [
+					true,
+					true,
+					true
+				],
+				"Pfeiltasten: Tag und Woche": [
+					true,
+					true,
+					true
+				],
+				"Pos1 und Ende: Wochenanfang und -ende": [
+					true,
+					true,
+					true
+				],
+				"Bild auf/ab: Monat, mit Umschalt Jahr": [
+					true,
+					true,
+					true
+				],
+				"Enter wählt und meldet finkChange": [
+					true,
+					true,
+					true
+				],
+				"Leertaste wählt und meldet finkChange": [
+					true,
+					true,
+					true
+				],
+				"Klick wählt": [
+					true,
+					true,
+					true
+				],
+				"Knöpfe wechseln den Monat": [
+					true,
+					true,
+					true
+				],
+				"value von außen; ohne value der laufende Monat": [
+					true,
+					true,
+					true
+				],
+				"min und max sperren": [
+					true,
+					true,
+					true
+				],
+				"disableWeekends sperrt Samstag und Sonntag": [
+					true,
+					true,
+					true
+				],
+				"markers und markerLabel: am Tag benannt, mit Legende": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"React Aria": {
+				"label, Monatsüberschrift, Raster mit Montag zuerst, Auswahl": [
+					true,
+					true,
+					true
+				],
+				"Pfeiltasten: Tag und Woche": [
+					true,
+					true,
+					true
+				],
+				"Pos1 und Ende: Wochenanfang und -ende": [
+					true,
+					true,
+					true
+				],
+				"Bild auf/ab: Monat, mit Umschalt Jahr": [
+					true,
+					true,
+					true
+				],
+				"Enter wählt und meldet finkChange": [
+					true,
+					true,
+					true
+				],
+				"Leertaste wählt und meldet finkChange": [
+					true,
+					true,
+					true
+				],
+				"Klick wählt": [
+					true,
+					true,
+					true
+				],
+				"Knöpfe wechseln den Monat": [
+					true,
+					true,
+					true
+				],
+				"value von außen; ohne value der laufende Monat": [
+					true,
+					true,
+					true
+				],
+				"min und max sperren": [
+					true,
+					true,
+					true
+				],
+				"disableWeekends sperrt Samstag und Sonntag": [
+					true,
+					true,
+					true
+				],
+				"markers und markerLabel: am Tag benannt, mit Legende": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Lion": {
+				"label, Monatsüberschrift, Raster mit Montag zuerst, Auswahl": [
+					true,
+					true,
+					true
+				],
+				"Pfeiltasten: Tag und Woche": [
+					true,
+					true,
+					true
+				],
+				"Pos1 und Ende: Wochenanfang und -ende": [
+					true,
+					true,
+					true
+				],
+				"Bild auf/ab: Monat, mit Umschalt Jahr": [
+					true,
+					true,
+					true
+				],
+				"Enter wählt und meldet finkChange": [
+					true,
+					true,
+					true
+				],
+				"Leertaste wählt und meldet finkChange": [
+					true,
+					true,
+					true
+				],
+				"Klick wählt": [
+					true,
+					true,
+					true
+				],
+				"Knöpfe wechseln den Monat": [
+					true,
+					true,
+					true
+				],
+				"value von außen; ohne value der laufende Monat": [
+					true,
+					true,
+					true
+				],
+				"min und max sperren": [
+					true,
+					true,
+					true
+				],
+				"disableWeekends sperrt Samstag und Sonntag": [
+					true,
+					true,
+					true
+				],
+				"markers und markerLabel: am Tag benannt, mit Legende": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Ark UI": {
+				"label, Monatsüberschrift, Raster mit Montag zuerst, Auswahl": [
+					true,
+					true,
+					true
+				],
+				"Pfeiltasten: Tag und Woche": [
+					true,
+					true,
+					true
+				],
+				"Pos1 und Ende: Wochenanfang und -ende": [
+					true,
+					true,
+					true
+				],
+				"Bild auf/ab: Monat, mit Umschalt Jahr": [
+					true,
+					true,
+					true
+				],
+				"Enter wählt und meldet finkChange": [
+					true,
+					true,
+					true
+				],
+				"Leertaste wählt und meldet finkChange": [
+					true,
+					true,
+					true
+				],
+				"Klick wählt": [
+					true,
+					true,
+					true
+				],
+				"Knöpfe wechseln den Monat": [
+					true,
+					true,
+					true
+				],
+				"value von außen; ohne value der laufende Monat": [
+					true,
+					true,
+					true
+				],
+				"min und max sperren": [
+					true,
+					true,
+					true
+				],
+				"disableWeekends sperrt Samstag und Sonntag": [
+					true,
+					true,
+					true
+				],
+				"markers und markerLabel: am Tag benannt, mit Legende": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Base UI": {
+				"label, Monatsüberschrift, Raster mit Montag zuerst, Auswahl": [
+					true,
+					true,
+					true
+				],
+				"Pfeiltasten: Tag und Woche": [
+					true,
+					true,
+					true
+				],
+				"Pos1 und Ende: Wochenanfang und -ende": [
+					true,
+					true,
+					true
+				],
+				"Bild auf/ab: Monat, mit Umschalt Jahr": [
+					true,
+					true,
+					true
+				],
+				"Enter wählt und meldet finkChange": [
+					true,
+					true,
+					true
+				],
+				"Leertaste wählt und meldet finkChange": [
+					true,
+					true,
+					true
+				],
+				"Klick wählt": [
+					true,
+					true,
+					true
+				],
+				"Knöpfe wechseln den Monat": [
+					true,
+					true,
+					true
+				],
+				"value von außen; ohne value der laufende Monat": [
+					true,
+					true,
+					true
+				],
+				"min und max sperren": [
+					true,
+					true,
+					true
+				],
+				"disableWeekends sperrt Samstag und Sonntag": [
+					true,
+					true,
+					true
+				],
+				"markers und markerLabel: am Tag benannt, mit Legende": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			}
+		},
+		"card": {
+			"Fink": {
+				"Artikel mit label als Überschrift und Inhalt": [
+					true,
+					true,
+					true
+				],
+				"level bestimmt die Ebene": [
+					true,
+					true,
+					true
+				],
+				"href und target machen die Überschrift zum Link": [
+					true,
+					true,
+					true
+				],
+				"image mit Alternativtext": [
+					true,
+					true,
+					true
+				],
+				"hasCloser: Knopf meldet onClose": [
+					true,
+					true,
+					true
+				],
+				"focus und click wirken auf den Link, onFocus und onBlur": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"React Aria": {
+				"Artikel mit label als Überschrift und Inhalt": [
+					true,
+					true,
+					true
+				],
+				"level bestimmt die Ebene": [
+					true,
+					true,
+					true
+				],
+				"href und target machen die Überschrift zum Link": [
+					true,
+					true,
+					true
+				],
+				"image mit Alternativtext": [
+					true,
+					true,
+					true
+				],
+				"hasCloser: Knopf meldet onClose": [
+					true,
+					true,
+					true
+				],
+				"focus und click wirken auf den Link, onFocus und onBlur": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Lion": {
+				"Artikel mit label als Überschrift und Inhalt": [
+					true,
+					true,
+					true
+				],
+				"level bestimmt die Ebene": [
+					true,
+					true,
+					true
+				],
+				"href und target machen die Überschrift zum Link": [
+					true,
+					true,
+					true
+				],
+				"image mit Alternativtext": [
+					true,
+					true,
+					true
+				],
+				"hasCloser: Knopf meldet onClose": [
+					true,
+					true,
+					true
+				],
+				"focus und click wirken auf den Link, onFocus und onBlur": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Ark UI": {
+				"Artikel mit label als Überschrift und Inhalt": [
+					true,
+					true,
+					true
+				],
+				"level bestimmt die Ebene": [
+					true,
+					true,
+					true
+				],
+				"href und target machen die Überschrift zum Link": [
+					true,
+					true,
+					true
+				],
+				"image mit Alternativtext": [
+					true,
+					true,
+					true
+				],
+				"hasCloser: Knopf meldet onClose": [
+					true,
+					true,
+					true
+				],
+				"focus und click wirken auf den Link, onFocus und onBlur": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Base UI": {
+				"Artikel mit label als Überschrift und Inhalt": [
+					true,
+					true,
+					true
+				],
+				"level bestimmt die Ebene": [
+					true,
+					true,
+					true
+				],
+				"href und target machen die Überschrift zum Link": [
+					true,
+					true,
+					true
+				],
+				"image mit Alternativtext": [
+					true,
+					true,
+					true
+				],
+				"hasCloser: Knopf meldet onClose": [
+					true,
+					true,
+					true
+				],
+				"focus und click wirken auf den Link, onFocus und onBlur": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			}
+		},
+		"combobox": {
+			"Fink": {
+				"Feld mit Name, Liste anfangs zu": [
+					true,
+					true,
+					true
+				],
+				"Tippen filtert ohne Groß/klein, der einzige exakte Treffer schließt": [
+					true,
+					true,
+					true
+				],
+				"Pfeiltasten laufen um, Enter wählt und meldet": [
+					true,
+					true,
+					true
+				],
+				"Pos1 und Ende springen in der Liste": [
+					true,
+					true,
+					true
+				],
+				"Escape schließt und lässt den Wert stehen": [
+					true,
+					true,
+					true
+				],
+				"Knopf „Vorschläge anzeigen\" öffnet, Klick wählt": [
+					true,
+					true,
+					true
+				],
+				"Freier Text bleibt stehen und ist der Wert": [
+					true,
+					true,
+					true
+				],
+				"hasClearButton: „Auswahl entfernen\" per Maus und Tastatur": [
+					true,
+					true,
+					true
+				],
+				"Nach Auswahl zeigt die Liste wieder alle Vorschläge": [
+					true,
+					true,
+					true
+				],
+				"disabled sperrt Feld und Knöpfe": [
+					true,
+					true,
+					true
+				],
+				"hint, msg, required, name, placeholder": [
+					true,
+					true,
+					true
+				],
+				"onFocus, onClick und onBlur nur am Rand des Bausteins": [
+					true,
+					true,
+					true
+				],
+				"hideLabel: Name bleibt": [
+					true,
+					true,
+					true
+				],
+				"focus und click als Methoden": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"React Aria": {
+				"Feld mit Name, Liste anfangs zu": [
+					true,
+					true,
+					true
+				],
+				"Tippen filtert ohne Groß/klein, der einzige exakte Treffer schließt": [
+					true,
+					true,
+					true
+				],
+				"Pfeiltasten laufen um, Enter wählt und meldet": [
+					true,
+					true,
+					true
+				],
+				"Pos1 und Ende springen in der Liste": [
+					true,
+					true,
+					true
+				],
+				"Escape schließt und lässt den Wert stehen": [
+					true,
+					true,
+					true
+				],
+				"Knopf „Vorschläge anzeigen\" öffnet, Klick wählt": [
+					true,
+					true,
+					true
+				],
+				"Freier Text bleibt stehen und ist der Wert": [
+					true,
+					true,
+					true
+				],
+				"hasClearButton: „Auswahl entfernen\" per Maus und Tastatur": [
+					true,
+					true,
+					true
+				],
+				"Nach Auswahl zeigt die Liste wieder alle Vorschläge": [
+					true,
+					true,
+					true
+				],
+				"disabled sperrt Feld und Knöpfe": [
+					true,
+					true,
+					true
+				],
+				"hint, msg, required, name, placeholder": [
+					true,
+					true,
+					true
+				],
+				"onFocus, onClick und onBlur nur am Rand des Bausteins": [
+					true,
+					true,
+					true
+				],
+				"hideLabel: Name bleibt": [
+					true,
+					true,
+					true
+				],
+				"focus und click als Methoden": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Lion": {
+				"Feld mit Name, Liste anfangs zu": [
+					true,
+					true,
+					true
+				],
+				"Tippen filtert ohne Groß/klein, der einzige exakte Treffer schließt": [
+					true,
+					true,
+					true
+				],
+				"Pfeiltasten laufen um, Enter wählt und meldet": [
+					true,
+					true,
+					true
+				],
+				"Pos1 und Ende springen in der Liste": [
+					true,
+					true,
+					true
+				],
+				"Escape schließt und lässt den Wert stehen": [
+					true,
+					true,
+					true
+				],
+				"Knopf „Vorschläge anzeigen\" öffnet, Klick wählt": [
+					true,
+					true,
+					true
+				],
+				"Freier Text bleibt stehen und ist der Wert": [
+					true,
+					true,
+					true
+				],
+				"hasClearButton: „Auswahl entfernen\" per Maus und Tastatur": [
+					true,
+					true,
+					true
+				],
+				"Nach Auswahl zeigt die Liste wieder alle Vorschläge": [
+					true,
+					true,
+					true
+				],
+				"disabled sperrt Feld und Knöpfe": [
+					true,
+					true,
+					true
+				],
+				"hint, msg, required, name, placeholder": [
+					true,
+					true,
+					true
+				],
+				"onFocus, onClick und onBlur nur am Rand des Bausteins": [
+					true,
+					true,
+					true
+				],
+				"hideLabel: Name bleibt": [
+					true,
+					true,
+					true
+				],
+				"focus und click als Methoden": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Ark UI": {
+				"Feld mit Name, Liste anfangs zu": [
+					true,
+					true,
+					true
+				],
+				"Tippen filtert ohne Groß/klein, der einzige exakte Treffer schließt": [
+					true,
+					true,
+					true
+				],
+				"Pfeiltasten laufen um, Enter wählt und meldet": [
+					true,
+					true,
+					true
+				],
+				"Pos1 und Ende springen in der Liste": [
+					true,
+					true,
+					true
+				],
+				"Escape schließt und lässt den Wert stehen": [
+					true,
+					true,
+					true
+				],
+				"Knopf „Vorschläge anzeigen\" öffnet, Klick wählt": [
+					true,
+					true,
+					true
+				],
+				"Freier Text bleibt stehen und ist der Wert": [
+					true,
+					true,
+					true
+				],
+				"hasClearButton: „Auswahl entfernen\" per Maus und Tastatur": [
+					true,
+					true,
+					true
+				],
+				"Nach Auswahl zeigt die Liste wieder alle Vorschläge": [
+					true,
+					true,
+					true
+				],
+				"disabled sperrt Feld und Knöpfe": [
+					true,
+					true,
+					true
+				],
+				"hint, msg, required, name, placeholder": [
+					true,
+					true,
+					true
+				],
+				"onFocus, onClick und onBlur nur am Rand des Bausteins": [
+					true,
+					true,
+					true
+				],
+				"hideLabel: Name bleibt": [
+					true,
+					true,
+					true
+				],
+				"focus und click als Methoden": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Base UI": {
+				"Feld mit Name, Liste anfangs zu": [
+					true,
+					true,
+					true
+				],
+				"Tippen filtert ohne Groß/klein, der einzige exakte Treffer schließt": [
+					true,
+					true,
+					true
+				],
+				"Pfeiltasten laufen um, Enter wählt und meldet": [
+					true,
+					true,
+					true
+				],
+				"Pos1 und Ende springen in der Liste": [
+					false,
+					false,
+					false
+				],
+				"Escape schließt und lässt den Wert stehen": [
+					true,
+					true,
+					true
+				],
+				"Knopf „Vorschläge anzeigen\" öffnet, Klick wählt": [
+					true,
+					true,
+					true
+				],
+				"Freier Text bleibt stehen und ist der Wert": [
+					true,
+					true,
+					true
+				],
+				"hasClearButton: „Auswahl entfernen\" per Maus und Tastatur": [
+					true,
+					true,
+					true
+				],
+				"Nach Auswahl zeigt die Liste wieder alle Vorschläge": [
+					true,
+					true,
+					true
+				],
+				"disabled sperrt Feld und Knöpfe": [
+					true,
+					true,
+					true
+				],
+				"hint, msg, required, name, placeholder": [
+					true,
+					true,
+					true
+				],
+				"onFocus, onClick und onBlur nur am Rand des Bausteins": [
+					true,
+					true,
+					true
+				],
+				"hideLabel: Name bleibt": [
+					true,
+					true,
+					true
+				],
+				"focus und click als Methoden": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			}
+		},
+		"dialog": {
+			"Fink": {
+				"openModal öffnet modal mit Namen, closeModal schließt": [
+					true,
+					true,
+					true
+				],
+				"showModal und show(true) öffnen modal, show() nicht modal": [
+					true,
+					true,
+					true
+				],
+				"Escape schließt, meldet onCancel, onClose und onToggle": [
+					true,
+					true,
+					true
+				],
+				"Klick daneben schließt nicht": [
+					true,
+					true,
+					true
+				],
+				"Fokus bleibt im modalen Dialog": [
+					true,
+					true,
+					true
+				],
+				"Modal sperrt das Scrollen, nicht modal nicht": [
+					true,
+					true,
+					true
+				],
+				"variant card: Überschrift nach level, Schließen-Knopf": [
+					true,
+					true,
+					true
+				],
+				"variant blank hat keinen Schließen-Knopf": [
+					true,
+					true,
+					true
+				],
+				"width bestimmt die Breite": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"React Aria": {
+				"openModal öffnet modal mit Namen, closeModal schließt": [
+					true,
+					true,
+					true
+				],
+				"showModal und show(true) öffnen modal, show() nicht modal": [
+					true,
+					true,
+					true
+				],
+				"Escape schließt, meldet onCancel, onClose und onToggle": [
+					true,
+					true,
+					true
+				],
+				"Klick daneben schließt nicht": [
+					true,
+					true,
+					true
+				],
+				"Fokus bleibt im modalen Dialog": [
+					true,
+					true,
+					true
+				],
+				"Modal sperrt das Scrollen, nicht modal nicht": [
+					true,
+					true,
+					true
+				],
+				"variant card: Überschrift nach level, Schließen-Knopf": [
+					true,
+					true,
+					true
+				],
+				"variant blank hat keinen Schließen-Knopf": [
+					true,
+					true,
+					true
+				],
+				"width bestimmt die Breite": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Lion": {
+				"openModal öffnet modal mit Namen, closeModal schließt": [
+					true,
+					true,
+					true
+				],
+				"showModal und show(true) öffnen modal, show() nicht modal": [
+					true,
+					true,
+					true
+				],
+				"Escape schließt, meldet onCancel, onClose und onToggle": [
+					true,
+					true,
+					true
+				],
+				"Klick daneben schließt nicht": [
+					true,
+					true,
+					true
+				],
+				"Fokus bleibt im modalen Dialog": [
+					true,
+					true,
+					true
+				],
+				"Modal sperrt das Scrollen, nicht modal nicht": [
+					true,
+					true,
+					true
+				],
+				"variant card: Überschrift nach level, Schließen-Knopf": [
+					true,
+					true,
+					true
+				],
+				"variant blank hat keinen Schließen-Knopf": [
+					true,
+					true,
+					true
+				],
+				"width bestimmt die Breite": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Ark UI": {
+				"openModal öffnet modal mit Namen, closeModal schließt": [
+					true,
+					true,
+					true
+				],
+				"showModal und show(true) öffnen modal, show() nicht modal": [
+					true,
+					true,
+					true
+				],
+				"Escape schließt, meldet onCancel, onClose und onToggle": [
+					true,
+					true,
+					true
+				],
+				"Klick daneben schließt nicht": [
+					true,
+					true,
+					true
+				],
+				"Fokus bleibt im modalen Dialog": [
+					true,
+					true,
+					true
+				],
+				"Modal sperrt das Scrollen, nicht modal nicht": [
+					true,
+					true,
+					true
+				],
+				"variant card: Überschrift nach level, Schließen-Knopf": [
+					true,
+					true,
+					true
+				],
+				"variant blank hat keinen Schließen-Knopf": [
+					true,
+					true,
+					true
+				],
+				"width bestimmt die Breite": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Base UI": {
+				"openModal öffnet modal mit Namen, closeModal schließt": [
+					true,
+					true,
+					true
+				],
+				"showModal und show(true) öffnen modal, show() nicht modal": [
+					true,
+					true,
+					true
+				],
+				"Escape schließt, meldet onCancel, onClose und onToggle": [
+					true,
+					true,
+					true
+				],
+				"Klick daneben schließt nicht": [
+					true,
+					true,
+					true
+				],
+				"Fokus bleibt im modalen Dialog": [
+					true,
+					true,
+					true
+				],
+				"Modal sperrt das Scrollen, nicht modal nicht": [
+					true,
+					true,
+					true
+				],
+				"variant card: Überschrift nach level, Schließen-Knopf": [
+					true,
+					true,
+					true
+				],
+				"variant blank hat keinen Schließen-Knopf": [
+					true,
+					true,
+					true
+				],
+				"width bestimmt die Breite": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			}
+		},
+		"input-text": {
+			"Fink": {
+				"label und hint benennen und beschreiben das Feld": [
+					true,
+					true,
+					true
+				],
+				"label mit Sprachabschnitten": [
+					true,
+					true,
+					true
+				],
+				"leeres label übernimmt den freien Inhalt": [
+					true,
+					true,
+					true
+				],
+				"type, name, placeholder, pattern, autoComplete, spellCheck landen am Feld": [
+					true,
+					true,
+					true
+				],
+				"disabled, readOnly, required": [
+					true,
+					true,
+					true
+				],
+				"accessKey und shortKey": [
+					true,
+					true,
+					true
+				],
+				"ariaDetails verweist auf vorhandene Elemente": [
+					true,
+					true,
+					true
+				],
+				"hideLabel: Name bleibt, Tooltip bei Fokus, Escape schließt": [
+					true,
+					true,
+					true
+				],
+				"tooltipAlign setzt den Tooltip auf die gewählte Seite": [
+					true,
+					true,
+					true
+				],
+				"msg erscheint erst nach „touched“, als Alarm außerhalb des Fokus": [
+					true,
+					true,
+					true
+				],
+				"msg-Arten ohne aria-invalid, _alert erzwingt den Alarm": [
+					true,
+					true,
+					true
+				],
+				"hideMsg: unsichtbar, ohne Alarm, weiter in der Beschreibung": [
+					true,
+					true,
+					true
+				],
+				"value, onInput, onChange, getValue": [
+					true,
+					true,
+					true
+				],
+				"onFocus, onClick, onKeyDown, onBlur; Verlassen setzt „touched“": [
+					true,
+					true,
+					true
+				],
+				"Enter sendet das Formular": [
+					true,
+					true,
+					true
+				],
+				"maxLength hart: begrenzt und kündigt die Grenze an": [
+					true,
+					true,
+					true
+				],
+				"hasCounter: sichtbare Zahl und verzögerte Ansage": [
+					true,
+					true,
+					true
+				],
+				"maxLengthBehavior soft: begrenzt nicht, meldet zu viel": [
+					true,
+					true,
+					true
+				],
+				"type search: Löschknopf leert, meldet und hält den Fokus": [
+					true,
+					true,
+					true
+				],
+				"icons links und rechts mit Beschriftung": [
+					true,
+					true,
+					true
+				],
+				"onBlur auch beim Verlassen von einem Knopf des Bausteins aus": [
+					false,
+					false,
+					false
+				],
+				"smartButton im Feld löst aus": [
+					true,
+					true,
+					true
+				],
+				"infoPopover öffnet und schließt": [
+					false,
+					false,
+					false
+				],
+				"suggestions als Vorschlagsliste des Browsers": [
+					true,
+					true,
+					true
+				],
+				"variant wird als Klasse weitergegeben": [
+					true,
+					true,
+					true
+				],
+				"syncValueBySelector überträgt den Wert": [
+					false,
+					false,
+					false
+				],
+				"getValidity": [
+					true,
+					true,
+					true
+				],
+				"focus und click": [
+					true,
+					true,
+					true
+				],
+				"Auswahl und Textersetzung": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"React Aria": {
+				"label und hint benennen und beschreiben das Feld": [
+					true,
+					true,
+					true
+				],
+				"label mit Sprachabschnitten": [
+					true,
+					true,
+					true
+				],
+				"leeres label übernimmt den freien Inhalt": [
+					true,
+					true,
+					true
+				],
+				"type, name, placeholder, pattern, autoComplete, spellCheck landen am Feld": [
+					true,
+					true,
+					true
+				],
+				"disabled, readOnly, required": [
+					true,
+					true,
+					true
+				],
+				"accessKey und shortKey": [
+					true,
+					true,
+					true
+				],
+				"ariaDetails verweist auf vorhandene Elemente": [
+					true,
+					true,
+					true
+				],
+				"hideLabel: Name bleibt, Tooltip bei Fokus, Escape schließt": [
+					true,
+					true,
+					true
+				],
+				"tooltipAlign setzt den Tooltip auf die gewählte Seite": [
+					true,
+					true,
+					true
+				],
+				"msg erscheint erst nach „touched“, als Alarm außerhalb des Fokus": [
+					true,
+					true,
+					true
+				],
+				"msg-Arten ohne aria-invalid, _alert erzwingt den Alarm": [
+					true,
+					true,
+					true
+				],
+				"hideMsg: unsichtbar, ohne Alarm, weiter in der Beschreibung": [
+					true,
+					true,
+					true
+				],
+				"value, onInput, onChange, getValue": [
+					true,
+					true,
+					true
+				],
+				"onFocus, onClick, onKeyDown, onBlur; Verlassen setzt „touched“": [
+					true,
+					true,
+					true
+				],
+				"Enter sendet das Formular": [
+					true,
+					true,
+					true
+				],
+				"maxLength hart: begrenzt und kündigt die Grenze an": [
+					true,
+					true,
+					true
+				],
+				"hasCounter: sichtbare Zahl und verzögerte Ansage": [
+					true,
+					true,
+					true
+				],
+				"maxLengthBehavior soft: begrenzt nicht, meldet zu viel": [
+					true,
+					true,
+					true
+				],
+				"type search: Löschknopf leert, meldet und hält den Fokus": [
+					true,
+					true,
+					true
+				],
+				"icons links und rechts mit Beschriftung": [
+					true,
+					true,
+					true
+				],
+				"onBlur auch beim Verlassen von einem Knopf des Bausteins aus": [
+					true,
+					true,
+					true
+				],
+				"smartButton im Feld löst aus": [
+					true,
+					true,
+					true
+				],
+				"infoPopover öffnet und schließt": [
+					true,
+					true,
+					true
+				],
+				"suggestions als Vorschlagsliste des Browsers": [
+					true,
+					true,
+					true
+				],
+				"variant wird als Klasse weitergegeben": [
+					true,
+					true,
+					true
+				],
+				"syncValueBySelector überträgt den Wert": [
+					true,
+					true,
+					true
+				],
+				"getValidity": [
+					true,
+					true,
+					true
+				],
+				"focus und click": [
+					true,
+					true,
+					true
+				],
+				"Auswahl und Textersetzung": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Lion": {
+				"label und hint benennen und beschreiben das Feld": [
+					true,
+					true,
+					true
+				],
+				"label mit Sprachabschnitten": [
+					true,
+					true,
+					true
+				],
+				"leeres label übernimmt den freien Inhalt": [
+					true,
+					true,
+					true
+				],
+				"type, name, placeholder, pattern, autoComplete, spellCheck landen am Feld": [
+					true,
+					true,
+					true
+				],
+				"disabled, readOnly, required": [
+					true,
+					true,
+					true
+				],
+				"accessKey und shortKey": [
+					true,
+					true,
+					true
+				],
+				"ariaDetails verweist auf vorhandene Elemente": [
+					true,
+					true,
+					true
+				],
+				"hideLabel: Name bleibt, Tooltip bei Fokus, Escape schließt": [
+					true,
+					true,
+					true
+				],
+				"tooltipAlign setzt den Tooltip auf die gewählte Seite": [
+					true,
+					true,
+					true
+				],
+				"msg erscheint erst nach „touched“, als Alarm außerhalb des Fokus": [
+					true,
+					true,
+					true
+				],
+				"msg-Arten ohne aria-invalid, _alert erzwingt den Alarm": [
+					true,
+					true,
+					true
+				],
+				"hideMsg: unsichtbar, ohne Alarm, weiter in der Beschreibung": [
+					true,
+					true,
+					true
+				],
+				"value, onInput, onChange, getValue": [
+					true,
+					true,
+					true
+				],
+				"onFocus, onClick, onKeyDown, onBlur; Verlassen setzt „touched“": [
+					true,
+					true,
+					true
+				],
+				"Enter sendet das Formular": [
+					true,
+					true,
+					true
+				],
+				"maxLength hart: begrenzt und kündigt die Grenze an": [
+					true,
+					true,
+					true
+				],
+				"hasCounter: sichtbare Zahl und verzögerte Ansage": [
+					true,
+					true,
+					true
+				],
+				"maxLengthBehavior soft: begrenzt nicht, meldet zu viel": [
+					true,
+					true,
+					true
+				],
+				"type search: Löschknopf leert, meldet und hält den Fokus": [
+					true,
+					true,
+					true
+				],
+				"icons links und rechts mit Beschriftung": [
+					true,
+					true,
+					true
+				],
+				"onBlur auch beim Verlassen von einem Knopf des Bausteins aus": [
+					true,
+					true,
+					true
+				],
+				"smartButton im Feld löst aus": [
+					true,
+					true,
+					true
+				],
+				"infoPopover öffnet und schließt": [
+					true,
+					true,
+					true
+				],
+				"suggestions als Vorschlagsliste des Browsers": [
+					true,
+					true,
+					true
+				],
+				"variant wird als Klasse weitergegeben": [
+					true,
+					true,
+					true
+				],
+				"syncValueBySelector überträgt den Wert": [
+					true,
+					true,
+					true
+				],
+				"getValidity": [
+					true,
+					true,
+					true
+				],
+				"focus und click": [
+					true,
+					true,
+					true
+				],
+				"Auswahl und Textersetzung": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Ark UI": {
+				"label und hint benennen und beschreiben das Feld": [
+					true,
+					true,
+					true
+				],
+				"label mit Sprachabschnitten": [
+					true,
+					true,
+					true
+				],
+				"leeres label übernimmt den freien Inhalt": [
+					true,
+					true,
+					true
+				],
+				"type, name, placeholder, pattern, autoComplete, spellCheck landen am Feld": [
+					true,
+					true,
+					true
+				],
+				"disabled, readOnly, required": [
+					true,
+					true,
+					true
+				],
+				"accessKey und shortKey": [
+					true,
+					true,
+					true
+				],
+				"ariaDetails verweist auf vorhandene Elemente": [
+					true,
+					true,
+					true
+				],
+				"hideLabel: Name bleibt, Tooltip bei Fokus, Escape schließt": [
+					true,
+					true,
+					true
+				],
+				"tooltipAlign setzt den Tooltip auf die gewählte Seite": [
+					true,
+					true,
+					true
+				],
+				"msg erscheint erst nach „touched“, als Alarm außerhalb des Fokus": [
+					true,
+					true,
+					true
+				],
+				"msg-Arten ohne aria-invalid, _alert erzwingt den Alarm": [
+					true,
+					true,
+					true
+				],
+				"hideMsg: unsichtbar, ohne Alarm, weiter in der Beschreibung": [
+					true,
+					true,
+					true
+				],
+				"value, onInput, onChange, getValue": [
+					true,
+					true,
+					true
+				],
+				"onFocus, onClick, onKeyDown, onBlur; Verlassen setzt „touched“": [
+					true,
+					true,
+					true
+				],
+				"Enter sendet das Formular": [
+					true,
+					true,
+					true
+				],
+				"maxLength hart: begrenzt und kündigt die Grenze an": [
+					true,
+					true,
+					true
+				],
+				"hasCounter: sichtbare Zahl und verzögerte Ansage": [
+					true,
+					true,
+					true
+				],
+				"maxLengthBehavior soft: begrenzt nicht, meldet zu viel": [
+					true,
+					true,
+					true
+				],
+				"type search: Löschknopf leert, meldet und hält den Fokus": [
+					true,
+					true,
+					true
+				],
+				"icons links und rechts mit Beschriftung": [
+					true,
+					true,
+					true
+				],
+				"onBlur auch beim Verlassen von einem Knopf des Bausteins aus": [
+					true,
+					true,
+					true
+				],
+				"smartButton im Feld löst aus": [
+					true,
+					true,
+					true
+				],
+				"infoPopover öffnet und schließt": [
+					true,
+					true,
+					true
+				],
+				"suggestions als Vorschlagsliste des Browsers": [
+					true,
+					true,
+					true
+				],
+				"variant wird als Klasse weitergegeben": [
+					true,
+					true,
+					true
+				],
+				"syncValueBySelector überträgt den Wert": [
+					true,
+					true,
+					true
+				],
+				"getValidity": [
+					true,
+					true,
+					true
+				],
+				"focus und click": [
+					true,
+					true,
+					true
+				],
+				"Auswahl und Textersetzung": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Base UI": {
+				"label und hint benennen und beschreiben das Feld": [
+					true,
+					true,
+					true
+				],
+				"label mit Sprachabschnitten": [
+					true,
+					true,
+					true
+				],
+				"leeres label übernimmt den freien Inhalt": [
+					true,
+					true,
+					true
+				],
+				"type, name, placeholder, pattern, autoComplete, spellCheck landen am Feld": [
+					true,
+					true,
+					true
+				],
+				"disabled, readOnly, required": [
+					true,
+					true,
+					true
+				],
+				"accessKey und shortKey": [
+					true,
+					true,
+					true
+				],
+				"ariaDetails verweist auf vorhandene Elemente": [
+					true,
+					true,
+					true
+				],
+				"hideLabel: Name bleibt, Tooltip bei Fokus, Escape schließt": [
+					true,
+					true,
+					true
+				],
+				"tooltipAlign setzt den Tooltip auf die gewählte Seite": [
+					true,
+					true,
+					true
+				],
+				"msg erscheint erst nach „touched“, als Alarm außerhalb des Fokus": [
+					true,
+					true,
+					true
+				],
+				"msg-Arten ohne aria-invalid, _alert erzwingt den Alarm": [
+					true,
+					true,
+					true
+				],
+				"hideMsg: unsichtbar, ohne Alarm, weiter in der Beschreibung": [
+					true,
+					true,
+					true
+				],
+				"value, onInput, onChange, getValue": [
+					true,
+					true,
+					true
+				],
+				"onFocus, onClick, onKeyDown, onBlur; Verlassen setzt „touched“": [
+					true,
+					true,
+					true
+				],
+				"Enter sendet das Formular": [
+					true,
+					true,
+					true
+				],
+				"maxLength hart: begrenzt und kündigt die Grenze an": [
+					true,
+					true,
+					true
+				],
+				"hasCounter: sichtbare Zahl und verzögerte Ansage": [
+					true,
+					true,
+					true
+				],
+				"maxLengthBehavior soft: begrenzt nicht, meldet zu viel": [
+					true,
+					true,
+					true
+				],
+				"type search: Löschknopf leert, meldet und hält den Fokus": [
+					true,
+					true,
+					true
+				],
+				"icons links und rechts mit Beschriftung": [
+					true,
+					true,
+					true
+				],
+				"onBlur auch beim Verlassen von einem Knopf des Bausteins aus": [
+					true,
+					true,
+					true
+				],
+				"smartButton im Feld löst aus": [
+					true,
+					true,
+					true
+				],
+				"infoPopover öffnet und schließt": [
+					true,
+					true,
+					true
+				],
+				"suggestions als Vorschlagsliste des Browsers": [
+					true,
+					true,
+					true
+				],
+				"variant wird als Klasse weitergegeben": [
+					true,
+					true,
+					true
+				],
+				"syncValueBySelector überträgt den Wert": [
+					true,
+					true,
+					true
+				],
+				"getValidity": [
+					true,
+					true,
+					true
+				],
+				"focus und click": [
+					true,
+					true,
+					true
+				],
+				"Auswahl und Textersetzung": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			}
+		},
+		"pagination": {
+			"Fink": {
+				"label benennt die Navigation, Bereich wird angesagt, aktuelle Seite markiert": [
+					false,
+					false,
+					false
+				],
+				"boundaryCount und siblingCount bestimmen die Seitenzahlen": [
+					true,
+					true,
+					true
+				],
+				"Klick meldet die Seite, die Anwendung setzt sie": [
+					false,
+					false,
+					false
+				],
+				"Vor, zurück, erste, letzte; an den Rändern gesperrt": [
+					true,
+					true,
+					true
+				],
+				"hasButtons blendet Knöpfe aus": [
+					true,
+					true,
+					true
+				],
+				"pageSizeOptions: Auswahl meldet die Größe und ändert den Bereich": [
+					true,
+					true,
+					true
+				],
+				"page außerhalb der Grenzen wird begrenzt und gemeldet": [
+					false,
+					false,
+					false
+				],
+				"tooltipAlign: Tooltip an den Pfeilknöpfen": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"React Aria": {
+				"label benennt die Navigation, Bereich wird angesagt, aktuelle Seite markiert": [
+					true,
+					true,
+					true
+				],
+				"boundaryCount und siblingCount bestimmen die Seitenzahlen": [
+					true,
+					true,
+					true
+				],
+				"Klick meldet die Seite, die Anwendung setzt sie": [
+					true,
+					true,
+					true
+				],
+				"Vor, zurück, erste, letzte; an den Rändern gesperrt": [
+					true,
+					true,
+					true
+				],
+				"hasButtons blendet Knöpfe aus": [
+					true,
+					true,
+					true
+				],
+				"pageSizeOptions: Auswahl meldet die Größe und ändert den Bereich": [
+					true,
+					true,
+					true
+				],
+				"page außerhalb der Grenzen wird begrenzt und gemeldet": [
+					true,
+					true,
+					true
+				],
+				"tooltipAlign: Tooltip an den Pfeilknöpfen": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Lion": {
+				"label benennt die Navigation, Bereich wird angesagt, aktuelle Seite markiert": [
+					true,
+					true,
+					true
+				],
+				"boundaryCount und siblingCount bestimmen die Seitenzahlen": [
+					true,
+					true,
+					true
+				],
+				"Klick meldet die Seite, die Anwendung setzt sie": [
+					true,
+					true,
+					true
+				],
+				"Vor, zurück, erste, letzte; an den Rändern gesperrt": [
+					true,
+					true,
+					true
+				],
+				"hasButtons blendet Knöpfe aus": [
+					true,
+					true,
+					true
+				],
+				"pageSizeOptions: Auswahl meldet die Größe und ändert den Bereich": [
+					true,
+					true,
+					true
+				],
+				"page außerhalb der Grenzen wird begrenzt und gemeldet": [
+					true,
+					true,
+					true
+				],
+				"tooltipAlign: Tooltip an den Pfeilknöpfen": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Ark UI": {
+				"label benennt die Navigation, Bereich wird angesagt, aktuelle Seite markiert": [
+					true,
+					true,
+					true
+				],
+				"boundaryCount und siblingCount bestimmen die Seitenzahlen": [
+					true,
+					true,
+					true
+				],
+				"Klick meldet die Seite, die Anwendung setzt sie": [
+					true,
+					true,
+					true
+				],
+				"Vor, zurück, erste, letzte; an den Rändern gesperrt": [
+					true,
+					true,
+					true
+				],
+				"hasButtons blendet Knöpfe aus": [
+					true,
+					true,
+					true
+				],
+				"pageSizeOptions: Auswahl meldet die Größe und ändert den Bereich": [
+					true,
+					true,
+					true
+				],
+				"page außerhalb der Grenzen wird begrenzt und gemeldet": [
+					true,
+					true,
+					true
+				],
+				"tooltipAlign: Tooltip an den Pfeilknöpfen": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Base UI": {
+				"label benennt die Navigation, Bereich wird angesagt, aktuelle Seite markiert": [
+					true,
+					true,
+					true
+				],
+				"boundaryCount und siblingCount bestimmen die Seitenzahlen": [
+					true,
+					true,
+					true
+				],
+				"Klick meldet die Seite, die Anwendung setzt sie": [
+					true,
+					true,
+					true
+				],
+				"Vor, zurück, erste, letzte; an den Rändern gesperrt": [
+					true,
+					true,
+					true
+				],
+				"hasButtons blendet Knöpfe aus": [
+					true,
+					true,
+					true
+				],
+				"pageSizeOptions: Auswahl meldet die Größe und ändert den Bereich": [
+					true,
+					true,
+					true
+				],
+				"page außerhalb der Grenzen wird begrenzt und gemeldet": [
+					true,
+					true,
+					true
+				],
+				"tooltipAlign: Tooltip an den Pfeilknöpfen": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			}
+		},
+		"table-stateful": {
+			"Fink": {
+				"label benennt die Tabelle, Daten in Reihenfolge": [
+					true,
+					true,
+					true
+				],
+				"Sortierzyklus auf, ab, unsortiert mit aria-sort und onSortChange": [
+					true,
+					true,
+					true
+				],
+				"ohne allowMultiSort ersetzt eine neue Spalte, mit ihm gilt die Priorität": [
+					true,
+					true,
+					true
+				],
+				"Sortierung bleibt bei neuen headers und data erhalten; resetSort": [
+					true,
+					true,
+					true
+				],
+				"selection: Zeilen, alle, getSelection, onSelectionChange": [
+					true,
+					true,
+					true
+				],
+				"selection: vorgewählt, gesperrt, Einfachauswahl": [
+					true,
+					true,
+					true
+				],
+				"Pfeiltasten wandern zwischen den Auswahlfeldern": [
+					true,
+					true,
+					true
+				],
+				"pagination: Seiten, Seitengröße, Rückruf, Auswahl bleibt": [
+					true,
+					true,
+					true
+				],
+				"paginationPosition": [
+					true,
+					true,
+					true
+				],
+				"dataFoot als Fußzeile": [
+					true,
+					true,
+					true
+				],
+				"loading: Ansage und aria-busy; leere Daten": [
+					true,
+					true,
+					true
+				],
+				"ariaLabelledby übernimmt den Namen": [
+					true,
+					true,
+					true
+				],
+				"fixedCols hält die erste Spalte beim Rollen": [
+					true,
+					true,
+					true
+				],
+				"hasSettingsMenu: Spalte ausblenden, bleibt beim Sortieren": [
+					true,
+					true,
+					true
+				],
+				"Einstellungen: verschieben, Breite, abbrechen, alles ausblenden": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"React Aria": {
+				"label benennt die Tabelle, Daten in Reihenfolge": [
+					true,
+					true,
+					true
+				],
+				"Sortierzyklus auf, ab, unsortiert mit aria-sort und onSortChange": [
+					true,
+					true,
+					true
+				],
+				"ohne allowMultiSort ersetzt eine neue Spalte, mit ihm gilt die Priorität": [
+					true,
+					true,
+					true
+				],
+				"Sortierung bleibt bei neuen headers und data erhalten; resetSort": [
+					true,
+					true,
+					true
+				],
+				"selection: Zeilen, alle, getSelection, onSelectionChange": [
+					true,
+					false,
+					false
+				],
+				"selection: vorgewählt, gesperrt, Einfachauswahl": [
+					true,
+					true,
+					true
+				],
+				"Pfeiltasten wandern zwischen den Auswahlfeldern": [
+					false,
+					false,
+					false
+				],
+				"pagination: Seiten, Seitengröße, Rückruf, Auswahl bleibt": [
+					false,
+					false,
+					true
+				],
+				"paginationPosition": [
+					true,
+					true,
+					true
+				],
+				"dataFoot als Fußzeile": [
+					true,
+					true,
+					true
+				],
+				"loading: Ansage und aria-busy; leere Daten": [
+					true,
+					true,
+					true
+				],
+				"ariaLabelledby übernimmt den Namen": [
+					true,
+					true,
+					true
+				],
+				"fixedCols hält die erste Spalte beim Rollen": [
+					true,
+					true,
+					true
+				],
+				"hasSettingsMenu: Spalte ausblenden, bleibt beim Sortieren": [
+					true,
+					true,
+					true
+				],
+				"Einstellungen: verschieben, Breite, abbrechen, alles ausblenden": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Lion": {
+				"label benennt die Tabelle, Daten in Reihenfolge": [
+					true,
+					true,
+					true
+				],
+				"Sortierzyklus auf, ab, unsortiert mit aria-sort und onSortChange": [
+					true,
+					true,
+					true
+				],
+				"ohne allowMultiSort ersetzt eine neue Spalte, mit ihm gilt die Priorität": [
+					true,
+					true,
+					true
+				],
+				"Sortierung bleibt bei neuen headers und data erhalten; resetSort": [
+					true,
+					true,
+					true
+				],
+				"selection: Zeilen, alle, getSelection, onSelectionChange": [
+					true,
+					true,
+					true
+				],
+				"selection: vorgewählt, gesperrt, Einfachauswahl": [
+					true,
+					true,
+					true
+				],
+				"Pfeiltasten wandern zwischen den Auswahlfeldern": [
+					true,
+					true,
+					true
+				],
+				"pagination: Seiten, Seitengröße, Rückruf, Auswahl bleibt": [
+					true,
+					true,
+					true
+				],
+				"paginationPosition": [
+					true,
+					true,
+					true
+				],
+				"dataFoot als Fußzeile": [
+					true,
+					true,
+					true
+				],
+				"loading: Ansage und aria-busy; leere Daten": [
+					true,
+					true,
+					true
+				],
+				"ariaLabelledby übernimmt den Namen": [
+					true,
+					true,
+					true
+				],
+				"fixedCols hält die erste Spalte beim Rollen": [
+					true,
+					true,
+					true
+				],
+				"hasSettingsMenu: Spalte ausblenden, bleibt beim Sortieren": [
+					true,
+					true,
+					true
+				],
+				"Einstellungen: verschieben, Breite, abbrechen, alles ausblenden": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Ark UI": {
+				"label benennt die Tabelle, Daten in Reihenfolge": [
+					true,
+					true,
+					true
+				],
+				"Sortierzyklus auf, ab, unsortiert mit aria-sort und onSortChange": [
+					true,
+					true,
+					true
+				],
+				"ohne allowMultiSort ersetzt eine neue Spalte, mit ihm gilt die Priorität": [
+					true,
+					true,
+					true
+				],
+				"Sortierung bleibt bei neuen headers und data erhalten; resetSort": [
+					true,
+					true,
+					true
+				],
+				"selection: Zeilen, alle, getSelection, onSelectionChange": [
+					true,
+					true,
+					true
+				],
+				"selection: vorgewählt, gesperrt, Einfachauswahl": [
+					true,
+					true,
+					true
+				],
+				"Pfeiltasten wandern zwischen den Auswahlfeldern": [
+					true,
+					true,
+					true
+				],
+				"pagination: Seiten, Seitengröße, Rückruf, Auswahl bleibt": [
+					true,
+					true,
+					true
+				],
+				"paginationPosition": [
+					true,
+					true,
+					true
+				],
+				"dataFoot als Fußzeile": [
+					true,
+					true,
+					true
+				],
+				"loading: Ansage und aria-busy; leere Daten": [
+					true,
+					true,
+					true
+				],
+				"ariaLabelledby übernimmt den Namen": [
+					true,
+					true,
+					true
+				],
+				"fixedCols hält die erste Spalte beim Rollen": [
+					true,
+					true,
+					true
+				],
+				"hasSettingsMenu: Spalte ausblenden, bleibt beim Sortieren": [
+					true,
+					true,
+					true
+				],
+				"Einstellungen: verschieben, Breite, abbrechen, alles ausblenden": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Base UI": {
+				"label benennt die Tabelle, Daten in Reihenfolge": [
+					true,
+					true,
+					true
+				],
+				"Sortierzyklus auf, ab, unsortiert mit aria-sort und onSortChange": [
+					true,
+					true,
+					true
+				],
+				"ohne allowMultiSort ersetzt eine neue Spalte, mit ihm gilt die Priorität": [
+					true,
+					true,
+					true
+				],
+				"Sortierung bleibt bei neuen headers und data erhalten; resetSort": [
+					true,
+					true,
+					true
+				],
+				"selection: Zeilen, alle, getSelection, onSelectionChange": [
+					true,
+					true,
+					true
+				],
+				"selection: vorgewählt, gesperrt, Einfachauswahl": [
+					true,
+					true,
+					true
+				],
+				"Pfeiltasten wandern zwischen den Auswahlfeldern": [
+					true,
+					true,
+					true
+				],
+				"pagination: Seiten, Seitengröße, Rückruf, Auswahl bleibt": [
+					true,
+					true,
+					true
+				],
+				"paginationPosition": [
+					true,
+					true,
+					true
+				],
+				"dataFoot als Fußzeile": [
+					true,
+					true,
+					true
+				],
+				"loading: Ansage und aria-busy; leere Daten": [
+					true,
+					true,
+					true
+				],
+				"ariaLabelledby übernimmt den Namen": [
+					true,
+					true,
+					true
+				],
+				"fixedCols hält die erste Spalte beim Rollen": [
+					true,
+					true,
+					true
+				],
+				"hasSettingsMenu: Spalte ausblenden, bleibt beim Sortieren": [
+					true,
+					true,
+					true
+				],
+				"Einstellungen: verschieben, Breite, abbrechen, alles ausblenden": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			}
+		},
+		"tabs": {
+			"Fink": {
+				"label, Auswahl und Inhaltsfläche": [
+					true,
+					true,
+					true
+				],
+				"Pfeiltasten wählen, überspringen Gesperrtes und laufen um": [
+					true,
+					true,
+					true
+				],
+				"behavior select-manual: erst Enter wählt": [
+					true,
+					true,
+					true
+				],
+				"selected setzt die Auswahl": [
+					true,
+					true,
+					true
+				],
+				"gesperrter Reiter ist nicht wählbar": [
+					true,
+					true,
+					true
+				],
+				"onSelect am Baustein und am Reiter": [
+					true,
+					true,
+					true
+				],
+				"hasCreateButton und onCreate": [
+					true,
+					true,
+					true
+				],
+				"icons und hideLabel: Name bleibt, Tooltip bei Fokus": [
+					true,
+					true,
+					true
+				],
+				"align legt die Liste an die gewählte Seite": [
+					true,
+					true,
+					true
+				],
+				"variant wird als Klasse weitergegeben": [
+					true,
+					true,
+					true
+				],
+				"focus und click wirken auf den gewählten Reiter": [
+					true,
+					true,
+					true
+				],
+				"neue Reiter erscheinen": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					false,
+					false,
+					false
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"React Aria": {
+				"label, Auswahl und Inhaltsfläche": [
+					true,
+					true,
+					true
+				],
+				"Pfeiltasten wählen, überspringen Gesperrtes und laufen um": [
+					true,
+					true,
+					true
+				],
+				"behavior select-manual: erst Enter wählt": [
+					true,
+					true,
+					true
+				],
+				"selected setzt die Auswahl": [
+					true,
+					true,
+					true
+				],
+				"gesperrter Reiter ist nicht wählbar": [
+					true,
+					true,
+					true
+				],
+				"onSelect am Baustein und am Reiter": [
+					true,
+					true,
+					true
+				],
+				"hasCreateButton und onCreate": [
+					true,
+					true,
+					true
+				],
+				"icons und hideLabel: Name bleibt, Tooltip bei Fokus": [
+					true,
+					true,
+					true
+				],
+				"align legt die Liste an die gewählte Seite": [
+					true,
+					true,
+					true
+				],
+				"variant wird als Klasse weitergegeben": [
+					true,
+					true,
+					true
+				],
+				"focus und click wirken auf den gewählten Reiter": [
+					true,
+					true,
+					true
+				],
+				"neue Reiter erscheinen": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Lion": {
+				"label, Auswahl und Inhaltsfläche": [
+					true,
+					true,
+					true
+				],
+				"Pfeiltasten wählen, überspringen Gesperrtes und laufen um": [
+					true,
+					true,
+					true
+				],
+				"behavior select-manual: erst Enter wählt": [
+					true,
+					true,
+					true
+				],
+				"selected setzt die Auswahl": [
+					true,
+					true,
+					true
+				],
+				"gesperrter Reiter ist nicht wählbar": [
+					true,
+					true,
+					true
+				],
+				"onSelect am Baustein und am Reiter": [
+					true,
+					true,
+					true
+				],
+				"hasCreateButton und onCreate": [
+					true,
+					true,
+					true
+				],
+				"icons und hideLabel: Name bleibt, Tooltip bei Fokus": [
+					true,
+					true,
+					true
+				],
+				"align legt die Liste an die gewählte Seite": [
+					true,
+					true,
+					true
+				],
+				"variant wird als Klasse weitergegeben": [
+					true,
+					true,
+					true
+				],
+				"focus und click wirken auf den gewählten Reiter": [
+					true,
+					true,
+					true
+				],
+				"neue Reiter erscheinen": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Ark UI": {
+				"label, Auswahl und Inhaltsfläche": [
+					true,
+					true,
+					true
+				],
+				"Pfeiltasten wählen, überspringen Gesperrtes und laufen um": [
+					true,
+					true,
+					true
+				],
+				"behavior select-manual: erst Enter wählt": [
+					true,
+					true,
+					true
+				],
+				"selected setzt die Auswahl": [
+					true,
+					true,
+					true
+				],
+				"gesperrter Reiter ist nicht wählbar": [
+					true,
+					true,
+					true
+				],
+				"onSelect am Baustein und am Reiter": [
+					true,
+					true,
+					true
+				],
+				"hasCreateButton und onCreate": [
+					true,
+					true,
+					true
+				],
+				"icons und hideLabel: Name bleibt, Tooltip bei Fokus": [
+					true,
+					true,
+					true
+				],
+				"align legt die Liste an die gewählte Seite": [
+					true,
+					true,
+					true
+				],
+				"variant wird als Klasse weitergegeben": [
+					true,
+					true,
+					true
+				],
+				"focus und click wirken auf den gewählten Reiter": [
+					true,
+					true,
+					true
+				],
+				"neue Reiter erscheinen": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Base UI": {
+				"label, Auswahl und Inhaltsfläche": [
+					true,
+					true,
+					true
+				],
+				"Pfeiltasten wählen, überspringen Gesperrtes und laufen um": [
+					true,
+					true,
+					true
+				],
+				"behavior select-manual: erst Enter wählt": [
+					true,
+					true,
+					true
+				],
+				"selected setzt die Auswahl": [
+					true,
+					true,
+					true
+				],
+				"gesperrter Reiter ist nicht wählbar": [
+					true,
+					true,
+					true
+				],
+				"onSelect am Baustein und am Reiter": [
+					true,
+					true,
+					true
+				],
+				"hasCreateButton und onCreate": [
+					true,
+					true,
+					true
+				],
+				"icons und hideLabel: Name bleibt, Tooltip bei Fokus": [
+					true,
+					true,
+					true
+				],
+				"align legt die Liste an die gewählte Seite": [
+					true,
+					true,
+					true
+				],
+				"variant wird als Klasse weitergegeben": [
+					true,
+					true,
+					true
+				],
+				"focus und click wirken auf den gewählten Reiter": [
+					true,
+					true,
+					true
+				],
+				"neue Reiter erscheinen": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			}
+		},
+		"tag-input": {
+			"Fink": {
+				"label, Standardhinweis und Vorschläge": [
+					true,
+					true,
+					true
+				],
+				"Enter übernimmt, meldet finkChange und sagt an": [
+					false,
+					true,
+					false
+				],
+				"Komma übernimmt, Schreibweise folgt dem Vorschlag": [
+					false,
+					true,
+					false
+				],
+				"Auswahl aus der Vorschlagsliste übernimmt sofort": [
+					true,
+					true,
+					true
+				],
+				"Rücktaste im leeren Feld entfernt den letzten, Knopf entfernt einzeln": [
+					true,
+					true,
+					true
+				],
+				"Doppelte werden abgelehnt, die Eingabe bleibt": [
+					true,
+					true,
+					true
+				],
+				"allowCustom false lehnt Unbekanntes ab": [
+					true,
+					true,
+					true
+				],
+				"max sperrt das Feld": [
+					true,
+					true,
+					true
+				],
+				"hint, placeholder, disabled": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"React Aria": {
+				"label, Standardhinweis und Vorschläge": [
+					true,
+					true,
+					true
+				],
+				"Enter übernimmt, meldet finkChange und sagt an": [
+					true,
+					true,
+					true
+				],
+				"Komma übernimmt, Schreibweise folgt dem Vorschlag": [
+					true,
+					true,
+					true
+				],
+				"Auswahl aus der Vorschlagsliste übernimmt sofort": [
+					true,
+					true,
+					true
+				],
+				"Rücktaste im leeren Feld entfernt den letzten, Knopf entfernt einzeln": [
+					true,
+					true,
+					true
+				],
+				"Doppelte werden abgelehnt, die Eingabe bleibt": [
+					true,
+					true,
+					true
+				],
+				"allowCustom false lehnt Unbekanntes ab": [
+					true,
+					true,
+					true
+				],
+				"max sperrt das Feld": [
+					true,
+					true,
+					true
+				],
+				"hint, placeholder, disabled": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Lion": {
+				"label, Standardhinweis und Vorschläge": [
+					true,
+					true,
+					true
+				],
+				"Enter übernimmt, meldet finkChange und sagt an": [
+					true,
+					true,
+					true
+				],
+				"Komma übernimmt, Schreibweise folgt dem Vorschlag": [
+					true,
+					true,
+					true
+				],
+				"Auswahl aus der Vorschlagsliste übernimmt sofort": [
+					true,
+					true,
+					true
+				],
+				"Rücktaste im leeren Feld entfernt den letzten, Knopf entfernt einzeln": [
+					true,
+					true,
+					true
+				],
+				"Doppelte werden abgelehnt, die Eingabe bleibt": [
+					true,
+					true,
+					true
+				],
+				"allowCustom false lehnt Unbekanntes ab": [
+					true,
+					true,
+					true
+				],
+				"max sperrt das Feld": [
+					true,
+					true,
+					true
+				],
+				"hint, placeholder, disabled": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Ark UI": {
+				"label, Standardhinweis und Vorschläge": [
+					true,
+					true,
+					true
+				],
+				"Enter übernimmt, meldet finkChange und sagt an": [
+					true,
+					true,
+					true
+				],
+				"Komma übernimmt, Schreibweise folgt dem Vorschlag": [
+					true,
+					true,
+					true
+				],
+				"Auswahl aus der Vorschlagsliste übernimmt sofort": [
+					true,
+					true,
+					true
+				],
+				"Rücktaste im leeren Feld entfernt den letzten, Knopf entfernt einzeln": [
+					true,
+					true,
+					true
+				],
+				"Doppelte werden abgelehnt, die Eingabe bleibt": [
+					true,
+					true,
+					true
+				],
+				"allowCustom false lehnt Unbekanntes ab": [
+					true,
+					true,
+					true
+				],
+				"max sperrt das Feld": [
+					true,
+					true,
+					true
+				],
+				"hint, placeholder, disabled": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Base UI": {
+				"label, Standardhinweis und Vorschläge": [
+					true,
+					true,
+					true
+				],
+				"Enter übernimmt, meldet finkChange und sagt an": [
+					true,
+					true,
+					true
+				],
+				"Komma übernimmt, Schreibweise folgt dem Vorschlag": [
+					true,
+					true,
+					true
+				],
+				"Auswahl aus der Vorschlagsliste übernimmt sofort": [
+					true,
+					true,
+					true
+				],
+				"Rücktaste im leeren Feld entfernt den letzten, Knopf entfernt einzeln": [
+					true,
+					true,
+					true
+				],
+				"Doppelte werden abgelehnt, die Eingabe bleibt": [
+					true,
+					true,
+					true
+				],
+				"allowCustom false lehnt Unbekanntes ab": [
+					true,
+					true,
+					true
+				],
+				"max sperrt das Feld": [
+					true,
+					true,
+					true
+				],
+				"hint, placeholder, disabled": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			}
+		}
+	},
+	"hochrechnung": {
+		"react-aria": {
+			"min": 27924,
+			"mittel": 28116,
+			"max": 28308
+		},
+		"lion": {
+			"min": 22532,
+			"mittel": 22967.5,
+			"max": 23403
+		},
+		"ark": {
+			"min": 27294,
+			"mittel": 27682,
+			"max": 28070
+		},
+		"base-ui": {
+			"min": 27043,
+			"mittel": 27285,
+			"max": 27527
+		}
+	}
+}

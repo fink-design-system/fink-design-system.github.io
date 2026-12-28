@@ -1,0 +1,90 @@
+.ts {
+	display: grid;
+	gap: var(--fink-space-2);
+	min-width: 0;
+	max-width: 100%;
+	font-family: var(--fink-font-family);
+	color: var(--fink-color-text);
+}
+
+.ts-rollen {
+	overflow-x: auto;
+}
+
+.ts table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.ts caption,
+.ts-titel {
+	text-align: left;
+	font-weight: var(--fink-font-weight-bold);
+}
+
+.ts th,
+.ts td {
+	padding: var(--fink-space-2);
+	border-bottom: var(--fink-border-width) solid var(--fink-color-mute-variant);
+	background: var(--fink-color-light);
+	text-align: left;
+}
+
+.ts-sort {
+	min-height: 44px;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-weight: var(--fink-font-weight-bold);
+	cursor: pointer;
+}
+
+.ts-wahl,
+.ts-kasten {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 24px;
+	min-height: 24px;
+}
+
+.ts-kasten {
+	border: var(--fink-border-width) solid var(--fink-color-subtle);
+	border-radius: var(--fink-radius-sm);
+}
+
+.ts-spalte {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--fink-space-2);
+	align-items: center;
+}
+
+.ts-spalte input[type='number'] {
+	width: 5rem;
+}
+
+.ts-fehler {
+	color: var(--fink-color-danger);
+}
+
+.ts-sort:focus-visible,
+.ts th:focus-visible,
+.ts td:focus-visible,
+.ts tr:focus-visible,
+.ts-kasten[data-focus-visible],
+.ts input:focus-visible {
+	outline: 3px solid var(--fink-color-primary);
+	outline-offset: -3px;
+}
+
+@media (forced-colors: active) {
+	.ts-sort:focus-visible,
+	.ts th:focus-visible,
+	.ts td:focus-visible,
+	.ts-kasten[data-focus-visible],
+	.ts input:focus-visible {
+		outline: 3px solid Highlight;
+	}
+}
