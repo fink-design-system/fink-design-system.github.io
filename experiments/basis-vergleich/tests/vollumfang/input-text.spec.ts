@@ -4,6 +4,7 @@ import { axeSauber, ereignisse, fokusSichtbar, keinSeitlichesScrollen, keineKons
 /** Voller Umfang von kol-input-text 5.0.0: je Eigenschaft und Methode eine Prüfung, für alle Basen dieselbe. */
 const VARIANTEN = [
 	['fink', 'Fink'],
+	['kolibri', 'KoliBri'],
 	['react-aria', 'React Aria'],
 	['lion', 'Lion'],
 	['ark', 'Ark UI'],
@@ -91,6 +92,12 @@ for (const [id, name] of VARIANTEN) {
 			await expect.poll(sichtbar, { timeout: 3000 }).toBe(1);
 			await page.keyboard.press('Escape');
 			await expect.poll(sichtbar, { timeout: 3000 }).toBe(0);
+		});
+
+		test('hideLabel nachträglich gesetzt: Tooltip bei Fokus', async ({ page }) => {
+			await setze(page, { hideLabel: true });
+			await page.keyboard.press('Tab');
+			await expect.poll(async () => (await tooltips(page)).length, { timeout: 3000 }).toBe(1);
 		});
 
 		test('tooltipAlign setzt den Tooltip auf die gewählte Seite', async ({ page }) => {
@@ -210,12 +217,17 @@ for (const [id, name] of VARIANTEN) {
 
 		test('infoPopover öffnet und schließt', async ({ page }) => {
 			await setze(page, { infoPopover: { _label: 'Info', _content: 'Ich bin ein Hinweis.' } });
-			await expect(feld(page)).toHaveAccessibleName('Vorname');
 			const knopf = page.getByRole('button', { name: 'Info' });
 			await knopf.click();
 			await expect(page.getByText('Ich bin ein Hinweis.')).toBeVisible();
 			await page.keyboard.press('Escape');
 			await expect(page.getByText('Ich bin ein Hinweis.')).toBeHidden();
+		});
+
+		test('infoPopover: Name des Felds bleibt', async ({ page }) => {
+			await setze(page, { infoPopover: { _label: 'Info', _content: 'Ich bin ein Hinweis.' } });
+			await expect(page.getByRole('button', { name: 'Info' })).toBeVisible();
+			await expect(feld(page)).toHaveAccessibleName('Vorname');
 		});
 
 		test('suggestions als Vorschlagsliste des Browsers', async ({ page }) => {
@@ -229,7 +241,7 @@ for (const [id, name] of VARIANTEN) {
 		});
 
 		test('syncValueBySelector überträgt den Wert', async ({ page }) => {
-			test.fail(id === 'fink', '[abweichung] KoliBri überträgt nur im experimentellen Modus.');
+			test.fail(id === 'fink' || id === 'kolibri', '[abweichung] KoliBri überträgt nur im experimentellen Modus.');
 			await setze(page, { syncValueBySelector: '#spiegel' });
 			await feld(page).fill('Anna');
 			await expect(page.locator('#spiegel')).toHaveValue('Anna', { timeout: 2000 });

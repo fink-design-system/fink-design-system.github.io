@@ -70,6 +70,12 @@ je(
 			await expect(page.getByText('Angaben', { exact: true }).locator('visible=true')).toHaveCount(1, { timeout: 3000 });
 		});
 
+		test('hideLabel nachträglich gesetzt: Tooltip bei Fokus', async ({ page }) => {
+			await setze(page, { tabs: DREI });
+			await page.keyboard.press('Tab');
+			await expect(page.getByText('Angaben', { exact: true }).locator('visible=true')).toHaveCount(1, { timeout: 3000 });
+		});
+
 		test('align legt die Liste an die gewählte Seite', async ({ page }) => {
 			const lage = async () => {
 				const liste = (await reiter(page, 'Prüfen').boundingBox())!;

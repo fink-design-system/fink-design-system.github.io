@@ -13,7 +13,13 @@ export function Baustein(p: KaestchenProps) {
 		<Rahmen p={p} z={z} Tipp={Hinweisblase} Info={Info}>
 			<Field.Root disabled={p.disabled}>
 				<Field.Label className="cb-label">
-					<Field.Control type="checkbox" className="cb-nativ" {...(p.hideLabel ? { "aria-labelledby": undefined } : {})} checked={z.an} onChange={(e) => z.schalte((e.target as HTMLInputElement).checked)} />
+					<Field.Control
+						type="checkbox"
+						className="cb-nativ"
+						{...(p.hideLabel ? { 'aria-labelledby': undefined } : {})}
+						checked={z.an}
+						onChange={(e) => z.schalte((e.target as HTMLInputElement).checked)}
+					/>
 					<Zeichen p={p} z={z} />
 					<span className={p.hideLabel ? 'tf-nurlesen' : 'cb-text'}>
 						<Beschriftung p={p} />

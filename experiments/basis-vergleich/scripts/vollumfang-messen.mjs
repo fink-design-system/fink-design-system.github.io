@@ -4,10 +4,11 @@
  * Hochrechnung auf alle Komponenten. Schreibt results/vollumfang.json und VOLLUMFANG.md.
  * Vorher: node scripts/vollumfang-seiten.mjs und drei Läufe mit LAUF=1..3.
  */
-import { execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 import { gzipSync } from 'node:zlib';
 import { chromium } from '@playwright/test';
 import { ARTEN, ART_FOLGE, BESTAND } from '../stichprobe.manifest.mjs';
@@ -33,6 +34,15 @@ const KOMPONENTEN = [
 	['alert', 'ruhe'],
 	['card', 'ruhe'],
 ];
+
+/** Ein vergessener Override hat hier einmal still eine Beta von KoliBri untergeschoben: installierte gegen verlangte Version prüfen. */
+const paket = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
+for (const name of ['@public-ui/components', '@public-ui/react', '@public-ui/theme-default', '@fink-ui/components']) {
+	const ist = JSON.parse(readFileSync(resolve(root, 'node_modules', name, 'package.json'), 'utf8')).version;
+	const soll = paket.dependencies[name];
+	if (ist !== soll) throw new Error(`${name}: installiert ist ${ist}, verlangt ${soll}. Overrides in pnpm-workspace.yaml prüfen.`);
+}
+
 const de = (n, stellen = 1) => n.toLocaleString('de-DE', { minimumFractionDigits: stellen, maximumFractionDigits: stellen });
 
 /** Eigene Dateien einer Komponente samt Importen; andere Komponentenordner zählen nur bei sich selbst. */
@@ -85,13 +95,17 @@ const vorhanden = new Set(readdirSync(resolve(root, 'vollumfang')).map((f) => f.
 const seiten = Object.keys(NAMEN)
 	.flatMap((v) => ['leer', 'alle', ...KOMPONENTEN.map(([k]) => k)].map((k) => `${k}-${v}`))
 	.filter((s) => vorhanden.has(s));
-for (const seite of seiten) {
-	execFileSync('node', ['node_modules/vite/bin/vite.js', 'build', '--config', 'vite.vollumfang.config.ts', '--logLevel', 'error'], {
-		cwd: root,
-		stdio: 'inherit',
-		env: { ...process.env, EINSTIEG: seite, AUSGABE },
-	});
-}
+/** Je Seite ein eigener Build, sechs nebeneinander; Vites Sperre gegen doppelte Builds ist dafür aus. */
+const offen = [...seiten];
+const baue = async () => {
+	for (let seite = offen.shift(); seite; seite = offen.shift()) {
+		await promisify(execFile)('node', ['node_modules/vite/bin/vite.js', 'build', '--config', 'vite.vollumfang.config.ts', '--bypass-lock', '--logLevel', 'error'], {
+			cwd: root,
+			env: { ...process.env, EINSTIEG: seite, AUSGABE },
+		});
+	}
+};
+await Promise.all(Array.from({ length: 6 }, baue));
 
 const PORT = 4393;
 const server = startPreview(PORT, AUSGABE);
@@ -123,8 +137,9 @@ for (const n of [1, 2, 3]) {
 	const lauf = JSON.parse(readFileSync(resolve(root, `results/vollumfang-playwright-${n}.json`), 'utf8'));
 	for (const datei of lauf.suites) ergaenze(datei.title.replace(/^.*\/|\.spec\.ts$/g, ''), datei);
 }
+const PRUEFNAMEN = { ...NAMEN, kolibri: 'KoliBri' };
 const pruefwert = (k, v) => {
-	const liste = Object.values(pruefungen[k]?.[NAMEN[v]] ?? {});
+	const liste = Object.values(pruefungen[k]?.[PRUEFNAMEN[v]] ?? {});
 	if (!liste.length) return null;
 	return { alle: liste.length, immer: liste.filter((l) => l.every(Boolean)).length, wechselnd: liste.filter((l) => l.some(Boolean) && !l.every(Boolean)).length };
 };
@@ -145,14 +160,26 @@ const tKb = tabelle(
 	[...KOMPONENTEN.map(([k]) => k), 'alle'].map((k) => [k === 'alle' ? '**alle auf einer Seite**' : k, ...Object.keys(NAMEN).map((v) => (kb(k, v) === null ? '–' : de(kb(k, v))))]).concat([['Grundlast (leere Seite)', ...Object.keys(NAMEN).map((v) => de(gz[`leer-${v}`] / 1024))]]),
 );
 const tPruef = tabelle(
-	['Komponente', ...Object.values(NAMEN).filter((n) => n !== NAMEN.kolibri)],
+	['Komponente', ...Object.values(PRUEFNAMEN)],
 	KOMPONENTEN.map(([k]) => [
 		k,
-		...['fink', ...spaltenBasen].map((v) => {
+		...Object.keys(PRUEFNAMEN).map((v) => {
 			const p = pruefwert(k, v);
-			return p ? `${p.immer}/${p.alle}${p.wechselnd ? ` (${p.wechselnd} wechselnd)` : ''}` : 'nicht geprüft';
+			return p ? `${p.immer}/${p.alle}${p.wechselnd ? ` (${p.wechselnd} wechselnd)` : ''}` : '–';
 		}),
 	]),
+);
+
+/** Alle Prüfungen, die KoliBri oder Fink nicht in jedem Lauf bestehen, mit dem Ergebnis je Lauf. */
+const tFehler = tabelle(
+	['Komponente', 'Prüfung', 'KoliBri', 'Fink'],
+	KOMPONENTEN.flatMap(([k]) => {
+		const lauf = (v, titel) => pruefungen[k]?.[PRUEFNAMEN[v]]?.[titel];
+		const text = (l) => (l ? `${l.filter(Boolean).length} von ${l.length}` : '–');
+		return Object.keys(pruefungen[k]?.Fink ?? {})
+			.filter((t) => ['kolibri', 'fink'].some((v) => lauf(v, t)?.includes(false)))
+			.map((t) => [k, t, text(lauf('kolibri', t)), text(lauf('fink', t))]);
+	}),
 );
 
 /** Hochrechnung: Mittelwert der Messwerte einer Art mal Zahl der Komponenten dieser Art. */
@@ -201,7 +228,7 @@ writeFileSync(
 	resolve(root, 'VOLLUMFANG.md'),
 	`# Vergleich mit vollem Funktionsumfang
 
-Stand ${stand}. KoliBri 5.0.0, Fink 0.10.1. Zwölf Komponenten auf vier Basen nachgebaut. Erzeugt mit \`node scripts/vollumfang-messen.mjs\` nach drei Prüfläufen.
+Stand ${stand}. KoliBri ${paket.dependencies['@public-ui/components']}, Fink ${paket.dependencies['@fink-ui/components']}. Zwölf Komponenten auf vier Basen nachgebaut. Erzeugt mit \`node scripts/vollumfang-messen.mjs\` nach drei Prüfläufen.
 
 ## Hochrechnung auf ${gesamt} Komponenten
 
@@ -228,6 +255,10 @@ ${tKb}
 ## Prüfungen: in allen drei Läufen bestanden
 
 ${tPruef}
+
+### Nicht bestanden bei KoliBri und Fink (bestandene Läufe)
+
+${tFehler}
 
 ${texte}`,
 );

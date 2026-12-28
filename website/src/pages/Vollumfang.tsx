@@ -6,6 +6,8 @@ import { vollumfang as v } from '../site/vollumfang-ergebnis';
 
 const NAMEN: Record<string, string> = { fink: 'Fink (KoliBri)', 'react-aria': 'React Aria', lion: 'Lion', ark: 'Ark UI', 'base-ui': 'Base UI' };
 const SPALTEN = Object.values(NAMEN);
+const PRUEFSPALTEN = ['Fink', 'KoliBri', ...SPALTEN.slice(1)];
+const leer = (id: string) => zahl(v.seiteKb.find((s) => s.id === id)!.leer);
 const zahl = (n: number) => n.toLocaleString('de-DE');
 const fink = headlessErgebnis.modelle.kolibri;
 const min = Math.min(...v.hochrechnung.map((h) => h.mittel));
@@ -46,8 +48,8 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 				<h2 id="vu-hoch">{t('Hochrechnung auf {{alle}} Komponenten', { alle: v.komponenten })}</h2>
 				<p className="section-intro">
 					{t(
-						'Mit vollem Funktionsumfang liegt der Nachbau aller {{alle}} Komponenten auf einer Headless-Basis bei geschätzt {{min}} bis {{max}} eigenen Zeilen, der KoliBri-Weg heute bei {{fink}}. Lion braucht am wenigsten eigenen Code. Beim Gewicht lädt die Seite mit allen Komponenten auf den Headless-Basen weniger als mit Fink.',
-						{ alle: v.komponenten, min: zahl(min), max: zahl(max), fink: zahl(fink) },
+						'Mit vollem Funktionsumfang liegt der Nachbau aller {{alle}} Komponenten auf einer Headless-Basis bei geschätzt {{min}} bis {{max}} eigenen Zeilen, der KoliBri-Weg heute bei {{fink}}. Lion braucht am wenigsten eigenen Code. Beim Gewicht lädt die Seite mit den {{anzahl}} nachgebauten Komponenten auf jeder Headless-Basis weniger als mit Fink. Der Vorsprung kommt bei React Aria nur aus der kleineren leeren Seite: Je weiterem Baustein wächst React Aria stärker als Fink.',
+						{ alle: v.komponenten, anzahl, min: zahl(min), max: zahl(max), fink: zahl(fink) },
 					)}
 				</p>
 				<p className="section-intro">
@@ -58,12 +60,16 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 				</p>
 				<Tabelle
 					id="vu-hoch"
-					kopf={[t('Basis'), t('Eigene Zeilen (Mittel)'), t('Spanne'), t('KB gzip (Schätzung)')]}
-					zeilen={v.hochrechnung.map((h) => [NAMEN[h.id], zahl(h.mittel), `${zahl(h.min)} – ${zahl(h.max)}`, zahl(h.kb)])}
+					kopf={[t('Basis'), t('Eigene Zeilen (Mittel)'), t('Spanne'), t('Zuwachs KB gzip (Schätzung)')]}
+					zeilen={[
+						[NAMEN.fink, zahl(fink), t('gezählt'), zahl(v.finkKb)],
+						...v.hochrechnung.map((h) => [NAMEN[h.id], zahl(h.mittel), `${zahl(h.min)} – ${zahl(h.max)}`, zahl(h.kb)]),
+					]}
 				/>
 				<p className="small muted">
 					{t(
-						'Überlagerungen, Datensammlungen und Datumswahl haben nur je einen Messwert. Bei den einfachen Elementen enthält input-text die gemeinsame Formularlogik, was den Mittelwert eher anhebt. Die KB sind linear aus dem Zuwachs je Baustein gerechnet und eher zu hoch.',
+						'Überlagerungen, Datensammlungen und Datumswahl haben nur je einen Messwert. Bei den einfachen Elementen enthält input-text die gemeinsame Formularlogik, was den Mittelwert eher anhebt. Die KB sind der Zuwachs gegenüber der leeren Seite, linear aus dem Zuwachs je Baustein gerechnet und eher zu hoch. Die leere Seite kommt dazu, bei Fink {{fink}} KB, bei React Aria {{aria}} KB.',
+						{ fink: leer('fink'), aria: leer('react-aria') },
 					)}
 				</p>
 			</section>
@@ -84,7 +90,36 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 
 			<section className="section" aria-labelledby="vu-pruef">
 				<h2 id="vu-pruef">{t('Prüfungen: in allen drei Läufen bestanden')}</h2>
-				<Tabelle id="vu-pruef" kopf={[t('Komponente'), ...SPALTEN]} zeilen={v.pruefungen.map((k) => [<code key="k">{k.id}</code>, ...k.werte])} />
+				<Tabelle id="vu-pruef" kopf={[t('Komponente'), ...PRUEFSPALTEN]} zeilen={v.pruefungen.map((k) => [<code key="k">{k.id}</code>, ...k.werte])} />
+			</section>
+
+			<section className="section" aria-labelledby="vu-fehler">
+				<h2 id="vu-fehler">{t('Wo KoliBri und Fink durchfallen')}</h2>
+				<p className="section-intro">
+					{t(
+						'KoliBri ohne Fink besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}. Fink scheitert an denselben Prüfungen wie KoliBri und zusätzlich an der eigenen Tag-Eingabe. Alle Fehlschläge treten in allen drei Läufen auf.',
+						{ kb: v.bilanz.kolibri.bestanden, ka: v.bilanz.kolibri.alle, fb: v.bilanz.fink.bestanden, fa: v.bilanz.fink.alle },
+					)}
+				</p>
+				<Tabelle
+					id="vu-fehler"
+					kopf={[t('Komponente'), t('Befund'), t('Prüfungen')]}
+					zeilen={[
+						['input-text, input-checkbox', t('Der Info-Knopf wird Teil des Feldnamens, etwa „Vorname Info“, weil er im label-Element liegt.'), 2],
+						['input-text, input-checkbox, tabs', t('Wird _hideLabel nachträglich gesetzt, erscheint kein Tooltip.'), 3],
+						['button, input-text, input-checkbox', t('_syncValueBySelector überträgt den Wert nur im experimentellen Modus (so dokumentiert).'), 3],
+						['button', t('_inline hebt die Mindesthöhe von 44 Pixeln nicht auf.'), 1],
+						['input-checkbox', t('onClick wird nie aufgerufen, weder mit der Maus noch mit der Tastatur.'), 1],
+						['input-text', t('Verlässt der Fokus das Feld über den Knopf im Feld, fehlt onBlur.'), 1],
+						['tabs', t('Im Hochkontrastmodus sieht der Fokus auf dem gewählten Reiter aus wie die Auswahl.'), 1],
+						['pagination', t('aria-current sitzt auf einem umschließenden div statt auf dem Knopf.'), 1],
+						[
+							'tag-input',
+							t('Folgt Enter oder Komma sofort auf die Eingabe, bleibt der Text im Feld stehen. Das ist ein Fehler von Fink, nicht von KoliBri.'),
+							2,
+						],
+					]}
+				/>
 			</section>
 
 			<section className="section" aria-labelledby="vu-befunde">
@@ -92,12 +127,7 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 				<ul className="prose">
 					<li>
 						{t(
-							'KoliBri und Fink: Mit Info-Popover trägt der Name des Felds und des Kästchens den Knopf mit. Die Seitenmarkierung der Paginierung sitzt nicht auf dem Knopf. Im Hochkontrastmodus sieht der Fokus auf dem gewählten Reiter wie die Auswahl aus. Beim Umschalten eines Kästchens per Tastatur wird onClick nicht aufgerufen. Die Tag-Eingabe von Fink leert das Feld manchmal nicht.',
-						)}
-					</li>
-					<li>
-						{t(
-							'Headless: React Aria führt die Tabelle als Raster, Pfeiltasten wandern über Zeilen. Base UI springt in der Combobox mit Pos1 und Ende nicht in der Liste. Lion, Ark UI und Base UI haben keinen Tabellen-Baustein.',
+							'Headless: React Aria führt die Tabelle als Raster, Pfeiltasten wandern über Zeilen; zwei Prüfungen zu Auswahl und Blättern schwanken zwischen den Läufen. Base UI springt in der Combobox mit Pos1 und Ende nicht in der Liste. Lion, Ark UI und Base UI haben keinen Tabellen-Baustein.',
 						)}
 					</li>
 					<li>

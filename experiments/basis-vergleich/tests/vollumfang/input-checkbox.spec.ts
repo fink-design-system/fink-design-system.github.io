@@ -1,11 +1,19 @@
 import { expect, test, type Page } from '@playwright/test';
-import { ereignisse, fokusSichtbar, je, methode, namen, setze } from './helfer';
+import { ereignisse, fokusSichtbar, istKolibri, je, methode, namen, setze } from './helfer';
 
 /** Oberkanten sichtbarer Tooltips: der Beschriftungstext außerhalb der verborgenen Beschriftung. */
 const tooltip = (page: Page, text: string) =>
-	page.getByText(text, { exact: true }).evaluateAll(
-		(els) => els.filter((e) => e.getBoundingClientRect().width > 2 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[class*="nurlesen"], .bt--ohne-label .bt-text, .kol-span__label--hide-label')).length,
-	);
+	page
+		.getByText(text, { exact: true })
+		.evaluateAll(
+			(els) =>
+				els.filter(
+					(e) =>
+						e.getBoundingClientRect().width > 2 &&
+						getComputedStyle(e).visibility !== 'hidden' &&
+						!e.closest('[class*="nurlesen"], .bt--ohne-label .bt-text, .kol-span__label--hide-label'),
+				).length,
+		);
 const kasten = (page: Page) => page.getByRole('checkbox', { name: /Zustimmung/ });
 /** Umschalten per Tastatur: je Basis liegt anderes über dem nativen Feld. */
 const schalte = async (page: Page) => {
@@ -21,6 +29,16 @@ je(
 			await expect(kasten(page)).toHaveAccessibleName('Zustimmung');
 			await expect(kasten(page)).not.toBeChecked();
 			expect(await methode(page, 'getValue')).toBeNull();
+			// Als eigenes Element lässt sich der Lion-Nachbau aushängen, ändern und wieder einhängen.
+			if (id !== 'lion') return;
+			await page.evaluate(() => {
+				const el = window.feld as unknown as HTMLElement;
+				const eltern = el.parentElement!;
+				el.remove();
+				window.setze({ checked: true });
+				eltern.append(el);
+			});
+			await expect(kasten(page)).toBeChecked();
 		});
 
 		test('Leertaste schaltet, onInput und onChange mit Wert', async ({ page }) => {
@@ -33,7 +51,31 @@ je(
 			await page.keyboard.press(' ');
 			await expect(kasten(page)).not.toBeChecked();
 			expect(await methode(page, 'getValue')).toBeNull();
-			expect(await namen(page)).toEqual(expect.arrayContaining(['onClick', 'onKeyDown']));
+			expect(await namen(page)).toContain('onKeyDown');
+		});
+
+		test('onClick beim Klick', async ({ page }) => {
+			await page.getByText('Zustimmung', { exact: true }).click();
+			await expect(kasten(page)).toBeChecked();
+			expect((await namen(page)).filter((n) => n === 'onClick')).toHaveLength(1);
+		});
+
+		test('Enter sendet das Formular', async ({ page }) => {
+			await page.evaluate(() => {
+				const f = document.createElement('form');
+				const app = document.querySelector('#app')!;
+				document.body.append(f);
+				f.append(app);
+				f.addEventListener('submit', (e) => {
+					e.preventDefault();
+					(window as any).gesendet = ((window as any).gesendet ?? 0) + 1;
+				});
+			});
+			await setze(page, { neu: 1 });
+			await kasten(page).focus();
+			await page.keyboard.press('Enter');
+			await expect.poll(() => page.evaluate(() => (window as any).gesendet)).toBe(1);
+			await expect(kasten(page)).not.toBeChecked();
 		});
 
 		test('Klick auf die Beschriftung schaltet', async ({ page }) => {
@@ -86,11 +128,21 @@ je(
 			await expect.poll(() => tooltip(page, 'Zustimmung'), { timeout: 3000 }).toBeGreaterThan(0);
 		});
 
+		test('hideLabel nachträglich gesetzt: Tooltip beim Fokus', async ({ page }) => {
+			await setze(page, { hideLabel: true });
+			await page.keyboard.press('Tab');
+			await expect.poll(() => tooltip(page, 'Zustimmung'), { timeout: 3000 }).toBeGreaterThan(0);
+		});
+
 		test('name, accessKey, shortKey, aria-Angaben', async ({ page }) => {
-			await setze(page, { name: 'agb', accessKey: 'z', ariaControls: 'x', ariaExpanded: false });
+			await page.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<div id="x">Ziel</div>'));
+			await setze(page, { name: 'agb', accessKey: 'z', shortKey: 'k', ariaControls: 'x', ariaExpanded: false });
 			await expect(kasten(page)).toHaveAttribute('name', 'agb');
 			await expect(kasten(page)).toHaveAttribute('accesskey', 'z');
+			await expect(kasten(page)).toHaveAttribute('aria-keyshortcuts', 'k');
 			await expect(kasten(page)).toHaveAttribute('aria-expanded', 'false');
+			// KoliBri verweist über ariaControlsElements aus dem Shadow DOM hinaus, die Nachbauten über das Attribut.
+			expect(await kasten(page).evaluate((el: any) => el.ariaControlsElements?.[0]?.id ?? el.getAttribute('aria-controls'))).toBe('x');
 			await expect(kasten(page)).toHaveAccessibleName('Zustimmung');
 		});
 
@@ -100,22 +152,35 @@ je(
 			await expect(page.getByText('Einzelheiten')).toBeVisible();
 			await page.keyboard.press('Escape');
 			await expect(page.getByText('Einzelheiten')).toBeHidden();
+		});
+
+		test('infoPopover: Name des Kästchens bleibt', async ({ page }) => {
+			await setze(page, { infoPopover: { _label: 'Mehr Informationen', _content: 'Einzelheiten' } });
+			await expect(page.getByRole('button', { name: 'Mehr Informationen' })).toBeVisible();
 			await expect(kasten(page)).toHaveAccessibleName('Zustimmung');
 		});
 
 		test('variant, labelAlign, icons', async ({ page }) => {
 			await setze(page, { variant: 'switch', labelAlign: 'left', icons: { checked: 'icon-an', unchecked: 'icon-aus' } });
 			await expect(page.locator('.icon-aus')).toHaveCount(1);
+			await expect(page.locator('[class*="switch"]').first()).toBeAttached();
+			// Gemessen am gezeichneten Zeichen: Das native Feld liegt je Basis unsichtbar an anderer Stelle.
+			const links = async () => (await page.getByText('Zustimmung', { exact: true }).boundingBox())!.x < (await page.locator('.icon-aus').boundingBox())!.x;
+			expect(await links()).toBe(true);
+			await setze(page, { labelAlign: 'right' });
+			await expect.poll(links).toBe(false);
 			await schalte(page);
 			await expect(page.locator('.icon-an')).toHaveCount(1);
 		});
 
 		test('syncValueBySelector überträgt den Wert', async ({ page }) => {
-			test.fail(id === 'fink', '[abweichung] KoliBri überträgt nur im experimentellen Modus.');
+			test.fail(istKolibri(id), '[abweichung] KoliBri überträgt nur im experimentellen Modus.');
 			await page.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<input id="ziel" aria-label="Ziel">'));
 			await setze(page, { value: 'ja', syncValueBySelector: '#ziel' });
 			await schalte(page);
 			await expect(page.locator('#ziel')).toHaveValue('ja');
+			await setze(page, { value: 'nein' });
+			await expect(page.locator('#ziel')).toHaveValue('nein');
 		});
 
 		test('Methode focus', async ({ page }) => {

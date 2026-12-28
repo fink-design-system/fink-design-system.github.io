@@ -1,7 +1,7 @@
 /** Kontrollkästchen auf Lion: lion-checkbox; Zeichen, Meldung, Hinweis und Popover selbst. */
 import { html, nothing, render } from 'lit';
 import '@lion/ui/define/lion-checkbox.js';
-import { aria, attribute, klassen, modellwert, zeichen, type Eigenschaften } from './logik';
+import { aria, attribute, klassen, modellwert, sendeMitEnter, zeichen, type Eigenschaften } from './logik';
 import { TEXTE, ereignisse, gleicheAb, klartext, kuerzel, meldungsZeichen, methoden } from '../input-text/logik';
 import { setzeAttribute } from '../button/logik';
 import { tipp } from '../basis/tipp-lion';
@@ -41,7 +41,7 @@ export class FinkLionKaestchen extends HTMLElement {
 	}
 
 	async connectedCallback() {
-		if (this.kasten.isConnected) return;
+		if (this.kasten.isConnected) return void this.zeichne();
 		this.frei = [...this.childNodes];
 		this.kasten.append(this.beschriftung);
 		const zeile = Object.assign(document.createElement('div'), { className: 'cb-zeile' });
@@ -59,7 +59,7 @@ export class FinkLionKaestchen extends HTMLElement {
 		feld.addEventListener('focus', (ev) => e.focus(ev));
 		feld.addEventListener('blur', (ev) => e.blur(ev));
 		feld.addEventListener('click', (ev) => this.werte.on?.onClick?.(ev));
-		feld.addEventListener('keydown', (ev) => this.werte.on?.onKeyDown?.(ev));
+		feld.addEventListener('keydown', (ev) => (this.werte.on?.onKeyDown?.(ev), sendeMitEnter(ev)));
 		feld.addEventListener('change', (ev) => {
 			this.an = feld.checked;
 			this.halb = false;
@@ -69,7 +69,10 @@ export class FinkLionKaestchen extends HTMLElement {
 		});
 		tipp(
 			feld,
-			() => (this.werte.hideLabel && this.werte.label !== '' ? [klartext(this.werte.label), this.werte.accessKey || this.werte.shortKey].filter(Boolean).join(' ') : undefined),
+			() =>
+				this.werte.hideLabel && this.werte.label !== ''
+					? [klartext(this.werte.label), this.werte.accessKey || this.werte.shortKey].filter(Boolean).join(' ')
+					: undefined,
 			() => this.werte.tooltipAlign ?? 'top',
 		);
 		this.zeichne();
@@ -87,7 +90,9 @@ export class FinkLionKaestchen extends HTMLElement {
 			p.label === ''
 				? this.frei
 				: typeof p.label === 'string'
-					? html`<span>${k.vor}${k.marke ? html`<u>${k.marke}</u>` : nothing}${k.nach}${k.anhang ? html`<kbd aria-hidden="true">${k.anhang}</kbd>` : nothing}</span>`
+					? html`<span
+							>${k.vor}${k.marke ? html`<u>${k.marke}</u>` : nothing}${k.nach}${k.anhang ? html`<kbd aria-hidden="true">${k.anhang}</kbd>` : nothing}</span
+						>`
 					: p.label.map((s) => html`<span lang=${s.lang ?? nothing}>${s.text}</span>`),
 			this.beschriftung,
 		);
@@ -97,15 +102,25 @@ export class FinkLionKaestchen extends HTMLElement {
 		this.zeichenEl.textContent = s.text;
 		render(
 			p.infoPopover && p.label !== ''
-				? html`<button type="button" class="tf-knopf" popovertarget="${id}-info" aria-label=${p.infoPopover._label}><i class="tf-symbol ${p.infoPopover._icons ?? ''}" aria-hidden="true">ⓘ</i></button>
+				? html`<button type="button" class="tf-knopf" popovertarget="${id}-info" aria-label=${p.infoPopover._label}>
+							<i class="tf-symbol ${p.infoPopover._icons ?? ''}" aria-hidden="true">ⓘ</i>
+						</button>
 						<div id="${id}-info" class="tf-popover" popover role="dialog" aria-label=${p.infoPopover._label}>${p.infoPopover._content}</div>`
 				: nothing,
 			this.info,
 		);
 		render(
-			html`${a.m
-				? html`<div role=${!p.hideMsg && (a.m._alert ?? (this.beruehrt && !this.imFokus)) ? 'alert' : nothing} class=${p.hideMsg ? 'tf-nurlesen' : `tf-meldung tf-meldung--${a.m._type}`}><span aria-hidden="true">${meldungsZeichen(a.m._type)} </span><span class="tf-nurlesen">${TEXTE.imFeld(klartext(p.label))}</span><span id="${id}-msg">${a.m._description}</span></div>`
-				: nothing}${p.hint ? html`<span id="${id}-hint" class="tf-hinweis">${p.hint}</span>` : nothing}`,
+			html`${
+				a.m
+					? html`<div
+							role=${!p.hideMsg && (a.m._alert ?? (this.beruehrt && !this.imFokus)) ? 'alert' : nothing}
+							class=${p.hideMsg ? 'tf-nurlesen' : `tf-meldung tf-meldung--${a.m._type}`}
+						>
+							<span aria-hidden="true">${meldungsZeichen(a.m._type)} </span><span class="tf-nurlesen">${TEXTE.imFeld(klartext(p.label))}</span
+							><span id="${id}-msg">${a.m._description}</span>
+						</div>`
+					: nothing
+			}${p.hint ? html`<span id="${id}-hint" class="tf-hinweis">${p.hint}</span>` : nothing}`,
 			this.fuss,
 		);
 		this.kasten.disabled = !!p.disabled;

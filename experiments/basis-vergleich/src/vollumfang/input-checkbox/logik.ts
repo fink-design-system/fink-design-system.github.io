@@ -1,7 +1,22 @@
 /** Rahmenunabhängige Logik des Kontrollkästchens (kol-input-checkbox 5.0.0). */
 import { meldung, type Eigenschaften as Textfeld } from '../input-text/logik';
 
-type Gemeinsam = 'label' | 'accessKey' | 'ariaDetails' | 'disabled' | 'hideLabel' | 'hideMsg' | 'hint' | 'infoPopover' | 'msg' | 'name' | 'required' | 'shortKey' | 'syncValueBySelector' | 'tooltipAlign' | 'touched';
+type Gemeinsam =
+	| 'label'
+	| 'accessKey'
+	| 'ariaDetails'
+	| 'disabled'
+	| 'hideLabel'
+	| 'hideMsg'
+	| 'hint'
+	| 'infoPopover'
+	| 'msg'
+	| 'name'
+	| 'required'
+	| 'shortKey'
+	| 'syncValueBySelector'
+	| 'tooltipAlign'
+	| 'touched';
 export interface Eigenschaften extends Pick<Textfeld, Gemeinsam> {
 	ariaControls?: string;
 	ariaExpanded?: boolean;
@@ -24,6 +39,11 @@ export interface Eigenschaften extends Pick<Textfeld, Gemeinsam> {
 /** Modellwert: angehakt der Wert (Vorgabe true), sonst null. */
 export const modellwert = (p: Eigenschaften, an: boolean) => (an ? (p.value === undefined ? true : p.value) : null);
 
+/** Enter auf dem Kästchen sendet das Formular; von selbst tut der Browser das nur bei Textfeldern. */
+export function sendeMitEnter(e: KeyboardEvent) {
+	if (e.key === 'Enter') (e.target as HTMLInputElement).form?.requestSubmit();
+}
+
 export function zeichen(p: Eigenschaften, an: boolean, halb: boolean) {
 	const klasse = halb ? p.icons?.indeterminate : an ? p.icons?.checked : p.icons?.unchecked;
 	return { klasse: klasse ?? '', text: klasse ? '' : halb ? '–' : an ? '✓' : p.variant === 'switch' ? '✕' : '' };
@@ -35,7 +55,19 @@ export function aria(id: string, p: Eigenschaften, beruehrt: boolean) {
 }
 
 export const klassen = (p: Eigenschaften, an: boolean, halb: boolean, art?: string) =>
-	['cb', `cb--${p.variant ?? 'default'}`, `cb--label-${p.labelAlign ?? 'right'}`, an && 'cb--an', halb && 'cb--halb', p.disabled && 'cb--aus', p.required && 'cb--pflicht', p.hideLabel && 'tf--ohne-label', art && `tf--${art}`].filter(Boolean).join(' ');
+	[
+		'cb',
+		`cb--${p.variant ?? 'default'}`,
+		`cb--label-${p.labelAlign ?? 'right'}`,
+		an && 'cb--an',
+		halb && 'cb--halb',
+		p.disabled && 'cb--aus',
+		p.required && 'cb--pflicht',
+		p.hideLabel && 'tf--ohne-label',
+		art && `tf--${art}`,
+	]
+		.filter(Boolean)
+		.join(' ');
 
 /** Attribute des nativen Kästchens, die für alle Basen gleich sind. */
 export function attribute(id: string, p: Eigenschaften, beruehrt: boolean, label: string) {
@@ -45,7 +77,11 @@ export function attribute(id: string, p: Eigenschaften, beruehrt: boolean, label
 		accesskey: p.accessKey || undefined,
 		'aria-controls': p.ariaControls || undefined,
 		'aria-describedby': a.describedBy,
-		'aria-details': p.ariaDetails?.split(/\s+/).filter((r) => r && document.getElementById(r)).join(' ') || undefined,
+		'aria-details':
+			p.ariaDetails
+				?.split(/\s+/)
+				.filter((r) => r && document.getElementById(r))
+				.join(' ') || undefined,
 		'aria-expanded': p.ariaExpanded === undefined ? undefined : String(p.ariaExpanded),
 		'aria-invalid': a.fehler ? 'true' : undefined,
 		'aria-keyshortcuts': p.shortKey || undefined,

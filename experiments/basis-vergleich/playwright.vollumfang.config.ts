@@ -11,11 +11,14 @@ export default defineConfig({
 	reporter: [['list'], ['json', { outputFile: `results/vollumfang-playwright${lauf ? `-${lauf}` : ''}.json` }]],
 	use: { baseURL: 'http://localhost:4321', locale: 'de-DE' },
 	projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-	webServer: [
-		{
-			command: 'node node_modules/vite/bin/vite.js preview --config vite.vollumfang.config.ts --port 4321 --strictPort',
-			url: 'http://localhost:4321/vollumfang/leer-fink.html',
-			reuseExistingServer: false,
-		},
-	],
+	// Mehrere Läufe nebeneinander teilen sich einen selbst gestarteten Server (SERVER=1): Vite lässt je Projekt nur einen zu.
+	webServer: process.env.SERVER
+		? undefined
+		: [
+				{
+					command: 'node node_modules/vite/bin/vite.js preview --config vite.vollumfang.config.ts --port 4321 --strictPort',
+					url: 'http://localhost:4321/vollumfang/leer-fink.html',
+					reuseExistingServer: false,
+				},
+			],
 });

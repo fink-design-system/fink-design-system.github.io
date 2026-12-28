@@ -86,7 +86,9 @@ const markdown = await page.evaluate(() => {
 		for (const n of node.children) {
 			if (versteckt(n)) continue;
 			const tag = n.tagName.toLowerCase();
-			if (/^h[1-6]$/.test(tag)) bloecke.push(`${'#'.repeat(Number(tag[1]))} ${inline(n).trim()}`);
+			// Die eingeklappte frühere Stichprobe beginnt mit ihrem summary; ohne Überschrift fehlte der Hinweis „überholt“.
+			if (tag === 'summary') bloecke.push(`## ${inline(n).trim()}`);
+			else if (/^h[1-6]$/.test(tag)) bloecke.push(`${'#'.repeat(Number(tag[1]))} ${inline(n).trim()}`);
 			else if (tag === 'p') {
 				if (n.querySelector('a[href="#/reuse"]')) continue;
 				bloecke.push(inline(n).trim());
