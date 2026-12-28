@@ -1,0 +1,55 @@
+.pg {
+	display: grid;
+	gap: var(--fink-space-2);
+	font-family: var(--fink-font-family);
+	color: var(--fink-color-text);
+}
+
+.pg-liste {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--fink-space-1);
+	align-items: center;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pg .vu-knopf[aria-current='page'] {
+	background: var(--fink-color-primary);
+	color: var(--fink-color-light);
+	font-weight: var(--fink-font-weight-bold);
+}
+
+.pg-groesse {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--fink-space-2);
+	align-items: center;
+}
+
+.pg-groesse select {
+	min-height: 44px;
+	padding: 0 var(--fink-space-2);
+	border: var(--fink-border-width) solid var(--fink-color-subtle);
+	border-radius: var(--fink-radius-sm);
+	background: var(--fink-color-light);
+	color: var(--fink-color-text);
+	font: inherit;
+}
+
+.pg-groesse select:focus-visible {
+	outline: 3px solid var(--fink-color-primary);
+	outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+	.pg .vu-knopf[aria-current='page'] {
+		border-color: Highlight;
+		border-width: 3px;
+	}
+
+	.pg-groesse select:focus-visible {
+		outline-color: Highlight;
+	}
+}

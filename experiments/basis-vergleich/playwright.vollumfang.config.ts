@@ -1,0 +1,21 @@
+import { defineConfig, devices } from '@playwright/test';
+
+/** Prüfstand Vollumfang: vorher bauen (vite.vollumfang.config.ts). Ohne Retries; LAUF=1..3 nummeriert die Berichte. */
+const lauf = process.env.LAUF;
+export default defineConfig({
+	testDir: './tests/vollumfang',
+	fullyParallel: true,
+	workers: 4,
+	retries: 0,
+	timeout: 20000,
+	reporter: [['list'], ['json', { outputFile: `results/vollumfang-playwright${lauf ? `-${lauf}` : ''}.json` }]],
+	use: { baseURL: 'http://localhost:4321', locale: 'de-DE' },
+	projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+	webServer: [
+		{
+			command: 'node node_modules/vite/bin/vite.js preview --config vite.vollumfang.config.ts --port 4321 --strictPort',
+			url: 'http://localhost:4321/vollumfang/leer-fink.html',
+			reuseExistingServer: false,
+		},
+	],
+});
