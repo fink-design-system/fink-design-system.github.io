@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /** Komponente → Export im React-Adapter von Fink (bzw. von KoliBri). */
-export const GENERISCH = { alert: 'Alert', card: 'Card', pagination: 'Pagination', tabs: 'Tabs', dialog: 'Dialog', combobox: 'Combobox', 'tag-input': 'TagInput', calendar: 'Calendar', 'table-stateful': 'TableStateful' };
+export const GENERISCH = { alert: 'Alert', card: 'Card', pagination: 'Pagination', tabs: 'Tabs', dialog: 'Dialog', combobox: 'Combobox', 'tag-input': 'TagInput', calendar: 'Calendar', 'table-stateful': 'TableStateful', button: 'Button', 'input-checkbox': 'InputCheckbox' };
 const REACT = { 'react-aria': ['reactAriaSeite', 'react-aria'], ark: ['arkSeite', 'ark'], 'base-ui': ['baseUiSeite', 'base-ui'] };
 
 for (const [k, name] of Object.entries(GENERISCH)) {
@@ -24,7 +24,7 @@ for (const [k, name] of Object.entries(GENERISCH)) {
 }
 
 /** KoliBri ohne Lazy-Loader als zweite Referenz (nur übernommene Komponenten) und je Basis eine Seite mit allen zehn. */
-const UEBERNOMMEN = ['alert', 'card', 'pagination', 'tabs', 'dialog', 'combobox', 'table-stateful'];
+const UEBERNOMMEN = ['alert', 'card', 'pagination', 'tabs', 'dialog', 'combobox', 'table-stateful', 'button', 'input-checkbox'];
 const html = (n, endung) =>
 	writeFileSync(
 		resolve(root, `vollumfang/${n}.html`),

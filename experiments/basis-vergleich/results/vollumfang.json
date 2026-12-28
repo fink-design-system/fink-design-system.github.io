@@ -8,6 +8,20 @@
 			"base-ui": 617,
 			"fink": 0
 		},
+		"button": {
+			"react-aria": 241,
+			"lion": 210,
+			"ark": 241,
+			"base-ui": 241,
+			"fink": 0
+		},
+		"input-checkbox": {
+			"react-aria": 294,
+			"lion": 278,
+			"ark": 302,
+			"base-ui": 303,
+			"fink": 0
+		},
 		"combobox": {
 			"react-aria": 174,
 			"lion": 193,
@@ -80,8 +94,10 @@
 	},
 	"gzip": {
 		"leer-fink": 185812,
-		"alle-fink": 319287,
+		"alle-fink": 327603,
 		"input-text-fink": 237957,
+		"button-fink": 218654,
+		"input-checkbox-fink": 233661,
 		"combobox-fink": 236552,
 		"tag-input-fink": 239831,
 		"dialog-fink": 219705,
@@ -92,8 +108,10 @@
 		"alert-fink": 216693,
 		"card-fink": 217824,
 		"leer-kolibri": 139807,
-		"alle-kolibri": 259723,
+		"alle-kolibri": 261768,
 		"input-text-kolibri": 203355,
+		"button-kolibri": 192353,
+		"input-checkbox-kolibri": 201466,
 		"combobox-kolibri": 203579,
 		"dialog-kolibri": 192901,
 		"tabs-kolibri": 193361,
@@ -102,8 +120,10 @@
 		"alert-kolibri": 191595,
 		"card-kolibri": 193037,
 		"leer-react-aria": 70224,
-		"alle-react-aria": 204866,
+		"alle-react-aria": 207251,
 		"input-text-react-aria": 107216,
+		"button-react-aria": 89634,
+		"input-checkbox-react-aria": 106777,
 		"combobox-react-aria": 136271,
 		"tag-input-react-aria": 133038,
 		"dialog-react-aria": 95549,
@@ -114,8 +134,10 @@
 		"alert-react-aria": 83721,
 		"card-react-aria": 83561,
 		"leer-lion": 7443,
-		"alle-lion": 84598,
+		"alle-lion": 89244,
 		"input-text-lion": 34199,
+		"button-lion": 15206,
+		"input-checkbox-lion": 37068,
 		"combobox-lion": 64839,
 		"tag-input-lion": 38168,
 		"dialog-lion": 21785,
@@ -126,8 +148,10 @@
 		"alert-lion": 12530,
 		"card-lion": 12316,
 		"leer-ark": 70106,
-		"alle-ark": 160828,
+		"alle-ark": 166448,
 		"input-text-ark": 110232,
+		"button-ark": 93067,
+		"input-checkbox-ark": 110943,
 		"combobox-ark": 120340,
 		"tag-input-ark": 111298,
 		"dialog-ark": 105300,
@@ -138,8 +162,10 @@
 		"alert-ark": 92709,
 		"card-ark": 92560,
 		"leer-base-ui": 69276,
-		"alle-base-ui": 150089,
+		"alle-base-ui": 152536,
 		"input-text-base-ui": 115586,
+		"button-base-ui": 100058,
+		"input-checkbox-base-ui": 114940,
 		"combobox-base-ui": 132572,
 		"tag-input-base-ui": 116684,
 		"dialog-base-ui": 106833,
@@ -347,6 +373,368 @@
 					true
 				],
 				"hasCloser: Knopf meldet onClose, Meldung bleibt": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			}
+		},
+		"button": {
+			"Fink": {
+				"label ist Name, Typ button": [
+					true,
+					true,
+					true
+				],
+				"onClick mit value, onMouseDown": [
+					true,
+					true,
+					true
+				],
+				"Enter und Leertaste lösen aus": [
+					true,
+					true,
+					true
+				],
+				"disabled nimmt keine Klicks an": [
+					true,
+					true,
+					true
+				],
+				"hideLabel: Name bleibt, Tooltip beim Fokus": [
+					true,
+					true,
+					true
+				],
+				"ariaLabel nur, wenn es das Label enthält": [
+					true,
+					true,
+					true
+				],
+				"ariaDescription, ariaExpanded, ariaControls, ariaSelected, role": [
+					true,
+					true,
+					true
+				],
+				"shortKey und accessKey": [
+					true,
+					true,
+					true
+				],
+				"type submit sendet das Formular, name und value": [
+					true,
+					true,
+					true
+				],
+				"icons und inline und variant": [
+					true,
+					true,
+					true
+				],
+				"syncValueBySelector überträgt beim Klick": [
+					false,
+					false,
+					false
+				],
+				"Methoden focus und click": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"React Aria": {
+				"label ist Name, Typ button": [
+					true,
+					true,
+					true
+				],
+				"onClick mit value, onMouseDown": [
+					true,
+					true,
+					true
+				],
+				"Enter und Leertaste lösen aus": [
+					true,
+					true,
+					true
+				],
+				"disabled nimmt keine Klicks an": [
+					true,
+					true,
+					true
+				],
+				"hideLabel: Name bleibt, Tooltip beim Fokus": [
+					true,
+					true,
+					true
+				],
+				"ariaLabel nur, wenn es das Label enthält": [
+					true,
+					true,
+					true
+				],
+				"ariaDescription, ariaExpanded, ariaControls, ariaSelected, role": [
+					true,
+					true,
+					true
+				],
+				"shortKey und accessKey": [
+					true,
+					true,
+					true
+				],
+				"type submit sendet das Formular, name und value": [
+					true,
+					true,
+					true
+				],
+				"icons und inline und variant": [
+					true,
+					true,
+					true
+				],
+				"syncValueBySelector überträgt beim Klick": [
+					true,
+					true,
+					true
+				],
+				"Methoden focus und click": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Lion": {
+				"label ist Name, Typ button": [
+					true,
+					true,
+					true
+				],
+				"onClick mit value, onMouseDown": [
+					true,
+					true,
+					true
+				],
+				"Enter und Leertaste lösen aus": [
+					true,
+					true,
+					true
+				],
+				"disabled nimmt keine Klicks an": [
+					true,
+					true,
+					true
+				],
+				"hideLabel: Name bleibt, Tooltip beim Fokus": [
+					true,
+					true,
+					true
+				],
+				"ariaLabel nur, wenn es das Label enthält": [
+					true,
+					true,
+					true
+				],
+				"ariaDescription, ariaExpanded, ariaControls, ariaSelected, role": [
+					true,
+					true,
+					true
+				],
+				"shortKey und accessKey": [
+					true,
+					true,
+					true
+				],
+				"type submit sendet das Formular, name und value": [
+					true,
+					true,
+					true
+				],
+				"icons und inline und variant": [
+					true,
+					true,
+					true
+				],
+				"syncValueBySelector überträgt beim Klick": [
+					true,
+					true,
+					true
+				],
+				"Methoden focus und click": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Ark UI": {
+				"label ist Name, Typ button": [
+					true,
+					true,
+					true
+				],
+				"onClick mit value, onMouseDown": [
+					true,
+					true,
+					true
+				],
+				"Enter und Leertaste lösen aus": [
+					true,
+					true,
+					true
+				],
+				"disabled nimmt keine Klicks an": [
+					true,
+					true,
+					true
+				],
+				"hideLabel: Name bleibt, Tooltip beim Fokus": [
+					true,
+					true,
+					true
+				],
+				"ariaLabel nur, wenn es das Label enthält": [
+					true,
+					true,
+					true
+				],
+				"ariaDescription, ariaExpanded, ariaControls, ariaSelected, role": [
+					true,
+					true,
+					true
+				],
+				"shortKey und accessKey": [
+					true,
+					true,
+					true
+				],
+				"type submit sendet das Formular, name und value": [
+					true,
+					true,
+					true
+				],
+				"icons und inline und variant": [
+					true,
+					true,
+					true
+				],
+				"syncValueBySelector überträgt beim Klick": [
+					true,
+					true,
+					true
+				],
+				"Methoden focus und click": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Base UI": {
+				"label ist Name, Typ button": [
+					true,
+					true,
+					true
+				],
+				"onClick mit value, onMouseDown": [
+					true,
+					true,
+					true
+				],
+				"Enter und Leertaste lösen aus": [
+					true,
+					true,
+					true
+				],
+				"disabled nimmt keine Klicks an": [
+					true,
+					true,
+					true
+				],
+				"hideLabel: Name bleibt, Tooltip beim Fokus": [
+					true,
+					true,
+					true
+				],
+				"ariaLabel nur, wenn es das Label enthält": [
+					true,
+					true,
+					true
+				],
+				"ariaDescription, ariaExpanded, ariaControls, ariaSelected, role": [
+					true,
+					true,
+					true
+				],
+				"shortKey und accessKey": [
+					true,
+					true,
+					true
+				],
+				"type submit sendet das Formular, name und value": [
+					true,
+					true,
+					true
+				],
+				"icons und inline und variant": [
+					true,
+					true,
+					true
+				],
+				"syncValueBySelector überträgt beim Klick": [
+					true,
+					true,
+					true
+				],
+				"Methoden focus und click": [
 					true,
 					true,
 					true
@@ -1620,6 +2008,418 @@
 					true
 				],
 				"width bestimmt die Breite": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			}
+		},
+		"input-checkbox": {
+			"Fink": {
+				"label ist Name, nicht angehakt, getValue null": [
+					true,
+					true,
+					true
+				],
+				"Leertaste schaltet, onInput und onChange mit Wert": [
+					false,
+					false,
+					false
+				],
+				"Klick auf die Beschriftung schaltet": [
+					true,
+					true,
+					true
+				],
+				"checked von außen": [
+					true,
+					true,
+					true
+				],
+				"indeterminate wird beim Umschalten aufgehoben": [
+					true,
+					true,
+					true
+				],
+				"onFocus und onBlur, danach berührt mit Meldung": [
+					true,
+					true,
+					true
+				],
+				"touched, hint, hideMsg": [
+					true,
+					true,
+					true
+				],
+				"disabled und required": [
+					true,
+					true,
+					true
+				],
+				"hideLabel: Name bleibt, Tooltip beim Fokus": [
+					true,
+					true,
+					true
+				],
+				"name, accessKey, shortKey, aria-Angaben": [
+					true,
+					true,
+					true
+				],
+				"infoPopover öffnet und schließt": [
+					false,
+					false,
+					false
+				],
+				"variant, labelAlign, icons": [
+					true,
+					true,
+					true
+				],
+				"syncValueBySelector überträgt den Wert": [
+					false,
+					false,
+					false
+				],
+				"Methode focus": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"React Aria": {
+				"label ist Name, nicht angehakt, getValue null": [
+					true,
+					true,
+					true
+				],
+				"Leertaste schaltet, onInput und onChange mit Wert": [
+					true,
+					true,
+					true
+				],
+				"Klick auf die Beschriftung schaltet": [
+					true,
+					true,
+					true
+				],
+				"checked von außen": [
+					true,
+					true,
+					true
+				],
+				"indeterminate wird beim Umschalten aufgehoben": [
+					true,
+					true,
+					true
+				],
+				"onFocus und onBlur, danach berührt mit Meldung": [
+					true,
+					true,
+					true
+				],
+				"touched, hint, hideMsg": [
+					true,
+					true,
+					true
+				],
+				"disabled und required": [
+					true,
+					true,
+					true
+				],
+				"hideLabel: Name bleibt, Tooltip beim Fokus": [
+					true,
+					true,
+					true
+				],
+				"name, accessKey, shortKey, aria-Angaben": [
+					true,
+					true,
+					true
+				],
+				"infoPopover öffnet und schließt": [
+					true,
+					true,
+					true
+				],
+				"variant, labelAlign, icons": [
+					true,
+					true,
+					true
+				],
+				"syncValueBySelector überträgt den Wert": [
+					true,
+					true,
+					true
+				],
+				"Methode focus": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Lion": {
+				"label ist Name, nicht angehakt, getValue null": [
+					true,
+					true,
+					true
+				],
+				"Leertaste schaltet, onInput und onChange mit Wert": [
+					true,
+					true,
+					true
+				],
+				"Klick auf die Beschriftung schaltet": [
+					true,
+					true,
+					true
+				],
+				"checked von außen": [
+					true,
+					true,
+					true
+				],
+				"indeterminate wird beim Umschalten aufgehoben": [
+					true,
+					true,
+					true
+				],
+				"onFocus und onBlur, danach berührt mit Meldung": [
+					true,
+					true,
+					true
+				],
+				"touched, hint, hideMsg": [
+					true,
+					true,
+					true
+				],
+				"disabled und required": [
+					true,
+					true,
+					true
+				],
+				"hideLabel: Name bleibt, Tooltip beim Fokus": [
+					true,
+					true,
+					true
+				],
+				"name, accessKey, shortKey, aria-Angaben": [
+					true,
+					true,
+					true
+				],
+				"infoPopover öffnet und schließt": [
+					true,
+					true,
+					true
+				],
+				"variant, labelAlign, icons": [
+					true,
+					true,
+					true
+				],
+				"syncValueBySelector überträgt den Wert": [
+					true,
+					true,
+					true
+				],
+				"Methode focus": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Ark UI": {
+				"label ist Name, nicht angehakt, getValue null": [
+					true,
+					true,
+					true
+				],
+				"Leertaste schaltet, onInput und onChange mit Wert": [
+					true,
+					true,
+					true
+				],
+				"Klick auf die Beschriftung schaltet": [
+					true,
+					true,
+					true
+				],
+				"checked von außen": [
+					true,
+					true,
+					true
+				],
+				"indeterminate wird beim Umschalten aufgehoben": [
+					true,
+					true,
+					true
+				],
+				"onFocus und onBlur, danach berührt mit Meldung": [
+					true,
+					true,
+					true
+				],
+				"touched, hint, hideMsg": [
+					true,
+					true,
+					true
+				],
+				"disabled und required": [
+					true,
+					true,
+					true
+				],
+				"hideLabel: Name bleibt, Tooltip beim Fokus": [
+					true,
+					true,
+					true
+				],
+				"name, accessKey, shortKey, aria-Angaben": [
+					true,
+					true,
+					true
+				],
+				"infoPopover öffnet und schließt": [
+					true,
+					true,
+					true
+				],
+				"variant, labelAlign, icons": [
+					true,
+					true,
+					true
+				],
+				"syncValueBySelector überträgt den Wert": [
+					true,
+					true,
+					true
+				],
+				"Methode focus": [
+					true,
+					true,
+					true
+				],
+				"Fokus ist im Hochkontrastmodus sichtbar": [
+					true,
+					true,
+					true
+				],
+				"Keine axe-Funde, deutsche Texte, kein Scrollen bei 320 Pixeln, keine Konsolenfehler": [
+					true,
+					true,
+					true
+				]
+			},
+			"Base UI": {
+				"label ist Name, nicht angehakt, getValue null": [
+					true,
+					true,
+					true
+				],
+				"Leertaste schaltet, onInput und onChange mit Wert": [
+					true,
+					true,
+					true
+				],
+				"Klick auf die Beschriftung schaltet": [
+					true,
+					true,
+					true
+				],
+				"checked von außen": [
+					true,
+					true,
+					true
+				],
+				"indeterminate wird beim Umschalten aufgehoben": [
+					true,
+					true,
+					true
+				],
+				"onFocus und onBlur, danach berührt mit Meldung": [
+					true,
+					true,
+					true
+				],
+				"touched, hint, hideMsg": [
+					true,
+					true,
+					true
+				],
+				"disabled und required": [
+					true,
+					true,
+					true
+				],
+				"hideLabel: Name bleibt, Tooltip beim Fokus": [
+					true,
+					true,
+					true
+				],
+				"name, accessKey, shortKey, aria-Angaben": [
+					true,
+					true,
+					true
+				],
+				"infoPopover öffnet und schließt": [
+					true,
+					true,
+					true
+				],
+				"variant, labelAlign, icons": [
+					true,
+					true,
+					true
+				],
+				"syncValueBySelector überträgt den Wert": [
+					true,
+					true,
+					true
+				],
+				"Methode focus": [
 					true,
 					true,
 					true
@@ -2796,8 +3596,8 @@
 				],
 				"selection: Zeilen, alle, getSelection, onSelectionChange": [
 					true,
-					false,
-					false
+					true,
+					true
 				],
 				"selection: vorgewählt, gesperrt, Einfachauswahl": [
 					true,
@@ -2810,8 +3610,8 @@
 					false
 				],
 				"pagination: Seiten, Seitengröße, Rückruf, Auswahl bleibt": [
-					false,
-					false,
+					true,
+					true,
 					true
 				],
 				"paginationPosition": [
@@ -3493,12 +4293,12 @@
 				],
 				"Enter übernimmt, meldet finkChange und sagt an": [
 					false,
-					true,
+					false,
 					false
 				],
 				"Komma übernimmt, Schreibweise folgt dem Vorschlag": [
 					false,
-					true,
+					false,
 					false
 				],
 				"Auswahl aus der Vorschlagsliste übernimmt sofort": [
@@ -3774,23 +4574,23 @@
 	},
 	"hochrechnung": {
 		"react-aria": {
-			"min": 27924,
-			"mittel": 28116,
+			"min": 21174,
+			"mittel": 23934,
 			"max": 28308
 		},
 		"lion": {
-			"min": 22532,
-			"mittel": 22967.5,
+			"min": 15872,
+			"mittel": 18935.5,
 			"max": 23403
 		},
 		"ark": {
-			"min": 27294,
-			"mittel": 27682,
+			"min": 20544,
+			"mittel": 23548,
 			"max": 28070
 		},
 		"base-ui": {
-			"min": 27043,
-			"mittel": 27285,
+			"min": 20275,
+			"mittel": 23145,
 			"max": 27527
 		}
 	}

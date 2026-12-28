@@ -11,6 +11,8 @@ import { Baustein as B_combobox } from '../combobox/ark';
 import { Baustein as B_tagInput } from '../tag-input/ark';
 import { Baustein as B_calendar } from '../calendar/ark';
 import { Baustein as B_tableStateful } from '../table-stateful/ark';
+import { Baustein as B_button } from '../button/ark';
+import { Baustein as B_inputCheckbox } from '../input-checkbox/ark';
 import { pruef as alert } from './pruef/alert';
 import { pruef as card } from './pruef/card';
 import { pruef as pagination } from './pruef/pagination';
@@ -20,5 +22,7 @@ import { pruef as combobox } from './pruef/combobox';
 import { pruef as tagInput } from './pruef/tag-input';
 import { pruef as calendar } from './pruef/calendar';
 import { pruef as tableStateful } from './pruef/table-stateful';
+import { pruef as button } from './pruef/button';
+import { pruef as inputCheckbox } from './pruef/input-checkbox';
 
-arkSeite('Baustein', '', <><Feld feld={(p, expert) => <Textfeld {...(p as any)}>{expert}</Textfeld>} /><Anwendung pruef={alert} baustein={B_alert as any} /><Anwendung pruef={card} baustein={B_card as any} /><Anwendung pruef={pagination} baustein={B_pagination as any} /><Anwendung pruef={tabs} baustein={B_tabs as any} /><Anwendung pruef={dialog} baustein={B_dialog as any} /><Anwendung pruef={combobox} baustein={B_combobox as any} /><Anwendung pruef={tagInput} baustein={B_tagInput as any} /><Anwendung pruef={calendar} baustein={B_calendar as any} /><Anwendung pruef={tableStateful} baustein={B_tableStateful as any} /></>);
+arkSeite('Baustein', '', <><Feld feld={(p, expert) => <Textfeld {...(p as any)}>{expert}</Textfeld>} /><Anwendung pruef={alert} baustein={B_alert as any} /><Anwendung pruef={card} baustein={B_card as any} /><Anwendung pruef={pagination} baustein={B_pagination as any} /><Anwendung pruef={tabs} baustein={B_tabs as any} /><Anwendung pruef={dialog} baustein={B_dialog as any} /><Anwendung pruef={combobox} baustein={B_combobox as any} /><Anwendung pruef={tagInput} baustein={B_tagInput as any} /><Anwendung pruef={calendar} baustein={B_calendar as any} /><Anwendung pruef={tableStateful} baustein={B_tableStateful as any} /><Anwendung pruef={button} baustein={B_button as any} /><Anwendung pruef={inputCheckbox} baustein={B_inputCheckbox as any} /></>);
