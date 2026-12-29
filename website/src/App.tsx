@@ -158,7 +158,6 @@ export function App() {
 					<LanguageToggle />
 					<ThemeSwitcher />
 					<SchemeToggle />
-					<KolibriPowered />
 					<GitHubLink />
 				</div>
 				<FinkNav slot="nav" _label={t('Dokumentation')} _links={links} _hasIconsWhenExpanded />
@@ -169,6 +168,7 @@ export function App() {
 							'Fink ist ein Showcase und baut vollständig auf der Technologie von KoliBri auf: KoliBri liefert das Fundament mit Semantik, Verhalten und Barrierefreiheit, Fink zeigt, wie Corporate Design und Anwendungsbausteine obendraufkommen. Weil alles Web Components sind, lässt sich das in jedem webbasierten Projekt robust wiederverwenden.',
 						)}
 					</p>
+					<KolibriPowered />
 				</div>
 				<div key={route}>{renderPage(route)}</div>
 				<FinkBackToTop />

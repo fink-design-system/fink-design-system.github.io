@@ -12,12 +12,14 @@ import { promisify } from 'node:util';
 import { gzipSync } from 'node:zlib';
 import { chromium } from '@playwright/test';
 import { ARTEN, ART_FOLGE, BESTAND } from '../stichprobe.manifest.mjs';
+import { finkThemeAnteil } from './fink-theme-anteil.mjs';
 import { bereit, startPreview } from './server.mjs';
-import { countFiles, countLocales } from './zeilen.mjs';
+import { countFiles, countLocales, countText } from './zeilen.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const src = resolve(root, 'src/vollumfang');
-const finkSrc = resolve(process.env.FINK_REPO ?? resolve(root, '../../../github-private'), 'packages/components/src');
+const finkRepo = process.env.FINK_REPO ?? resolve(root, '../../../github-private');
+const finkSrc = resolve(finkRepo, 'packages/components/src');
 const NACHBAU = { 'react-aria': 'React Aria', lion: 'Lion', ark: 'Ark UI', 'base-ui': 'Base UI' };
 const NAMEN = { fink: 'Fink', kolibri: 'KoliBri ohne Lazy-Loader', ...NACHBAU };
 const KOMPONENTEN = [
@@ -77,17 +79,27 @@ for (const [v] of Object.entries(NACHBAU)) {
 	gemeinsam[v] = (await countFiles([...basis])).total;
 }
 
-/** Zeilen der eigenen Fink-Komponenten; übernommene zählen null. */
+/**
+ * Zeilen der eigenen Fink-Komponenten samt ihrem CSS im Theme-Paket; übernommene zählen null. theme-host.ts nutzen
+ * fast alle Fink-Komponenten: Die Datei steht wie bei den Nachbauten einmal unter den gemeinsamen Hilfen.
+ */
+const GEMEINSAM_FINK = resolve(finkSrc, 'utils/theme-host.ts');
+gemeinsam.fink = (await countFiles([GEMEINSAM_FINK])).total;
+const themeCss = await finkThemeAnteil(finkRepo, process.env.FINK_TAG ?? 'HEAD');
 for (const [k, , texte] of KOMPONENTEN) {
 	if (!texte) {
 		code[k].fink = 0;
 		continue;
 	}
 	const tsx = resolve(finkSrc, `components/${k}/${k}.tsx`);
-	const utils = [...readFileSync(tsx, 'utf8').matchAll(/from '(\.\.\/\.\.\/utils\/[^']+)'/g)].map(([, p]) => `${resolve(dirname(tsx), p)}.ts`);
+	const utils = [...readFileSync(tsx, 'utf8').matchAll(/from '(\.\.\/\.\.\/utils\/[^']+)'/g)].map(([, p]) => `${resolve(dirname(tsx), p)}.ts`).filter((p) => p !== GEMEINSAM_FINK);
 	const zahl = await countFiles([tsx, resolve(finkSrc, `components/${k}/${k}.css`), ...utils]);
-	code[k].fink = zahl.total + countLocales(resolve(finkSrc, 'i18n/locales.ts'), [texte]);
+	const theme = countText(themeCss[k] ?? '', `${k}.theme.css`);
+	code[k].fink = zahl.total + theme.logic + theme.style + countLocales(resolve(finkSrc, 'i18n/locales.ts'), [texte]);
 }
+/** Stichprobe und Vollumfang zählen denselben Fink-Kalender; hier standen einmal 475 statt 338 Zeilen. */
+const kalender = JSON.parse(readFileSync(resolve(root, 'results/stichprobe.json'), 'utf8')).code.calendar.fink.total;
+if (code.calendar.fink !== kalender) throw new Error(`Fink-Kalender: ${code.calendar.fink} Zeilen gezählt, in der Stichprobe ${kalender}.`);
 
 const AUSGABE = 'dist-vollumfang-je-seite';
 rmSync(resolve(root, AUSGABE), { recursive: true, force: true });
@@ -152,7 +164,7 @@ const tZeilen = tabelle(
 	['Komponente', 'Art', 'Fink', ...Object.values(NACHBAU)],
 	KOMPONENTEN.map(([k, art]) => [k, art, code[k].fink, ...spaltenBasen.map((v) => code[k][v])]).concat([
 		[`**Summe (${KOMPONENTEN.length})**`, '', ...['fink', ...spaltenBasen].map((v) => KOMPONENTEN.reduce((n, [k]) => n + code[k][v], 0))],
-		['gemeinsame Hilfen (einmalig)', '', 0, ...spaltenBasen.map((v) => gemeinsam[v])],
+		['gemeinsame Hilfen (einmalig)', '', gemeinsam.fink, ...spaltenBasen.map((v) => gemeinsam[v])],
 	]),
 );
 const tKb = tabelle(
@@ -220,9 +232,16 @@ const tHoch = tabelle(
 	spaltenBasen.map((v) => [NACHBAU[v], de(tausend(hoch[v].mittel), 0), `${de(tausend(hoch[v].min), 0)}–${de(tausend(hoch[v].max), 0)}`, de(zuwachs(v)), de(kb('input-text', v) + zuwachs(v) * (gesamt - 1), 0)]),
 );
 const finkZuwachs = zuwachs('fink');
+/** Wie viel die Schätzung sinkt, wenn input-text nur einmal statt anteilig für alle einfachen Elemente zählt. */
+const ueberschaetzung = (v) => {
+	const uebrige = messwerte('einfach', v).filter((w) => w !== code['input-text'][v]);
+	return Math.round((mittel(messwerte('einfach', v)) - mittel(uebrige)) * anzahl('einfach') - (code['input-text'][v] - mittel(uebrige)));
+};
+const ueber = spaltenBasen.map(ueberschaetzung);
+const sammlung = spaltenBasen.map((v) => Math.round((mittel(messwerte('sammlung', v)) * anzahl('sammlung') * 100) / hoch[v].mittel));
 
 const stand = new Date().toISOString().slice(0, 10);
-writeFileSync(resolve(root, 'results/vollumfang.json'), `${JSON.stringify({ stand, code, gemeinsam, gzip: gz, pruefungen, hochrechnung: hoch }, null, '\t')}\n`);
+writeFileSync(resolve(root, 'results/vollumfang.json'), `${JSON.stringify({ stand, code, gemeinsam, gzip: gz, pruefungen, hochrechnung: hoch, ueberschaetzung: Object.fromEntries(spaltenBasen.map((v, i) => [v, ueber[i]])), sammlungProzent: Object.fromEntries(spaltenBasen.map((v, i) => [v, sammlung[i]])) }, null, '\t')}\n`);
 const texte = readFileSync(resolve(root, 'scripts/vollumfang-befunde.md'), 'utf8');
 writeFileSync(
 	resolve(root, 'VOLLUMFANG.md'),
@@ -237,6 +256,10 @@ ${tHoch}
 Fink: 0 eigene Zeilen für die übernommenen KoliBri-Komponenten, die eigenen Fink-Komponenten sind schon vorhanden. KB je weiterem Baustein: ${de(finkZuwachs)}; bei ${gesamt} Bausteinen ${de(kb('input-text', 'fink') + finkZuwachs * (gesamt - 1), 0)} KB (Schätzung).
 
 Zeilen: Mittelwert je Art mal Anzahl, Spanne aus kleinstem und größtem Messwert. KB: linear aus dem Zuwachs zwischen „nur input-text“ und „alle zwölf auf einer Seite“; das überschätzt eher, weil geteilter Code mit jeder Komponente weniger hinzukommt. Arten mit einem Messwert sind schwach belegt.
+
+Zwei Schwächen der Zeilenschätzung: input-text enthält die gemeinsame Formularlogik und geht in den Mittelwert für 18 Komponenten ein; zählt es nur einmal, sinkt die Summe um ${de(Math.min(...ueber), 0)} bis ${de(Math.max(...ueber), 0)} Zeilen. Die Tabelle ist der einzige Messwert für ${anzahl('sammlung')} Datensammlungen und macht je Basis ${Math.min(...sammlung)} bis ${Math.max(...sammlung)} % der Summe aus.
+
+Die KB je weiterem Baustein hängen vom Startbaustein ab. Ob React Aria oder Fink je Baustein stärker wächst, lässt sich daraus nicht ableiten.
 
 ## Je Art (Zeilen je Komponente: Mittel und Spanne)
 

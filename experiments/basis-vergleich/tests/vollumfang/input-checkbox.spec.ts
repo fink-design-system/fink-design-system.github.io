@@ -58,6 +58,7 @@ je(
 			await page.getByText('Zustimmung', { exact: true }).click();
 			await expect(kasten(page)).toBeChecked();
 			expect((await namen(page)).filter((n) => n === 'onClick')).toHaveLength(1);
+			expect(await page.evaluate(() => (window.ziele?.onClick as HTMLInputElement | null)?.type)).toBe('checkbox');
 		});
 
 		test('Enter sendet das Formular', async ({ page }) => {
@@ -76,6 +77,11 @@ je(
 			await page.keyboard.press('Enter');
 			await expect.poll(() => page.evaluate(() => (window as any).gesendet)).toBe(1);
 			await expect(kasten(page)).not.toBeChecked();
+			// Fängt die Anwendung die Taste ab, bleibt das Formular stehen.
+			await page.evaluate(() => document.addEventListener('keydown', (e) => e.preventDefault()));
+			await page.keyboard.press('Enter');
+			await page.waitForTimeout(200);
+			expect(await page.evaluate(() => (window as any).gesendet)).toBe(1);
 		});
 
 		test('Klick auf die Beschriftung schaltet', async ({ page }) => {

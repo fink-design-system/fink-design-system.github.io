@@ -463,8 +463,8 @@ export const headless: Record<string, string> = {
 		'{{anzahl}} components are rebuilt on React Aria, Lion, Ark UI and Base UI with the feature set of KoliBri 5.0.0 and Fink 0.10.1, with the same checks on every base in three runs. Measured {{stand}}. The earlier sample with a partial feature set is collapsed at the end.',
 	Nachgebaut: 'Rebuilt',
 	'{{anzahl}} Komponenten × 4 Basen': '{{anzahl}} components × 4 bases',
-	'Eigene Zeilen für 97, Headless': 'Own lines for 97, headless',
-	'Eigene Zeilen heute auf KoliBri': 'Own lines on KoliBri today',
+	'Eigene Zeilen für 97, Headless (geschätzt)': 'Own lines for 97, headless (estimated)',
+	'Eigene Zeilen heute auf KoliBri (gezählt)': 'Own lines on KoliBri today (counted)',
 	'Hochrechnung auf {{alle}} Komponenten': 'Projection to {{alle}} components',
 	'Die Headless-Werte sind geschätzt: je Art der Mittelwert der gemessenen Komponenten mal Anzahl. Der Fink-Wert von {{fink}} Zeilen ist gezählt (eigene Fink-Komponenten; die übernommenen kosten 0). Beide Zahlen sind deshalb nur grob vergleichbar.':
 		'The headless figures are estimates: per kind, the mean of the measured components times their number. The Fink figure of {{fink}} lines is counted (Fink’s own components; adopted ones cost 0). The two are therefore only roughly comparable.',
@@ -475,23 +475,24 @@ export const headless: Record<string, string> = {
 	Befund: 'Finding',
 	Prüfungen: 'Checks',
 	'Wo KoliBri und Fink durchfallen': 'Where KoliBri and Fink fail',
-	'KoliBri ohne Fink besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}. Fink scheitert an denselben Prüfungen wie KoliBri und zusätzlich an der eigenen Tag-Eingabe. Alle Fehlschläge treten in allen drei Läufen auf.':
-		'Plain KoliBri passes {{kb}} of {{ka}} checks, Fink {{fb}} of {{fa}}. Fink fails the same checks as KoliBri and, in addition, its own tag input. All failures occur in all three runs.',
+	'KoliBri ohne Fink besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}. Fink scheitert an denselben Prüfungen wie KoliBri und zusätzlich an der eigenen Tag-Eingabe. Die gemeinsamen Fehlschläge treten in allen drei Läufen auf, der Fehler der Tag-Eingabe nur zeitweise.':
+		'Plain KoliBri passes {{kb}} of {{ka}} checks, Fink {{fb}} of {{fa}}. Fink fails the same checks as KoliBri and, in addition, its own tag input. The shared failures occur in all three runs, the tag input fault only some of the time.',
 	'Der Info-Knopf wird Teil des Feldnamens, etwa „Vorname Info“, weil er im label-Element liegt.':
 		'The info button becomes part of the field name, for example “Vorname Info”, because it sits inside the label element.',
 	'Wird _hideLabel nachträglich gesetzt, erscheint kein Tooltip.': 'When _hideLabel is set after the first render, no tooltip appears.',
 	'_syncValueBySelector überträgt den Wert nur im experimentellen Modus (so dokumentiert).':
 		'_syncValueBySelector transfers the value only in experimental mode (documented that way).',
+	'name und value kommen beim Absenden nicht im Formular an.': 'name and value do not reach the form on submit.',
 	'_inline hebt die Mindesthöhe von 44 Pixeln nicht auf.': '_inline does not lift the minimum height of 44 pixels.',
 	'onClick wird nie aufgerufen, weder mit der Maus noch mit der Tastatur.': 'onClick is never called, neither by mouse nor by keyboard.',
 	'Verlässt der Fokus das Feld über den Knopf im Feld, fehlt onBlur.': 'When focus leaves the field via the button inside it, onBlur is missing.',
 	'Im Hochkontrastmodus sieht der Fokus auf dem gewählten Reiter aus wie die Auswahl.':
 		'In forced colours, focus on the selected tab looks like the selection.',
 	'aria-current sitzt auf einem umschließenden div statt auf dem Knopf.': 'aria-current sits on a wrapping div instead of the button.',
-	'Folgt Enter oder Komma sofort auf die Eingabe, bleibt der Text im Feld stehen. Das ist ein Fehler von Fink, nicht von KoliBri.':
-		'When Enter or comma follows the input immediately, the text stays in the field. This is a defect of Fink, not of KoliBri.',
-	'Überlagerungen, Datensammlungen und Datumswahl haben nur je einen Messwert. Bei den einfachen Elementen enthält input-text die gemeinsame Formularlogik, was den Mittelwert eher anhebt. Die KB sind der Zuwachs gegenüber der leeren Seite, linear aus dem Zuwachs je Baustein gerechnet und eher zu hoch. Die leere Seite kommt dazu, bei Fink {{fink}} KB, bei React Aria {{aria}} KB.':
-		'Overlays, data collections and date picking have only one measurement each. Among the simple elements, input-text carries the shared form logic, which tends to raise the mean. KB figures are the increase over the empty page, extrapolated linearly from the increase per block, and tend to be too high. The empty page comes on top, {{fink}} KB for Fink, {{aria}} KB for React Aria.',
+	'Folgt Enter oder Komma sofort auf die Eingabe, bleibt der Text zeitweise im Feld stehen (in 21 von 40 Wiederholungen). Das ist ein Fehler von Fink, nicht von KoliBri.':
+		'If Enter or a comma follows typing immediately, the text sometimes stays in the field (in 21 of 40 repetitions). This is a fault in Fink, not in KoliBri.',
+	'Die Zeilen sind eher zu hoch geschätzt: input-text enthält die gemeinsame Formularlogik und geht in den Mittelwert für 18 Komponenten ein. Zählt es nur einmal, sind es {{ohneMin}} bis {{ohneMax}} Zeilen. Überlagerungen, Datensammlungen und Datumswahl haben nur je einen Messwert; allein die Tabelle steht für {{tabMin}} bis {{tabMax}} % der Summe. Die KB sind linear aus dem Zuwachs je Baustein gerechnet und eher zu hoch. Der Abstand zwischen React Aria und Fink hängt davon ab, mit welcher der {{anzahl}} Komponenten die Rechnung beginnt (hier input-text). Samt leerer Seite bleibt React Aria in {{leichter}} von {{anzahl}} Fällen leichter.':
+		'The line estimates tend to be too high: input-text carries the shared form logic and feeds the mean for 18 components. Counted only once, the range is {{ohneMin}} to {{ohneMax}} lines. Overlays, data collections and date picking have only one measurement each; the table alone accounts for {{tabMin}} to {{tabMax}}% of the total. KB figures are extrapolated linearly from the increase per block and tend to be too high. The gap between React Aria and Fink depends on which of the {{anzahl}} components the calculation starts from (here input-text). Including the empty page, React Aria stays lighter in {{leichter}} of {{anzahl}} cases.',
 	'Eigene Codezeilen je Komponente': 'Own lines of code per component',
 	'Geladen mit allen Komponenten auf einer Seite (KB gzip)': 'Loaded with all components on one page (KB gzip)',
 	'Leere Seite': 'Empty page',
@@ -499,11 +500,46 @@ export const headless: Record<string, string> = {
 	Zusammen: 'Total',
 	'Prüfungen: in allen drei Läufen bestanden': 'Checks: passed in all three runs',
 	'Befunde und Abweichungen': 'Findings and deviations',
-	'Headless: React Aria führt die Tabelle als Raster, Pfeiltasten wandern über Zeilen; zwei Prüfungen zu Auswahl und Blättern schwanken zwischen den Läufen. Base UI springt in der Combobox mit Pos1 und Ende nicht in der Liste. Lion, Ark UI und Base UI haben keinen Tabellen-Baustein.':
-		'Headless: React Aria treats the table as a grid, arrow keys move across rows; two checks on selection and paging vary between runs. Base UI’s combobox does not jump within the list with Home and End. Lion, Ark UI and Base UI have no table building block.',
+	'Headless: React Aria besteht bei der Tabelle {{tabelle}} Prüfungen. Es führt sie als Raster, Pfeiltasten wandern über Zeilen statt zwischen den Auswahlfeldern; das scheitert in jedem Lauf. Die Prüfung zum Blättern schwankt zwischen den Läufen, in früheren Läufen auch die zur Auswahl. Base UI springt in der Combobox mit Pos1 und Ende nicht in der Liste. Bei Lion kommen name und value des Knopfs beim Absenden nicht im Formular an. Lion, Ark UI und Base UI haben keinen Tabellen-Baustein.':
+		'Headless: React Aria passes {{tabelle}} table checks. It treats the table as a grid, so arrow keys move across rows instead of between the checkboxes; that fails in every run. The paging check varies between runs, in earlier runs the selection check did too. Base UI’s combobox does not jump within the list with Home and End. With Lion, the button’s name and value do not reach the form on submit. Lion, Ark UI and Base UI have no table building block.',
 	'Grenzen: Die Prüfungen stammen aus dem Experiment und erlauben an einzelnen Stellen Toleranzen je Basis. Nur Chromium, keine Screenreader. Fink und dieser Bericht entstehen im Umfeld des KoliBri-Teams.':
 		'Limits: the checks were written within the experiment and allow tolerances per base in places. Chromium only, no screen readers. Fink and this report are produced in the orbit of the KoliBri team.',
-	'Mit vollem Funktionsumfang liegt der Nachbau aller {{alle}} Komponenten auf einer Headless-Basis bei geschätzt {{min}} bis {{max}} eigenen Zeilen, der KoliBri-Weg heute bei {{fink}}. Lion braucht am wenigsten eigenen Code. Beim Gewicht lädt die Seite mit den {{anzahl}} nachgebauten Komponenten auf jeder Headless-Basis weniger als mit Fink. Der Vorsprung kommt bei React Aria nur aus der kleineren leeren Seite: Je weiterem Baustein wächst React Aria stärker als Fink.':
-		'With the full feature set, rebuilding all {{alle}} components on a headless base takes an estimated {{min}} to {{max}} own lines, against {{fink}} on the KoliBri path today. Lion needs the least own code. By weight, the page with the {{anzahl}} rebuilt components loads less on every headless base than with Fink. For React Aria that lead comes only from the smaller empty page: with each further block React Aria grows more than Fink.',
+	'Mit vollem Funktionsumfang liegt der Nachbau aller {{alle}} Komponenten auf einer Headless-Basis bei geschätzt {{min}} bis {{max}} eigenen Zeilen, der KoliBri-Weg heute bei {{fink}}. Lion braucht am wenigsten eigenen Code. Beim Gewicht lädt die Seite mit den {{anzahl}} nachgebauten Komponenten auf jeder Headless-Basis weniger als mit Fink. Der Vorsprung kommt bei React Aria fast nur aus der kleineren leeren Seite.':
+		'With the full feature set, rebuilding all {{alle}} components on a headless base takes an estimated {{min}} to {{max}} own lines, against {{fink}} on the KoliBri path today. Lion needs the least own code. By weight, the page with the {{anzahl}} rebuilt components loads less on every headless base than with Fink. For React Aria that lead comes almost entirely from the smaller empty page.',
 	'Frühere Stichprobe mit Teilumfang (Code- und Aufwandszahlen überholt)': 'Earlier sample with a partial feature set (code and effort figures superseded)',
+	'Prüfungen bestanden, KoliBri': 'Checks passed, KoliBri',
+	'Mit leerer Seite': 'Including the empty page',
+	'Werden _tabs oder _selected neu gesetzt, springt der Fokus in die Reiterleiste.': 'When _tabs or _selected is set again, focus jumps into the tab list.',
+	'Gemeinsame Hilfsdateien kommen je Basis einmal dazu: {{fink}} Zeilen bei Fink, {{min}} bis {{max}} bei den Nachbauten.':
+		'Shared helper files are added once per base: {{fink}} lines for Fink, {{min}} to {{max}} for the rebuilds.',
+	'KoliBri besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}, die Nachbauten je nach Basis {{nachbauten}} von {{fa}}. Dieser Abstand ist kein neutraler Vergleich: Die Nachbauten sind gegen genau diese Prüfungen entwickelt, KoliBri und Fink wurden unverändert geprüft. Die Fehlschläge stehen unten, die Fehler von KoliBri mit ihrem Issue; drei der Prüfungen betreffen dokumentiertes Verhalten.':
+		'KoliBri passes {{kb}} of {{ka}} checks, Fink {{fb}} of {{fa}}, the rebuilds {{nachbauten}} of {{fa}} depending on the base. This gap is not a neutral comparison: the rebuilds were developed against exactly these checks, while KoliBri and Fink were tested unchanged. The failures are listed below, KoliBri’s faults with their issue; three of the checks concern documented behaviour.',
+	'{{bestanden}} von {{alle}}': '{{bestanden}} of {{alle}}',
+	' bis ': ' to ',
+	'Bekannte Einschränkungen aus KoliBri develop': 'Known limitations from KoliBri develop',
+	'KoliBri führt in KNOWN_ISSUES.de.md bekannte Einschränkungen durch Browser, Screenreader und Betriebssystem (develop, Commit ccdb982256, inhaltsgleich mit 5.0.0). Keiner der Fehlschläge oben steht dort. Umgekehrt prüft unser Vergleich keine dieser Einschränkungen, weil er nur in Chromium und ohne Screenreader läuft. Ein bestandener Test widerlegt sie also nicht.':
+		'In KNOWN_ISSUES.md, KoliBri lists known limitations caused by browsers, screen readers and operating systems (develop, commit ccdb982256, same content as 5.0.0). None of the failures above is listed there. Conversely, our comparison checks none of these limitations, because it runs only in Chromium and without screen readers. A passed check therefore does not disprove them.',
+	'Wen eine Einschränkung betrifft, ist aus ihrer Ursache abgeleitet und an den Nachbauten nicht gemessen. Einschränkungen der Plattform zählen deshalb weder für noch gegen eine Basis.':
+		'Whom a limitation affects is inferred from its cause and not measured on the rebuilds. Platform limitations therefore count neither for nor against any base.',
+	Einschränkung: 'Limitation',
+	'Betrifft (eingeschätzt)': 'Affects (assessed)',
+	'Vollständige Liste in KoliBri': 'Full list in KoliBri (German)',
+	'Firefox: Textauswahl verhält sich in Web Components uneinheitlich.': 'Firefox: text selection behaves inconsistently in web components.',
+	'Chrome unter Windows: Ein leeres Feld bekommt beim Klick neben das Eingabefeld manchmal keinen Fokus.':
+		'Chrome on Windows: an empty field sometimes gets no focus when clicking next to the input.',
+	'Suchfeld: Aussehen und Löschsymbol hängen vom Browser ab.': 'Search field: appearance and clear icon depend on the browser.',
+	'NVDA liest Vorschläge zum automatischen Ausfüllen nicht immer vor.': 'NVDA does not always announce autofill suggestions.',
+	'aria-details wird von VoiceOver, TalkBack und Narrator ignoriert.': 'aria-details is ignored by VoiceOver, TalkBack and Narrator.',
+	'VoiceOver sagt eine externe Beschriftung über _ariaLabelledby nicht an.': 'VoiceOver does not announce an external label set via _ariaLabelledby.',
+	'NVDA sagt eine geänderte Sortierung manchmal nicht an.': 'NVDA sometimes does not announce a changed sort order.',
+	'Feste Tabellenköpfe werden nicht unterstützt.': 'Sticky table headers are not supported.',
+	'Ein zweites Escape schließt den Dialog, auch wenn die Anwendung das Abbrechen verhindert.':
+		'A second Escape closes the dialog even if the application prevents cancelling.',
+	'NVDA liest einen neu fokussierten Reiter doppelt vor.': 'NVDA announces a newly focused tab twice.',
+	'Web Components: KoliBri, Fink, vermutlich auch Lion': 'Web components: KoliBri, Fink, probably Lion too',
+	'Basen mit nativem Suchfeld': 'Bases with a native search field',
+	'Alle Basen': 'All bases',
+	'KoliBri, Fink; bei den Nachbauten nicht geprüft': 'KoliBri, Fink; not checked for the rebuilds',
+	'Basen mit nativem dialog-Element': 'Bases with a native dialog element',
+	'Fehler in NVDA, vermutlich alle Basen': 'NVDA fault, probably all bases',
 };

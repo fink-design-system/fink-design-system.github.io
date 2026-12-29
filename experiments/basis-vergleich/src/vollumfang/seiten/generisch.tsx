@@ -12,10 +12,16 @@ export interface Pruef {
 	anpassen?: (p: Record<string, any>) => Record<string, any>;
 }
 
+/** Protokolliert den Rückruf und merkt sich je Name das Ziel des Ereignisses. */
+function melde(n: string, e: unknown, wert?: unknown) {
+	(window.ziele ??= {})[n] = (e as Event | null)?.target;
+	log(n, wert ?? (typeof e === 'boolean' ? e : null));
+}
+
 export function eigenschaften(pruef: Pruef, p: Record<string, any>) {
 	const { neu, inhalt, ...roh } = p;
 	const rest = pruef.anpassen?.(roh) ?? roh;
-	const on = pruef.rueckrufe && Object.fromEntries(pruef.rueckrufe.map((n) => [n, (_e: unknown, wert?: unknown) => log(n, wert ?? (typeof _e === 'boolean' ? _e : null))]));
+	const on = pruef.rueckrufe && Object.fromEntries(pruef.rueckrufe.map((n) => [n, (e: unknown, wert?: unknown) => melde(n, e, wert)]));
 	return { neu, inhalt, rest: on ? { ...rest, on } : rest };
 }
 

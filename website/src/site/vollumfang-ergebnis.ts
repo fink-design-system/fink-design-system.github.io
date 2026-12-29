@@ -8,40 +8,70 @@ export const vollumfang = {
 			mittel: 24000,
 			min: 21200,
 			max: 28300,
+			ohneFormular: 22300,
 			kb: 890,
+			kbGesamt: 959,
 		},
 		{
 			id: 'lion',
 			mittel: 19000,
 			min: 15900,
 			max: 23400,
+			ohneFormular: 17300,
 			kb: 496,
+			kbGesamt: 504,
 		},
 		{
 			id: 'ark',
 			mittel: 23600,
 			min: 20600,
 			max: 28100,
+			ohneFormular: 21900,
 			kb: 519,
+			kbGesamt: 588,
 		},
 		{
 			id: 'base-ui',
 			mittel: 23200,
 			min: 20300,
 			max: 27500,
+			ohneFormular: 21500,
 			kb: 361,
+			kbGesamt: 429,
 		},
 	],
-	finkKb: 814,
+	finkKb: 815,
+	finkKbGesamt: 997,
+	ariaLeichter: 11,
+	sammlungProzent: [26, 27, 24, 24],
+	gemeinsam: [204, 119, 122, 127, 125],
 	bilanz: {
 		fink: {
-			alle: 179,
-			bestanden: 164,
+			alle: 180,
+			bestanden: 165,
 		},
 		kolibri: {
-			alle: 154,
+			alle: 155,
 			bestanden: 141,
 		},
+		nachbauten: [
+			{
+				alle: 180,
+				bestanden: 178,
+			},
+			{
+				alle: 180,
+				bestanden: 179,
+			},
+			{
+				alle: 180,
+				bestanden: 180,
+			},
+			{
+				alle: 180,
+				bestanden: 179,
+			},
+		],
 	},
 	code: [
 		{
@@ -54,7 +84,7 @@ export const vollumfang = {
 		},
 		{
 			id: 'input-checkbox',
-			werte: [0, 298, 281, 305, 306],
+			werte: [0, 305, 283, 307, 308],
 		},
 		{
 			id: 'combobox',
@@ -62,7 +92,7 @@ export const vollumfang = {
 		},
 		{
 			id: 'tag-input',
-			werte: [378, 173, 155, 158, 158],
+			werte: [180, 173, 155, 158, 158],
 		},
 		{
 			id: 'dialog',
@@ -82,7 +112,7 @@ export const vollumfang = {
 		},
 		{
 			id: 'calendar',
-			werte: [475, 423, 227, 449, 473],
+			werte: [338, 423, 227, 449, 473],
 		},
 		{
 			id: 'alert',
@@ -97,12 +127,12 @@ export const vollumfang = {
 		{
 			id: 'fink',
 			leer: 181.5,
-			zuwachs: 138.4,
+			zuwachs: 138.6,
 		},
 		{
 			id: 'react-aria',
 			leer: 68.6,
-			zuwachs: 133.9,
+			zuwachs: 134,
 		},
 		{
 			id: 'lion',
@@ -112,7 +142,7 @@ export const vollumfang = {
 		{
 			id: 'ark',
 			leer: 68.5,
-			zuwachs: 94.1,
+			zuwachs: 94.2,
 		},
 		{
 			id: 'base-ui',
@@ -127,7 +157,7 @@ export const vollumfang = {
 		},
 		{
 			id: 'button',
-			werte: ['13/15', '13/15', '15/15', '15/15', '15/15', '15/15'],
+			werte: ['13/16', '13/16', '16/16', '15/16', '16/16', '16/16'],
 		},
 		{
 			id: 'input-checkbox',
@@ -139,7 +169,7 @@ export const vollumfang = {
 		},
 		{
 			id: 'tag-input',
-			werte: ['9/11', '–', '11/11', '11/11', '11/11', '11/11'],
+			werte: ['10/11', '–', '11/11', '11/11', '11/11', '11/11'],
 		},
 		{
 			id: 'dialog',
@@ -155,7 +185,7 @@ export const vollumfang = {
 		},
 		{
 			id: 'table-stateful',
-			werte: ['17/17', '17/17', '14/17', '17/17', '17/17', '17/17'],
+			werte: ['17/17', '17/17', '15/17', '17/17', '17/17', '17/17'],
 		},
 		{
 			id: 'calendar',

@@ -41,6 +41,11 @@ pre {
 
 /* Banner oben im Inhaltsbereich: flach, ohne Schatten, in Primärfarbe. Der Text läuft über die volle Breite. */
 .site-banner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--fink-space-2) var(--fink-space-5);
+	padding: var(--fink-space-3) var(--fink-space-5);
 	margin-bottom: var(--fink-space-5);
 	border-radius: var(--fink-radius-md);
 	background: var(--fink-color-primary);
@@ -48,7 +53,7 @@ pre {
 }
 
 .site-banner-text {
-	padding: var(--fink-space-3) var(--fink-space-5);
+	flex: 1 1 24rem;
 	font-size: 0.9375rem;
 }
 
@@ -101,7 +106,6 @@ pre {
 	line-height: var(--fink-space-4);
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
-	opacity: 0.68;
 }
 
 .version-pill {
@@ -1272,8 +1276,7 @@ h6,
 
 /* Smartphone-Viewport: kompaktere Abstände, Kopfzeile ohne Versionsangabe und Avatar, Karten ohne große Vorschaufläche. */
 @media (max-width: 599px) {
-	.header-version,
-	.kolibri-marke {
+	.header-version {
 		display: none;
 	}
 
