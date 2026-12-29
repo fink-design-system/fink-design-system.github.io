@@ -96,6 +96,27 @@ KoliBri ohne Fink besteht 141 von 155 Prüfungen, Fink 165 von 180. Fink scheite
 | pagination                         | aria-current sitzt auf einem umschließenden div statt auf dem Knopf.                                                                                                   | 1         | #12069 |
 | tag-input                          | Folgt Enter oder Komma sofort auf die Eingabe, bleibt der Text zeitweise im Feld stehen (in 21 von 40 Wiederholungen). Das ist ein Fehler von Fink, nicht von KoliBri. | 1         | –      |
 
+## Bekannte Einschränkungen aus KoliBri develop
+
+KoliBri führt in KNOWN_ISSUES.de.md bekannte Einschränkungen durch Browser, Screenreader und Betriebssystem (develop, Commit ccdb982256, inhaltsgleich mit 5.0.0). Keiner der Fehlschläge oben steht dort. Umgekehrt prüft unser Vergleich keine dieser Einschränkungen, weil er nur in Chromium und ohne Screenreader läuft. Ein bestandener Test widerlegt sie also nicht.
+
+| Komponente                 | Einschränkung                                                                                         | Betrifft (eingeschätzt)                             |
+| -------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| input-text                 | Firefox: Textauswahl verhält sich in Web Components uneinheitlich.                                    | Web Components: KoliBri, Fink, vermutlich auch Lion |
+| input-text                 | Chrome unter Windows: Ein leeres Feld bekommt beim Klick neben das Eingabefeld manchmal keinen Fokus. | Web Components: KoliBri, Fink, vermutlich auch Lion |
+| input-text                 | Suchfeld: Aussehen und Löschsymbol hängen vom Browser ab.                                             | Basen mit nativem Suchfeld                          |
+| input-text                 | NVDA liest Vorschläge zum automatischen Ausfüllen nicht immer vor.                                    | Alle Basen                                          |
+| input-text, input-checkbox | aria-details wird von VoiceOver, TalkBack und Narrator ignoriert.                                     | Alle Basen                                          |
+| table-stateful             | VoiceOver sagt eine externe Beschriftung über _ariaLabelledby nicht an.                               | Web Components: KoliBri, Fink, vermutlich auch Lion |
+| table-stateful             | NVDA sagt eine geänderte Sortierung manchmal nicht an.                                                | Alle Basen                                          |
+| table-stateful             | Feste Tabellenköpfe werden nicht unterstützt.                                                         | KoliBri, Fink; bei den Nachbauten nicht geprüft     |
+| dialog                     | Ein zweites Escape schließt den Dialog, auch wenn die Anwendung das Abbrechen verhindert.             | Basen mit nativem dialog-Element                    |
+| tabs                       | NVDA liest einen neu fokussierten Reiter doppelt vor.                                                 | Fehler in NVDA, vermutlich alle Basen               |
+
+Wen eine Einschränkung betrifft, ist aus ihrer Ursache abgeleitet und an den Nachbauten nicht gemessen. Einschränkungen der Plattform zählen deshalb weder für noch gegen eine Basis.
+
+Vollständige Liste in KoliBri
+
 ## Befunde und Abweichungen
 
 - Headless: React Aria besteht bei der Tabelle 15 / 17 Prüfungen. Es führt sie als Raster, Pfeiltasten wandern über Zeilen statt zwischen den Auswahlfeldern; das scheitert in jedem Lauf. Die Prüfung zum Blättern schwankt zwischen den Läufen, in früheren Läufen auch die zur Auswahl. Base UI springt in der Combobox mit Pos1 und Ende nicht in der Liste. Bei Lion kommen name und value des Knopfs beim Absenden nicht im Formular an. Lion, Ark UI und Base UI haben keinen Tabellen-Baustein.

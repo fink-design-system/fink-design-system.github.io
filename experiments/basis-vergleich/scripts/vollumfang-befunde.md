@@ -24,6 +24,27 @@ KoliBri ohne Fink scheitert an denselben Prüfungen wie Fink. Nur die Fehler an 
 - tabs: Im Hochkontrastmodus sieht der Fokus auf dem gewählten Reiter aus wie die Auswahl. (public-ui/kolibri#11953)
 - fink-tag-input: Folgt Enter oder Komma sofort auf die Eingabe, bleibt der Text zeitweise im Feld stehen (28.12.2026: 21 von 40 Wiederholungen). Ab 20 ms Pause wird geleert.
 
+## Bekannte Einschränkungen aus KoliBri develop
+
+KoliBri führt in KNOWN_ISSUES.de.md bekannte Einschränkungen durch Browser, Screenreader und Betriebssystem (develop, Commit ccdb982256, inhaltsgleich mit 5.0.0). Keiner der Fehlschläge oben steht dort. Umgekehrt prüft unser Vergleich keine dieser Einschränkungen, weil er nur in Chromium und ohne Screenreader läuft. Ein bestandener Test widerlegt sie also nicht.
+
+| Komponente | Einschränkung | Betrifft (eingeschätzt) |
+| --- | --- | --- |
+| input-text | Firefox: Textauswahl verhält sich in Web Components uneinheitlich. | Web Components: KoliBri, Fink, vermutlich auch Lion |
+| input-text | Chrome unter Windows: Ein leeres Feld bekommt beim Klick neben das Eingabefeld manchmal keinen Fokus. | Web Components: KoliBri, Fink, vermutlich auch Lion |
+| input-text | Suchfeld: Aussehen und Löschsymbol hängen vom Browser ab. | Basen mit nativem Suchfeld |
+| input-text | NVDA liest Vorschläge zum automatischen Ausfüllen nicht immer vor. | Alle Basen |
+| input-text, input-checkbox | aria-details wird von VoiceOver, TalkBack und Narrator ignoriert. | Alle Basen |
+| table-stateful | VoiceOver sagt eine externe Beschriftung über _ariaLabelledby nicht an. | Web Components: KoliBri, Fink, vermutlich auch Lion |
+| table-stateful | NVDA sagt eine geänderte Sortierung manchmal nicht an. | Alle Basen |
+| table-stateful | Feste Tabellenköpfe werden nicht unterstützt. | KoliBri, Fink; bei den Nachbauten nicht geprüft |
+| dialog | Ein zweites Escape schließt den Dialog, auch wenn die Anwendung das Abbrechen verhindert. | Basen mit nativem dialog-Element |
+| tabs | NVDA liest einen neu fokussierten Reiter doppelt vor. | Fehler in NVDA, vermutlich alle Basen |
+
+Wen eine Einschränkung betrifft, ist aus ihrer Ursache abgeleitet und an den Nachbauten nicht gemessen. Einschränkungen der Plattform zählen deshalb weder für noch gegen eine Basis.
+
+Quelle: https://github.com/public-ui/kolibri/blob/develop/KNOWN_ISSUES.de.md. Vor jeder neuen Bewertung mit dem aktuellen Stand abgleichen.
+
 ## Grenzen der Aussage
 
 - Die Prüfungen habe ich selbst geschrieben und die Nachbauten gegen genau diese Prüfungen entwickelt; KoliBri und Fink wurden unverändert geprüft. An wenigen Stellen sind je Basis Toleranzen eingebaut. „Bestanden“ heißt nicht gleichwertig mit KoliBri in jedem Detail.

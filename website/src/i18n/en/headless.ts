@@ -516,4 +516,30 @@ export const headless: Record<string, string> = {
 		'KoliBri passes {{kb}} of {{ka}} checks, Fink {{fb}} of {{fa}}, the rebuilds {{nachbauten}} of {{fa}} depending on the base. This gap is not a neutral comparison: the rebuilds were developed against exactly these checks, while KoliBri and Fink were tested unchanged. The failures are listed below, KoliBri’s faults with their issue; three of the checks concern documented behaviour.',
 	'{{bestanden}} von {{alle}}': '{{bestanden}} of {{alle}}',
 	' bis ': ' to ',
+	'Bekannte Einschränkungen aus KoliBri develop': 'Known limitations from KoliBri develop',
+	'KoliBri führt in KNOWN_ISSUES.de.md bekannte Einschränkungen durch Browser, Screenreader und Betriebssystem (develop, Commit ccdb982256, inhaltsgleich mit 5.0.0). Keiner der Fehlschläge oben steht dort. Umgekehrt prüft unser Vergleich keine dieser Einschränkungen, weil er nur in Chromium und ohne Screenreader läuft. Ein bestandener Test widerlegt sie also nicht.':
+		'In KNOWN_ISSUES.md, KoliBri lists known limitations caused by browsers, screen readers and operating systems (develop, commit ccdb982256, same content as 5.0.0). None of the failures above is listed there. Conversely, our comparison checks none of these limitations, because it runs only in Chromium and without screen readers. A passed check therefore does not disprove them.',
+	'Wen eine Einschränkung betrifft, ist aus ihrer Ursache abgeleitet und an den Nachbauten nicht gemessen. Einschränkungen der Plattform zählen deshalb weder für noch gegen eine Basis.':
+		'Whom a limitation affects is inferred from its cause and not measured on the rebuilds. Platform limitations therefore count neither for nor against any base.',
+	Einschränkung: 'Limitation',
+	'Betrifft (eingeschätzt)': 'Affects (assessed)',
+	'Vollständige Liste in KoliBri': 'Full list in KoliBri (German)',
+	'Firefox: Textauswahl verhält sich in Web Components uneinheitlich.': 'Firefox: text selection behaves inconsistently in web components.',
+	'Chrome unter Windows: Ein leeres Feld bekommt beim Klick neben das Eingabefeld manchmal keinen Fokus.':
+		'Chrome on Windows: an empty field sometimes gets no focus when clicking next to the input.',
+	'Suchfeld: Aussehen und Löschsymbol hängen vom Browser ab.': 'Search field: appearance and clear icon depend on the browser.',
+	'NVDA liest Vorschläge zum automatischen Ausfüllen nicht immer vor.': 'NVDA does not always announce autofill suggestions.',
+	'aria-details wird von VoiceOver, TalkBack und Narrator ignoriert.': 'aria-details is ignored by VoiceOver, TalkBack and Narrator.',
+	'VoiceOver sagt eine externe Beschriftung über _ariaLabelledby nicht an.': 'VoiceOver does not announce an external label set via _ariaLabelledby.',
+	'NVDA sagt eine geänderte Sortierung manchmal nicht an.': 'NVDA sometimes does not announce a changed sort order.',
+	'Feste Tabellenköpfe werden nicht unterstützt.': 'Sticky table headers are not supported.',
+	'Ein zweites Escape schließt den Dialog, auch wenn die Anwendung das Abbrechen verhindert.':
+		'A second Escape closes the dialog even if the application prevents cancelling.',
+	'NVDA liest einen neu fokussierten Reiter doppelt vor.': 'NVDA announces a newly focused tab twice.',
+	'Web Components: KoliBri, Fink, vermutlich auch Lion': 'Web components: KoliBri, Fink, probably Lion too',
+	'Basen mit nativem Suchfeld': 'Bases with a native search field',
+	'Alle Basen': 'All bases',
+	'KoliBri, Fink; bei den Nachbauten nicht geprüft': 'KoliBri, Fink; not checked for the rebuilds',
+	'Basen mit nativem dialog-Element': 'Bases with a native dialog element',
+	'Fehler in NVDA, vermutlich alle Basen': 'NVDA fault, probably all bases',
 };

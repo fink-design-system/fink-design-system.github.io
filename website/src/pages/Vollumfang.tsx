@@ -152,6 +152,47 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 				/>
 			</section>
 
+			<section className="section" aria-labelledby="vu-bekannt">
+				<h2 id="vu-bekannt">{t('Bekannte Einschränkungen aus KoliBri develop')}</h2>
+				<p className="section-intro">
+					{t(
+						'KoliBri führt in KNOWN_ISSUES.de.md bekannte Einschränkungen durch Browser, Screenreader und Betriebssystem (develop, Commit ccdb982256, inhaltsgleich mit 5.0.0). Keiner der Fehlschläge oben steht dort. Umgekehrt prüft unser Vergleich keine dieser Einschränkungen, weil er nur in Chromium und ohne Screenreader läuft. Ein bestandener Test widerlegt sie also nicht.',
+					)}
+				</p>
+				<Tabelle
+					id="vu-bekannt"
+					kopf={[t('Komponente'), t('Einschränkung'), t('Betrifft (eingeschätzt)')]}
+					zeilen={[
+						['input-text', t('Firefox: Textauswahl verhält sich in Web Components uneinheitlich.'), t('Web Components: KoliBri, Fink, vermutlich auch Lion')],
+						[
+							'input-text',
+							t('Chrome unter Windows: Ein leeres Feld bekommt beim Klick neben das Eingabefeld manchmal keinen Fokus.'),
+							t('Web Components: KoliBri, Fink, vermutlich auch Lion'),
+						],
+						['input-text', t('Suchfeld: Aussehen und Löschsymbol hängen vom Browser ab.'), t('Basen mit nativem Suchfeld')],
+						['input-text', t('NVDA liest Vorschläge zum automatischen Ausfüllen nicht immer vor.'), t('Alle Basen')],
+						['input-text, input-checkbox', t('aria-details wird von VoiceOver, TalkBack und Narrator ignoriert.'), t('Alle Basen')],
+						[
+							'table-stateful',
+							t('VoiceOver sagt eine externe Beschriftung über _ariaLabelledby nicht an.'),
+							t('Web Components: KoliBri, Fink, vermutlich auch Lion'),
+						],
+						['table-stateful', t('NVDA sagt eine geänderte Sortierung manchmal nicht an.'), t('Alle Basen')],
+						['table-stateful', t('Feste Tabellenköpfe werden nicht unterstützt.'), t('KoliBri, Fink; bei den Nachbauten nicht geprüft')],
+						['dialog', t('Ein zweites Escape schließt den Dialog, auch wenn die Anwendung das Abbrechen verhindert.'), t('Basen mit nativem dialog-Element')],
+						['tabs', t('NVDA liest einen neu fokussierten Reiter doppelt vor.'), t('Fehler in NVDA, vermutlich alle Basen')],
+					]}
+				/>
+				<p className="small muted">
+					{t(
+						'Wen eine Einschränkung betrifft, ist aus ihrer Ursache abgeleitet und an den Nachbauten nicht gemessen. Einschränkungen der Plattform zählen deshalb weder für noch gegen eine Basis.',
+					)}
+				</p>
+				<p className="small">
+					<a href="https://github.com/public-ui/kolibri/blob/develop/KNOWN_ISSUES.de.md">{t('Vollständige Liste in KoliBri')}</a>
+				</p>
+			</section>
+
 			<section className="section" aria-labelledby="vu-befunde">
 				<h2 id="vu-befunde">{t('Befunde und Abweichungen')}</h2>
 				<ul className="prose">

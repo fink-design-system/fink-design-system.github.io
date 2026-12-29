@@ -15,6 +15,8 @@ Geprüft wurde der Quellcode von `develop` (Commit `ccdb982256`). Er unterscheid
 | 6. Fokus der Reiter im Hochkontrastmodus | besteht | **#11953, offen** | Kommentar, Entwurf 7 |
 | 7. `_inline` und 44 Pixel | besteht | **#11717, offen** (LinkButton, nennt `kol-button` als vermutlich betroffen) | Kommentar, Entwurf 8 |
 
+Nachträglich abgeglichen mit `KNOWN_ISSUES.de.md` in `develop` (Commit `ccdb982256`): Keiner der neun Fehler ist dort als bekannte Einschränkung geführt.
+
 Gesucht wurde in allen 2.726 Issues samt Kommentaren und in den 15 offenen Pull Requests von KoliBri, in geschlossenen Pull Requests nur über Stichworte.
 
 ---
