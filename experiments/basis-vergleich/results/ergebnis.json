@@ -1,44 +1,44 @@
 {
-	"stand": "2026-11-28",
+	"stand": "2026-12-30",
 	"code": {
 		"kolibri": {
 			"name": "Fink 0.1.1 (KoliBri 5.0.0-beta.3)",
-			"logic": 438,
-			"style": 177,
+			"logic": 449,
+			"style": 109,
 			"files": [
 				{
 					"file": "packages/components/src/components/tag-input/tag-input.tsx",
-					"logic": 119,
+					"logic": 122,
 					"style": 0
 				},
 				{
 					"file": "packages/components/src/components/tag-input/tag-input.css",
 					"logic": 0,
-					"style": 27
+					"style": 28
 				},
 				{
 					"file": "packages/components/src/components/chip/chip.tsx",
-					"logic": 75,
+					"logic": 77,
 					"style": 0
 				},
 				{
 					"file": "packages/components/src/components/chip/chip.css",
 					"logic": 0,
-					"style": 4
+					"style": 7
 				},
 				{
 					"file": "packages/components/src/components/file-upload/file-upload.tsx",
-					"logic": 153,
+					"logic": 156,
 					"style": 0
 				},
 				{
 					"file": "packages/components/src/components/file-upload/file-upload.css",
 					"logic": 0,
-					"style": 146
+					"style": 74
 				},
 				{
 					"file": "packages/components/src/utils/resolve-color.ts",
-					"logic": 53,
+					"logic": 56,
 					"style": 0
 				},
 				{
@@ -52,16 +52,16 @@
 					"style": 0
 				}
 			],
-			"total": 615
+			"total": 558
 		},
 		"react-aria": {
 			"name": "React Aria",
-			"logic": 230,
+			"logic": 233,
 			"style": 225,
 			"files": [
 				{
 					"file": "experiments/basis-vergleich/src/react-aria/TagInput.tsx",
-					"logic": 104,
+					"logic": 108,
 					"style": 0
 				},
 				{
@@ -76,25 +76,25 @@
 				},
 				{
 					"file": "experiments/basis-vergleich/src/shared/texts.ts",
-					"logic": 32,
+					"logic": 31,
 					"style": 0
 				}
 			],
-			"total": 455
+			"total": 458
 		},
 		"lion": {
 			"name": "Lion",
-			"logic": 203,
+			"logic": 208,
 			"style": 269,
 			"files": [
 				{
 					"file": "experiments/basis-vergleich/src/lion/tag-input.ts",
-					"logic": 117,
+					"logic": 120,
 					"style": 121
 				},
 				{
 					"file": "experiments/basis-vergleich/src/lion/file-upload.ts",
-					"logic": 54,
+					"logic": 57,
 					"style": 103
 				},
 				{
@@ -104,41 +104,41 @@
 				},
 				{
 					"file": "experiments/basis-vergleich/src/shared/texts.ts",
-					"logic": 32,
+					"logic": 31,
 					"style": 0
 				}
 			],
-			"total": 472
+			"total": 477
 		}
 	},
 	"loaded": {
 		"kolibri": {
-			"requests": 71,
-			"scriptBytes": 3816752,
-			"scriptGzip": 590508,
-			"styleAndFontBytes": 310536,
-			"totalGzip": 697358,
+			"requests": 81,
+			"scriptBytes": 1057211,
+			"scriptGzip": 257635,
+			"styleAndFontBytes": 155825,
+			"totalGzip": 332846,
 			"noBadge": {
-				"requests": 58,
-				"scriptBytes": 3763798,
-				"scriptGzip": 572400,
-				"styleAndFontBytes": 310536,
-				"totalGzip": 679250
+				"requests": 64,
+				"scriptBytes": 996962,
+				"scriptGzip": 237216,
+				"styleAndFontBytes": 155825,
+				"totalGzip": 312427
 			}
 		},
 		"react-aria": {
-			"requests": 7,
-			"scriptBytes": 533016,
-			"scriptGzip": 156239,
-			"styleAndFontBytes": 60948,
-			"totalGzip": 162245
+			"requests": 8,
+			"scriptBytes": 580628,
+			"scriptGzip": 164436,
+			"styleAndFontBytes": 10222,
+			"totalGzip": 167029
 		},
 		"lion": {
 			"requests": 11,
-			"scriptBytes": 243747,
-			"scriptGzip": 67807,
-			"styleAndFontBytes": 57426,
-			"totalGzip": 73115
+			"scriptBytes": 243378,
+			"scriptGzip": 66095,
+			"styleAndFontBytes": 6712,
+			"totalGzip": 67984
 		}
 	},
 	"tests": {

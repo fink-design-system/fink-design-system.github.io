@@ -1,13 +1,13 @@
 # Woher die Größe kommt
 
-Stand 2026-12-28. Erzeugt mit `pnpm spike:sourcemap`, nicht von Hand bearbeiten.
+Stand 2026-12-30. Erzeugt mit `pnpm spike:sourcemap`, nicht von Hand bearbeiten.
 
 Beim Seitenaufruf geladene Skripte, per Source Map ihrer Herkunft zugeordnet. Minifiziert in KB. „gzip“ ist der Anteil an der gzip-Größe des jeweiligen Chunks.
 Das npm-Paket `@fink-ui/components` liefert keine Source Maps; seine Chunks sind über die Dateinamen zugeordnet (Fink-Komponenten, KoliBri-Komponenten, übriger Stencil-Kern) und deshalb gröber gruppiert.
 
 ## Übersicht
 
-| Herkunft | Fink 0.10.1 (KoliBri 5.0.0) (gzip) | React Aria (gzip) | Lion (gzip) |
+| Herkunft | Fink 0.11.0 (KoliBri 5.1.0-rc.1) (gzip) | React Aria (gzip) | Lion (gzip) |
 | --- | ---: | ---: | ---: |
 | Fink core | 96 | – | – |
 | React Aria library | – | 92 | – |
@@ -22,15 +22,15 @@ Das npm-Paket `@fink-ui/components` liefert keine Source Maps; seine Chunks sind
 | variant code | 0,8 | 2,2 | 3,6 |
 | Vite runtime | 0,9 | – | 0,9 |
 | Fink React layer | 0,9 | – | – |
-| **Summe** | **255** | **161** | **65** |
+| **Summe** | **256** | **161** | **65** |
 
-## Fink 0.10.1 (KoliBri 5.0.0): Einträge je Herkunft
+## Fink 0.11.0 (KoliBri 5.1.0-rc.1): Einträge je Herkunft
 
-- **Fink core**: 343 KB minifiziert, 96 KB gzip. theme-store-FK-mQkNE-DPkgTeUT.js 21, behavior-Cv-WUvQA-DAr0Iwu7.js 7,8, index-KQw2tIyE.js 7,4, base-web-component-fljmJx7N-BJfX22Pk.js 6,5, index-4ksx57np.js 5,1, index-FN2L8RAU.js 4,4, api-BkBP1fhU-DKFNf9vR.js 3,8, index-WzpIA8Zb.js 3,8, bem-registry-D-s84g04-B5eOnAmu.js 2,5, i18n-CyzeDxXi-Dl3WPEIR.js 2,5, theme-host-1ZR076Kz.js 1,7, base-web-component-ComTOkM4-CsiAHNBv.js 1,7, … (72 Einträge)
+- **Fink core**: 344 KB minifiziert, 96 KB gzip. theme-store-BTWhIysp-cjznk0AK.js 21, behavior-BSMtZILm-D6FEaq3a.js 7,8, index-KQw2tIyE.js 7,4, base-web-component-CdfOMd3a-CZL8wd4h.js 6,6, index-4ksx57np.js 5,1, index-WVQy0zsO.js 4,4, api--MH_DzJC-DNgAWnb_.js 3,9, index-BR-3wy25.js 3,8, bem-registry-D-s84g04-CwiI6FJ1.js 2,5, i18n-CyzeDxXi-CLSDMd6s.js 2,5, theme-host-C0xhvwgg.js 1,7, base-web-component-BbDrJWxK-zzmkQ2ol.js 1,7, … (72 Einträge)
 - **React**: 213 KB minifiziert, 66 KB gzip. react-dom 62, react 2,5, scheduler 1,1
 - **Fink theme**: 364 KB minifiziert, 53 KB gzip. index.mjs 46, info-loGZURL1.mjs 7,1, auto.mjs 0
 - **other**: 41 KB minifiziert, 18 KB gzip. [unmapped] 17, assets/modulepreload-polyfill-P2Xu9kJm.js 0,4, assets/rolldown-runtime-Dl_DZoUm.js 0,3
-- **KoliBri components**: 58 KB minifiziert, 16 KB gzip. kol-input-file 5,9, kol-input-text 5,7, kol-badge 3,8, kol-icon 0,9
+- **KoliBri components**: 58 KB minifiziert, 16 KB gzip. kol-input-file 5,8, kol-input-text 5,7, kol-badge 3,8, kol-icon 0,9
 - **Fink components**: 9,6 KB minifiziert, 4,4 KB gzip. fink-file-upload 2,2, fink-tag-input 1,4, fink-chip 0,7
 - **Vite runtime**: 1,7 KB minifiziert, 0,9 KB gzip. preload-helper-DdBB-4Xk.js 0,9
 - **Fink React layer**: 5,9 KB minifiziert, 0,9 KB gzip. index.mjs 0,9

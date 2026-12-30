@@ -42,6 +42,7 @@ const VERSIONS = {
 	'5.0-beta8': '5.0.0-beta.8',
 	'5.0-rc0': '5.0.0-rc.0',
 	'5.0': '5.0.0',
+	'5.1-rc1': '5.1.0-rc.1',
 };
 const only = process.argv.slice(2);
 

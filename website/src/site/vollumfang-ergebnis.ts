@@ -1,6 +1,6 @@
 /** Erzeugt von experiments/basis-vergleich/scripts/vollumfang-website.mjs, nicht von Hand ändern. */
 export const vollumfang = {
-	stand: '2026-12-28',
+	stand: '2026-12-30',
 	komponenten: 97,
 	hochrechnung: [
 		{
@@ -40,24 +40,24 @@ export const vollumfang = {
 			kbGesamt: 429,
 		},
 	],
-	finkKb: 815,
-	finkKbGesamt: 997,
+	finkKb: 816,
+	finkKbGesamt: 998,
 	ariaLeichter: 11,
 	sammlungProzent: [26, 27, 24, 24],
 	gemeinsam: [204, 119, 122, 127, 125],
 	bilanz: {
 		fink: {
 			alle: 180,
-			bestanden: 165,
+			bestanden: 173,
 		},
 		kolibri: {
 			alle: 155,
-			bestanden: 141,
+			bestanden: 148,
 		},
 		nachbauten: [
 			{
 				alle: 180,
-				bestanden: 178,
+				bestanden: 177,
 			},
 			{
 				alle: 180,
@@ -127,7 +127,7 @@ export const vollumfang = {
 		{
 			id: 'fink',
 			leer: 181.5,
-			zuwachs: 138.6,
+			zuwachs: 138.9,
 		},
 		{
 			id: 'react-aria',
@@ -153,15 +153,15 @@ export const vollumfang = {
 	pruefungen: [
 		{
 			id: 'input-text',
-			werte: ['29/33', '29/33', '33/33', '33/33', '33/33', '33/33'],
+			werte: ['30/33', '30/33', '33/33', '33/33', '33/33', '33/33'],
 		},
 		{
 			id: 'button',
-			werte: ['13/16', '13/16', '16/16', '15/16', '16/16', '16/16'],
+			werte: ['14/16', '14/16', '16/16', '15/16', '16/16', '16/16'],
 		},
 		{
 			id: 'input-checkbox',
-			werte: ['16/20', '16/20', '20/20', '20/20', '20/20', '20/20'],
+			werte: ['18/20', '18/20', '20/20', '20/20', '20/20', '20/20'],
 		},
 		{
 			id: 'combobox',
@@ -169,7 +169,7 @@ export const vollumfang = {
 		},
 		{
 			id: 'tag-input',
-			werte: ['10/11', '–', '11/11', '11/11', '11/11', '11/11'],
+			werte: ['11/11', '–', '11/11', '11/11', '11/11', '11/11'],
 		},
 		{
 			id: 'dialog',
@@ -177,15 +177,15 @@ export const vollumfang = {
 		},
 		{
 			id: 'tabs',
-			werte: ['13/15', '13/15', '15/15', '15/15', '15/15', '15/15'],
+			werte: ['15/15', '15/15', '15/15', '15/15', '15/15', '15/15'],
 		},
 		{
 			id: 'pagination',
-			werte: ['10/11', '10/11', '11/11', '11/11', '11/11', '11/11'],
+			werte: ['11/11', '11/11', '11/11', '11/11', '11/11', '11/11'],
 		},
 		{
 			id: 'table-stateful',
-			werte: ['17/17', '17/17', '15/17', '17/17', '17/17', '17/17'],
+			werte: ['17/17', '17/17', '14/17', '17/17', '17/17', '17/17'],
 		},
 		{
 			id: 'calendar',

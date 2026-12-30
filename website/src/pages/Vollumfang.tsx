@@ -27,7 +27,7 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 		<>
 			<p className="section-intro">
 				{t(
-					'{{anzahl}} Komponenten sind auf React Aria, Lion, Ark UI und Base UI mit dem Funktionsumfang von KoliBri 5.0.0 und Fink 0.10.1 nachgebaut, je Basis mit denselben Prüfungen in drei Läufen. Messstand {{stand}}. Die frühere Stichprobe mit Teilumfang steht eingeklappt am Ende.',
+					'{{anzahl}} Komponenten sind auf React Aria, Lion, Ark UI und Base UI mit dem Funktionsumfang von KoliBri 5.1.0-rc.1 und Fink 0.11.0 nachgebaut, je Basis mit denselben Prüfungen in drei Läufen. Messstand {{stand}}. Die frühere Stichprobe mit Teilumfang steht eingeklappt am Ende.',
 					{ anzahl, stand: v.stand },
 				)}
 			</p>
@@ -122,7 +122,7 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 				<h2 id="vu-fehler">{t('Wo KoliBri und Fink durchfallen')}</h2>
 				<p className="section-intro">
 					{t(
-						'KoliBri ohne Fink besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}. Fink scheitert an denselben Prüfungen wie KoliBri und zusätzlich an der eigenen Tag-Eingabe. Die gemeinsamen Fehlschläge treten in allen drei Läufen auf, der Fehler der Tag-Eingabe nur zeitweise.',
+						'KoliBri ohne Fink besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}. Fink scheitert an denselben Prüfungen wie KoliBri. Alle Fehlschläge treten in allen drei Läufen auf.',
 						{ kb: v.bilanz.kolibri.bestanden, ka: v.bilanz.kolibri.alle, fb: v.bilanz.fink.bestanden, fa: v.bilanz.fink.alle },
 					)}
 				</p>
@@ -131,23 +131,9 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 					kopf={[t('Komponente'), t('Befund'), t('Prüfungen'), t('Issue')]}
 					zeilen={[
 						['input-text, input-checkbox', t('Der Info-Knopf wird Teil des Feldnamens, etwa „Vorname Info“, weil er im label-Element liegt.'), 2, issue(12065)],
-						['input-text, input-checkbox', t('Wird _hideLabel nachträglich gesetzt, erscheint kein Tooltip.'), 2, issue(12063)],
-						['tabs', t('Werden _tabs oder _selected neu gesetzt, springt der Fokus in die Reiterleiste.'), 1, issue(12064)],
 						['button, input-text, input-checkbox', t('_syncValueBySelector überträgt den Wert nur im experimentellen Modus (so dokumentiert).'), 3, '–'],
-						['button', t('name und value kommen beim Absenden nicht im Formular an.'), 1, issue(12067)],
 						['button', t('_inline hebt die Mindesthöhe von 44 Pixeln nicht auf.'), 1, issue(11717)],
-						['input-checkbox', t('onClick wird nie aufgerufen, weder mit der Maus noch mit der Tastatur.'), 1, issue(12066)],
 						['input-text', t('Verlässt der Fokus das Feld über den Knopf im Feld, fehlt onBlur.'), 1, issue(12068)],
-						['tabs', t('Im Hochkontrastmodus sieht der Fokus auf dem gewählten Reiter aus wie die Auswahl.'), 1, issue(11953)],
-						['pagination', t('aria-current sitzt auf einem umschließenden div statt auf dem Knopf.'), 1, issue(12069)],
-						[
-							'tag-input',
-							t(
-								'Folgt Enter oder Komma sofort auf die Eingabe, bleibt der Text zeitweise im Feld stehen (in 21 von 40 Wiederholungen). Das ist ein Fehler von Fink, nicht von KoliBri.',
-							),
-							1,
-							'–',
-						],
 					]}
 				/>
 			</section>
@@ -156,13 +142,18 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 				<h2 id="vu-bekannt">{t('Bekannte Einschränkungen aus KoliBri develop')}</h2>
 				<p className="section-intro">
 					{t(
-						'KoliBri führt in KNOWN_ISSUES.de.md bekannte Einschränkungen durch Browser, Screenreader und Betriebssystem (develop, Commit ccdb982256, inhaltsgleich mit 5.0.0). Keiner der Fehlschläge oben steht dort. Umgekehrt prüft unser Vergleich keine dieser Einschränkungen, weil er nur in Chromium und ohne Screenreader läuft. Ein bestandener Test widerlegt sie also nicht.',
+						'KoliBri führt in KNOWN_ISSUES.de.md bekannte Einschränkungen durch Browser, Screenreader und Betriebssystem (Tag 5.1.0-rc.1, Commit a6409f6c82). Von den Fehlschlägen oben steht dort nur _inline (#11717), beschrieben für kol-link-button als beabsichtigt. Umgekehrt prüft unser Vergleich keine der Einschränkungen in der Tabelle, weil er nur in Chromium und ohne Screenreader läuft. Ein bestandener Test widerlegt sie also nicht.',
 					)}
 				</p>
 				<Tabelle
 					id="vu-bekannt"
 					kopf={[t('Komponente'), t('Einschränkung'), t('Betrifft (eingeschätzt)')]}
 					zeilen={[
+						[
+							'button',
+							t('NVDA sagt bei einem nativen Klick-Listener am Host zusätzlich „anklickbar“ an.'),
+							t('Web Components: KoliBri, Fink, vermutlich auch Lion'),
+						],
 						['input-text', t('Firefox: Textauswahl verhält sich in Web Components uneinheitlich.'), t('Web Components: KoliBri, Fink, vermutlich auch Lion')],
 						[
 							'input-text',
@@ -198,7 +189,7 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 				<ul className="prose">
 					<li>
 						{t(
-							'Headless: React Aria besteht bei der Tabelle {{tabelle}} Prüfungen. Es führt sie als Raster, Pfeiltasten wandern über Zeilen statt zwischen den Auswahlfeldern; das scheitert in jedem Lauf. Die Prüfung zum Blättern schwankt zwischen den Läufen, in früheren Läufen auch die zur Auswahl. Base UI springt in der Combobox mit Pos1 und Ende nicht in der Liste. Bei Lion kommen name und value des Knopfs beim Absenden nicht im Formular an. Lion, Ark UI und Base UI haben keinen Tabellen-Baustein.',
+							'Headless: React Aria besteht bei der Tabelle {{tabelle}} Prüfungen. Es führt sie als Raster, Pfeiltasten wandern über Zeilen statt zwischen den Auswahlfeldern; das scheitert in jedem Lauf. Die Prüfungen zum Blättern und zur Auswahl schwanken zwischen den Läufen. Base UI springt in der Combobox mit Pos1 und Ende nicht in der Liste. Bei Lion kommen name und value des Knopfs beim Absenden nicht im Formular an. Lion, Ark UI und Base UI haben keinen Tabellen-Baustein.',
 							{ tabelle: v.pruefungen.find((p) => p.id === 'table-stateful')!.werte[2].replace('/', ' / ') },
 						)}
 					</li>

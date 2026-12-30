@@ -54,7 +54,7 @@ export function Reuse() {
 			<section className="section" aria-labelledby="reports">
 				<h2 id="reports">{t('Reports')}</h2>
 				<p className="section-intro">
-					{t('Der Basisvergleich vom 28.12.2026 (Fink 0.10.1, KoliBri 5.0.0) und die Abdeckung der Vergleichsmatrix, als eigene Seiten.')}
+					{t('Der Basisvergleich vom 30.12.2026 (Fink 0.11.0, KoliBri 5.1.0-rc.1) und die Abdeckung der Vergleichsmatrix, als eigene Seiten.')}
 				</p>
 				<FinkGrid _min="17rem">
 					<article className="catalog-card" aria-labelledby="report-composition">
@@ -66,7 +66,7 @@ export function Reuse() {
 					</article>
 					<article className="catalog-card" aria-labelledby="report-performance">
 						<h3 id="report-performance">{t('Performance')}</h3>
-						<p>{t('Einbindungsgröße, Renderzeit und JS-Speicher der KoliBri-Versionen von 4.0.3 bis 5.0.0.')}</p>
+						<p>{t('Einbindungsgröße, Renderzeit und JS-Speicher der KoliBri-Versionen von 4.0.3 bis 5.1.0-rc.1.')}</p>
 						<a className="teaser-link" href="#/reuse/performance">
 							{t('Report öffnen')}
 						</a>

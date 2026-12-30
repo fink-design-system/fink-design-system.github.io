@@ -14,7 +14,7 @@ const e = headlessErgebnis;
 /** Fink- und KoliBri-Fassung des Messstands, aus den erzeugten Daten (z. B. „0.10.1“ und „5.0.0“). */
 const finkVersion = e.finkTag.replace(/^v/, '');
 const kolibriVersion = e.versionen.fink.match(/KoliBri ([^)]+)\)/)?.[1] ?? '';
-/** Default-Theme allein, gzip: Probe probe/h-theme-default.ts mit probe/statisch.cjs (Vite 7.3.8), KoliBri 5.0.0, 28.12.2026. */
+/** Default-Theme allein, gzip: Probe probe/h-theme-default.ts mit probe/statisch.cjs (Vite 7.3.8), KoliBri 5.1.0-rc.1, 30.12.2026. */
 const THEME_KB = 61;
 
 const VARIANTEN = [
@@ -323,16 +323,6 @@ const PLAN = [
 		),
 		status: 'gemessen (Zeilen)',
 	},
-	{
-		prio: 'K10',
-		issues: [11953],
-		an: 'KoliBri',
-		hebel:
-			'Fokus im Hochkontrastmodus vom gewählten Reiter unterscheidbar machen (kol-tabs): Der gewählte Reiter trägt dort schon ohne Fokus einen Rahmen, der wie die Fokusanzeige aussieht.',
-		wirkung:
-			'Die Fokus-Prüfung der Tabs scheitert auf KoliBri in allen drei Läufen: Mit erzwungenen Farben sind die Bildausschnitte des gewählten Reiters vor und nach dem Fokus gleich. KoliBri pur mit dem Default-Theme zeigt dasselbe; Fink erbt es. Alle vier Headless-Nachbauten bestehen die Prüfung.',
-		status: 'gemessen',
-	},
 ] as const;
 
 /** Links auf KoliBri-Issues eines Hebels; ohne Issue ein Strich. */
@@ -434,7 +424,7 @@ export function ReuseHeadless() {
 					<ul className="prose">
 						<li>
 							{t(
-								'Verhalten: fast Gleichstand — {{stabil}} von {{laufend}} Prüfungen bestehen stabil, dazu 14 Kalender-Prüfungen ohne Baustein bei Base UI. Die einzige stabil gescheiterte Prüfung trifft KoliBri: Im Hochkontrastmodus ist der Fokus auf dem gewählten Reiter nicht zu sehen (K10). Weil die Vorgabe KoliBris eigenes Verhalten ist, ist das Bestehen der übrigen Prüfungen kein Vorsprung für KoliBri.',
+								'Verhalten: Gleichstand — {{stabil}} von {{laufend}} Prüfungen bestehen stabil, dazu 14 Kalender-Prüfungen ohne Baustein bei Base UI. Keine Prüfung scheitert stabil; der frühere Tabs-Befund im Hochkontrastmodus besteht seit KoliBri 5.1.0-rc.1. Weil die Vorgabe KoliBris eigenes Verhalten ist, ist das Bestehen der Prüfungen kein Vorsprung für KoliBri.',
 								{ stabil: stabilGesamt.toLocaleString('de-DE'), laufend: laeufeGesamt.toLocaleString('de-DE') },
 							)}
 						</li>
@@ -635,7 +625,7 @@ export function ReuseHeadless() {
 						</li>
 						<li>
 							{t(
-								'KoliBri besteht {{bestanden}} von {{laufend}}. Die eine Prüfung scheitert stabil in allen drei Läufen: Bei den Tabs ist der Fokus auf dem gewählten Reiter im Hochkontrastmodus nicht zu sehen, weil der gewählte Reiter dort schon ohne Fokus einen gleich aussehenden Rahmen trägt. KoliBri pur mit dem Default-Theme zeigt dasselbe, Fink erbt es (Hebel K10).',
+								'KoliBri besteht {{bestanden}} von {{laufend}}. Die bis 5.0.0 stabil gescheiterte Prüfung, der Fokus auf dem gewählten Reiter im Hochkontrastmodus, besteht seit 5.1.0-rc.1 in allen drei Läufen.',
 								{ bestanden: zahl(kolibriBestanden), laufend: zahl(kolibriLaufend) },
 							)}
 						</li>
@@ -1093,11 +1083,6 @@ export function ReuseHeadless() {
 						</li>
 						<li>
 							{t(
-								'Fokus im Hochkontrastmodus: Beim gewählten Reiter von kol-tabs ist der Fokus nicht von der Auswahl zu unterscheiden — die einzige Prüfung, die in allen drei Läufen scheitert, und sie trifft KoliBri, nicht die Headless-Nachbauten (K10).',
-							)}
-						</li>
-						<li>
-							{t(
 								'Langsame Farbübergänge: Das Default-Theme blendet Hintergrund, Text und Rahmen gleichzeitig über 0,5 s; tauscht ein Zustand Vorder- und Hintergrund, kann der Kontrast im Übergang kurz einbrechen (K5).',
 							)}
 						</li>
@@ -1232,7 +1217,7 @@ node node_modules/vite/bin/vite.js preview --config vite.stichprobe.config.ts --
 					<ul className="prose">
 						<li>
 							{t(
-								'Die Vorgabe ist KoliBris Verhalten; die Prüfungen belegen fast Gleichstand (eine stabile Abweichung bei KoliBri, K10), keinen Vorsprung. Unabhängig von KoliBri sind nur axe-core, Reflow, Konsolenfehler und die Fokusanzeige im Hochkontrastmodus.',
+								'Die Vorgabe ist KoliBris Verhalten; die Prüfungen belegen Gleichstand, keinen Vorsprung. Unabhängig von KoliBri sind nur axe-core, Reflow, Konsolenfehler und die Fokusanzeige im Hochkontrastmodus.',
 							)}
 						</li>
 						<li>
@@ -1246,7 +1231,7 @@ node node_modules/vite/bin/vite.js preview --config vite.stichprobe.config.ts --
 						</li>
 						<li>
 							{t(
-								'Die Referenz „KoliBri pur“ misst geladene Bytes und dass die Komponenten rendern; die Verhaltensprüfungen laufen auf den Fink-Seiten, nicht auf KoliBri pur. Den Tabs-Fund (K10) bestätigt ein Bildvergleich auf der Seite von KoliBri pur, keine Prüfung des Prüfstands.',
+								'Die Referenz „KoliBri pur“ misst geladene Bytes und dass die Komponenten rendern; die Verhaltensprüfungen laufen auf den Fink-Seiten, nicht auf KoliBri pur.',
 							)}
 						</li>
 						<li>

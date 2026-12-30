@@ -1,8 +1,8 @@
 {
- "stand": "2026-12-28",
+ "stand": "2026-12-30",
  "versionen": {
-  "fink": "0.10.1",
-  "kolibri": "5.0.0"
+  "fink": "0.11.0",
+  "kolibri": "5.1.0-rc.1"
  },
  "methode": "vite build je Einstieg, statisch erreichbare Chunks (ohne dynamische Imports), gzip; probe/statisch.cjs; gebaut mit Vite 7.3.8 wie die Erstmessung (unter Vite 8 zählt das Klassenmuster Rolldown-Ausgabe anders)",
  "proben": [

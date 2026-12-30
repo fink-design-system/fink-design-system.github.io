@@ -1,6 +1,6 @@
 {
-	"stand": "2026-12-28",
-	"finkTag": "v0.10.1",
+	"stand": "2026-12-30",
+	"finkTag": "v0.11.0",
 	"code": {
 		"input-text": {
 			"fink": null,
@@ -9,12 +9,12 @@
 				"style": 46,
 				"files": [
 					{
-						"file": "src/stichprobe/input-text/react-aria.tsx",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/input-text/react-aria.tsx",
 						"logic": 40,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/input-text/react-aria.css",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/input-text/react-aria.css",
 						"logic": 0,
 						"style": 46
 					}
@@ -26,7 +26,7 @@
 				"style": 43,
 				"files": [
 					{
-						"file": "src/stichprobe/input-text/lion.ts",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/input-text/lion.ts",
 						"logic": 45,
 						"style": 43
 					}
@@ -38,12 +38,12 @@
 				"style": 46,
 				"files": [
 					{
-						"file": "src/stichprobe/input-text/ark.tsx",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/input-text/ark.tsx",
 						"logic": 32,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/input-text/ark.css",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/input-text/ark.css",
 						"logic": 0,
 						"style": 46
 					}
@@ -55,12 +55,12 @@
 				"style": 46,
 				"files": [
 					{
-						"file": "src/stichprobe/input-text/base-ui.tsx",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/input-text/base-ui.tsx",
 						"logic": 32,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/input-text/base-ui.css",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/input-text/base-ui.css",
 						"logic": 0,
 						"style": 46
 					}
@@ -75,12 +75,12 @@
 				"style": 18,
 				"files": [
 					{
-						"file": "src/stichprobe/dialog/react-aria.tsx",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/dialog/react-aria.tsx",
 						"logic": 19,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/dialog/react-aria.css",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/dialog/react-aria.css",
 						"logic": 0,
 						"style": 18
 					}
@@ -92,7 +92,7 @@
 				"style": 15,
 				"files": [
 					{
-						"file": "src/stichprobe/dialog/lion.ts",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/dialog/lion.ts",
 						"logic": 35,
 						"style": 15
 					}
@@ -104,12 +104,12 @@
 				"style": 26,
 				"files": [
 					{
-						"file": "src/stichprobe/dialog/ark.tsx",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/dialog/ark.tsx",
 						"logic": 20,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/dialog/ark.css",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/dialog/ark.css",
 						"logic": 0,
 						"style": 26
 					}
@@ -121,12 +121,12 @@
 				"style": 26,
 				"files": [
 					{
-						"file": "src/stichprobe/dialog/base-ui.tsx",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/dialog/base-ui.tsx",
 						"logic": 22,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/dialog/base-ui.css",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/dialog/base-ui.css",
 						"logic": 0,
 						"style": 26
 					}
@@ -141,12 +141,12 @@
 				"style": 51,
 				"files": [
 					{
-						"file": "src/stichprobe/tabs/react-aria.tsx",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/tabs/react-aria.tsx",
 						"logic": 26,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/tabs/react-aria.css",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/tabs/react-aria.css",
 						"logic": 0,
 						"style": 51
 					}
@@ -158,7 +158,7 @@
 				"style": 52,
 				"files": [
 					{
-						"file": "src/stichprobe/tabs/lion.ts",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/tabs/lion.ts",
 						"logic": 44,
 						"style": 52
 					}
@@ -170,12 +170,12 @@
 				"style": 52,
 				"files": [
 					{
-						"file": "src/stichprobe/tabs/ark.tsx",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/tabs/ark.tsx",
 						"logic": 26,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/tabs/ark.css",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/tabs/ark.css",
 						"logic": 0,
 						"style": 52
 					}
@@ -187,12 +187,12 @@
 				"style": 52,
 				"files": [
 					{
-						"file": "src/stichprobe/tabs/base-ui.tsx",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/tabs/base-ui.tsx",
 						"logic": 26,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/tabs/base-ui.css",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/tabs/base-ui.css",
 						"logic": 0,
 						"style": 52
 					}
@@ -207,12 +207,12 @@
 				"style": 43,
 				"files": [
 					{
-						"file": "src/stichprobe/table-stateful/react-aria.tsx",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/table-stateful/react-aria.tsx",
 						"logic": 59,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/table-stateful/react-aria.css",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/table-stateful/react-aria.css",
 						"logic": 0,
 						"style": 43
 					}
@@ -224,7 +224,7 @@
 				"style": 68,
 				"files": [
 					{
-						"file": "src/stichprobe/table-stateful/lion.ts",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/table-stateful/lion.ts",
 						"logic": 63,
 						"style": 68
 					}
@@ -236,12 +236,12 @@
 				"style": 69,
 				"files": [
 					{
-						"file": "src/stichprobe/table-stateful/ark.tsx",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/table-stateful/ark.tsx",
 						"logic": 63,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/table-stateful/ark.css",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/table-stateful/ark.css",
 						"logic": 0,
 						"style": 69
 					}
@@ -253,12 +253,12 @@
 				"style": 69,
 				"files": [
 					{
-						"file": "src/stichprobe/table-stateful/base-ui.tsx",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/table-stateful/base-ui.tsx",
 						"logic": 63,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/table-stateful/base-ui.css",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/table-stateful/base-ui.css",
 						"logic": 0,
 						"style": 69
 					}
@@ -272,27 +272,27 @@
 				"style": 139,
 				"files": [
 					{
-						"file": "fink@v0.10.1:components/calendar/calendar.tsx",
+						"file": "fink@v0.11.0:components/calendar/calendar.tsx",
 						"logic": 183,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.10.1:components/calendar/calendar.css",
+						"file": "fink@v0.11.0:components/calendar/calendar.css",
 						"logic": 0,
 						"style": 72
 					},
 					{
-						"file": "fink@v0.10.1:utils/shared.ts",
+						"file": "fink@v0.11.0:utils/shared.ts",
 						"logic": 15,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.10.1:theme-default FINK-CALENDAR",
+						"file": "fink@v0.11.0:theme-default FINK-CALENDAR",
 						"logic": 0,
 						"style": 67
 					},
 					{
-						"file": "fink@v0.10.1:i18n/locales.ts (deutsche Texte)",
+						"file": "fink@v0.11.0:i18n/locales.ts (deutsche Texte)",
 						"logic": 1,
 						"style": 0
 					}
@@ -304,17 +304,17 @@
 				"style": 116,
 				"files": [
 					{
-						"file": "src/stichprobe/calendar/react-aria.tsx",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/calendar/react-aria.tsx",
 						"logic": 84,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/calendar/react-aria.css",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/calendar/react-aria.css",
 						"logic": 0,
 						"style": 116
 					},
 					{
-						"file": "src/stichprobe/calendar/texte.ts",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/calendar/texte.ts",
 						"logic": 5,
 						"style": 0
 					}
@@ -326,7 +326,7 @@
 				"style": 140,
 				"files": [
 					{
-						"file": "src/stichprobe/calendar/lion.ts",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/calendar/lion.ts",
 						"logic": 55,
 						"style": 140
 					}
@@ -338,17 +338,17 @@
 				"style": 116,
 				"files": [
 					{
-						"file": "src/stichprobe/calendar/ark.tsx",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/calendar/ark.tsx",
 						"logic": 107,
 						"style": 0
 					},
 					{
-						"file": "src/stichprobe/calendar/ark.css",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/calendar/ark.css",
 						"logic": 0,
 						"style": 116
 					},
 					{
-						"file": "src/stichprobe/calendar/texte.ts",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/stichprobe/calendar/texte.ts",
 						"logic": 5,
 						"style": 0
 					}
@@ -362,57 +362,57 @@
 				"style": 206,
 				"files": [
 					{
-						"file": "fink@v0.10.1:components/tag-input/tag-input.tsx",
+						"file": "fink@v0.11.0:components/tag-input/tag-input.tsx",
 						"logic": 122,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.10.1:components/tag-input/tag-input.css",
+						"file": "fink@v0.11.0:components/tag-input/tag-input.css",
 						"logic": 0,
 						"style": 28
 					},
 					{
-						"file": "fink@v0.10.1:components/chip/chip.tsx",
+						"file": "fink@v0.11.0:components/chip/chip.tsx",
 						"logic": 77,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.10.1:components/chip/chip.css",
+						"file": "fink@v0.11.0:components/chip/chip.css",
 						"logic": 0,
 						"style": 7
 					},
 					{
-						"file": "fink@v0.10.1:components/file-upload/file-upload.tsx",
+						"file": "fink@v0.11.0:components/file-upload/file-upload.tsx",
 						"logic": 156,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.10.1:components/file-upload/file-upload.css",
+						"file": "fink@v0.11.0:components/file-upload/file-upload.css",
 						"logic": 0,
 						"style": 74
 					},
 					{
-						"file": "fink@v0.10.1:utils/resolve-color.ts",
+						"file": "fink@v0.11.0:utils/resolve-color.ts",
 						"logic": 56,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.10.1:utils/shared.ts",
+						"file": "fink@v0.11.0:utils/shared.ts",
 						"logic": 15,
 						"style": 0
 					},
 					{
-						"file": "fink@v0.10.1:theme-default FINK-TAG-INPUT",
+						"file": "fink@v0.11.0:theme-default FINK-TAG-INPUT",
 						"logic": 0,
 						"style": 6
 					},
 					{
-						"file": "fink@v0.10.1:theme-default FINK-FILE-UPLOAD",
+						"file": "fink@v0.11.0:theme-default FINK-FILE-UPLOAD",
 						"logic": 0,
 						"style": 91
 					},
 					{
-						"file": "fink@v0.10.1:i18n/locales.ts (deutsche Texte)",
+						"file": "fink@v0.11.0:i18n/locales.ts (deutsche Texte)",
 						"logic": 23,
 						"style": 0
 					}
@@ -424,22 +424,22 @@
 				"style": 225,
 				"files": [
 					{
-						"file": "src/react-aria/TagInput.tsx",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/react-aria/TagInput.tsx",
 						"logic": 108,
 						"style": 0
 					},
 					{
-						"file": "src/react-aria/FileUpload.tsx",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/react-aria/FileUpload.tsx",
 						"logic": 94,
 						"style": 0
 					},
 					{
-						"file": "src/react-aria/styles.css",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/react-aria/styles.css",
 						"logic": 0,
 						"style": 225
 					},
 					{
-						"file": "src/shared/texts.ts",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/shared/texts.ts",
 						"logic": 31,
 						"style": 0
 					}
@@ -451,22 +451,22 @@
 				"style": 269,
 				"files": [
 					{
-						"file": "src/lion/tag-input.ts",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/lion/tag-input.ts",
 						"logic": 120,
 						"style": 121
 					},
 					{
-						"file": "src/lion/file-upload.ts",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/lion/file-upload.ts",
 						"logic": 57,
 						"style": 103
 					},
 					{
-						"file": "src/lion/styles.css",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/lion/styles.css",
 						"logic": 0,
 						"style": 45
 					},
 					{
-						"file": "src/shared/texts.ts",
+						"file": "/home/claude/fink-design-system.github.io/experiments/basis-vergleich/src/shared/texts.ts",
 						"logic": 31,
 						"style": 0
 					}
@@ -482,9 +482,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 16,
-			"gzip": 185853,
-			"skripte": 184121,
-			"styles": 1732,
+			"gzip": 185917,
+			"skripte": 184186,
+			"styles": 1731,
 			"schriften": 0
 		},
 		"stichprobe/leer-react-aria": {
@@ -537,9 +537,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 60,
-			"gzip": 237704,
-			"skripte": 235972,
-			"styles": 1732,
+			"gzip": 238061,
+			"skripte": 236330,
+			"styles": 1731,
 			"schriften": 0
 		},
 		"stichprobe/input-text-react-aria": {
@@ -592,9 +592,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 49,
-			"gzip": 228301,
-			"skripte": 226569,
-			"styles": 1732,
+			"gzip": 228546,
+			"skripte": 226815,
+			"styles": 1731,
 			"schriften": 0
 		},
 		"stichprobe/dialog-react-aria": {
@@ -647,9 +647,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 37,
-			"gzip": 217584,
-			"skripte": 215852,
-			"styles": 1732,
+			"gzip": 217736,
+			"skripte": 216005,
+			"styles": 1731,
 			"schriften": 0
 		},
 		"stichprobe/tabs-react-aria": {
@@ -702,10 +702,10 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 69,
-			"gzip": 264780,
-			"skripte": 258329,
-			"styles": 1732,
-			"schriften": 4719
+			"gzip": 265186,
+			"skripte": 258732,
+			"styles": 1731,
+			"schriften": 4723
 		},
 		"stichprobe/table-stateful-react-aria": {
 			"variante": "react-aria",
@@ -757,9 +757,9 @@
 			"paar": false,
 			"alle": false,
 			"anfragen": 40,
-			"gzip": 294844,
-			"skripte": 219723,
-			"styles": 1732,
+			"gzip": 295193,
+			"skripte": 220073,
+			"styles": 1731,
 			"schriften": 73389
 		},
 		"stichprobe/calendar-react-aria": {
@@ -812,10 +812,10 @@
 			"paar": false,
 			"alle": true,
 			"anfragen": 87,
-			"gzip": 295650,
-			"skripte": 289199,
-			"styles": 1732,
-			"schriften": 4719
+			"gzip": 296078,
+			"skripte": 289624,
+			"styles": 1731,
+			"schriften": 4723
 		},
 		"stichprobe/alle-react-aria": {
 			"variante": "react-aria",
@@ -867,9 +867,9 @@
 			"paar": true,
 			"alle": false,
 			"anfragen": 74,
-			"gzip": 331188,
-			"skripte": 256067,
-			"styles": 1732,
+			"gzip": 331566,
+			"skripte": 256446,
+			"styles": 1731,
 			"schriften": 73389
 		},
 		"react-aria": {
@@ -898,9 +898,9 @@
 	"pruefungen": {
 		"Fink": {
 			"kategorien": {
-				"bestanden": 52,
+				"bestanden": 53,
 				"schwankend": 0,
-				"fehlgeschlagen": 1,
+				"fehlgeschlagen": 0,
 				"abweichung": 0,
 				"baustein-fehlt": 0,
 				"pruefstand-grenze": 0
@@ -1679,16 +1679,16 @@
 					"test": "Fokus ist im Hochkontrastmodus sichtbar",
 					"runs": [
 						{
-							"status": "failed"
+							"status": "passed"
 						},
 						{
-							"status": "failed"
+							"status": "passed"
 						},
 						{
-							"status": "failed"
+							"status": "passed"
 						}
 					],
-					"kategorie": "fehlgeschlagen"
+					"kategorie": "bestanden"
 				},
 				{
 					"komponente": "tabs",

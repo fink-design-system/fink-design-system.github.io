@@ -7,7 +7,7 @@ import { kolibriTags, usedCount } from '../site/kolibriUsage';
 import { SegmentBar } from '../site/SegmentBar';
 
 /**
- * Messstand des Basisvergleichs vom 28.12.2026 (experiments/basis-vergleich), von Hand
+ * Messstand des Basisvergleichs vom 30.12.2026 (experiments/basis-vergleich), von Hand
  * übernommen – bei einem neuen Messstand hier nachziehen.
  */
 
@@ -32,7 +32,7 @@ export function ReuseComposition() {
 			<FinkPageHeader
 				_heading={t('Zusammensetzung')}
 				_description={t(
-					'Anteile von KoliBri und Fink: KoliBri stellt das Innenleben – Semantik, Verhalten, Barrierefreiheit –, Fink legt Gestaltung und Anwendungsbausteine obendrauf. Komponentenzählungen entstehen bei jedem Build; die Byte-Herkunft stammt aus dem Basisvergleich vom 28.12.2026 (Fink 0.10.1, KoliBri 5.0.0).',
+					'Anteile von KoliBri und Fink: KoliBri stellt das Innenleben – Semantik, Verhalten, Barrierefreiheit –, Fink legt Gestaltung und Anwendungsbausteine obendrauf. Komponentenzählungen entstehen bei jedem Build; die Byte-Herkunft stammt aus dem Basisvergleich vom 30.12.2026 (Fink 0.11.0, KoliBri 5.1.0-rc.1).',
 				)}
 			/>
 

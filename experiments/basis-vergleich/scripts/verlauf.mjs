@@ -160,6 +160,7 @@ const VEROEFFENTLICHT = {
 	'5.0.0-rc.0': '2026-12-17',
 	'4.8.0': '2026-12-23',
 	'5.0.0': '2026-12-24',
+	'5.1.0-rc.1': '2026-12-30',
 };
 const datumKurz = (version) => (VEROEFFENTLICHT[version] ? new Date(VEROEFFENTLICHT[version]).toLocaleDateString('de-DE', { month: 'short', year: 'numeric' }) : '');
 
@@ -376,7 +377,7 @@ const md = [
 	'(theme-default fehlt für 4.0.4, 4.1.5 und 4.3.1), dazu die 5.0-Betas ab beta.2. Frühere 5.x-Schnappschüsse',
 	'(alpha.0, beta.0, beta.1, 5.1.0-rc.0) wurden einmal gemessen und aus der Matrix genommen — sie spiegeln',
 	'Einzelzustände wider, keine Versionslinie; das Ergebnis steht in [ERKENNTNISSE.md](ERKENNTNISSE.md).',
-	'Der neueste Stand ist 5.0.0-beta.4 (27.11.2026). Diagramm:',
+	`Der neueste Stand ist ${neuesterStand.version} (${new Date(VEROEFFENTLICHT[neuesterStand.version]).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })}). Diagramm:`,
 	'[results/chart.html](results/chart.html).',
 	`Warum ${neuesterStand.version} mehr lädt als ${erste.version}: [KERN-VERGLEICH.md](KERN-VERGLEICH.md).`,
 	'',
@@ -402,7 +403,7 @@ md.push(
 	`**Befund:** Der Höchststand liegt bei ${hochIntegration.version}: ${kb(ig(hochIntegration))} KB gzip, ${kb(ib(hochIntegration))} KB Brotli, ${kb(im(hochIntegration))} KB minifiziert.`,
 	`Der neueste Stand ${neuesterStand.version} (Veröffentlichung ${datumKurz(neuesterStand.version)}) lädt ${kb(ig(neuesterStand))} KB gzip (${prozent(ig(hochIntegration), ig(neuesterStand))}), ${kb(ib(neuesterStand))} KB Brotli (${prozent(ib(hochIntegration), ib(neuesterStand))}), ${kb(im(neuesterStand))} KB minifiziert (${prozent(im(hochIntegration), im(neuesterStand))}).`,
 	`Die stabile Fassung der Messreihe ist ${stabil.version} mit ${kb(ig(stabil))} KB gzip (${prozent(ig(hochIntegration), ig(stabil))}); ${neuesterStand.version.includes('-') ? `${neuesterStand.version} ist eine Vorabversion` : 'die neueste Version ist stabil'}.`,
-	`Gegenüber ${erste.version}: gzip ${prozent(ig(erste), ig(neuesterStand))}, Brotli ${prozent(ib(erste), ig(neuesterStand))}, minifiziert ${prozent(im(erste), im(neuesterStand))}.`,
+	`Gegenüber ${erste.version}: gzip ${prozent(ig(erste), ig(neuesterStand))}, Brotli ${prozent(ib(erste), ib(neuesterStand))}, minifiziert ${prozent(im(erste), im(neuesterStand))}.`,
 	`Woher der Unterschied kommt, zeigt der [Kern-Vergleich](KERN-VERGLEICH.md).`,
 	'',
 	'## Verlauf als Diagramm',

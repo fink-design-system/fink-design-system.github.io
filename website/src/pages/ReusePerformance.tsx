@@ -3,7 +3,7 @@ import { t } from '../i18n';
 import { BarList } from '../site/BarList';
 
 /**
- * Messstand des Basisvergleichs vom 28.12.2026 (experiments/basis-vergleich), von Hand
+ * Messstand des Basisvergleichs vom 30.12.2026 (experiments/basis-vergleich), von Hand
  * übernommen – bei einem neuen Messstand hier nachziehen.
  */
 
@@ -31,15 +31,16 @@ const verlaufRows = [
 	{ label: '5.0 beta8', value: 122, tone: 'success' },
 	{ label: '5.0 rc0', value: 124, tone: 'success' },
 	{ label: '5.0.0', value: 124, tone: 'success' },
+	{ label: '5.1 rc1', value: 119, tone: 'success' },
 ] as const;
 
 /** Renderzeit von 450 Elementen ohne Icons, Median aus 7 Läufen (results/perf.json). */
 const perfRenderRows = [
-	{ label: '4.5.0', value: 284, tone: 'neutral' },
-	{ label: '4.6.0', value: 281, tone: 'success' },
-	{ label: '4.8.0', value: 248, tone: 'success' },
-	{ label: '5.0 beta4', value: 253, tone: 'success' },
-	{ label: '5.0.0', value: 264, tone: 'success' },
+	{ label: '4.5.0', value: 216, tone: 'neutral' },
+	{ label: '4.6.0', value: 236, tone: 'success' },
+	{ label: '4.8.0', value: 227, tone: 'success' },
+	{ label: '5.0.0', value: 221, tone: 'success' },
+	{ label: '5.1 rc1', value: 222, tone: 'success' },
 ] as const;
 
 /** JS-Heap nach dem Rendern derselben 450 Elemente (results/perf.json). */
@@ -47,8 +48,8 @@ const perfMemoryRows = [
 	{ label: '4.5.0', value: 50.4, tone: 'warning' },
 	{ label: '4.6.0', value: 8.5, tone: 'success' },
 	{ label: '4.8.0', value: 6.3, tone: 'success' },
-	{ label: '5.0 beta4', value: 7.8, tone: 'success' },
 	{ label: '5.0.0', value: 6.3, tone: 'success' },
+	{ label: '5.1 rc1', value: 6.2, tone: 'success' },
 ] as const;
 
 /** Report „Performance“: Einbindungsgröße, Renderzeit und Speicher der KoliBri-Versionen. */
@@ -61,7 +62,7 @@ export function ReusePerformance() {
 			<FinkPageHeader
 				_heading={t('Performance')}
 				_description={t(
-					'KoliBri pur, ohne Fink und React, real aufgerufen im Chromium (Basisvergleich vom 28.12.2026, bis 5.0.0): Die aktuelle Generation lädt etwa sechzehnmal weniger als der Höchststand 4.5.0, braucht rund ein Achtel des Speichers und rendert stabil. Zeitwerte sind Mediane aus 7 Läufen.',
+					'KoliBri pur, ohne Fink und React, real aufgerufen im Chromium (Basisvergleich vom 30.12.2026, bis 5.1.0-rc.1): Die aktuelle Generation lädt etwa sechzehnmal weniger als der Höchststand 4.5.0, braucht rund ein Achtel des Speichers und rendert stabil. Zeitwerte sind Mediane aus 7 Läufen.',
 				)}
 			/>
 
@@ -72,17 +73,19 @@ export function ReusePerformance() {
 			<h2>{t('Rendern von 450 Elementen')}</h2>
 			<p className="section-intro">
 				{t(
-					'Zeit vom Einfügen bis zum fertigen Zeichnen; mit Icons (900 Elemente) liegen alle Versionen in der Gegenmessung zwischen 721 und 757 ms. Absolute Zeiten gelten nur für diese Messmaschine.',
+					'Zeit vom Einfügen bis zum fertigen Zeichnen; mit Icons (900 Elemente) liegen alle Versionen in der Gegenmessung zwischen 548 und 587 ms. Absolute Zeiten gelten nur für diese Messmaschine.',
 				)}
 			</p>
 			<BarList unit="ms" rows={[...perfRenderRows]} />
 
 			<h2>{t('JS-Speicher nach dem Rendern')}</h2>
-			<p className="section-intro">{t('Belegter JavaScript-Heap nach dem Rendern derselben 450 Elemente; 5.0.0 braucht rund achtmal weniger als 4.5.0.')}</p>
+			<p className="section-intro">
+				{t('Belegter JavaScript-Heap nach dem Rendern derselben 450 Elemente; 5.1.0-rc.1 braucht rund achtmal weniger als 4.5.0.')}
+			</p>
 			<BarList unit="MB" rows={[...perfMemoryRows]} />
 			<p className="small muted">
 				{t(
-					'Methode und Streuspannen: PERF.md und VERLAUF.md im Basisvergleich (experiments/basis-vergleich). Zeitwerte sind Mediane aus fester Reihenfolge. Die Gegenmessung mit rotierender Reihenfolge (Mediane 297 bis 342 ms, 4.5.0 am schnellsten) zeigt beim Rendern keinen Unterschied über die Streuung hinaus; den geringeren Speicherbedarf bestätigt sie.',
+					'Methode und Streuspannen: PERF.md und VERLAUF.md im Basisvergleich (experiments/basis-vergleich). Zeitwerte sind Mediane aus fester Reihenfolge. Die Gegenmessung mit rotierender Reihenfolge (Mediane 210 bis 235 ms, 4.5.0 am schnellsten) zeigt beim Rendern keinen Unterschied über die Streuung hinaus; den geringeren Speicherbedarf bestätigt sie.',
 				)}
 			</p>
 		</>
