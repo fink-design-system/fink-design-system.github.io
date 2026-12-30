@@ -1,6 +1,6 @@
 # Vergleich mit vollem Funktionsumfang
 
-Stand 2026-12-28. KoliBri 5.0.0, Fink 0.10.1. Zwölf Komponenten auf vier Basen nachgebaut. Erzeugt mit `node scripts/vollumfang-messen.mjs` nach drei Prüfläufen.
+Stand 2026-12-30. KoliBri 5.1.0-rc.1, Fink 0.11.0. Zwölf Komponenten auf vier Basen nachgebaut. Erzeugt mit `node scripts/vollumfang-messen.mjs` nach drei Prüfläufen.
 
 ## Hochrechnung auf 97 Komponenten
 
@@ -11,7 +11,7 @@ Stand 2026-12-28. KoliBri 5.0.0, Fink 0.10.1. Zwölf Komponenten auf vier Basen 
 | Ark UI | 23.600 | 20.600–28.100 | 5,0 | 519 |
 | Base UI | 23.200 | 20.300–27.500 | 3,3 | 361 |
 
-Fink: 0 eigene Zeilen für die übernommenen KoliBri-Komponenten, die eigenen Fink-Komponenten sind schon vorhanden. KB je weiterem Baustein: 8,0; bei 97 Bausteinen 815 KB (Schätzung).
+Fink: 0 eigene Zeilen für die übernommenen KoliBri-Komponenten, die eigenen Fink-Komponenten sind schon vorhanden. KB je weiterem Baustein: 8,0; bei 97 Bausteinen 816 KB (Schätzung).
 
 Zeilen: Mittelwert je Art mal Anzahl, Spanne aus kleinstem und größtem Messwert. KB: linear aus dem Zuwachs zwischen „nur input-text“ und „alle zwölf auf einer Seite“; das überschätzt eher, weil geteilter Code mit jeder Komponente weniger hinzukommt. Arten mit einem Messwert sind schwach belegt.
 
@@ -56,34 +56,34 @@ Ohne Leer- und Kommentarzeilen, einheitlich formatiert. Wiederverwendete Baustei
 
 | Komponente | Fink | KoliBri ohne Lazy-Loader | React Aria | Lion | Ark UI | Base UI |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| input-text | 51,0 | 63,6 | 36,1 | 26,1 | 39,2 | 45,2 |
-| button | 32,1 | 52,2 | 19,0 | 7,6 | 22,5 | 30,1 |
-| input-checkbox | 46,7 | 61,9 | 35,8 | 29,0 | 40,0 | 44,7 |
-| combobox | 49,6 | 63,9 | 64,5 | 56,1 | 49,1 | 61,8 |
-| tag-input | 52,8 | – | 61,4 | 30,0 | 40,2 | 46,3 |
-| dialog | 33,2 | 52,7 | 24,8 | 14,0 | 34,4 | 36,7 |
-| tabs | 31,3 | 53,2 | 35,5 | 7,2 | 26,7 | 35,5 |
-| pagination | 51,3 | 63,9 | 13,5 | 5,4 | 24,9 | 29,2 |
-| table-stateful | 72,9 | 93,8 | 75,8 | 19,9 | 41,7 | 41,7 |
-| calendar | 35,1 | – | 36,6 | 20,9 | 43,4 | 5,3 |
-| alert | 30,1 | 51,5 | 13,2 | 5,0 | 22,1 | 28,9 |
-| card | 31,3 | 52,8 | 13,0 | 4,8 | 22,0 | 28,7 |
-| **alle auf einer Seite** | 138,6 | 120,9 | 134,0 | 80,0 | 94,2 | 81,4 |
-| Grundlast (leere Seite) | 181,5 | 136,9 | 68,6 | 7,3 | 68,5 | 67,7 |
+| input-text | 51,3 | 60,2 | 36,1 | 26,1 | 39,2 | 45,2 |
+| button | 32,4 | 48,8 | 19,0 | 7,6 | 22,5 | 30,1 |
+| input-checkbox | 47,1 | 58,9 | 35,8 | 29,0 | 40,0 | 44,7 |
+| combobox | 49,9 | 60,4 | 64,5 | 56,1 | 49,1 | 61,8 |
+| tag-input | 53,0 | – | 61,4 | 30,0 | 40,2 | 46,3 |
+| dialog | 33,3 | 48,9 | 24,8 | 14,0 | 34,4 | 36,7 |
+| tabs | 31,3 | 49,9 | 35,5 | 7,2 | 26,7 | 35,5 |
+| pagination | 51,7 | 60,3 | 13,5 | 5,4 | 24,9 | 29,2 |
+| table-stateful | 73,2 | 89,5 | 75,8 | 19,9 | 41,7 | 41,7 |
+| calendar | 35,4 | – | 36,6 | 20,9 | 43,4 | 5,3 |
+| alert | 30,3 | 47,4 | 13,2 | 5,0 | 22,1 | 28,9 |
+| card | 31,4 | 49,0 | 13,0 | 4,8 | 22,0 | 28,7 |
+| **alle auf einer Seite** | 138,9 | 116,6 | 134,0 | 80,0 | 94,2 | 81,4 |
+| Grundlast (leere Seite) | 181,5 | 132,3 | 68,6 | 7,3 | 68,5 | 67,7 |
 
 ## Prüfungen: in allen drei Läufen bestanden
 
 | Komponente | Fink | KoliBri | React Aria | Lion | Ark UI | Base UI |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| input-text | 29/33 | 29/33 | 33/33 | 33/33 | 33/33 | 33/33 |
-| button | 13/16 | 13/16 | 16/16 | 15/16 | 16/16 | 16/16 |
-| input-checkbox | 16/20 | 16/20 | 20/20 | 20/20 | 20/20 | 20/20 |
+| input-text | 30/33 | 30/33 | 33/33 | 33/33 | 33/33 | 33/33 |
+| button | 14/16 | 14/16 | 16/16 | 15/16 | 16/16 | 16/16 |
+| input-checkbox | 18/20 | 18/20 | 20/20 | 20/20 | 20/20 | 20/20 |
 | combobox | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 | 15/16 |
-| tag-input | 10/11 | – | 11/11 | 11/11 | 11/11 | 11/11 |
+| tag-input | 11/11 | – | 11/11 | 11/11 | 11/11 | 11/11 |
 | dialog | 11/11 | 11/11 | 11/11 | 11/11 | 11/11 | 11/11 |
-| tabs | 13/15 | 13/15 | 15/15 | 15/15 | 15/15 | 15/15 |
-| pagination | 10/11 | 10/11 | 11/11 | 11/11 | 11/11 | 11/11 |
-| table-stateful | 17/17 | 17/17 | 15/17 (1 wechselnd) | 17/17 | 17/17 | 17/17 |
+| tabs | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 |
+| pagination | 11/11 | 11/11 | 11/11 | 11/11 | 11/11 | 11/11 |
+| table-stateful | 17/17 | 17/17 | 14/17 (2 wechselnd) | 17/17 | 17/17 | 17/17 |
 | calendar | 14/14 | – | 14/14 | 14/14 | 14/14 | 14/14 |
 | alert | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 |
 | card | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 |
@@ -92,21 +92,13 @@ Ohne Leer- und Kommentarzeilen, einheitlich formatiert. Wiederverwendete Baustei
 
 | Komponente | Prüfung | KoliBri | Fink |
 | --- | ---: | ---: | ---: |
-| input-text | hideLabel nachträglich gesetzt: Tooltip bei Fokus | 0 von 3 | 0 von 3 |
 | input-text | onBlur auch beim Verlassen von einem Knopf des Bausteins aus | 0 von 3 | 0 von 3 |
 | input-text | infoPopover: Name des Felds bleibt | 0 von 3 | 0 von 3 |
 | input-text | syncValueBySelector überträgt den Wert | 0 von 3 | 0 von 3 |
-| button | type submit überträgt name und value | 0 von 3 | 0 von 3 |
 | button | inline hebt die Mindestgröße von 44 Pixeln auf | 0 von 3 | 0 von 3 |
 | button | syncValueBySelector überträgt beim Klick | 0 von 3 | 0 von 3 |
-| input-checkbox | onClick beim Klick | 0 von 3 | 0 von 3 |
-| input-checkbox | hideLabel nachträglich gesetzt: Tooltip beim Fokus | 0 von 3 | 0 von 3 |
 | input-checkbox | infoPopover: Name des Kästchens bleibt | 0 von 3 | 0 von 3 |
 | input-checkbox | syncValueBySelector überträgt den Wert | 0 von 3 | 0 von 3 |
-| tag-input | Enter übernimmt, meldet finkChange und sagt an | – | 0 von 3 |
-| tabs | hideLabel nachträglich gesetzt: Tooltip bei Fokus | 0 von 3 | 0 von 3 |
-| tabs | Fokus ist im Hochkontrastmodus sichtbar | 0 von 3 | 0 von 3 |
-| pagination | aktuelle Seite trägt aria-current am Knopf | 0 von 3 | 0 von 3 |
 
 ## Abweichungen der Nachbauten
 
@@ -114,32 +106,26 @@ Ohne Leer- und Kommentarzeilen, einheitlich formatiert. Wiederverwendete Baustei
 - button: Ark UI hat keinen Knopf-Baustein (nur die Fabrik `ark.button`). Lion sendet über einen eigenen Hilfsknopf ohne `name` und `value`, beide fehlen in den Formulardaten (Prüfung nicht bestanden). input-checkbox: bei Base UI natives Kästchen in `Field`, weil dessen Checkbox über ein `span` bedient wird.
 - combobox: Base UI springt mit Pos1/Ende nicht in der Liste (Prüfung nicht bestanden). Bei Base UI und Lion öffnet das erste Pfeil-ab nur; bei Base UI läuft der Umbruch über das Eingabefeld.
 - tag-input: Base UI mit eigener Liste, weil die Tag-Teile an das eigene Eingabefeld gebunden sind.
-- table-stateful: Lion, Ark UI und Base UI haben keinen Tabellen-Baustein, die Tabelle ist selbst gebaut. React Aria nutzt das Grid-Muster: Pfeiltasten wandern über Zeilen statt zwischen den Auswahlfeldern (Prüfung nicht bestanden), Feldnamen tragen den Zeilenkopf angehängt. Die Prüfung zum Blättern schwankt zwischen den Läufen, in früheren Läufen auch die zur Auswahl (Ursache nicht belegt).
+- table-stateful: Lion, Ark UI und Base UI haben keinen Tabellen-Baustein, die Tabelle ist selbst gebaut. React Aria nutzt das Grid-Muster: Pfeiltasten wandern über Zeilen statt zwischen den Auswahlfeldern (Prüfung nicht bestanden), Feldnamen tragen den Zeilenkopf angehängt. Die Prüfungen zum Blättern und zur Auswahl schwanken zwischen den Läufen (Ursache nicht belegt).
 - calendar: Lion trennt Monat und Jahr in zwei Überschriften; Base UI mit eigenem Raster.
 - Alle: Gestaltung nur so weit, wie Funktion und Hochkontrast es verlangen.
 
-## Befunde an KoliBri 5.0.0 und Fink 0.10.1
+## Befunde an KoliBri 5.1.0-rc.1 und Fink 0.11.0
 
-KoliBri ohne Fink scheitert an denselben Prüfungen wie Fink. Nur die Fehler an der Tag-Eingabe gehören Fink selbst.
+KoliBri ohne Fink scheitert an denselben Prüfungen wie Fink. Gegenüber KoliBri 5.0.0 bestehen neu in allen drei Läufen: `_hideLabel` nachträglich gesetzt (public-ui/kolibri#12063), der Fokussprung in den Tabs (#12064), `type="submit"` mit `_name`/`_value` (#12067), `onClick` am Kästchen (#12066), `aria-current` in der Seitennavigation (#12069), der Fokus im Hochkontrastmodus (#11953) und die Tag-Eingabe.
 
 - `_infoPopover` (input-text, input-checkbox): Der Info-Knopf liegt im `<label>` und wird Teil des Namens, etwa „Vorname Info“. Öffnen und Schließen funktionieren. (public-ui/kolibri#12065)
-- `_hideLabel` nachträglich gesetzt (input-text, input-checkbox): Der Tooltip bleibt aus. Beim ersten Aufbau gesetzt, erscheint er. (public-ui/kolibri#12063)
-- tabs: Werden `_tabs` oder `_selected` neu gesetzt, springt der Fokus in die Reiterleiste. Daran scheitert die Prüfung „hideLabel nachträglich gesetzt“; der Tooltip selbst ist nicht defekt. (public-ui/kolibri#12064)
 - `_syncValueBySelector` (button, input-text, input-checkbox): wirkt nur im experimentellen Modus, so ist es in KoliBri dokumentiert.
-- button: `type="submit"` löst das Absenden ohne den Knopf als Auslöser aus, `_name` und `_value` fehlen in den Formulardaten. (public-ui/kolibri#12067)
 - button: `_inline` hebt die Mindesthöhe von 44 Pixeln nicht auf. (public-ui/kolibri#11717)
-- input-checkbox: `onClick` wird nie aufgerufen, weder mit der Maus noch mit der Tastatur. (public-ui/kolibri#12066)
 - input-text: Beim Verlassen vom `smartButton` aus feuert kein `onBlur`. (public-ui/kolibri#12068)
-- pagination: `aria-current="page"` sitzt auf einem umschließenden `div`, nicht auf dem Knopf. (public-ui/kolibri#12069)
-- tabs: Im Hochkontrastmodus sieht der Fokus auf dem gewählten Reiter aus wie die Auswahl. (public-ui/kolibri#11953)
-- fink-tag-input: Folgt Enter oder Komma sofort auf die Eingabe, bleibt der Text zeitweise im Feld stehen (28.12.2026: 21 von 40 Wiederholungen). Ab 20 ms Pause wird geleert.
 
 ## Bekannte Einschränkungen aus KoliBri develop
 
-KoliBri führt in KNOWN_ISSUES.de.md bekannte Einschränkungen durch Browser, Screenreader und Betriebssystem (develop, Commit ccdb982256, inhaltsgleich mit 5.0.0). Keiner der Fehlschläge oben steht dort. Umgekehrt prüft unser Vergleich keine dieser Einschränkungen, weil er nur in Chromium und ohne Screenreader läuft. Ein bestandener Test widerlegt sie also nicht.
+KoliBri führt in KNOWN_ISSUES.de.md bekannte Einschränkungen durch Browser, Screenreader und Betriebssystem (Tag 5.1.0-rc.1, Commit a6409f6c82). Von den Fehlschlägen oben steht dort nur `_inline` (#11717), beschrieben für kol-link-button als beabsichtigt. Umgekehrt prüft unser Vergleich keine der Einschränkungen in der Tabelle, weil er nur in Chromium und ohne Screenreader läuft. Ein bestandener Test widerlegt sie also nicht.
 
 | Komponente | Einschränkung | Betrifft (eingeschätzt) |
 | --- | --- | --- |
+| button | NVDA sagt bei einem nativen Klick-Listener am Host zusätzlich „anklickbar“ an. | Web Components: KoliBri, Fink, vermutlich auch Lion |
 | input-text | Firefox: Textauswahl verhält sich in Web Components uneinheitlich. | Web Components: KoliBri, Fink, vermutlich auch Lion |
 | input-text | Chrome unter Windows: Ein leeres Feld bekommt beim Klick neben das Eingabefeld manchmal keinen Fokus. | Web Components: KoliBri, Fink, vermutlich auch Lion |
 | input-text | Suchfeld: Aussehen und Löschsymbol hängen vom Browser ab. | Basen mit nativem Suchfeld |

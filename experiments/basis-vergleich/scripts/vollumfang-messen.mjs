@@ -122,7 +122,7 @@ await Promise.all(Array.from({ length: 6 }, baue));
 const PORT = 4393;
 const server = startPreview(PORT, AUSGABE);
 await bereit([PORT]);
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 const gz = {};
 try {
 	for (const seite of seiten) {

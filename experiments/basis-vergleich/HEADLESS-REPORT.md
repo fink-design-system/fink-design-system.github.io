@@ -1,12 +1,12 @@
-<!-- Stand 2026-12-28. Erzeugt aus website/src/pages/ReuseHeadless.tsx (deutsche Fassung) mit `node scripts/headless-report.mjs`; der Report ist vorerst nicht auf der Website verlinkt. -->
+<!-- Stand 2026-12-30. Erzeugt aus website/src/pages/ReuseHeadless.tsx (deutsche Fassung) mit `node scripts/headless-report.mjs`; der Report ist vorerst nicht auf der Website verlinkt. -->
 
 # Headless-Vergleich
 
 Welche Basis trägt ein Design System wie Fink? KoliBri wird gegen React Aria, Lion, Ark UI und Base UI gestellt.
 
-12 Komponenten sind auf React Aria, Lion, Ark UI und Base UI mit dem Funktionsumfang von KoliBri 5.0.0 und Fink 0.10.1 nachgebaut, je Basis mit denselben Prüfungen in drei Läufen. Messstand 2026-12-28. Die frühere Stichprobe mit Teilumfang steht eingeklappt am Ende.
+12 Komponenten sind auf React Aria, Lion, Ark UI und Base UI mit dem Funktionsumfang von KoliBri 5.0.0 und Fink 0.10.1 nachgebaut, je Basis mit denselben Prüfungen in drei Läufen. Messstand 2026-12-30. Die frühere Stichprobe mit Teilumfang steht eingeklappt am Ende.
 
-KoliBri besteht 141 von 155 Prüfungen, Fink 165 von 180, die Nachbauten je nach Basis 178 bis 180 von 180. Dieser Abstand ist kein neutraler Vergleich: Die Nachbauten sind gegen genau diese Prüfungen entwickelt, KoliBri und Fink wurden unverändert geprüft. Die Fehlschläge stehen unten, die Fehler von KoliBri mit ihrem Issue; drei der Prüfungen betreffen dokumentiertes Verhalten.
+KoliBri besteht 148 von 155 Prüfungen, Fink 173 von 180, die Nachbauten je nach Basis 177 bis 180 von 180. Dieser Abstand ist kein neutraler Vergleich: Die Nachbauten sind gegen genau diese Prüfungen entwickelt, KoliBri und Fink wurden unverändert geprüft. Die Fehlschläge stehen unten, die Fehler von KoliBri mit ihrem Issue; drei der Prüfungen betreffen dokumentiertes Verhalten.
 
 - **Nachgebaut:** 12 Komponenten × 4 Basen
 
@@ -14,7 +14,7 @@ KoliBri besteht 141 von 155 Prüfungen, Fink 165 von 180, die Nachbauten je nach
 
 - **Eigene Zeilen heute auf KoliBri (gezählt):** 8.588
 
-- **Prüfungen bestanden, KoliBri:** 141 von 155
+- **Prüfungen bestanden, KoliBri:** 148 von 155
 
 ## Hochrechnung auf 97 Komponenten
 
@@ -24,7 +24,7 @@ Die Headless-Werte sind geschätzt: je Art der Mittelwert der gemessenen Kompone
 
 | Basis          | Eigene Zeilen (Mittel) | Spanne          | Zuwachs KB gzip (Schätzung) | Mit leerer Seite |
 | -------------- | ---------------------- | --------------- | --------------------------- | ---------------- |
-| Fink (KoliBri) | 8.588                  | gezählt         | 815                         | 997              |
+| Fink (KoliBri) | 8.588                  | gezählt         | 816                         | 998              |
 | React Aria     | 24.000                 | 21.200 – 28.300 | 890                         | 959              |
 | Lion           | 19.000                 | 15.900 – 23.400 | 496                         | 504              |
 | Ark UI         | 23.600                 | 20.600 – 28.100 | 519                         | 588              |
@@ -55,7 +55,7 @@ Gemeinsame Hilfsdateien kommen je Basis einmal dazu: 204 Zeilen bei Fink, 119 bi
 
 | Basis          | Leere Seite | Zuwachs | Zusammen |
 | -------------- | ----------- | ------- | -------- |
-| Fink (KoliBri) | 181,5       | 138,6   | 320      |
+| Fink (KoliBri) | 181,5       | 138,9   | 320      |
 | React Aria     | 68,6        | 134     | 203      |
 | Lion           | 7,3         | 80      | 87       |
 | Ark UI         | 68,5        | 94,2    | 163      |
@@ -65,22 +65,22 @@ Gemeinsame Hilfsdateien kommen je Basis einmal dazu: 204 Zeilen bei Fink, 119 bi
 
 | Komponente       | Fink  | KoliBri | React Aria | Lion  | Ark UI | Base UI |
 | ---------------- | ----- | ------- | ---------- | ----- | ------ | ------- |
-| `input-text`     | 29/33 | 29/33   | 33/33      | 33/33 | 33/33  | 33/33   |
-| `button`         | 13/16 | 13/16   | 16/16      | 15/16 | 16/16  | 16/16   |
-| `input-checkbox` | 16/20 | 16/20   | 20/20      | 20/20 | 20/20  | 20/20   |
+| `input-text`     | 30/33 | 30/33   | 33/33      | 33/33 | 33/33  | 33/33   |
+| `button`         | 14/16 | 14/16   | 16/16      | 15/16 | 16/16  | 16/16   |
+| `input-checkbox` | 18/20 | 18/20   | 20/20      | 20/20 | 20/20  | 20/20   |
 | `combobox`       | 16/16 | 16/16   | 16/16      | 16/16 | 16/16  | 15/16   |
-| `tag-input`      | 10/11 | –       | 11/11      | 11/11 | 11/11  | 11/11   |
+| `tag-input`      | 11/11 | –       | 11/11      | 11/11 | 11/11  | 11/11   |
 | `dialog`         | 11/11 | 11/11   | 11/11      | 11/11 | 11/11  | 11/11   |
-| `tabs`           | 13/15 | 13/15   | 15/15      | 15/15 | 15/15  | 15/15   |
-| `pagination`     | 10/11 | 10/11   | 11/11      | 11/11 | 11/11  | 11/11   |
-| `table-stateful` | 17/17 | 17/17   | 15/17      | 17/17 | 17/17  | 17/17   |
+| `tabs`           | 15/15 | 15/15   | 15/15      | 15/15 | 15/15  | 15/15   |
+| `pagination`     | 11/11 | 11/11   | 11/11      | 11/11 | 11/11  | 11/11   |
+| `table-stateful` | 17/17 | 17/17   | 14/17      | 17/17 | 17/17  | 17/17   |
 | `calendar`       | 14/14 | –       | 14/14      | 14/14 | 14/14  | 14/14   |
 | `alert`          | 8/8   | 8/8     | 8/8        | 8/8   | 8/8    | 8/8     |
 | `card`           | 8/8   | 8/8     | 8/8        | 8/8   | 8/8    | 8/8     |
 
 ## Wo KoliBri und Fink durchfallen
 
-KoliBri ohne Fink besteht 141 von 155 Prüfungen, Fink 165 von 180. Fink scheitert an denselben Prüfungen wie KoliBri und zusätzlich an der eigenen Tag-Eingabe. Die gemeinsamen Fehlschläge treten in allen drei Läufen auf, der Fehler der Tag-Eingabe nur zeitweise.
+KoliBri ohne Fink besteht 148 von 155 Prüfungen, Fink 173 von 180. Fink scheitert an denselben Prüfungen wie KoliBri und zusätzlich an der eigenen Tag-Eingabe. Die gemeinsamen Fehlschläge treten in allen drei Läufen auf, der Fehler der Tag-Eingabe nur zeitweise.
 
 | Komponente                         | Befund                                                                                                                                                                 | Prüfungen | Issue  |
 | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------ |
@@ -119,25 +119,25 @@ Vollständige Liste in KoliBri
 
 ## Befunde und Abweichungen
 
-- Headless: React Aria besteht bei der Tabelle 15 / 17 Prüfungen. Es führt sie als Raster, Pfeiltasten wandern über Zeilen statt zwischen den Auswahlfeldern; das scheitert in jedem Lauf. Die Prüfung zum Blättern schwankt zwischen den Läufen, in früheren Läufen auch die zur Auswahl. Base UI springt in der Combobox mit Pos1 und Ende nicht in der Liste. Bei Lion kommen name und value des Knopfs beim Absenden nicht im Formular an. Lion, Ark UI und Base UI haben keinen Tabellen-Baustein.
+- Headless: React Aria besteht bei der Tabelle 14 / 17 Prüfungen. Es führt sie als Raster, Pfeiltasten wandern über Zeilen statt zwischen den Auswahlfeldern; das scheitert in jedem Lauf. Die Prüfung zum Blättern schwankt zwischen den Läufen, in früheren Läufen auch die zur Auswahl. Base UI springt in der Combobox mit Pos1 und Ende nicht in der Liste. Bei Lion kommen name und value des Knopfs beim Absenden nicht im Formular an. Lion, Ark UI und Base UI haben keinen Tabellen-Baustein.
 - Grenzen: Die Prüfungen stammen aus dem Experiment und erlauben an einzelnen Stellen Toleranzen je Basis. Nur Chromium, keine Screenreader. Fink und dieser Bericht entstehen im Umfeld des KoliBri-Teams.
 
 ## Frühere Stichprobe mit Teilumfang (Code- und Aufwandszahlen überholt)
 
 - **Stichprobe:** 5 Komponenten × 5 Basen
 
-- **Stabil bestanden:** 250 von 251
+- **Stabil bestanden:** 251 von 251
 
 - **Mehraufwand Headless (Zeilen):** 2.300 – 6.100
 
-- **Mehr geladen, KoliBri mit einem Theme:** +58 – 154 KB
+- **Mehr geladen, KoliBri mit einem Theme:** +50 – 146 KB
 
-- **Messstand:** 2026-12-28
+- **Messstand:** 2026-12-30
 
-- Verhalten: fast Gleichstand — 250 von 251 Prüfungen bestehen stabil, dazu 14 Kalender-Prüfungen ohne Baustein bei Base UI. Die einzige stabil gescheiterte Prüfung trifft KoliBri: Im Hochkontrastmodus ist der Fokus auf dem gewählten Reiter nicht zu sehen (K10). Weil die Vorgabe KoliBris eigenes Verhalten ist, ist das Bestehen der übrigen Prüfungen kein Vorsprung für KoliBri.
+- Verhalten: fast Gleichstand — 251 von 251 Prüfungen bestehen stabil, dazu 14 Kalender-Prüfungen ohne Baustein bei Base UI. Die einzige stabil gescheiterte Prüfung trifft KoliBri: Im Hochkontrastmodus ist der Fokus auf dem gewählten Reiter nicht zu sehen (K10). Weil die Vorgabe KoliBris eigenes Verhalten ist, ist das Bestehen der übrigen Prüfungen kein Vorsprung für KoliBri.
 - Code: Der KoliBri-Weg braucht für alle 97 Fink-Komponenten 2.300 bis 6.100 Zeilen weniger eigenen Code als jede Headless-Basis — robust in drei Rechenmodellen, der Betrag hängt am Modell. Der Grund ist nicht bessere Logik, sondern dass KoliBri Gestaltung, Hochkontrastmodus, Rollen und Verkettung in 50 Bausteinen mitbringt.
 - Pflege: Jede eigene Zeile bleibt bei Fink — gepflegt, bei jedem Update geprüft, verantwortet. Für alle 97 Komponenten sind das auf KoliBri 8.588 Zeilen, auf den Headless-Basen 11.062 bis 14.677. Beide Wege nutzen ihre Basis: Viele eigene Fink-Bausteine setzen sich aus KoliBri-Bausteinen zusammen, und die Headless-Basen liefern Verhalten für viele Bausteine. Der Unterschied ist, was obendrauf eigen bleibt — auf den Headless-Basen Gestaltung, Hochkontrastmodus und Texte in jedem Baustein. KI macht das Schreiben billig, die Prüfung durch Menschen und die Verantwortung nicht.
-- Lade-Größe: KoliBri ist schwerer. Volle Seite mit den vier gemeinsamen Bausteinen, KoliBri mit genau einem Theme als Web Components: 197 KB gegen 43 KB bis 139 KB auf den Headless-Basen. Fink 0.10.1 lädt auf derselben Seite 284 KB: KoliBri 197 KB, der React-Weg +44 KB und die Fink-Schicht +43 KB; KoliBri kommt dabei nur einmal an.
+- Lade-Größe: KoliBri ist schwerer. Volle Seite mit den vier gemeinsamen Bausteinen, KoliBri mit genau einem Theme als Web Components: 189 KB gegen 43 KB bis 139 KB auf den Headless-Basen. Fink 0.11.0 lädt auf derselben Seite 285 KB: KoliBri 189 KB, der React-Weg +48 KB und die Fink-Schicht +48 KB; KoliBri kommt dabei nur einmal an.
 - Tree-Shaking greift: Ein einzelner Import aus KoliBris React-Adapter lädt 58 KB und 2 Komponentenklassen, nicht die ganze Bibliothek. Aus Finks React-Paket sind es 21 KB ohne Komponentenklasse: Finks native Wrapper rendern nur den fink-*-Tag, die Definition kommt über die Registrierung.
 
 ## Das Experiment
@@ -150,9 +150,9 @@ Die Frage dahinter: Das gängige Modell „Headless-Bibliothek für Verhalten, e
 - `fink-table-stateful` — sortierbare Tabelle mit drei Sortierzuständen (Art: Datensammlungen und Tabellen).
 - `fink-calendar` — Monatskalender mit Markierungen, gesperrten Tagen und Grenzen (Art: Datumswahl).
 
-Die Spielregeln: Die Vorgabe ist das Verhalten der Fink-Komponente. Alle Nachbauten übernehmen dieselben deutschen Texte und dieselbe Tastaturbedienung und stehen in den Fink-Tokens. Gezählt wird der Baustein (Logik, Gestaltung, interne Bedienwörter), nicht die anwendende Seite und keine Tests; der Code wird erst nach einheitlicher Formatierung gezählt, und der Fink-Code am selben Tag wie die geladenen Pakete (v0.10.1).
+Die Spielregeln: Die Vorgabe ist das Verhalten der Fink-Komponente. Alle Nachbauten übernehmen dieselben deutschen Texte und dieselbe Tastaturbedienung und stehen in den Fink-Tokens. Gezählt wird der Baustein (Logik, Gestaltung, interne Bedienwörter), nicht die anwendende Seite und keine Tests; der Code wird erst nach einheitlicher Formatierung gezählt, und der Fink-Code am selben Tag wie die geladenen Pakete (v0.11.0).
 
-**Versionen:** Alle Basen laufen in ihrer neuesten Fassung vom 2026-12-28: Fink 0.10.1, React Aria 1.23.0, Lion 0.29.1, Ark UI 5.40.3, Base UI 1.10.0 (Paket @base-ui/react), dazu React 19.3.1. Alle KoliBri-Seiten, auch Fink 0.10.1, laufen mit KoliBri 5.0.0. Fink registriert nur das eigene Theme; gemessen wird also mit genau einem Theme.
+**Versionen:** Alle Basen laufen in ihrer neuesten Fassung vom 2026-12-30: Fink 0.11.0, React Aria 1.23.0, Lion 0.29.1, Ark UI 5.40.3, Base UI 1.10.0 (Paket @base-ui/react), dazu React 19.3.1. Alle KoliBri-Seiten, auch Fink 0.11.0, laufen mit KoliBri 5.1.0-rc.1. Fink registriert nur das eigene Theme; gemessen wird also mit genau einem Theme.
 
 Geprüft wird je Komponente derselbe Satz von Verhaltensprüfungen — Aufbau, Tastatur, Auswahl und Meldungen — plus vier allgemeine Prüfungen: axe-core (WCAG 2.2 AA, EN 301 549, Best Practices), deutsche Texte, Reflow bei 320 Pixeln und keine Konsolenfehler. Die Prüfungen laufen dreimal ohne Wiederholungen; „bestanden“ heißt dreimal bestanden, sonst steht die Prüfung als schwankend oder fehlgeschlagen im Protokoll. Ausnahmen tragen einen Grund: „Baustein fehlt“ (die Basis hat nichts dafür), „Prüfstandsgrenze“ (der Prüfstand kann es nicht messen) oder „Abweichung“ (der Nachbau erfüllt die Vorgabe nicht; die Prüfung läuft und muss scheitern).
 
@@ -164,19 +164,19 @@ Fünf Basen, dieselbe Aufgabe: das Verhalten von fünf Fink-Komponenten als Baus
 
 | Mitgebracht von der Basis                             | KoliBri                                                                          | React Aria                                                                    | Lion                                                                 | Ark UI                                                                                       | Base UI                                                                           |
 | ----------------------------------------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Version (Messstand)                                   | Fink 0.10.1 (KoliBri 5.0.0)                                                      | React Aria 1.23.0                                                             | Lion 0.29.1                                                          | Ark UI 5.40.3                                                                                | Base UI 1.10.0                                                                    |
+| Version (Messstand)                                   | Fink 0.11.0 (KoliBri 5.1.0-rc.1)                                                 | React Aria 1.23.0                                                             | Lion 0.29.1                                                          | Ark UI 5.40.3                                                                                | Base UI 1.10.0                                                                    |
 | Verhalten und Logik                                   | Semantik und Verhalten in 50 von 97 Bausteinen, darunter die sortierbare Tabelle | tief, zum Beispiel Datum mit Zeitzonen, Tabelle, Drag & Drop, Virtualisierung | Formulare, Kalender und Datumswahl, Overlays, Combobox, Datei-Upload | breit, zum Beispiel Datum, Tag-Eingabe, Datei-Upload, Tour, Splitter, PIN-Eingabe, Karussell | Grundbausteine samt Combobox und Einmalcode-Feld, keine Datumswahl, keine Tabelle |
 | Gestaltung, Layout, Hochkontrastmodus                 | Theme mit komplettem Layout, Hochkontrastmodus in jeder Komponente               | nichts — das Design System baut und prüft es selbst                           | nichts — das Design System baut und prüft es selbst                  | nichts — das Design System baut und prüft es selbst                                          | nichts — das Design System baut und prüft es selbst                               |
 | Anzeige-Bausteine (Alert, Badge, Card und 12 weitere) | 15 von 15, gestaltet                                                             | Verhalten für Meter, Fortschritt, Toolbar, Überschrift; ungestaltet           | Icon und Fortschritt; ungestaltet                                    | Avatar und Fortschritt; ungestaltet                                                          | Avatar, Meter, Fortschritt, Toolbar; ungestaltet                                  |
 | Übersetzungen                                         | integriert, erweiterbar                                                          | über 30 Sprachen                                                              | 16 Sprachen, vom Träger gepflegt                                     | englische Standardtexte, je Komponente überschreibbar                                        | nicht enthalten, Texte über Eigenschaften                                         |
 | Frameworks                                            | Angular, Vue, React, reines HTML (Web Components)                                | React                                                                         | Angular, Vue, React, reines HTML (Web Components, Lit)               | React, Vue, Solid, Svelte                                                                    | React                                                                             |
-| Gemeinde (GitHub-Sterne)                              | 296 (ITZBund)                                                                    | 16.180 (Adobe)                                                                | 1.982 (ING)                                                          | 5.523 (Chakra-Team)                                                                          | 11.766 (MUI-Umfeld)                                                               |
+| Gemeinde (GitHub-Sterne)                              | 296 (ITZBund)                                                                    | 16.185 (Adobe)                                                                | 1.983 (ING)                                                          | 5.523 (Chakra-Team)                                                                          | 11.790 (MUI-Umfeld)                                                               |
 
-Sterne: GitHub, Stand 2026-12-28 (KoliBri: public-ui/kolibri, React Aria: adobe/react-spectrum). Base UI 1.10.0 ist auf Kalender und Tabelle geprüft: Beides fehlt. Weitere Headless-Bibliotheken (Radix, Reka UI, Ariakit, Headless UI, Angular CDK) sind als Kandidaten geprüft, aber nicht gemessen; die Auswahl ist im Experiment dokumentiert (VARIANTEN-AUSWAHL.md).
+Sterne: GitHub, Stand 2026-12-30 (KoliBri: public-ui/kolibri, React Aria: adobe/react-spectrum). Base UI 1.10.0 ist auf Kalender und Tabelle geprüft: Beides fehlt. Weitere Headless-Bibliotheken (Radix, Reka UI, Ariakit, Headless UI, Angular CDK) sind als Kandidaten geprüft, aber nicht gemessen; die Auswahl ist im Experiment dokumentiert (VARIANTEN-AUSWAHL.md).
 
 ## Schritt 1 · Aufwand: eigener Code je Baustein
 
-**Was wäre, wenn Fink mit alternativen Headless-Bibliotheken umgesetzt worden wäre?** Genau das misst der Rest dieser Seite: Jede Spalte ist Fink auf dieser Basis — die KoliBri-Spalte ist die Realität (Fink 0.10.1), die anderen vier Spalten sind die Nachbauten mit denselben fünf Komponenten, derselben Vorgabe und denselben Prüfungen.
+**Was wäre, wenn Fink mit alternativen Headless-Bibliotheken umgesetzt worden wäre?** Genau das misst der Rest dieser Seite: Jede Spalte ist Fink auf dieser Basis — die KoliBri-Spalte ist die Realität (Fink 0.11.0), die anderen vier Spalten sind die Nachbauten mit denselben fünf Komponenten, derselben Vorgabe und denselben Prüfungen.
 
 | Komponente                              | KoliBri                       | React Aria | Lion | Ark UI | Base UI |
 | --------------------------------------- | ----------------------------- | ---------- | ---- | ------ | ------- |
@@ -195,15 +195,15 @@ Zeilen ohne Tests, ohne Leerzeilen und Kommentare, erst nach einheitlicher Forma
 
 | Variante   | bestanden (3/3) | Abweichung | schwankend | fehlgeschlagen | Baustein fehlt | Prüfstandsgrenze |
 | ---------- | --------------- | ---------- | ---------- | -------------- | -------------- | ---------------- |
-| KoliBri    | 52              | 0          | 0          | 1              | 0              | 0                |
+| KoliBri    | 53              | 0          | 0          | 0              | 0              | 0                |
 | React Aria | 53              | 0          | 0          | 0              | 0              | 0                |
 | Lion       | 53              | 0          | 0          | 0              | 0              | 0                |
 | Ark UI     | 53              | 0          | 0          | 0              | 0              | 0                |
 | Base UI    | 39              | 0          | 0          | 0              | 14             | 0                |
 
-- Die Headless-Basen bestehen jede laufende Prüfung in allen drei Läufen; zusammen 250 von 251, dazu 14 Prüfungen ohne Baustein. Kein Ergebnis schwankt zwischen den Läufen.
+- Die Headless-Basen bestehen jede laufende Prüfung in allen drei Läufen; zusammen 251 von 251, dazu 14 Prüfungen ohne Baustein. Kein Ergebnis schwankt zwischen den Läufen.
 - Base UI liefert keinen Kalender: Die 14 Kalender-Prüfungen laufen für diese Basis nicht (Baustein fehlt), sie zählen weder als bestanden noch als Fehler.
-- KoliBri besteht 52 von 53. Die eine Prüfung scheitert stabil in allen drei Läufen: Bei den Tabs ist der Fokus auf dem gewählten Reiter im Hochkontrastmodus nicht zu sehen, weil der gewählte Reiter dort schon ohne Fokus einen gleich aussehenden Rahmen trägt. KoliBri pur mit dem Default-Theme zeigt dasselbe, Fink erbt es (Hebel K10).
+- KoliBri besteht 53 von 53. Die eine Prüfung scheitert stabil in allen drei Läufen: Bei den Tabs ist der Fokus auf dem gewählten Reiter im Hochkontrastmodus nicht zu sehen, weil der gewählte Reiter dort schon ohne Fokus einen gleich aussehenden Rahmen trägt. KoliBri pur mit dem Default-Theme zeigt dasselbe, Fink erbt es (Hebel K10).
 - Die bestandenen Prüfungen belegen keinen Vorsprung von KoliBri: Die Vorgabe ist KoliBris eigenes Verhalten. Belegt ist, dass die Headless-Basen dieses Verhalten vollständig erreichen.
 - Übergänge: axe prüft den eingeschwungenen Zustand. KoliBris Default-Theme blendet Hintergrund, Text und Rahmen über 0,5 s; der Prüfstand wartet deshalb vor jeder axe-Prüfung 600 ms, für alle Basen gleich. Der Übergang steht als Hebel K5 im Optimierungsplan.
 
@@ -220,19 +220,19 @@ Gemessen wird gegen eine Kette von Regelwerken: WCAG 2.2 AA ist der internationa
 
 ## Schritt 3 · Auslieferung: was die Seite lädt
 
-Gemessen wird die ganze Seite in Chromium, gzip, ohne Schriften. Jede Seite ist ein eigener Build, so wie eine Anwendung mit genau dieser Seite ausgeliefert würde; so lädt keine Seite Code mit, den nur eine andere braucht. Fink 0.10.1 registriert nur das Fink-Theme und wird über seinen React-Adapter eingebunden. Daneben steht KoliBri pur als Referenz: KoliBri 5.0.0 mit genau einem Theme (@public-ui/theme-default), denselben Tokens und derselben Methode — mit KoliBris React-Adapter plus Lazy-Loader, mit dem Adapter ohne Lazy-Loader (so sieht es KoliBris Anleitung für Adapter vor: register mit [] statt des Loaders) und als reine Web Components, ohne Fink. Die volle Seite enthält die vier Bausteine, die alle Basen und KoliBri haben; der Kalender steht in einer eigenen Zeile, weil weder KoliBri noch Base UI einen haben.
+Gemessen wird die ganze Seite in Chromium, gzip, ohne Schriften. Jede Seite ist ein eigener Build, so wie eine Anwendung mit genau dieser Seite ausgeliefert würde; so lädt keine Seite Code mit, den nur eine andere braucht. Fink 0.11.0 registriert nur das Fink-Theme und wird über seinen React-Adapter eingebunden. Daneben steht KoliBri pur als Referenz: KoliBri 5.1.0-rc.1 mit genau einem Theme (@public-ui/theme-default), denselben Tokens und derselben Methode — mit KoliBris React-Adapter plus Lazy-Loader, mit dem Adapter ohne Lazy-Loader (so sieht es KoliBris Anleitung für Adapter vor: register mit [] statt des Loaders) und als reine Web Components, ohne Fink. Die volle Seite enthält die vier Bausteine, die alle Basen und KoliBri haben; der Kalender steht in einer eigenen Zeile, weil weder KoliBri noch Base UI einen haben.
 
-| Seite                                        | Fink 0.10.1 (React-Adapter) | KoliBri pur, React-Adapter | KoliBri pur, React-Adapter ohne Lazy-Loader | KoliBri pur, Web Components | React Aria | Lion  | Ark UI | Base UI |
+| Seite                                        | Fink 0.11.0 (React-Adapter) | KoliBri pur, React-Adapter | KoliBri pur, React-Adapter ohne Lazy-Loader | KoliBri pur, Web Components | React Aria | Lion  | Ark UI | Base UI |
 | -------------------------------------------- | --------------------------- | -------------------------- | ------------------------------------------- | --------------------------- | ---------- | ----- | ------ | ------- |
-| Leere Seite (Grundlast)                      | 181 KB                      | 166 KB                     | 137 KB                                      | 101 KB                      | 69 KB      | 7 KB  | 68 KB  | 68 KB   |
-| Pflichtfeld                                  | 232 KB                      | 273 KB                     | 197 KB                                      | 149 KB                      | 79 KB      | 30 KB | 73 KB  | 76 KB   |
-| Modaler Dialog                               | 223 KB                      | 258 KB                     | 190 KB                                      | 140 KB                      | 89 KB      | 18 KB | 89 KB  | 87 KB   |
-| Tabs                                         | 212 KB                      | 245 KB                     | 186 KB                                      | 130 KB                      | 99 KB      | 10 KB | 81 KB  | 79 KB   |
-| Sortierbare Tabelle                          | 254 KB                      | 324 KB                     | 226 KB                                      | 169 KB                      | 125 KB     | 9 KB  | 70 KB  | 69 KB   |
-| Monatskalender                               | 216 KB                      | –                          | –                                           | –                           | 105 KB     | 25 KB | 112 KB | –       |
-| Volle Seite (die vier gemeinsamen Bausteine) | 284 KB                      | 366 KB                     | 241 KB                                      | 197 KB                      | 139 KB     | 43 KB | 97 KB  | 100 KB  |
+| Leere Seite (Grundlast)                      | 182 KB                      | 157 KB                     | 132 KB                                      | 93 KB                       | 69 KB      | 7 KB  | 68 KB  | 68 KB   |
+| Pflichtfeld                                  | 232 KB                      | 265 KB                     | 193 KB                                      | 141 KB                      | 79 KB      | 30 KB | 73 KB  | 76 KB   |
+| Modaler Dialog                               | 223 KB                      | 250 KB                     | 186 KB                                      | 132 KB                      | 89 KB      | 18 KB | 89 KB  | 87 KB   |
+| Tabs                                         | 213 KB                      | 236 KB                     | 182 KB                                      | 122 KB                      | 99 KB      | 10 KB | 81 KB  | 79 KB   |
+| Sortierbare Tabelle                          | 254 KB                      | 315 KB                     | 222 KB                                      | 162 KB                      | 125 KB     | 9 KB  | 70 KB  | 69 KB   |
+| Monatskalender                               | 217 KB                      | –                          | –                                           | –                           | 105 KB     | 25 KB | 112 KB | –       |
+| Volle Seite (die vier gemeinsamen Bausteine) | 285 KB                      | 358 KB                     | 237 KB                                      | 189 KB                      | 139 KB     | 43 KB | 97 KB  | 100 KB  |
 
-Die Fink-Seiten laden zusätzlich Schriften (bis 72 KB). Alle React-Seiten — Fink, KoliBri mit Adapter, React Aria, Ark UI, Base UI — tragen die React-Laufzeit, KoliBri als Web Components und Lion keine. Das Default-Theme von KoliBri wiegt allein 61 KB gzip, 60 % der leeren Web-Components-Seite. Lions Bibliothek lädt erst mit dem ersten Baustein.
+Die Fink-Seiten laden zusätzlich Schriften (bis 72 KB). Alle React-Seiten — Fink, KoliBri mit Adapter, React Aria, Ark UI, Base UI — tragen die React-Laufzeit, KoliBri als Web Components und Lion keine. Das Default-Theme von KoliBri wiegt allein 61 KB gzip, 66 % der leeren Web-Components-Seite. Lions Bibliothek lädt erst mit dem ersten Baustein.
 
 ### Was die Bausteine selbst kosten
 
@@ -240,10 +240,10 @@ Die Grundlast zahlt jede Seite einmal. Was darüber hinaus dazukommt, zeigt der 
 
 | Basis                                       | Grundlast (leere Seite) | + ein Baustein | + alle vier Bausteine |
 | ------------------------------------------- | ----------------------- | -------------- | --------------------- |
-| Fink 0.10.1 (React-Adapter)                 | 181 KB                  | +31 – 73 KB    | +103 KB               |
-| KoliBri pur, React-Adapter                  | 166 KB                  | +79 – 158 KB   | +200 KB               |
-| KoliBri pur, React-Adapter ohne Lazy-Loader | 137 KB                  | +49 – 89 KB    | +104 KB               |
-| KoliBri pur, Web Components                 | 101 KB                  | +29 – 68 KB    | +96 KB                |
+| Fink 0.11.0 (React-Adapter)                 | 182 KB                  | +31 – 72 KB    | +103 KB               |
+| KoliBri pur, React-Adapter                  | 157 KB                  | +79 – 158 KB   | +201 KB               |
+| KoliBri pur, React-Adapter ohne Lazy-Loader | 132 KB                  | +50 – 90 KB    | +105 KB               |
+| KoliBri pur, Web Components                 | 93 KB                   | +29 – 69 KB    | +96 KB                |
 | React Aria                                  | 69 KB                   | +10 – 56 KB    | +70 KB                |
 | Lion                                        | 7 KB                    | +2 – 23 KB     | +36 KB                |
 | Ark UI                                      | 68 KB                   | +2 – 21 KB     | +29 KB                |
@@ -253,9 +253,9 @@ Wie groß wäre eine Seite mit allen 97 Komponenten? Eine solche Seite gibt es n
 
 ### Woher der Abstand kommt
 
-- KoliBri selbst: Als Web Components lädt die volle Seite 197 KB gegen 43 KB bis 139 KB auf den Headless-Basen. Den größten Teil der Grundlast trägt das Theme.
-- Der React-Weg: KoliBri mit React-Adapter lädt 169 KB mehr als die Web Components. 125 KB davon entstehen, weil KoliBri zweimal ankommt: Der Lazy-Loader lädt die Komponenten, und der Adapter importiert sie ein zweites Mal aus dem Custom-Elements-Build. Ohne Lazy-Loader, wie es KoliBris Anleitung für Adapter vorsieht, lädt dieselbe Seite 241 KB. Der Rest (44 KB) ist vor allem die React-Laufzeit, die die Headless-Basen für React ebenso tragen.
-- Die Fink-Schicht: Fink 0.10.1 lädt 44 KB (leer) und 43 KB (volle Seite) mehr als KoliBri pur mit einmal geladenem KoliBri (React-Adapter ohne Lazy-Loader) — Fink-Theme mit Tokens und Overrides, Theme-Verwaltung und Fink-Adapter. KoliBri selbst kommt dabei nur einmal an: Die Fink-React-Komponenten sind native Wrapper auf die fink-*-Tags statt Re-Exporte aus dem Custom-Elements-Build.
+- KoliBri selbst: Als Web Components lädt die volle Seite 189 KB gegen 43 KB bis 139 KB auf den Headless-Basen. Den größten Teil der Grundlast trägt das Theme.
+- Der React-Weg: KoliBri mit React-Adapter lädt 169 KB mehr als die Web Components. 121 KB davon entstehen, weil KoliBri zweimal ankommt: Der Lazy-Loader lädt die Komponenten, und der Adapter importiert sie ein zweites Mal aus dem Custom-Elements-Build. Ohne Lazy-Loader, wie es KoliBris Anleitung für Adapter vorsieht, lädt dieselbe Seite 237 KB. Der Rest (48 KB) ist vor allem die React-Laufzeit, die die Headless-Basen für React ebenso tragen.
+- Die Fink-Schicht: Fink 0.11.0 lädt 50 KB (leer) und 48 KB (volle Seite) mehr als KoliBri pur mit einmal geladenem KoliBri (React-Adapter ohne Lazy-Loader) — Fink-Theme mit Tokens und Overrides, Theme-Verwaltung und Fink-Adapter. KoliBri selbst kommt dabei nur einmal an: Die Fink-React-Komponenten sind native Wrapper auf die fink-*-Tags statt Re-Exporte aus dem Custom-Elements-Build.
 
 ### Was ein einzelner Import aus dem React-Adapter lädt
 
@@ -271,7 +271,7 @@ Die Vue- und Angular-Adapter sind gleich gebaut, aber nicht gemessen.
 
 ## Schritt 4 · Hochrechnung auf die Gesamtbibliothek (97 Komponenten)
 
-Je Art der Mittelwert der Stichprobe (auf ganze Zeilen gerundet) mal die Zahl der Komponenten der Art. Die Spalte „KoliBri (echt gezählt)“ ist keine Schätzung: Jede der 47 eigenen Fink-Komponenten wurde einzeln gezählt (Tag v0.10.1, ohne Tests), gemeinsame Helfer und deutsche Texte nach tatsächlichen Importen verteilt — sie steht als Gegenprobe zu den Schätzungen der anderen Spalten. „≥“ heißt: Es gibt offene Posten — Arten, für die diese Basis keinen Messwert hat. Nichts wird auf 0 oder pauschal weitergerechnet, was nicht gemessen wurde.
+Je Art der Mittelwert der Stichprobe (auf ganze Zeilen gerundet) mal die Zahl der Komponenten der Art. Die Spalte „KoliBri (echt gezählt)“ ist keine Schätzung: Jede der 47 eigenen Fink-Komponenten wurde einzeln gezählt (Tag v0.11.0, ohne Tests), gemeinsame Helfer und deutsche Texte nach tatsächlichen Importen verteilt — sie steht als Gegenprobe zu den Schätzungen der anderen Spalten. „≥“ heißt: Es gibt offene Posten — Arten, für die diese Basis keinen Messwert hat. Nichts wird auf 0 oder pauschal weitergerechnet, was nicht gemessen wurde.
 
 | Art                                   | Komponenten | davon 1:1 von KoliBri | KoliBri (echt gezählt) | React Aria  | Lion        | Ark UI      | Base UI     |
 | ------------------------------------- | ----------- | --------------------- | ---------------------- | ----------- | ----------- | ----------- | ----------- |
@@ -315,13 +315,13 @@ Modell A hat eine Schwäche: Es rechnet die eigenen Fink-Komponenten auf der Hea
 
 | Basis      | Modell A (Bericht) | Modell B (einheitlich) | Modell C (Headless-freundlich) |
 | ---------- | ------------------ | ---------------------- | ------------------------------ |
-| KoliBri    | 8.588              | 8.588                  | 8.588 (8.777 mit Overrides)    |
+| KoliBri    | 8.588              | 8.588                  | 8.588 (8.780 mit Overrides)    |
 | React Aria | 12.055             | 14.275                 | 11.062                         |
 | Lion       | 12.777             | 14.677                 | 11.814                         |
 | Ark UI     | 12.370             | 14.373                 | 11.257                         |
 | Base UI    | 12.262             | 14.257                 | 11.149                         |
 
-Mehraufwand der Headless-Basen: Modell A 3.467 bis 4.189 Zeilen; über alle Modelle 2.285 bis 6.089 Zeilen (Untergrenze mit den 189 Zeilen Fink-Overrides auf der KoliBri-Seite). Gegen Modell B spricht, dass Ark UI viele Fink-Eigenkomponenten fertig mitbringt (Tour, Stepper, Inhaltsverzeichnis, Karussell, Bewertung, PIN- und Tag-Eingabe, Datei-Upload, Segment-Auswahl, Splitter); gegen Modell A, dass der Dialog der einfachste Vertreter seiner Art ist. Die Richtung ist in allen drei Modellen gleich.
+Mehraufwand der Headless-Basen: Modell A 3.467 bis 4.189 Zeilen; über alle Modelle 2.282 bis 6.089 Zeilen (Untergrenze mit den 192 Zeilen Fink-Overrides auf der KoliBri-Seite). Gegen Modell B spricht, dass Ark UI viele Fink-Eigenkomponenten fertig mitbringt (Tour, Stepper, Inhaltsverzeichnis, Karussell, Bewertung, PIN- und Tag-Eingabe, Datei-Upload, Segment-Auswahl, Splitter); gegen Modell A, dass der Dialog der einfachste Vertreter seiner Art ist. Die Richtung ist in allen drei Modellen gleich.
 
 **Ist KoliBri die bessere Basis für Fink?** Beim eigenen Code ja, in allen drei Modellen. Das gilt für Finks Anforderungsprofil — vier Framework-Welten, hoher Anspruch an Barrierefreiheit, ein breites gestaltetes Set. Für ein reines React-Produkt mit eigenem Design-Team ist das Urteil ausdrücklich nicht gefällt. Der Unterschied liegt darin, wer welche Arbeit übernimmt: KoliBri übernimmt Gestaltung und Barrierefreiheits-Ränder, die Headless-Basen die tiefere Widget-Logik.
 
@@ -331,9 +331,9 @@ Zeilen zählen misst nur den Bau. Jede eigene Zeile bleibt danach bei Fink: Sie 
 
 | Dauerhafte Aufgabe                                   | KoliBri-Weg                                                                                                        | Headless-Weg (jede Basis)                                                                      |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| Eigener Code, dauerhaft zu pflegen (Modelle A bis C) | 8.588 Zeilen (8.777 mit Overrides)                                                                                 | 11.062 bis 14.677 Zeilen                                                                       |
+| Eigener Code, dauerhaft zu pflegen (Modelle A bis C) | 8.588 Zeilen (8.780 mit Overrides)                                                                                 | 11.062 bis 14.677 Zeilen                                                                       |
 | Was die Basis abnimmt                                | 50 Bausteine fertig samt Gestaltung; die 47 eigenen setzen sich zum großen Teil aus KoliBri-Bausteinen zusammen    | Verhalten für viele Bausteine; Gestaltung, Hochkontrastmodus und Texte in jedem Baustein eigen |
-| Gestaltung und Hochkontrastmodus prüfen              | 189 Zeilen Overrides auf einem Theme, das KoliBri pflegt                                                           | vollständig eigen, in jedem Baustein                                                           |
+| Gestaltung und Hochkontrastmodus prüfen              | 192 Zeilen Overrides auf einem Theme, das KoliBri pflegt                                                           | vollständig eigen, in jedem Baustein                                                           |
 | Barrierefreiheit verantworten                        | für die eigenen Bausteine; die übernommenen im Prüfverfahren des Trägers (läuft, Nachweis je Komponente steht aus) | für alle Bausteine                                                                             |
 | Brüche der Basis nachziehen                          | ja, für die übernommenen Bausteine                                                                                 | ja — dazu die eigene Gestaltungsschicht, wenn sich Struktur oder Zustände der Basis ändern     |
 
@@ -404,12 +404,12 @@ Gegenüber den vier Headless-Basen, je mit Beleg aus der Messung:
 
 ### Das spricht gegen KoliBri
 
-- Lade-Größe: Mit genau einem Theme lädt die volle Seite 197 KB als Web Components, gegen 43 KB bis 139 KB auf den Headless-Basen. Die leere Seite trägt 101 KB, davon 61 KB Theme. Auch der Zuwachs je Baustein ist größer als auf den Headless-Basen.
+- Lade-Größe: Mit genau einem Theme lädt die volle Seite 189 KB als Web Components, gegen 43 KB bis 139 KB auf den Headless-Basen. Die leere Seite trägt 93 KB, davon 61 KB Theme. Auch der Zuwachs je Baustein ist größer als auf den Headless-Basen.
 - Keine Datumswahl: Der Kalender ist der größte eigene Fink-Baustein (338 Zeilen samt Texten und Helfer). Drei der vier Headless-Basen liefern die Logik dafür fertig; nur Base UI nicht.
 - Schmaleres Set bei zusammengesetzten Eingaben: Ark UI bringt Tag-Eingabe, Einmalcode, Datei-Upload, Segment-Auswahl, Splitter, Stepper, Tour und Karussell fertig mit; auf KoliBri sind das Fink-Eigenbauten.
 - Fokus im Hochkontrastmodus: Beim gewählten Reiter von kol-tabs ist der Fokus nicht von der Auswahl zu unterscheiden — die einzige Prüfung, die in allen drei Läufen scheitert, und sie trifft KoliBri, nicht die Headless-Nachbauten (K10).
 - Langsame Farbübergänge: Das Default-Theme blendet Hintergrund, Text und Rahmen gleichzeitig über 0,5 s; tauscht ein Zustand Vorder- und Hintergrund, kann der Kontrast im Übergang kurz einbrechen (K5).
-- Kleinste Gemeinde im Vergleich: 296 GitHub-Sterne gegen 1.982 (Lion), 5.523 (Ark UI), 11.766 (Base UI) und 16.180 (React Aria); weniger Beispiele und community-gepflegte Lösungen.
+- Kleinste Gemeinde im Vergleich: 296 GitHub-Sterne gegen 1.983 (Lion), 5.523 (Ark UI), 11.790 (Base UI) und 16.185 (React Aria); weniger Beispiele und community-gepflegte Lösungen.
 - Prüfnachweis: Das BITV-orientierte Verfahren läuft, ein veröffentlichter Nachweis je Komponente fehlt; React Aria dokumentiert Screenreader-Tests je Komponente.
 
 ## Optimierungsplan
@@ -418,23 +418,23 @@ Die offenen Hebel, nach gemessener Wirkung sortiert und dem Ort zugeordnet, an d
 
 | Prio | Adressat | Hebel                                                                                                                                                                                                                                   | Beleg und Wirkung                                                                                                                                                                                                                                                                                                                                                             | Status                               | Issue                          |
 | ---- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | ------------------------------ |
-| F1   | Fink     | Die Fink-Schicht über KoliBri verschlanken: die Theme-Verwaltung nur laden, wenn eine Seite Themes wechselt, und die kleinen Zusatzmodule der Registrierung prüfen.                                                                     | Fink lädt 44 KB mehr als KoliBri pur mit einmal geladenem KoliBri (volle Seite: 43 KB). Größter Posten der leeren Seite ist die Theme-Verwaltung (theme-store, 23 KB); der Rest verteilt sich auf kleine Module wie i18n, bem-registry, prop.validators und devtools, keines über 5 KB. Das Stylesheet der Seite wiegt 2 KB.                                                  | gemessen                             | –                              |
-| K1   | KoliBri  | Theme-Stile je Komponente nachladen statt das ganze Theme beim Registrieren.                                                                                                                                                            | Das Default-Theme wiegt allein 61 KB gzip und lädt vollständig mit der leeren Seite — 60 % der 101 KB von KoliBri pur. Nachladen beschränkt das auf die genutzten Bausteine.                                                                                                                                                                                                  | gemessen (Theme), Wirkung geschätzt  | #11956                         |
+| F1   | Fink     | Die Fink-Schicht über KoliBri verschlanken: die Theme-Verwaltung nur laden, wenn eine Seite Themes wechselt, und die kleinen Zusatzmodule der Registrierung prüfen.                                                                     | Fink lädt 50 KB mehr als KoliBri pur mit einmal geladenem KoliBri (volle Seite: 48 KB). Größter Posten der leeren Seite ist die Theme-Verwaltung (theme-store, 23 KB); der Rest verteilt sich auf kleine Module wie i18n, bem-registry, prop.validators und devtools, keines über 5 KB. Das Stylesheet der Seite wiegt 2 KB.                                                  | gemessen                             | –                              |
+| K1   | KoliBri  | Theme-Stile je Komponente nachladen statt das ganze Theme beim Registrieren.                                                                                                                                                            | Das Default-Theme wiegt allein 61 KB gzip und lädt vollständig mit der leeren Seite — 66 % der 93 KB von KoliBri pur. Nachladen beschränkt das auf die genutzten Bausteine.                                                                                                                                                                                                   | gemessen (Theme), Wirkung geschätzt  | #11956                         |
 | K2   | KoliBri  | Datumswahl als Kernbaustein: Kalender-Raster mit Markierungen, Sperrtagen und Grenzen in kol-input-date.                                                                                                                                | Größter Eigenbaustein von Fink (338 Zeilen); React Aria, Lion und Ark UI liefern die Logik (195 bis 228 Zeilen Nachbau).                                                                                                                                                                                                                                                      | gemessen                             | #11957                         |
 | K3   | KoliBri  | Bedien-Bausteine aufnehmen, die Ark UI fertig mitbringt: Tag-Eingabe, Einmalcode, Segment-Auswahl, Splitter, Stepper, Tour, Bewertung, Karussell.                                                                                       | Finks zusammengesetzte Eingaben kosten 1.252 eigene Zeilen in sechs Komponenten. Für Einmalcode, Segment-Auswahl, Bewertung und Splitter gibt es Issues; Tag-Eingabe, Stepper, Tour und Karussell haben keins.                                                                                                                                                                | gemessen (Zeilen)                    | #11658, #11659, #11661, #11662 |
 | K4   | KoliBri  | kol-input-file um eine Dateiliste mit Entfernen je Datei und eine Größenbegrenzung ergänzen; Drag & Drop hat KoliBri schon.                                                                                                             | Finks Datei-Upload legt 156 Zeilen Logik und 165 Zeilen CSS (Komponente und Theme) um fink-input-file; React Aria (DropZone, FileTrigger) und Lion (lion-input-file) bringen Drop-Zone und Dateiliste mit.                                                                                                                                                                    | gemessen                             | #11958                         |
 | K5   | KoliBri  | Farbübergänge im Default-Theme entschärfen: color aus transition-property nehmen; Zustände, die Vorder- und Hintergrund tauschen, ohne oder mit höchstens 100 ms Übergang; bei prefers-reduced-motion: reduce überall transition: none. | 62 Regeln im Default-Theme setzen transition-property: background-color, color, border-color mit 0,5 s; prefers-reduced-motion greift im Theme an 2 Stellen (gemessen). Tauscht ein Zustand Vorder- und Hintergrundfarbe, laufen beide Farben gleichzeitig ineinander und können in der Mitte fast gleich hell sein (gefolgert); eingeschwungen ist der Kontrast einwandfrei. | gemessen (Regeln), Wirkung gefolgert | #11959                         |
 | K6   | KoliBri  | Prüfnachweise veröffentlichen: Screenreader-Matrix je Komponente und Abschluss des BITV-orientierten Verfahrens.                                                                                                                        | Heute ist „geprüft“ ein laufendes Verfahren, kein Nachweis je Komponente; React Aria dokumentiert Tests mit Screenreadern.                                                                                                                                                                                                                                                    | Prozess                              | #11960                         |
-| K7   | KoliBri  | Ökosystem stärken: Beispiele, Starter, Rezepte, Sichtbarkeit.                                                                                                                                                                           | 296 Sterne gegen 1.982 bis 16.180.                                                                                                                                                                                                                                                                                                                                            | Prozess                              | –                              |
+| K7   | KoliBri  | Ökosystem stärken: Beispiele, Starter, Rezepte, Sichtbarkeit.                                                                                                                                                                           | 296 Sterne gegen 1.983 bis 16.185.                                                                                                                                                                                                                                                                                                                                            | Prozess                              | –                              |
 | K8   | KoliBri  | Idee: Fokus- und Tastaturmuster (Fokusfalle, Roving Tabindex) als exportierte Helfer.                                                                                                                                                   | Nicht gemessen.                                                                                                                                                                                                                                                                                                                                                               | Idee                                 | #11961                         |
 | K9   | KoliBri  | Badge-Farben aus dem Theme: kol-badge feste Farbkombinationen je Theme geben, wie es das Issue zur Trennung von Badge und Chip vorsieht.                                                                                                | kol-badge nimmt nur Hex-Werte oder Farbpaare an und setzt sie als Inline-Style; Theme-Farben und CSS-Variablen kommen nicht an. Fink löst seine Token-Farben deshalb zur Laufzeit auf (utils/resolve-color.ts, 56 Zeilen, genutzt von Chip, Avatar-Gruppe und Status), allein im Chip 28 Zeilen. Mit Varianten fällt das weg.                                                 | gemessen (Zeilen)                    | #10915                         |
 | K10  | KoliBri  | Fokus im Hochkontrastmodus vom gewählten Reiter unterscheidbar machen (kol-tabs): Der gewählte Reiter trägt dort schon ohne Fokus einen Rahmen, der wie die Fokusanzeige aussieht.                                                      | Die Fokus-Prüfung der Tabs scheitert auf KoliBri in allen drei Läufen: Mit erzwungenen Farben sind die Bildausschnitte des gewählten Reiters vor und nach dem Fokus gleich. KoliBri pur mit dem Default-Theme zeigt dasselbe; Fink erbt es. Alle vier Headless-Nachbauten bestehen die Prüfung.                                                                               | gemessen                             | #11953                         |
 
-**Erwartetes Bild:** Eine volle Fink-Seite lädt heute 284 KB. KoliBri pur lädt mit demselben React-Adapter 366 KB, ohne Lazy-Loader 241 KB, als Web Components 197 KB. F1 zielt auf den Abstand zwischen Fink und KoliBri pur, K1 auf das Theme, das jede KoliBri-Seite vorab lädt. Zum Vergleich: React Aria 139 KB, Ark UI 97 KB, Base UI 100 KB, Lion 43 KB.
+**Erwartetes Bild:** Eine volle Fink-Seite lädt heute 285 KB. KoliBri pur lädt mit demselben React-Adapter 358 KB, ohne Lazy-Loader 237 KB, als Web Components 189 KB. F1 zielt auf den Abstand zwischen Fink und KoliBri pur, K1 auf das Theme, das jede KoliBri-Seite vorab lädt. Zum Vergleich: React Aria 139 KB, Ark UI 97 KB, Base UI 100 KB, Lion 43 KB.
 
 ## Gesamtfazit
 
-Die Waage in einem Bild: KoliBri spart 2.300 bis 6.100 Zeilen eigenen Code und kostet dafür, mit einem Theme als Web Components gemessen, 58 bis 154 KB mehr auf einer vollen Seite und hat die kleinste Gemeinde; die feste innere Struktur ist gewollt, sie macht Barrierefreiheit verbindlich. Die Headless-Basen kaufen Lade-Größe, tiefere Widget-Logik und freies DOM mit dem Aufwand, Gestaltung, Hochkontrastmodus und Anzeige-Bausteine selbst zu bauen und auf Dauer zu pflegen und zu verantworten. Fink 0.10.1 lädt auf derselben Seite 284 KB; 43 KB davon entfallen auf die Fink-Schicht — der größte offene Hebel bei Fink selbst (F1).
+Die Waage in einem Bild: KoliBri spart 2.300 bis 6.100 Zeilen eigenen Code und kostet dafür, mit einem Theme als Web Components gemessen, 50 bis 146 KB mehr auf einer vollen Seite und hat die kleinste Gemeinde; die feste innere Struktur ist gewollt, sie macht Barrierefreiheit verbindlich. Die Headless-Basen kaufen Lade-Größe, tiefere Widget-Logik und freies DOM mit dem Aufwand, Gestaltung, Hochkontrastmodus und Anzeige-Bausteine selbst zu bauen und auf Dauer zu pflegen und zu verantworten. Fink 0.11.0 lädt auf derselben Seite 285 KB; 48 KB davon entfallen auf die Fink-Schicht — der größte offene Hebel bei Fink selbst (F1).
 
 Wie die Umsetzung auf den anderen Basen gewesen wäre: Auf React Aria am schnellsten bei Kalender und Tabelle, aber nur für React und ohne jede Gestaltung. Auf Ark UI mit den meisten fertigen Bausteinen für Finks Eigenkomponenten, aber ohne Tabelle und ohne Angular. Auf Lion framework-übergreifend und am leichtesten, aber ohne Tabelle und mit Nacharbeit im Schatten-DOM. Auf Base UI ohne Datumswahl und Tabelle. In jedem Fall wären Gestaltung, Hochkontrastmodus und die gestalteten Anzeige-Bausteine Eigenarbeit gewesen.
 
@@ -484,4 +484,4 @@ Die Seite der KoliBri-Variante zeigt die Fink-Komponenten, deshalb heißen die D
 - Fink und dieser Bericht entstehen im Umfeld des KoliBri-Teams; jede Aussage zugunsten von KoliBri ist an Rohdaten des Experiments belegt.
 - Nächster Schritt: TanStack Table als Spezialist für die Tabelle; Verhaltensprüfungen für KoliBri pur.
 
-Quelle: experiments/basis-vergleich (STICHPROBE.md, results/), Messstand 2026-12-28, Fink-Quellen am Tag v0.10.1. Frühere Messstände und das Protokoll der Fachjury liegen zur Orientierung in berichte/headless-jury; sie sind nicht Teil dieses Berichts.
+Quelle: experiments/basis-vergleich (STICHPROBE.md, results/), Messstand 2026-12-30, Fink-Quellen am Tag v0.11.0. Frühere Messstände und das Protokoll der Fachjury liegen zur Orientierung in berichte/headless-jury; sie sind nicht Teil dieses Berichts.

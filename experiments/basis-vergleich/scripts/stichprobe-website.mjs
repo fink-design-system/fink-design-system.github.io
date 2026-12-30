@@ -26,7 +26,7 @@ const sterne = lies('sterne.json');
 const paarUmfang = lies('paar-umfang.json');
 
 const VERSIONEN = {
-	fink: `Fink 0.10.1 (KoliBri 5.0.0)`,
+	fink: `Fink 0.11.0 (KoliBri 5.1.0-rc.1)`,
 	'react-aria': 'React Aria 1.23.0',
 	lion: 'Lion 0.29.1',
 	ark: 'Ark UI 5.40.3',

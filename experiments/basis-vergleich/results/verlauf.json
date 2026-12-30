@@ -1,5 +1,5 @@
 {
-	"stand": "2026-12-28",
+	"stand": "2026-12-30",
 	"methode": "reale Seitenaufrufe im Chromium, Skripte/Stylesheets/Schriften je Antwort komprimiert: gzip und Brotli (nachgerechnet, Stufe 5); Integrationsseite kolibri-core.html auf Ausgabe geprüft",
 	"versionen": [
 		{
@@ -287,22 +287,35 @@
 				"gezeichnet": "ja",
 				"konsolenfehler": 0
 			}
+		},
+		{
+			"key": "5.1-rc1",
+			"version": "5.1.0-rc.1",
+			"dist": "dist-einzeln/kolibri-core-5.1-rc1",
+			"integration": {
+				"anfragen": 26,
+				"minifiziert": 877338,
+				"gzip": 122040,
+				"brotli": 101315,
+				"gezeichnet": "ja",
+				"konsolenfehler": 0
+			}
 		}
 	],
 	"referenz": {
 		"fink": {
 			"name": "Fink 0.1.1 (KoliBri 5.0.0-beta.3)",
-			"gesamtGzip": 697358,
-			"requests": 71
+			"gesamtGzip": 332846,
+			"requests": 81
 		},
 		"react-aria": {
 			"name": "React Aria",
-			"gesamtGzip": 162245,
-			"requests": 7
+			"gesamtGzip": 167029,
+			"requests": 8
 		},
 		"lion": {
 			"name": "Lion",
-			"gesamtGzip": 73115,
+			"gesamtGzip": 67984,
 			"requests": 11
 		}
 	}

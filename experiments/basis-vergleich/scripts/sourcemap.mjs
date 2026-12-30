@@ -24,7 +24,7 @@ const gz = (text) => gzipSync(text).length;
 const kb = (n) => (n / 1024).toLocaleString('de-DE', { maximumFractionDigits: n < 10240 ? 1 : 0 });
 
 const VARIANTS = [
-	{ id: 'kolibri', name: 'Fink 0.10.1 (KoliBri 5.0.0)', dist: 'dist', page: 'kolibri', port: 4391 },
+	{ id: 'kolibri', name: 'Fink 0.11.0 (KoliBri 5.1.0-rc.1)', dist: 'dist', page: 'kolibri', port: 4391 },
 	{ id: 'react-aria', name: 'React Aria', dist: 'dist', page: 'react-aria', port: 4391 },
 	{ id: 'lion', name: 'Lion', dist: 'dist', page: 'lion', port: 4391 },
 ];

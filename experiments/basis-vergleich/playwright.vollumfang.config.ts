@@ -10,7 +10,8 @@ export default defineConfig({
 	timeout: 20000,
 	reporter: [['list'], ['json', { outputFile: `results/vollumfang-playwright${lauf ? `-${lauf}` : ''}.json` }]],
 	use: { baseURL: 'http://localhost:4321', locale: 'de-DE' },
-	projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+	// PW_CHROMIUM: eigener Chromium-Pfad, wenn die Browser-Fassung der gepinnten Playwright-Version fehlt.
+	projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], ...(process.env.PW_CHROMIUM ? { launchOptions: { executablePath: process.env.PW_CHROMIUM } } : {}) } }],
 	// Mehrere Läufe nebeneinander teilen sich einen selbst gestarteten Server (SERVER=1): Vite lässt je Projekt nur einen zu.
 	webServer: process.env.SERVER
 		? undefined

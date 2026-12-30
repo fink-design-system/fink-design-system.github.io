@@ -1,6 +1,6 @@
 {
-	"stand": "2026-12-28",
-	"finkTag": "v0.10.1",
+	"stand": "2026-12-30",
+	"finkTag": "v0.11.0",
 	"methode": "Fink-Quellen des Paars (Tag-Eingabe, Chip, Datei-Upload, Farbauflösung) samt Theme-Anteil FINK-* am Tag v0.10.1, gezählt wie alle Quellen (prettier, ohne Leerzeilen und Kommentare). Davon abgezogen sind Funktionen, die keine andere Variante hat. Die ersten drei Posten wurden am Tag v0.1.8 mit einem lokalen Hilfsskript abgegrenzt; der Diff bis v0.10.1 ändert an ihnen nichts (hinzugekommen sind nur die Theme-Anbindung, die zum gleichen Umfang zählt, und der Server-Pfad der Farbauflösung, von Hand gezählt). Die Quellen bleiben im privaten Monorepo; hier stehen nur die Zahlen.",
 	"gezaehlt": 655,
 	"mehrumfang": [

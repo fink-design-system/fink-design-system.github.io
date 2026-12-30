@@ -1,6 +1,6 @@
 {
-	"stand": "2026-12-28",
-	"fink": "0.10.1",
+	"stand": "2026-12-30",
+	"fink": "0.11.0",
 	"methode": "Export overrides aus @fink-ui/theme-default/dist/info-*.mjs ohne die Schlüssel FINK-* (Gestaltung der eigenen Komponenten, zählt dort), je Eintrag mit prettier (CSS) formatiert, ohne Leer- und Kommentarzeilen (probe/overrides-zaehlen.mjs)",
 	"zeilen": 192,
 	"eintraege": 14,

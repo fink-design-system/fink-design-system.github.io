@@ -5,8 +5,8 @@
  * Schreibt results/stichprobe.json und STICHPROBE.md. Voraussetzung: `pnpm stichprobe:build` und drei
  * `LAUF=1..3 pnpm stichprobe:test` Läufe sind gelaufen.
  *
- * Messstand des Fink-Codes ist der Tag v0.10.1 des privaten Monorepos — dieselbe Quelle wie die
- * npm-Pakete 0.10.1, die die Fink-Seiten laden.
+ * Messstand des Fink-Codes ist der Tag v0.11.0 des privaten Monorepos — dieselbe Quelle wie die
+ * npm-Pakete 0.11.0, die die Fink-Seiten laden.
  */
 import { finkThemeAnteil } from './fink-theme-anteil.mjs';
 import { execFile } from 'node:child_process';
@@ -23,7 +23,7 @@ import { BESTAND, KOMPONENTEN, PAAR, SEITEN, VARIANTEN, ART_FOLGE } from '../sti
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
 const finkRepo = process.env.FINK_REPO ?? resolve(root, '../../../component-library');
-const FINK_TAG = process.env.FINK_TAG ?? 'v0.10.1';
+const FINK_TAG = process.env.FINK_TAG ?? 'v0.11.0';
 const gitShow = promisify(execFile);
 
 /** Quelletext einer Datei aus dem privaten Monorepo am Messstand-Tag. */
@@ -227,7 +227,7 @@ const codeZelle = (k, v) => {
 const md = [
 	`# Stichprobe: fünf Komponenten auf fünf Basen`,
 	'',
-	`Stand ${result.stand}, Fink-Quellen am Tag ${FINK_TAG} (npm 0.10.1, KoliBri 5.0.0). Erzeugt mit \`pnpm stichprobe:messen\`, nicht von Hand bearbeiten.`,
+	`Stand ${result.stand}, Fink-Quellen am Tag ${FINK_TAG} (npm 0.11.0, KoliBri 5.1.0-rc.1). Erzeugt mit \`pnpm stichprobe:messen\`, nicht von Hand bearbeiten.`,
 	'',
 	'## Eigener Code je Komponente und Variante',
 	'',

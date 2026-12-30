@@ -1,6 +1,6 @@
 # Ergebnis des Basisvergleichs
 
-Stand 2026-11-28. Erzeugt mit `pnpm spike`, nicht von Hand bearbeiten.
+Stand 2026-12-30. Erzeugt mit `pnpm spike`, nicht von Hand bearbeiten.
 Alle Ergebnisblöcke grafisch: [results/dashboard.html](results/dashboard.html).
 
 ## Eigener Code je Variante
@@ -9,9 +9,9 @@ Zeilen ohne Leerzeilen und Kommentare. Bei Fink sind es die Quellen beider Kompo
 
 | | Fink 0.1.1 (KoliBri 5.0.0-beta.3) | React Aria | Lion |
 | --- | ---: | ---: | ---: |
-| Logik und Texte | 438 | 230 | 203 |
-| Gestaltung (CSS) | 177 | 225 | 269 |
-| **Summe** | **615** | **455** | **472** |
+| Logik und Texte | 449 | 233 | 208 |
+| Gestaltung (CSS) | 109 | 225 | 269 |
+| **Summe** | **558** | **458** | **477** |
 
 ## Beim Seitenaufruf geladen
 
@@ -19,11 +19,11 @@ Skripte, Stylesheets und Schriften der Prüfseite mit beiden Komponenten.
 
 | | Fink 0.1.1 (KoliBri 5.0.0-beta.3) | React Aria | Lion |
 | --- | ---: | ---: | ---: |
-| Anfragen | 71 | 7 | 11 |
-| Skripte, unkomprimiert | 3.727 KB | 521 KB | 238 KB |
-| Skripte, gzip | 577 KB | 153 KB | 66 KB |
-| Stylesheets und Schriften | 303 KB | 60 KB | 56 KB |
-| Gesamt, gzip | 681 KB | 158 KB | 71 KB |
+| Anfragen | 81 | 8 | 11 |
+| Skripte, unkomprimiert | 1.032 KB | 567 KB | 238 KB |
+| Skripte, gzip | 252 KB | 161 KB | 65 KB |
+| Stylesheets und Schriften | 152 KB | 10 KB | 7 KB |
+| Gesamt, gzip | 325 KB | 163 KB | 66 KB |
 
 ## KoliBri auf einer Seite ohne Badge
 
@@ -31,9 +31,9 @@ Nur `fink-file-upload`, kein `kol-badge`. Zeigt, was eine Seite ohne Badge lädt
 
 | | Fink 0.1.1 (KoliBri 5.0.0-beta.3) |
 | --- | ---: |
-| Anfragen | 58 |
-| Skripte, gzip | 559 KB |
-| Gesamt, gzip | 663 KB |
+| Anfragen | 64 |
+| Skripte, gzip | 232 KB |
+| Gesamt, gzip | 305 KB |
 
 ## Prüfungen
 

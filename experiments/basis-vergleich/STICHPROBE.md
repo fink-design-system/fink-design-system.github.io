@@ -1,6 +1,6 @@
 # Stichprobe: fünf Komponenten auf fünf Basen
 
-Stand 2026-12-28, Fink-Quellen am Tag v0.10.1 (npm 0.10.1, KoliBri 5.0.0). Erzeugt mit `pnpm stichprobe:messen`, nicht von Hand bearbeiten.
+Stand 2026-12-30, Fink-Quellen am Tag v0.11.0 (npm 0.11.0, KoliBri 5.1.0-rc.1). Erzeugt mit `pnpm stichprobe:messen`, nicht von Hand bearbeiten.
 
 ## Eigener Code je Komponente und Variante
 
@@ -21,14 +21,14 @@ Grundlast ist die leere Seite derselben Variante (Framework, Tokens, Prüfstand)
 
 | Seite | Fink | React Aria | Lion | Ark UI | Base UI |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Grundlast (leere Seite) | 181 KB + 0 KB Schriften | 69 KB + 0 KB Schriften | 7 KB + 0 KB Schriften | 68 KB + 0 KB Schriften | 68 KB + 0 KB Schriften |
+| Grundlast (leere Seite) | 182 KB + 0 KB Schriften | 69 KB + 0 KB Schriften | 7 KB + 0 KB Schriften | 68 KB + 0 KB Schriften | 68 KB + 0 KB Schriften |
 | Pflichtfeld | 51 KB | 11 KB | 22 KB | 4 KB | 9 KB |
-| Modaler Dialog | 41 KB | 21 KB | 11 KB | 20 KB | 20 KB |
+| Modaler Dialog | 42 KB | 21 KB | 11 KB | 20 KB | 20 KB |
 | Tabs | 31 KB | 31 KB | 3 KB | 12 KB | 11 KB |
-| Sortierbare Tabelle | 72 KB | 57 KB | 2 KB | 1 KB | 1 KB |
+| Sortierbare Tabelle | 73 KB | 57 KB | 2 KB | 1 KB | 1 KB |
 | Monatskalender | 35 KB | 37 KB | 18 KB | 43 KB | 0 KB |
 | Alle fünf | 103 KB | 70 KB | 36 KB | 28 KB | 32 KB |
-| Tag-Eingabe und Datei-Upload | 70 KB | 93 KB | 58 KB | – | – |
+| Tag-Eingabe und Datei-Upload | 71 KB | 93 KB | 58 KB | – | – |
 
 ## Prüfungen (drei Läufe ohne Retries)
 
@@ -36,7 +36,7 @@ Grundlast ist die leere Seite derselben Variante (Framework, Tokens, Prüfstand)
 
 | Variante | bestanden | abweichung | schwankend | fehlgeschlagen | Baustein fehlt | Prüfstandsgrenze |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Fink | 52 | 0 | 0 | 1 | 0 | 0 |
+| Fink | 53 | 0 | 0 | 0 | 0 | 0 |
 | React Aria | 53 | 0 | 0 | 0 | 0 | 0 |
 | Lion | 53 | 0 | 0 | 0 | 0 | 0 |
 | Ark UI | 53 | 0 | 0 | 0 | 0 | 0 |
@@ -44,7 +44,6 @@ Grundlast ist die leere Seite derselben Variante (Framework, Tokens, Prüfstand)
 
 Nicht stabile Prüfungen und Ausnahmen im Einzelnen:
 
-- Fink, tabs, „Fokus ist im Hochkontrastmodus sichtbar“: fehlgeschlagen (failed, failed, failed)
 - Base UI, calendar, „Aufbau: Raster mit sieben Wochentagen, Monatstitel, Monatsknöpfen und Legende“: baustein-fehlt — [baustein-fehlt] Base UI 1.10.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.
 - Base UI, calendar, „Das gewählte Datum ist ausgewählt und der Einstieg per Tab“: baustein-fehlt — [baustein-fehlt] Base UI 1.10.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.
 - Base UI, calendar, „Markierte Tage tragen ihre Erklärung im Namen oder in der Beschreibung“: baustein-fehlt — [baustein-fehlt] Base UI 1.10.0 liefert keinen Kalender; die Datumswahl wäre vollständig selbst zu bauen.
@@ -74,7 +73,7 @@ Nicht stabile Prüfungen und Ausnahmen im Einzelnen:
 
 ## Hochrechnung auf die Gesamtbibliothek (97 Komponenten)
 
-Je Art der Mittelwert der Stichprobe mal die Zahl der Komponenten der Art; gerundet wird erst am Schluss. Die Bandbreite der Stichprobe steht in der Tabelle „Eigener Code“: Eine Art mit einer Komponente hat keine Bandbreite, die Schätzung erbt sie. „≥“ heißt: Es gibt offene Posten — Arten, für die diese Basis keinen Messwert hat (fehlender Baustein, nicht gestichprobte Anzeige-Bausteine). Sie sind unten je Spalte benannt. Fink steht als Gegenprobe: die Spalte zählt die Quellen des privaten Monorepos am Tag v0.10.1; gemeinsame Helfer und deutsche Texte sind nach tatsächlichen Importen verteilt. Die Art „Zusammengesetzte Eingaben“ rechnet mit dem gemeinsamen Messwert von Tag-Eingabe und Datei-Upload (nur React Aria und Lion).
+Je Art der Mittelwert der Stichprobe mal die Zahl der Komponenten der Art; gerundet wird erst am Schluss. Die Bandbreite der Stichprobe steht in der Tabelle „Eigener Code“: Eine Art mit einer Komponente hat keine Bandbreite, die Schätzung erbt sie. „≥“ heißt: Es gibt offene Posten — Arten, für die diese Basis keinen Messwert hat (fehlender Baustein, nicht gestichprobte Anzeige-Bausteine). Sie sind unten je Spalte benannt. Fink steht als Gegenprobe: die Spalte zählt die Quellen des privaten Monorepos am Tag v0.11.0; gemeinsame Helfer und deutsche Texte sind nach tatsächlichen Importen verteilt. Die Art „Zusammengesetzte Eingaben“ rechnet mit dem gemeinsamen Messwert von Tag-Eingabe und Datei-Upload (nur React Aria und Lion).
 
 | Art | Komponenten | Fink echt | React Aria | Lion | Ark UI | Base UI |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
