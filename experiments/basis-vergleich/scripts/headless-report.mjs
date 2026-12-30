@@ -113,5 +113,14 @@ const markdownFertig = markdown.replace('Dateien alle-fink.html und stichprobe/<
 const prettier = await import('prettier');
 const kopf = `<!-- Stand ${stand}. Erzeugt aus website/src/pages/ReuseHeadless.tsx (deutsche Fassung) mit \`node scripts/headless-report.mjs\`; der Report ist vorerst nicht auf der Website verlinkt. -->`;
 const ergebnis = await prettier.format(`${kopf}\n\n${markdownFertig}\n`, { parser: 'markdown', printWidth: 160, useTabs: true, singleQuote: true });
+// --check: nichts schreiben, sondern scheitern, wenn der abgelegte Bericht hinter der Seite zurückliegt.
+if (process.argv.includes('--check')) {
+	if (readFileSync(resolve(root, 'HEADLESS-REPORT.md'), 'utf8') !== ergebnis) {
+		console.error('HEADLESS-REPORT.md ist veraltet: `node scripts/headless-report.mjs` ausführen.');
+		process.exit(1);
+	}
+	console.log('HEADLESS-REPORT.md ist aktuell');
+	process.exit(0);
+}
 writeFileSync(resolve(root, process.env.REPORT_ZIEL ?? 'HEADLESS-REPORT.md'), ergebnis);
 console.log(`geschrieben: ${process.env.REPORT_ZIEL ?? 'HEADLESS-REPORT.md'} (Stand ${stand})`);
