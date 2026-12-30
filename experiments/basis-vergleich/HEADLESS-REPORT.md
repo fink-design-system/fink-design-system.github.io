@@ -4,7 +4,7 @@
 
 Welche Basis trägt ein Design System wie Fink? KoliBri wird gegen React Aria, Lion, Ark UI und Base UI gestellt.
 
-12 Komponenten sind auf React Aria, Lion, Ark UI und Base UI mit dem Funktionsumfang von KoliBri 5.0.0 und Fink 0.10.1 nachgebaut, je Basis mit denselben Prüfungen in drei Läufen. Messstand 2026-12-30. Die frühere Stichprobe mit Teilumfang steht eingeklappt am Ende.
+12 Komponenten sind auf React Aria, Lion, Ark UI und Base UI mit dem Funktionsumfang von KoliBri 5.1.0-rc.1 und Fink 0.11.0 nachgebaut, je Basis mit denselben Prüfungen in drei Läufen. Messstand 2026-12-30. Die frühere Stichprobe mit Teilumfang steht eingeklappt am Ende.
 
 KoliBri besteht 148 von 155 Prüfungen, Fink 173 von 180, die Nachbauten je nach Basis 177 bis 180 von 180. Dieser Abstand ist kein neutraler Vergleich: Die Nachbauten sind gegen genau diese Prüfungen entwickelt, KoliBri und Fink wurden unverändert geprüft. Die Fehlschläge stehen unten, die Fehler von KoliBri mit ihrem Issue; drei der Prüfungen betreffen dokumentiertes Verhalten.
 
@@ -80,28 +80,22 @@ Gemeinsame Hilfsdateien kommen je Basis einmal dazu: 204 Zeilen bei Fink, 119 bi
 
 ## Wo KoliBri und Fink durchfallen
 
-KoliBri ohne Fink besteht 148 von 155 Prüfungen, Fink 173 von 180. Fink scheitert an denselben Prüfungen wie KoliBri und zusätzlich an der eigenen Tag-Eingabe. Die gemeinsamen Fehlschläge treten in allen drei Läufen auf, der Fehler der Tag-Eingabe nur zeitweise.
+KoliBri ohne Fink besteht 148 von 155 Prüfungen, Fink 173 von 180. Fink scheitert an denselben Prüfungen wie KoliBri. Alle Fehlschläge treten in allen drei Läufen auf.
 
-| Komponente                         | Befund                                                                                                                                                                 | Prüfungen | Issue  |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------ |
-| input-text, input-checkbox         | Der Info-Knopf wird Teil des Feldnamens, etwa „Vorname Info“, weil er im label-Element liegt.                                                                          | 2         | #12065 |
-| input-text, input-checkbox         | Wird _hideLabel nachträglich gesetzt, erscheint kein Tooltip.                                                                                                          | 2         | #12063 |
-| tabs                               | Werden _tabs oder _selected neu gesetzt, springt der Fokus in die Reiterleiste.                                                                                        | 1         | #12064 |
-| button, input-text, input-checkbox | _syncValueBySelector überträgt den Wert nur im experimentellen Modus (so dokumentiert).                                                                                | 3         | –      |
-| button                             | name und value kommen beim Absenden nicht im Formular an.                                                                                                              | 1         | #12067 |
-| button                             | _inline hebt die Mindesthöhe von 44 Pixeln nicht auf.                                                                                                                  | 1         | #11717 |
-| input-checkbox                     | onClick wird nie aufgerufen, weder mit der Maus noch mit der Tastatur.                                                                                                 | 1         | #12066 |
-| input-text                         | Verlässt der Fokus das Feld über den Knopf im Feld, fehlt onBlur.                                                                                                      | 1         | #12068 |
-| tabs                               | Im Hochkontrastmodus sieht der Fokus auf dem gewählten Reiter aus wie die Auswahl.                                                                                     | 1         | #11953 |
-| pagination                         | aria-current sitzt auf einem umschließenden div statt auf dem Knopf.                                                                                                   | 1         | #12069 |
-| tag-input                          | Folgt Enter oder Komma sofort auf die Eingabe, bleibt der Text zeitweise im Feld stehen (in 21 von 40 Wiederholungen). Das ist ein Fehler von Fink, nicht von KoliBri. | 1         | –      |
+| Komponente                         | Befund                                                                                        | Prüfungen | Issue  |
+| ---------------------------------- | --------------------------------------------------------------------------------------------- | --------- | ------ |
+| input-text, input-checkbox         | Der Info-Knopf wird Teil des Feldnamens, etwa „Vorname Info“, weil er im label-Element liegt. | 2         | #12065 |
+| button, input-text, input-checkbox | _syncValueBySelector überträgt den Wert nur im experimentellen Modus (so dokumentiert).       | 3         | –      |
+| button                             | _inline hebt die Mindesthöhe von 44 Pixeln nicht auf.                                         | 1         | #11717 |
+| input-text                         | Verlässt der Fokus das Feld über den Knopf im Feld, fehlt onBlur.                             | 1         | #12068 |
 
 ## Bekannte Einschränkungen aus KoliBri develop
 
-KoliBri führt in KNOWN_ISSUES.de.md bekannte Einschränkungen durch Browser, Screenreader und Betriebssystem (develop, Commit ccdb982256, inhaltsgleich mit 5.0.0). Keiner der Fehlschläge oben steht dort. Umgekehrt prüft unser Vergleich keine dieser Einschränkungen, weil er nur in Chromium und ohne Screenreader läuft. Ein bestandener Test widerlegt sie also nicht.
+KoliBri führt in KNOWN_ISSUES.de.md bekannte Einschränkungen durch Browser, Screenreader und Betriebssystem (Tag 5.1.0-rc.1, Commit a6409f6c82). Von den Fehlschlägen oben steht dort nur _inline (#11717), beschrieben für kol-link-button als beabsichtigt. Umgekehrt prüft unser Vergleich keine der Einschränkungen in der Tabelle, weil er nur in Chromium und ohne Screenreader läuft. Ein bestandener Test widerlegt sie also nicht.
 
 | Komponente                 | Einschränkung                                                                                         | Betrifft (eingeschätzt)                             |
 | -------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| button                     | NVDA sagt bei einem nativen Klick-Listener am Host zusätzlich „anklickbar“ an.                        | Web Components: KoliBri, Fink, vermutlich auch Lion |
 | input-text                 | Firefox: Textauswahl verhält sich in Web Components uneinheitlich.                                    | Web Components: KoliBri, Fink, vermutlich auch Lion |
 | input-text                 | Chrome unter Windows: Ein leeres Feld bekommt beim Klick neben das Eingabefeld manchmal keinen Fokus. | Web Components: KoliBri, Fink, vermutlich auch Lion |
 | input-text                 | Suchfeld: Aussehen und Löschsymbol hängen vom Browser ab.                                             | Basen mit nativem Suchfeld                          |
@@ -119,7 +113,7 @@ Vollständige Liste in KoliBri
 
 ## Befunde und Abweichungen
 
-- Headless: React Aria besteht bei der Tabelle 14 / 17 Prüfungen. Es führt sie als Raster, Pfeiltasten wandern über Zeilen statt zwischen den Auswahlfeldern; das scheitert in jedem Lauf. Die Prüfung zum Blättern schwankt zwischen den Läufen, in früheren Läufen auch die zur Auswahl. Base UI springt in der Combobox mit Pos1 und Ende nicht in der Liste. Bei Lion kommen name und value des Knopfs beim Absenden nicht im Formular an. Lion, Ark UI und Base UI haben keinen Tabellen-Baustein.
+- Headless: React Aria besteht bei der Tabelle 14 / 17 Prüfungen. Es führt sie als Raster, Pfeiltasten wandern über Zeilen statt zwischen den Auswahlfeldern; das scheitert in jedem Lauf. Die Prüfungen zum Blättern und zur Auswahl schwanken zwischen den Läufen. Base UI springt in der Combobox mit Pos1 und Ende nicht in der Liste. Bei Lion kommen name und value des Knopfs beim Absenden nicht im Formular an. Lion, Ark UI und Base UI haben keinen Tabellen-Baustein.
 - Grenzen: Die Prüfungen stammen aus dem Experiment und erlauben an einzelnen Stellen Toleranzen je Basis. Nur Chromium, keine Screenreader. Fink und dieser Bericht entstehen im Umfeld des KoliBri-Teams.
 
 ## Frühere Stichprobe mit Teilumfang (Code- und Aufwandszahlen überholt)
@@ -134,7 +128,7 @@ Vollständige Liste in KoliBri
 
 - **Messstand:** 2026-12-30
 
-- Verhalten: fast Gleichstand — 251 von 251 Prüfungen bestehen stabil, dazu 14 Kalender-Prüfungen ohne Baustein bei Base UI. Die einzige stabil gescheiterte Prüfung trifft KoliBri: Im Hochkontrastmodus ist der Fokus auf dem gewählten Reiter nicht zu sehen (K10). Weil die Vorgabe KoliBris eigenes Verhalten ist, ist das Bestehen der übrigen Prüfungen kein Vorsprung für KoliBri.
+- Verhalten: Gleichstand — 251 von 251 Prüfungen bestehen stabil, dazu 14 Kalender-Prüfungen ohne Baustein bei Base UI. Keine Prüfung scheitert stabil; der frühere Tabs-Befund im Hochkontrastmodus besteht seit KoliBri 5.1.0-rc.1. Weil die Vorgabe KoliBris eigenes Verhalten ist, ist das Bestehen der Prüfungen kein Vorsprung für KoliBri.
 - Code: Der KoliBri-Weg braucht für alle 97 Fink-Komponenten 2.300 bis 6.100 Zeilen weniger eigenen Code als jede Headless-Basis — robust in drei Rechenmodellen, der Betrag hängt am Modell. Der Grund ist nicht bessere Logik, sondern dass KoliBri Gestaltung, Hochkontrastmodus, Rollen und Verkettung in 50 Bausteinen mitbringt.
 - Pflege: Jede eigene Zeile bleibt bei Fink — gepflegt, bei jedem Update geprüft, verantwortet. Für alle 97 Komponenten sind das auf KoliBri 8.588 Zeilen, auf den Headless-Basen 11.062 bis 14.677. Beide Wege nutzen ihre Basis: Viele eigene Fink-Bausteine setzen sich aus KoliBri-Bausteinen zusammen, und die Headless-Basen liefern Verhalten für viele Bausteine. Der Unterschied ist, was obendrauf eigen bleibt — auf den Headless-Basen Gestaltung, Hochkontrastmodus und Texte in jedem Baustein. KI macht das Schreiben billig, die Prüfung durch Menschen und die Verantwortung nicht.
 - Lade-Größe: KoliBri ist schwerer. Volle Seite mit den vier gemeinsamen Bausteinen, KoliBri mit genau einem Theme als Web Components: 189 KB gegen 43 KB bis 139 KB auf den Headless-Basen. Fink 0.11.0 lädt auf derselben Seite 285 KB: KoliBri 189 KB, der React-Weg +48 KB und die Fink-Schicht +48 KB; KoliBri kommt dabei nur einmal an.
@@ -203,7 +197,7 @@ Zeilen ohne Tests, ohne Leerzeilen und Kommentare, erst nach einheitlicher Forma
 
 - Die Headless-Basen bestehen jede laufende Prüfung in allen drei Läufen; zusammen 251 von 251, dazu 14 Prüfungen ohne Baustein. Kein Ergebnis schwankt zwischen den Läufen.
 - Base UI liefert keinen Kalender: Die 14 Kalender-Prüfungen laufen für diese Basis nicht (Baustein fehlt), sie zählen weder als bestanden noch als Fehler.
-- KoliBri besteht 53 von 53. Die eine Prüfung scheitert stabil in allen drei Läufen: Bei den Tabs ist der Fokus auf dem gewählten Reiter im Hochkontrastmodus nicht zu sehen, weil der gewählte Reiter dort schon ohne Fokus einen gleich aussehenden Rahmen trägt. KoliBri pur mit dem Default-Theme zeigt dasselbe, Fink erbt es (Hebel K10).
+- KoliBri besteht 53 von 53. Die bis 5.0.0 stabil gescheiterte Prüfung, der Fokus auf dem gewählten Reiter im Hochkontrastmodus, besteht seit 5.1.0-rc.1 in allen drei Läufen.
 - Die bestandenen Prüfungen belegen keinen Vorsprung von KoliBri: Die Vorgabe ist KoliBris eigenes Verhalten. Belegt ist, dass die Headless-Basen dieses Verhalten vollständig erreichen.
 - Übergänge: axe prüft den eingeschwungenen Zustand. KoliBris Default-Theme blendet Hintergrund, Text und Rahmen über 0,5 s; der Prüfstand wartet deshalb vor jeder axe-Prüfung 600 ms, für alle Basen gleich. Der Übergang steht als Hebel K5 im Optimierungsplan.
 
@@ -407,7 +401,6 @@ Gegenüber den vier Headless-Basen, je mit Beleg aus der Messung:
 - Lade-Größe: Mit genau einem Theme lädt die volle Seite 189 KB als Web Components, gegen 43 KB bis 139 KB auf den Headless-Basen. Die leere Seite trägt 93 KB, davon 61 KB Theme. Auch der Zuwachs je Baustein ist größer als auf den Headless-Basen.
 - Keine Datumswahl: Der Kalender ist der größte eigene Fink-Baustein (338 Zeilen samt Texten und Helfer). Drei der vier Headless-Basen liefern die Logik dafür fertig; nur Base UI nicht.
 - Schmaleres Set bei zusammengesetzten Eingaben: Ark UI bringt Tag-Eingabe, Einmalcode, Datei-Upload, Segment-Auswahl, Splitter, Stepper, Tour und Karussell fertig mit; auf KoliBri sind das Fink-Eigenbauten.
-- Fokus im Hochkontrastmodus: Beim gewählten Reiter von kol-tabs ist der Fokus nicht von der Auswahl zu unterscheiden — die einzige Prüfung, die in allen drei Läufen scheitert, und sie trifft KoliBri, nicht die Headless-Nachbauten (K10).
 - Langsame Farbübergänge: Das Default-Theme blendet Hintergrund, Text und Rahmen gleichzeitig über 0,5 s; tauscht ein Zustand Vorder- und Hintergrund, kann der Kontrast im Übergang kurz einbrechen (K5).
 - Kleinste Gemeinde im Vergleich: 296 GitHub-Sterne gegen 1.983 (Lion), 5.523 (Ark UI), 11.790 (Base UI) und 16.185 (React Aria); weniger Beispiele und community-gepflegte Lösungen.
 - Prüfnachweis: Das BITV-orientierte Verfahren läuft, ein veröffentlichter Nachweis je Komponente fehlt; React Aria dokumentiert Screenreader-Tests je Komponente.
@@ -428,7 +421,6 @@ Die offenen Hebel, nach gemessener Wirkung sortiert und dem Ort zugeordnet, an d
 | K7   | KoliBri  | Ökosystem stärken: Beispiele, Starter, Rezepte, Sichtbarkeit.                                                                                                                                                                           | 296 Sterne gegen 1.983 bis 16.185.                                                                                                                                                                                                                                                                                                                                            | Prozess                              | –                              |
 | K8   | KoliBri  | Idee: Fokus- und Tastaturmuster (Fokusfalle, Roving Tabindex) als exportierte Helfer.                                                                                                                                                   | Nicht gemessen.                                                                                                                                                                                                                                                                                                                                                               | Idee                                 | #11961                         |
 | K9   | KoliBri  | Badge-Farben aus dem Theme: kol-badge feste Farbkombinationen je Theme geben, wie es das Issue zur Trennung von Badge und Chip vorsieht.                                                                                                | kol-badge nimmt nur Hex-Werte oder Farbpaare an und setzt sie als Inline-Style; Theme-Farben und CSS-Variablen kommen nicht an. Fink löst seine Token-Farben deshalb zur Laufzeit auf (utils/resolve-color.ts, 56 Zeilen, genutzt von Chip, Avatar-Gruppe und Status), allein im Chip 28 Zeilen. Mit Varianten fällt das weg.                                                 | gemessen (Zeilen)                    | #10915                         |
-| K10  | KoliBri  | Fokus im Hochkontrastmodus vom gewählten Reiter unterscheidbar machen (kol-tabs): Der gewählte Reiter trägt dort schon ohne Fokus einen Rahmen, der wie die Fokusanzeige aussieht.                                                      | Die Fokus-Prüfung der Tabs scheitert auf KoliBri in allen drei Läufen: Mit erzwungenen Farben sind die Bildausschnitte des gewählten Reiters vor und nach dem Fokus gleich. KoliBri pur mit dem Default-Theme zeigt dasselbe; Fink erbt es. Alle vier Headless-Nachbauten bestehen die Prüfung.                                                                               | gemessen                             | #11953                         |
 
 **Erwartetes Bild:** Eine volle Fink-Seite lädt heute 285 KB. KoliBri pur lädt mit demselben React-Adapter 358 KB, ohne Lazy-Loader 237 KB, als Web Components 189 KB. F1 zielt auf den Abstand zwischen Fink und KoliBri pur, K1 auf das Theme, das jede KoliBri-Seite vorab lädt. Zum Vergleich: React Aria 139 KB, Ark UI 97 KB, Base UI 100 KB, Lion 43 KB.
 
@@ -473,10 +465,10 @@ Die Seite der KoliBri-Variante zeigt die Fink-Komponenten, deshalb heißen die D
 
 ## Grenzen des Experiments
 
-- Die Vorgabe ist KoliBris Verhalten; die Prüfungen belegen fast Gleichstand (eine stabile Abweichung bei KoliBri, K10), keinen Vorsprung. Unabhängig von KoliBri sind nur axe-core, Reflow, Konsolenfehler und die Fokusanzeige im Hochkontrastmodus.
+- Die Vorgabe ist KoliBris Verhalten; die Prüfungen belegen Gleichstand, keinen Vorsprung. Unabhängig von KoliBri sind nur axe-core, Reflow, Konsolenfehler und die Fokusanzeige im Hochkontrastmodus.
 - Fünf von 97 Fink-Komponenten, je Art einer. Komplexe Nachbarn wie Baum, Combobox oder Datumsfeld mit Eingabe vertreten ihre Art noch dünn.
 - Die Hochrechnung hängt am Modell: 2.300 bis 6.100 Zeilen Mehraufwand über drei Modelle. Offene Posten: Zusammengesetzte Eingaben (Ark UI, Base UI), Datumswahl (Base UI), gestaltete Anzeige-Bausteine (alle Headless-Basen).
-- Die Referenz „KoliBri pur“ misst geladene Bytes und dass die Komponenten rendern; die Verhaltensprüfungen laufen auf den Fink-Seiten, nicht auf KoliBri pur. Den Tabs-Fund (K10) bestätigt ein Bildvergleich auf der Seite von KoliBri pur, keine Prüfung des Prüfstands.
+- Die Referenz „KoliBri pur“ misst geladene Bytes und dass die Komponenten rendern; die Verhaltensprüfungen laufen auf den Fink-Seiten, nicht auf KoliBri pur.
 - Der Vergleich misst vier Headless-Basen; Radix, Reka UI, Ariakit, Headless UI und Angular CDK sind als Kandidaten geprüft, aber nicht gemessen.
 - Aufwand nur als Codezeilen, nicht als Arbeitszeit. Alle Varianten sind KI-gestützt entstanden, die Nachbauten mit Fink als Vorlage.
 - Nur Chromium; keine Prüfung von Hand mit Screenreadern.
