@@ -651,4 +651,6 @@ export const headless: Record<string, string> = {
 	'Prüfstand-Code zählte mit.': 'Test bench code was counted.',
 	'Die Zeilenzahl hing von der Formatierung ab.': 'The line count depended on formatting.',
 	'Reportseite mit veralteten, von Hand kopierten Zahlen.': 'Report page with outdated, hand-copied numbers.',
+	'{{titel}}: gelöst ({{anzahl}})': '{{titel}}: resolved ({{anzahl}})',
+	'{{titel}}, gelöst': '{{titel}}, resolved',
 };

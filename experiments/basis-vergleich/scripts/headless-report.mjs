@@ -25,6 +25,8 @@ import { jsx, jsxs } from 'react/jsx-runtime';
 export const FinkPageHeader = ({ _heading, _description }) => jsxs('header', { children: [jsx('h1', { children: _heading }), _description ? jsx('p', { children: _description }) : null] });
 export const FinkGrid = ({ children }) => jsx('ul', { 'data-karten': '', children });
 export const FinkStatCard = ({ _label, _value }) => jsxs('li', { children: [jsx('strong', { children: _label + ':' }), ' ', _value] });
+export const FinkStatus = ({ _label }) => jsx('span', { children: _label + ' ' });
+export const FinkDetails = ({ _label, children }) => jsxs('div', { children: [jsx('h4', { children: _label }), children] });
 `;
 const STUB_I18N = `
 export const t = (key, options) => key.replace(/\\{\\{\\s*(\\w+)\\s*\\}\\}/g, (_, k) => String(options?.[k] ?? ''));
