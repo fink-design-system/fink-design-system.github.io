@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { FinkGrid, FinkPageHeader, FinkStatCard } from '@fink-ui/react';
 import { t } from '../i18n';
+import { FindingsVerlauf } from './FindingsVerlauf';
 import { Vollumfang } from './Vollumfang';
 import { headlessErgebnis } from '../site/headless-ergebnis';
 
@@ -389,6 +390,7 @@ export function ReuseHeadless() {
 				_description={t('Welche Basis trägt ein Design System wie Fink? KoliBri wird gegen React Aria, Lion, Ark UI und Base UI gestellt.')}
 			/>
 			<Vollumfang Tabelle={Tabelle} />
+			<FindingsVerlauf Tabelle={Tabelle} />
 			<details className="section">
 				<summary>{t('Frühere Stichprobe mit Teilumfang (Code- und Aufwandszahlen überholt)')}</summary>
 				<FinkGrid _min="9.5rem">
