@@ -1716,7 +1716,6 @@ h6,
 	color: var(--fink-color-primary);
 }
 
-.welle a,
-.welle-quelle {
+.welle a {
 	margin-top: auto;
 }

@@ -1,5 +1,7 @@
 import { t } from '../i18n';
 
+const DX_REPORT = 'https://github.com/deleonio/component-library/blob/develop/docs/dx-report-frameworks.md';
+
 /** Die Optimierungswellen. Nur Zahlen aus den verlinkten Reports; Werte einer Zeile sind gleich gemessen. */
 const wellen = [
 	{
@@ -27,7 +29,7 @@ const wellen = [
 		von: '10 / 11 / 10',
 		nach: '17 / 16 / 15',
 		was: 'Developer-Experience-Punkte von 24 (React / Vue / Angular), Fink 0.1.12 bis 0.11.0: Formulare ohne Eigencode, Server-Rendering für React. Angular verlor zuletzt 1 Punkt durch eine strengere Prüfung.',
-		beleg: { text: 'Quelle: DX-Report (intern)' },
+		beleg: { text: 'DX-Report', href: DX_REPORT },
 	},
 	{
 		id: 'theme',
@@ -36,7 +38,7 @@ const wellen = [
 		von: '44',
 		nach: '22 KB',
 		was: 'Theme-Chunk in Fink 0.4.0, gzip: Font Awesome nur auf Wunsch, gemeinsame Fragmente. Seit 0.6.0 parsen große Seiten 20 bis 38 % weniger Theme-CSS; die Ladezeit änderte das nicht.',
-		beleg: { text: 'Quelle: DX-Report (intern)' },
+		beleg: { text: 'DX-Report, Verlauf 0.1 bis 0.6', href: `${DX_REPORT}#12-entwicklung-von-010-bis-061` },
 	},
 	{
 		id: 'verhalten',
@@ -69,7 +71,7 @@ export function Wellen() {
 							<strong>{t(w.nach)}</strong>
 						</p>
 						<p>{t(w.was)}</p>
-						{w.beleg.href ? <a href={w.beleg.href}>{t(w.beleg.text)}</a> : <p className="welle-quelle small muted">{t(w.beleg.text)}</p>}
+						<a href={w.beleg.href}>{t(w.beleg.text)}</a>
 					</li>
 				))}
 			</ol>
