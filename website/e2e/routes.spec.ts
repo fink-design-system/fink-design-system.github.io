@@ -33,3 +33,18 @@ test('route list covers every linked page', async ({ page }) => {
 	}
 	expect([...seen].filter((r) => !routes.includes(r)).sort()).toEqual([]);
 });
+
+/** Zwischenüberschriften und Tabellen der Report-Abschnitte kleben nicht aneinander. */
+test('report sections keep space around headings and tables', async ({ page }) => {
+	await page.goto('/#/reuse/headless');
+	await waitForApp(page);
+	const stuck = await page.evaluate(() =>
+		[...document.querySelectorAll('section[aria-labelledby="verlauf-findings"] :is(h3, .doc-table-wrap)')].flatMap((el) => {
+			const before = el.previousElementSibling ?? el.parentElement?.previousElementSibling;
+			if (!before) return [];
+			const gap = el.getBoundingClientRect().top - before.getBoundingClientRect().bottom;
+			return el.localName === 'h3' && gap < 8 ? [el.textContent] : [];
+		}),
+	);
+	expect(stuck).toEqual([]);
+});

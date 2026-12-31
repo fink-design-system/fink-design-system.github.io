@@ -376,6 +376,41 @@ h6,
 	white-space: nowrap;
 }
 
+/* Abstände in Abschnitten: Zwischenüberschriften lösen sich vom Vorgänger, Tabellen vom Folgeinhalt. */
+.section > h3,
+.findings-group > h3 {
+	margin: var(--fink-space-6) 0 var(--fink-space-3);
+	font-size: var(--fink-type-scale-lg);
+}
+
+.section > .doc-table-wrap,
+.section > fink-table-stateless,
+.findings-group > .doc-table-wrap {
+	display: block;
+	margin-block-end: var(--fink-space-4);
+}
+
+/* Findings-Verlauf: je Gruppe ein Block mit Zählern, Erledigtes eingeklappt. */
+.findings-group {
+	margin-block-start: var(--fink-space-7);
+	border-top: var(--fink-border-width) solid var(--fink-color-mute-variant);
+}
+
+.findings-counts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--fink-space-2);
+	margin: 0 0 var(--fink-space-3);
+}
+
+.findings-group .doc-table {
+	min-width: 40rem;
+}
+
+.findings-group .doc-table td:nth-child(2) {
+	white-space: nowrap;
+}
+
 .required {
 	color: var(--fink-color-danger);
 	font-weight: var(--fink-font-weight-bold);

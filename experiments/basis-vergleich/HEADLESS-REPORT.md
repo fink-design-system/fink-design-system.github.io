@@ -139,74 +139,86 @@ Am 31.12. wurde der Prüfumfang um die drei Prüfungen zu _syncValueBySelector v
 
 ### Verhalten von KoliBri und Fink
 
-| Komponente                         | Befund                                                                                         | Seit    | Stand             | Nachweis                                                                                    | Issue  |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------- | ------- | ----------------- | ------------------------------------------------------------------------------------------- | ------ |
-| tabs                               | Im Hochkontrastmodus sieht der Fokus auf dem gewählten Reiter aus wie die Auswahl (Hebel K10). | 21.12.  | gelöst            | Seit KoliBri 5.1.0-rc.1 in allen drei Läufen bestanden.                                     | #11953 |
-| input-text, input-checkbox         | _hideLabel nachträglich gesetzt: kein Tooltip.                                                 | 28.12.  | gelöst            | Seit KoliBri 5.1.0-rc.1 bestanden.                                                          | #12063 |
-| tabs                               | Neu gesetzte _tabs oder _selected ziehen den Fokus in die Reiterleiste.                        | 28.12.  | gelöst            | Seit KoliBri 5.1.0-rc.1 bestanden.                                                          | #12064 |
-| input-text, input-checkbox         | Der Info-Knopf wird Teil des Feldnamens.                                                       | 28.12.  | offen             | Mit 5.1.0-rc.1 heißt das Feld „Vorname Info“.                                               | #12065 |
-| input-checkbox                     | onClick wird nie aufgerufen.                                                                   | 28.12.  | gelöst            | Seit KoliBri 5.1.0-rc.1 bestanden.                                                          | #12066 |
-| button                             | name und value fehlen beim Absenden.                                                           | 28.12.  | gelöst            | Seit KoliBri 5.1.0-rc.1 bestanden.                                                          | #12067 |
-| input-text                         | Kein onBlur, wenn der Fokus das Feld über den Knopf im Feld verlässt.                          | 28.12.  | gelöst            | KoliBri PR 12097. Ausnahme: Ein Klick vom Knopf auf eine freie Fläche löst kein onBlur aus. | #12068 |
-| pagination                         | aria-current sitzt auf einem umschließenden div.                                               | 28.12.  | gelöst            | Seit KoliBri 5.1.0-rc.1 bestanden.                                                          | #12069 |
-| button                             | _inline hebt die Mindesthöhe von 44 Pixeln nicht auf.                                          | 28.12.  | begründet         | Bekannte Einschränkung in KNOWN_ISSUES (dort bei kol-link-button als beabsichtigt).         | #11717 |
-| button, input-text, input-checkbox | _syncValueBySelector überträgt den Wert nicht.                                                 | 28.12.  | begründet         | Nur experimentell und in 5.1.0-rc.1 intern; nicht mehr geprüft.                             | –      |
-| fink-tag-input                     | Enter oder Komma direkt nach der Eingabe leert das Feld nicht.                                 | 28.12.  | gelöst            | Seit Fink 0.11.0 in allen drei Läufen bestanden.                                            | –      |
-| kol-combobox                       | Aufklappknopf ohne zugänglichen Namen.                                                         | 11/2026 | gelöst            | Laut Erkenntnissen in KoliBri 4.6.0 behoben.                                                | –      |
-| Standardtexte                      | filename-text und action-running enden auf drei Punkte.                                        | 11/2026 | gelöst            | Laut Erkenntnissen in 4.7.0-rc.1 behoben.                                                   | #11601 |
-| Übersetzungen                      | register({ translations }) ersetzte alle Standardtexte.                                        | 11/2026 | gelöst            | Laut Erkenntnissen in KoliBri 4.6.0 behoben.                                                | #11602 |
-| kol-input-file                     | Der Dateiname wird mit Auslassungspunkten gekürzt.                                             | 11/2026 | nicht nachgeprüft | Zuletzt offen; Fink überschreibt es im Theme.                                               | #11603 |
-| Hosts                              | KoliBris Notfall-Stil gibt jedem Host eine Hintergrundfarbe.                                   | 11/2026 | nicht nachgeprüft | Laut Erkenntnissen im Fink-Theme überschrieben.                                             | –      |
+| Komponente                         | Stand             | Befund                                                       | Nachweis                                                                            | Seit    | Issue  |
+| ---------------------------------- | ----------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------- | ------- | ------ |
+| input-text, input-checkbox         | offen             | Der Info-Knopf wird Teil des Feldnamens.                     | Mit 5.1.0-rc.1 heißt das Feld „Vorname Info“.                                       | 28.12.  | #12065 |
+| kol-input-file                     | nicht nachgeprüft | Der Dateiname wird mit Auslassungspunkten gekürzt.           | Zuletzt offen; Fink überschreibt es im Theme.                                       | 11/2026 | #11603 |
+| Hosts                              | nicht nachgeprüft | KoliBris Notfall-Stil gibt jedem Host eine Hintergrundfarbe. | Laut Erkenntnissen im Fink-Theme überschrieben.                                     | 11/2026 | –      |
+| button                             | begründet         | _inline hebt die Mindesthöhe von 44 Pixeln nicht auf.        | Bekannte Einschränkung in KNOWN_ISSUES (dort bei kol-link-button als beabsichtigt). | 28.12.  | #11717 |
+| button, input-text, input-checkbox | begründet         | _syncValueBySelector überträgt den Wert nicht.               | Nur experimentell und in 5.1.0-rc.1 intern; nicht mehr geprüft.                     | 28.12.  | –      |
+
+#### Verhalten von KoliBri und Fink: gelöst (11)
+
+| Komponente                 | Stand  | Befund                                                                                         | Nachweis                                                                                    | Seit    | Issue  |
+| -------------------------- | ------ | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------- | ------ |
+| tabs                       | gelöst | Im Hochkontrastmodus sieht der Fokus auf dem gewählten Reiter aus wie die Auswahl (Hebel K10). | Seit KoliBri 5.1.0-rc.1 in allen drei Läufen bestanden.                                     | 21.12.  | #11953 |
+| input-text, input-checkbox | gelöst | _hideLabel nachträglich gesetzt: kein Tooltip.                                                 | Seit KoliBri 5.1.0-rc.1 bestanden.                                                          | 28.12.  | #12063 |
+| tabs                       | gelöst | Neu gesetzte _tabs oder _selected ziehen den Fokus in die Reiterleiste.                        | Seit KoliBri 5.1.0-rc.1 bestanden.                                                          | 28.12.  | #12064 |
+| input-checkbox             | gelöst | onClick wird nie aufgerufen.                                                                   | Seit KoliBri 5.1.0-rc.1 bestanden.                                                          | 28.12.  | #12066 |
+| button                     | gelöst | name und value fehlen beim Absenden.                                                           | Seit KoliBri 5.1.0-rc.1 bestanden.                                                          | 28.12.  | #12067 |
+| input-text                 | gelöst | Kein onBlur, wenn der Fokus das Feld über den Knopf im Feld verlässt.                          | KoliBri PR 12097. Ausnahme: Ein Klick vom Knopf auf eine freie Fläche löst kein onBlur aus. | 28.12.  | #12068 |
+| pagination                 | gelöst | aria-current sitzt auf einem umschließenden div.                                               | Seit KoliBri 5.1.0-rc.1 bestanden.                                                          | 28.12.  | #12069 |
+| fink-tag-input             | gelöst | Enter oder Komma direkt nach der Eingabe leert das Feld nicht.                                 | Seit Fink 0.11.0 in allen drei Läufen bestanden.                                            | 28.12.  | –      |
+| kol-combobox               | gelöst | Aufklappknopf ohne zugänglichen Namen.                                                         | Laut Erkenntnissen in KoliBri 4.6.0 behoben.                                                | 11/2026 | –      |
+| Standardtexte              | gelöst | filename-text und action-running enden auf drei Punkte.                                        | Laut Erkenntnissen in 4.7.0-rc.1 behoben.                                                   | 11/2026 | #11601 |
+| Übersetzungen              | gelöst | register({ translations }) ersetzte alle Standardtexte.                                        | Laut Erkenntnissen in KoliBri 4.6.0 behoben.                                                | 11/2026 | #11602 |
 
 ### Ladegröße und Aufbau
 
-| Komponente           | Befund                                                                            | Seit    | Stand             | Nachweis                                                               | Issue  |
-| -------------------- | --------------------------------------------------------------------------------- | ------- | ----------------- | ---------------------------------------------------------------------- | ------ |
-| theme-default        | Das Icon-CSS steckt in 40 Komponentenstilen.                                      | 11/2026 | gelöst            | KoliBri 4.6.0: Icon-CSS nur noch einmal.                               | #11623 |
-| Kern                 | 44 Komponenten laden markdown-it, genutzt wird es nur vom Badge.                  | 11/2026 | gelöst            | Seit 4.7 eigener Renderer; im 5.1.0-rc.1-Paket kein markdown-it.       | #11627 |
-| adopted-style-sheets | Jede Kopie legt einen eigenen Theme-Speicher an, Komponenten bleiben ungestaltet. | 11.12.  | gelöst            | 1.2.0-rc.11 übernimmt den vorhandenen Speicher (am Paketcode geprüft). | –      |
-| theme-default        | Die Icon-Klassen liegen im globalen Stil, den jede Seite lädt.                    | 11.12.  | offen             | Mit 5.1.0-rc.1 sind es 119 KB CSS unkomprimiert im geteilten Teil.     | –      |
-| Fink                 | Fink lädt KoliBri über den Lazy-Loader mit vielen Anfragen.                       | 11.12.  | offen             | Fink 0.11.0 nutzt weiter den Loader.                                   | –      |
-| Fink-Theme           | Die Overrides sind nicht je Komponente aufgeteilt.                                | 11.12.  | nicht nachgeprüft | Seit Fink 0.6.0 Fragment-Listen.                                       | –      |
+| Komponente    | Stand             | Befund                                                         | Nachweis                                                           | Seit   | Issue |
+| ------------- | ----------------- | -------------------------------------------------------------- | ------------------------------------------------------------------ | ------ | ----- |
+| theme-default | offen             | Die Icon-Klassen liegen im globalen Stil, den jede Seite lädt. | Mit 5.1.0-rc.1 sind es 119 KB CSS unkomprimiert im geteilten Teil. | 11.12. | –     |
+| Fink          | offen             | Fink lädt KoliBri über den Lazy-Loader mit vielen Anfragen.    | Fink 0.11.0 nutzt weiter den Loader.                               | 11.12. | –     |
+| Fink-Theme    | nicht nachgeprüft | Die Overrides sind nicht je Komponente aufgeteilt.             | Seit Fink 0.6.0 Fragment-Listen.                                   | 11.12. | –     |
+
+#### Ladegröße und Aufbau: gelöst (3)
+
+| Komponente           | Stand  | Befund                                                                            | Nachweis                                                               | Seit    | Issue  |
+| -------------------- | ------ | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------- | ------ |
+| theme-default        | gelöst | Das Icon-CSS steckt in 40 Komponentenstilen.                                      | KoliBri 4.6.0: Icon-CSS nur noch einmal.                               | 11/2026 | #11623 |
+| Kern                 | gelöst | 44 Komponenten laden markdown-it, genutzt wird es nur vom Badge.                  | Seit 4.7 eigener Renderer; im 5.1.0-rc.1-Paket kein markdown-it.       | 11/2026 | #11627 |
+| adopted-style-sheets | gelöst | Jede Kopie legt einen eigenen Theme-Speicher an, Komponenten bleiben ungestaltet. | 1.2.0-rc.11 übernimmt den vorhandenen Speicher (am Paketcode geprüft). | 11.12.  | –      |
 
 ### Hebel aus dem Optimierungsplan
 
-| Komponente | Befund                                                                                             | Seit   | Stand             | Nachweis                                                                  | Issue  |
-| ---------- | -------------------------------------------------------------------------------------------------- | ------ | ----------------- | ------------------------------------------------------------------------- | ------ |
-| F1         | Die Fink-Schicht über KoliBri verschlanken.                                                        | 07.12. | offen             | Gewachsen: 43 → 48 KB auf der vollen Seite (28.12. → 30.12.).             | –      |
-| K1         | Theme-Stile je Komponente nachladen.                                                               | 07.12. | offen             | Das Theme lädt weiter vollständig (61 KB).                                | #11956 |
-| K2         | Datumswahl mit Kalender-Raster als Kernbaustein.                                                   | 07.12. | offen             | 5.1.0-rc.1 hat keinen Kalender-Baustein.                                  | #11957 |
-| K3         | Tag-Eingabe, Einmalcode, Segment-Auswahl, Splitter, Stepper, Tour, Bewertung, Karussell aufnehmen. | 07.12. | offen             | Keiner davon ist in 5.1.0-rc.1.                                           | –      |
-| K4         | kol-input-file: Dateiliste mit Entfernen und Größenbegrenzung.                                     | 07.12. | offen             | Beide Eigenschaften fehlen in 5.1.0-rc.1.                                 | #11958 |
-| K5         | Langsame Farbübergänge im Default-Theme entschärfen.                                               | 07.12. | offen             | 5.1.0-rc.1 setzt weiter 62-mal 0,5 s.                                     | #11959 |
-| K6         | Prüfnachweise je Komponente veröffentlichen.                                                       | 07.12. | nicht nachgeprüft | Prozessthema, nicht messbar in diesem Prüfstand.                          | #11960 |
-| K7         | Ökosystem und Sichtbarkeit stärken.                                                                | 07.12. | offen             | 296 GitHub-Sterne gegen 1.983 bis 16.185 (30.12.).                        | –      |
-| K8         | Fokus- und Tastaturmuster als Helfer exportieren.                                                  | 07.12. | nicht nachgeprüft | Idee ohne Messwert.                                                       | #11961 |
-| K9         | Badge-Farben aus dem Theme statt nur Hex-Werten.                                                   | 07.12. | offen             | kol-badge hat weiter nur _color; #9311 ist als nicht geplant geschlossen. | #10915 |
+| Komponente | Stand             | Befund                                                                                             | Nachweis                                                                  | Seit   | Issue  |
+| ---------- | ----------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------ | ------ |
+| F1         | offen             | Die Fink-Schicht über KoliBri verschlanken.                                                        | Gewachsen: 43 → 48 KB auf der vollen Seite (28.12. → 30.12.).             | 07.12. | –      |
+| K1         | offen             | Theme-Stile je Komponente nachladen.                                                               | Das Theme lädt weiter vollständig (61 KB).                                | 07.12. | #11956 |
+| K2         | offen             | Datumswahl mit Kalender-Raster als Kernbaustein.                                                   | 5.1.0-rc.1 hat keinen Kalender-Baustein.                                  | 07.12. | #11957 |
+| K3         | offen             | Tag-Eingabe, Einmalcode, Segment-Auswahl, Splitter, Stepper, Tour, Bewertung, Karussell aufnehmen. | Keiner davon ist in 5.1.0-rc.1.                                           | 07.12. | –      |
+| K4         | offen             | kol-input-file: Dateiliste mit Entfernen und Größenbegrenzung.                                     | Beide Eigenschaften fehlen in 5.1.0-rc.1.                                 | 07.12. | #11958 |
+| K5         | offen             | Langsame Farbübergänge im Default-Theme entschärfen.                                               | 5.1.0-rc.1 setzt weiter 62-mal 0,5 s.                                     | 07.12. | #11959 |
+| K7         | offen             | Ökosystem und Sichtbarkeit stärken.                                                                | 296 GitHub-Sterne gegen 1.983 bis 16.185 (30.12.).                        | 07.12. | –      |
+| K9         | offen             | Badge-Farben aus dem Theme statt nur Hex-Werten.                                                   | kol-badge hat weiter nur _color; #9311 ist als nicht geplant geschlossen. | 07.12. | #10915 |
+| K6         | nicht nachgeprüft | Prüfnachweise je Komponente veröffentlichen.                                                       | Prozessthema, nicht messbar in diesem Prüfstand.                          | 07.12. | #11960 |
+| K8         | nicht nachgeprüft | Fokus- und Tastaturmuster als Helfer exportieren.                                                  | Idee ohne Messwert.                                                       | 07.12. | #11961 |
 
 ### Headless-Basen
 
-| Komponente        | Befund                                                             | Seit   | Stand | Nachweis                                                 | Issue |
-| ----------------- | ------------------------------------------------------------------ | ------ | ----- | -------------------------------------------------------- | ----- |
-| React Aria, table | Pfeiltasten wandern über Zeilen statt zwischen den Auswahlfeldern. | 28.12. | offen | Scheitert in jedem Lauf; Blättern und Auswahl schwanken. | –     |
-| Base UI, combobox | Pos1 und Ende springen nicht in der Liste.                         | 28.12. | offen | Stand 31.12. weiter nicht bestanden.                     | –     |
-| Lion, button      | name und value fehlen beim Absenden.                               | 28.12. | offen | Stand 31.12. weiter nicht bestanden.                     | –     |
-| Base UI           | Kein Kalender-Baustein.                                            | 07.12. | offen | 14 Kalender-Prüfungen ohne Baustein.                     | –     |
+| Komponente        | Stand | Befund                                                             | Nachweis                                                 | Seit   | Issue |
+| ----------------- | ----- | ------------------------------------------------------------------ | -------------------------------------------------------- | ------ | ----- |
+| React Aria, table | offen | Pfeiltasten wandern über Zeilen statt zwischen den Auswahlfeldern. | Scheitert in jedem Lauf; Blättern und Auswahl schwanken. | 28.12. | –     |
+| Base UI, combobox | offen | Pos1 und Ende springen nicht in der Liste.                         | Stand 31.12. weiter nicht bestanden.                     | 28.12. | –     |
+| Lion, button      | offen | name und value fehlen beim Absenden.                               | Stand 31.12. weiter nicht bestanden.                     | 28.12. | –     |
+| Base UI           | offen | Kein Kalender-Baustein.                                            | 14 Kalender-Prüfungen ohne Baustein.                     | 07.12. | –     |
 
 ### Messmethode (Review vom 05.12.)
 
-| Komponente | Befund                                                      | Seit   | Stand  | Nachweis                | Issue |
-| ---------- | ----------------------------------------------------------- | ------ | ------ | ----------------------- | ----- |
-| R1         | Hochrechnung füllte Lücken pauschal.                        | 05.12. | gelöst | Behoben laut REVIEW.md. | –     |
-| R2         | Anzeige-Bausteine galten für Headless-Basen als kostenlos.  | 05.12. | gelöst | Behoben laut REVIEW.md. | –     |
-| R3         | Gezählter und gemessener Fink-Stand passten nicht zusammen. | 05.12. | gelöst | Behoben laut REVIEW.md. | –     |
-| R4         | Texte und Helfer wurden pauschal verteilt.                  | 05.12. | gelöst | Behoben laut REVIEW.md. | –     |
-| R5         | test.fixme versteckte unfertige Nachbauten.                 | 05.12. | gelöst | Behoben laut REVIEW.md. | –     |
-| R6         | Ein Lauf mit Wiederholungen verdeckte Schwankungen.         | 05.12. | gelöst | Behoben laut REVIEW.md. | –     |
-| R7         | Grundlast und Schriften waren vermischt.                    | 05.12. | gelöst | Behoben laut REVIEW.md. | –     |
-| R8         | Prüfstand-Code zählte mit.                                  | 05.12. | gelöst | Behoben laut REVIEW.md. | –     |
-| R9         | Die Zeilenzahl hing von der Formatierung ab.                | 05.12. | gelöst | Behoben laut REVIEW.md. | –     |
-| R10        | Reportseite mit veralteten, von Hand kopierten Zahlen.      | 05.12. | gelöst | Behoben laut REVIEW.md. | –     |
+#### Messmethode (Review vom 05.12.): gelöst (10)
+
+| Komponente | Stand  | Befund                                                      | Nachweis                | Seit   | Issue |
+| ---------- | ------ | ----------------------------------------------------------- | ----------------------- | ------ | ----- |
+| R1         | gelöst | Hochrechnung füllte Lücken pauschal.                        | Behoben laut REVIEW.md. | 05.12. | –     |
+| R2         | gelöst | Anzeige-Bausteine galten für Headless-Basen als kostenlos.  | Behoben laut REVIEW.md. | 05.12. | –     |
+| R3         | gelöst | Gezählter und gemessener Fink-Stand passten nicht zusammen. | Behoben laut REVIEW.md. | 05.12. | –     |
+| R4         | gelöst | Texte und Helfer wurden pauschal verteilt.                  | Behoben laut REVIEW.md. | 05.12. | –     |
+| R5         | gelöst | test.fixme versteckte unfertige Nachbauten.                 | Behoben laut REVIEW.md. | 05.12. | –     |
+| R6         | gelöst | Ein Lauf mit Wiederholungen verdeckte Schwankungen.         | Behoben laut REVIEW.md. | 05.12. | –     |
+| R7         | gelöst | Grundlast und Schriften waren vermischt.                    | Behoben laut REVIEW.md. | 05.12. | –     |
+| R8         | gelöst | Prüfstand-Code zählte mit.                                  | Behoben laut REVIEW.md. | 05.12. | –     |
+| R9         | gelöst | Die Zeilenzahl hing von der Formatierung ab.                | Behoben laut REVIEW.md. | 05.12. | –     |
+| R10        | gelöst | Reportseite mit veralteten, von Hand kopierten Zahlen.      | Behoben laut REVIEW.md. | 05.12. | –     |
 
 ## Frühere Stichprobe mit Teilumfang (Code- und Aufwandszahlen überholt)
 
