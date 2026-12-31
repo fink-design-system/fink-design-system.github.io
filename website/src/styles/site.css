@@ -1679,3 +1679,43 @@ h6,
 	outline: 3px solid var(--fink-color-focus);
 	outline-offset: 3px;
 }
+
+/* Optimierungswellen auf der Übersicht der Nachnutzung. */
+.wellen {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+	gap: var(--fink-space-4);
+	margin: 0 0 var(--fink-space-5);
+	padding: 0;
+	list-style: none;
+}
+
+.welle {
+	display: flex;
+	flex-direction: column;
+	gap: var(--fink-space-2);
+	padding: var(--fink-space-5);
+	border: var(--fink-border-width) solid var(--fink-color-mute-variant);
+	border-top: 4px solid var(--fink-color-primary);
+	border-radius: var(--fink-radius-md);
+	background: var(--fink-color-light);
+}
+
+.welle h3,
+.welle p {
+	margin: 0;
+}
+
+.welle-zahl {
+	font-size: var(--fink-type-scale-xl);
+	line-height: 1.2;
+}
+
+.welle strong {
+	white-space: nowrap;
+	color: var(--fink-color-primary);
+}
+
+.welle a {
+	margin-top: auto;
+}

@@ -5,6 +5,7 @@ import { t } from '../i18n';
 import { patterns } from '../patterns';
 import { DocTable } from '../site/DocTable';
 import { isKolibriTag, kolibriTags, kolibriUsage, usedCount } from '../site/kolibriUsage';
+import { Wellen } from '../site/Wellen';
 
 export function Reuse() {
 	const fink = catalog.filter((entry) => entry.layer === 'fink');
@@ -50,6 +51,8 @@ export function Reuse() {
 					_tone="warning"
 				/>
 			</FinkGrid>
+
+			<Wellen />
 
 			<section className="section" aria-labelledby="reports">
 				<h2 id="reports">{t('Reports')}</h2>
