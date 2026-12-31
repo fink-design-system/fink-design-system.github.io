@@ -10,6 +10,7 @@ import { site3 } from './en/site3';
 import { componentsIndex } from './en/components-index';
 import { starters } from './en/starters';
 import { themes } from './en/themes';
+import { wellen } from './en/wellen';
 
 /** Englische Übersetzungen, Schlüssel sind die deutschen Ausgangstexte. */
 export const en: Record<string, string> = {
@@ -25,6 +26,7 @@ export const en: Record<string, string> = {
 	...gettingStarted,
 	...starters,
 	...componentsIndex,
+	...wellen,
 	// Allgemeine Wörter, die mehrere Seiten nutzen.
 	keine: 'none',
 	React: 'React',
