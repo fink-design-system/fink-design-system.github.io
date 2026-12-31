@@ -478,12 +478,9 @@ export const headless: Record<string, string> = {
 	'Der Info-Knopf wird Teil des Feldnamens, etwa „Vorname Info“, weil er im label-Element liegt.':
 		'The info button becomes part of the field name, for example “Vorname Info”, because it sits inside the label element.',
 	'Wird _hideLabel nachträglich gesetzt, erscheint kein Tooltip.': 'When _hideLabel is set after the first render, no tooltip appears.',
-	'_syncValueBySelector überträgt den Wert nur im experimentellen Modus (so dokumentiert).':
-		'_syncValueBySelector transfers the value only in experimental mode (documented that way).',
 	'name und value kommen beim Absenden nicht im Formular an.': 'name and value do not reach the form on submit.',
 	'_inline hebt die Mindesthöhe von 44 Pixeln nicht auf.': '_inline does not lift the minimum height of 44 pixels.',
 	'onClick wird nie aufgerufen, weder mit der Maus noch mit der Tastatur.': 'onClick is never called, neither by mouse nor by keyboard.',
-	'Verlässt der Fokus das Feld über den Knopf im Feld, fehlt onBlur.': 'When focus leaves the field via the button inside it, onBlur is missing.',
 	'Im Hochkontrastmodus sieht der Fokus auf dem gewählten Reiter aus wie die Auswahl.':
 		'In forced colours, focus on the selected tab looks like the selection.',
 	'aria-current sitzt auf einem umschließenden div statt auf dem Knopf.': 'aria-current sits on a wrapping div instead of the button.',
@@ -497,6 +494,17 @@ export const headless: Record<string, string> = {
 	Zuwachs: 'Increase',
 	Zusammen: 'Total',
 	'Prüfungen: in allen drei Läufen bestanden': 'Checks: passed in all three runs',
+	'Begründet, kein Befund': 'Justified, not a finding',
+	Verhalten: 'Behaviour',
+	Begründung: 'Reason',
+	'Bekannte, dokumentierte Einschränkung (KNOWN_ISSUES, dort bei kol-link-button als beabsichtigt). Die Prüfung zählt weiter als nicht bestanden.':
+		'Known, documented limitation (KNOWN_ISSUES, described there for kol-link-button as intended). The check still counts as failed.',
+	'_syncValueBySelector wirkt nur im experimentellen Modus.': '_syncValueBySelector only works in experimental mode.',
+	'So dokumentiert; in 5.1.0-rc.1 ist die Eigenschaft intern und wird nicht mehr geprüft.':
+		'Documented that way; in 5.1.0-rc.1 the property is internal and no longer checked.',
+	'onBlur beim Verlassen über den Knopf im Feld.': 'onBlur when leaving the field via the button inside it.',
+	'Mit KoliBri PR 12097 behoben: onBlur kommt einmal, am ganzen Feld. Ausnahme: Ein Klick vom Knopf auf eine freie Fläche löst kein onBlur aus.':
+		'Fixed by KoliBri PR 12097: onBlur fires once, for the whole field. Exception: clicking from the button onto empty space fires no onBlur.',
 	'Befunde und Abweichungen': 'Findings and deviations',
 	'Headless: React Aria besteht bei der Tabelle {{tabelle}} Prüfungen. Es führt sie als Raster, Pfeiltasten wandern über Zeilen statt zwischen den Auswahlfeldern; das scheitert in jedem Lauf. Die Prüfungen zum Blättern und zur Auswahl schwanken zwischen den Läufen. Base UI springt in der Combobox mit Pos1 und Ende nicht in der Liste. Bei Lion kommen name und value des Knopfs beim Absenden nicht im Formular an. Lion, Ark UI und Base UI haben keinen Tabellen-Baustein.':
 		'Headless: React Aria passes {{tabelle}} table checks. It treats the table as a grid, so arrow keys move across rows instead of between the checkboxes; that fails in every run. The paging and selection checks vary between runs. Base UI’s combobox does not jump within the list with Home and End. With Lion, the button’s name and value do not reach the form on submit. Lion, Ark UI and Base UI have no table building block.',
@@ -510,13 +518,13 @@ export const headless: Record<string, string> = {
 	'Werden _tabs oder _selected neu gesetzt, springt der Fokus in die Reiterleiste.': 'When _tabs or _selected is set again, focus jumps into the tab list.',
 	'Gemeinsame Hilfsdateien kommen je Basis einmal dazu: {{fink}} Zeilen bei Fink, {{min}} bis {{max}} bei den Nachbauten.':
 		'Shared helper files are added once per base: {{fink}} lines for Fink, {{min}} to {{max}} for the rebuilds.',
-	'KoliBri besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}, die Nachbauten je nach Basis {{nachbauten}} von {{fa}}. Dieser Abstand ist kein neutraler Vergleich: Die Nachbauten sind gegen genau diese Prüfungen entwickelt, KoliBri und Fink wurden unverändert geprüft. Die Fehlschläge stehen unten, die Fehler von KoliBri mit ihrem Issue; drei der Prüfungen betreffen dokumentiertes Verhalten.':
-		'KoliBri passes {{kb}} of {{ka}} checks, Fink {{fb}} of {{fa}}, the rebuilds {{nachbauten}} of {{fa}} depending on the base. This gap is not a neutral comparison: the rebuilds were developed against exactly these checks, while KoliBri and Fink were tested unchanged. The failures are listed below, KoliBri’s faults with their issue; three of the checks concern documented behaviour.',
+	'KoliBri besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}, die Nachbauten je nach Basis {{nachbauten}} von {{fa}}. Dieser Abstand ist kein neutraler Vergleich: Die Nachbauten sind gegen genau diese Prüfungen entwickelt, KoliBri und Fink wurden unverändert geprüft. Die Fehlschläge stehen unten: Befunde und, getrennt davon, begründetes Verhalten.':
+		'KoliBri passes {{kb}} of {{ka}} checks, Fink {{fb}} of {{fa}}, the rebuilds {{nachbauten}} of {{fa}} depending on the base. This gap is not a neutral comparison: the rebuilds were developed against exactly these checks, while KoliBri and Fink were tested unchanged. The failures are listed below: findings and, separately, justified behaviour.',
 	'{{bestanden}} von {{alle}}': '{{bestanden}} of {{alle}}',
 	' bis ': ' to ',
 	'Bekannte Einschränkungen aus KoliBri develop': 'Known limitations from KoliBri develop',
-	'KoliBri führt in KNOWN_ISSUES.de.md bekannte Einschränkungen durch Browser, Screenreader und Betriebssystem (Tag 5.1.0-rc.1, Commit a6409f6c82). Von den Fehlschlägen oben steht dort nur _inline (#11717), beschrieben für kol-link-button als beabsichtigt. Umgekehrt prüft unser Vergleich keine der Einschränkungen in der Tabelle, weil er nur in Chromium und ohne Screenreader läuft. Ein bestandener Test widerlegt sie also nicht.':
-		'In KNOWN_ISSUES.md, KoliBri lists known limitations caused by browsers, screen readers and operating systems (tag 5.1.0-rc.1, commit a6409f6c82). Of the failures above, only _inline (#11717) is listed, described for kol-link-button as intended. Conversely, our comparison checks none of the limitations in the table, because it runs only in Chromium and without a screen reader. A passing test therefore does not disprove them.',
+	'KoliBri führt in KNOWN_ISSUES.de.md bekannte Einschränkungen durch Browser, Screenreader und Betriebssystem (Tag 5.1.0-rc.1, Commit a6409f6c82). Von den Fehlschlägen steht dort nur _inline (#11717), beschrieben für kol-link-button als beabsichtigt. Umgekehrt prüft unser Vergleich keine der Einschränkungen in der Tabelle, weil er nur in Chromium und ohne Screenreader läuft. Ein bestandener Test widerlegt sie also nicht.':
+		'In KNOWN_ISSUES.md, KoliBri lists known limitations caused by browsers, screen readers and operating systems (tag 5.1.0-rc.1, commit a6409f6c82). Of the failures, only _inline (#11717) is listed, described for kol-link-button as intended. Conversely, our comparison checks none of the limitations in the table, because it runs only in Chromium and without a screen reader. A passing test therefore does not disprove them.',
 	'Wen eine Einschränkung betrifft, ist aus ihrer Ursache abgeleitet und an den Nachbauten nicht gemessen. Einschränkungen der Plattform zählen deshalb weder für noch gegen eine Basis.':
 		'Whom a limitation affects is inferred from its cause and not measured on the rebuilds. Platform limitations therefore count neither for nor against any base.',
 	Einschränkung: 'Limitation',

@@ -1,5 +1,5 @@
 {
-	"stand": "2026-12-30",
+	"stand": "2026-12-31",
 	"code": {
 		"input-text": {
 			"react-aria": 616,
@@ -494,11 +494,6 @@
 					false,
 					false
 				],
-				"syncValueBySelector überträgt beim Klick": [
-					false,
-					false,
-					false
-				],
 				"Methoden focus und click": [
 					true,
 					true,
@@ -572,11 +567,6 @@
 					true
 				],
 				"inline hebt die Mindestgröße von 44 Pixeln auf": [
-					false,
-					false,
-					false
-				],
-				"syncValueBySelector überträgt beim Klick": [
 					false,
 					false,
 					false
@@ -658,11 +648,6 @@
 					true,
 					true
 				],
-				"syncValueBySelector überträgt beim Klick": [
-					true,
-					true,
-					true
-				],
 				"Methoden focus und click": [
 					true,
 					true,
@@ -736,11 +721,6 @@
 					true
 				],
 				"inline hebt die Mindestgröße von 44 Pixeln auf": [
-					true,
-					true,
-					true
-				],
-				"syncValueBySelector überträgt beim Klick": [
 					true,
 					true,
 					true
@@ -822,11 +802,6 @@
 					true,
 					true
 				],
-				"syncValueBySelector überträgt beim Klick": [
-					true,
-					true,
-					true
-				],
 				"Methoden focus und click": [
 					true,
 					true,
@@ -900,11 +875,6 @@
 					true
 				],
 				"inline hebt die Mindestgröße von 44 Pixeln auf": [
-					true,
-					true,
-					true
-				],
-				"syncValueBySelector überträgt beim Klick": [
 					true,
 					true,
 					true
@@ -2462,11 +2432,6 @@
 					true,
 					true
 				],
-				"syncValueBySelector überträgt den Wert": [
-					false,
-					false,
-					false
-				],
 				"Methode focus": [
 					true,
 					true,
@@ -2564,11 +2529,6 @@
 					true,
 					true
 				],
-				"syncValueBySelector überträgt den Wert": [
-					false,
-					false,
-					false
-				],
 				"Methode focus": [
 					true,
 					true,
@@ -2662,11 +2622,6 @@
 					true
 				],
 				"variant, labelAlign, icons": [
-					true,
-					true,
-					true
-				],
-				"syncValueBySelector überträgt den Wert": [
 					true,
 					true,
 					true
@@ -2768,11 +2723,6 @@
 					true,
 					true
 				],
-				"syncValueBySelector überträgt den Wert": [
-					true,
-					true,
-					true
-				],
 				"Methode focus": [
 					true,
 					true,
@@ -2870,11 +2820,6 @@
 					true,
 					true
 				],
-				"syncValueBySelector überträgt den Wert": [
-					true,
-					true,
-					true
-				],
 				"Methode focus": [
 					true,
 					true,
@@ -2968,11 +2913,6 @@
 					true
 				],
 				"variant, labelAlign, icons": [
-					true,
-					true,
-					true
-				],
-				"syncValueBySelector überträgt den Wert": [
 					true,
 					true,
 					true
@@ -3102,9 +3042,9 @@
 					true
 				],
 				"onBlur auch beim Verlassen von einem Knopf des Bausteins aus": [
-					false,
-					false,
-					false
+					true,
+					true,
+					true
 				],
 				"smartButton im Feld löst aus": [
 					true,
@@ -3130,11 +3070,6 @@
 					true,
 					true,
 					true
-				],
-				"syncValueBySelector überträgt den Wert": [
-					false,
-					false,
-					false
 				],
 				"getValidity": [
 					true,
@@ -3269,9 +3204,9 @@
 					true
 				],
 				"onBlur auch beim Verlassen von einem Knopf des Bausteins aus": [
-					false,
-					false,
-					false
+					true,
+					true,
+					true
 				],
 				"smartButton im Feld löst aus": [
 					true,
@@ -3297,11 +3232,6 @@
 					true,
 					true,
 					true
-				],
-				"syncValueBySelector überträgt den Wert": [
-					false,
-					false,
-					false
 				],
 				"getValidity": [
 					true,
@@ -3461,11 +3391,6 @@
 					true
 				],
 				"variant wird als Klasse weitergegeben": [
-					true,
-					true,
-					true
-				],
-				"syncValueBySelector überträgt den Wert": [
 					true,
 					true,
 					true
@@ -3632,11 +3557,6 @@
 					true,
 					true
 				],
-				"syncValueBySelector überträgt den Wert": [
-					true,
-					true,
-					true
-				],
 				"getValidity": [
 					true,
 					true,
@@ -3799,11 +3719,6 @@
 					true,
 					true
 				],
-				"syncValueBySelector überträgt den Wert": [
-					true,
-					true,
-					true
-				],
 				"getValidity": [
 					true,
 					true,
@@ -3962,11 +3877,6 @@
 					true
 				],
 				"variant wird als Klasse weitergegeben": [
-					true,
-					true,
-					true
-				],
-				"syncValueBySelector überträgt den Wert": [
 					true,
 					true,
 					true

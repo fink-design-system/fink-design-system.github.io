@@ -4,9 +4,9 @@
 
 Welche Basis trägt ein Design System wie Fink? KoliBri wird gegen React Aria, Lion, Ark UI und Base UI gestellt.
 
-12 Komponenten sind auf React Aria, Lion, Ark UI und Base UI mit dem Funktionsumfang von KoliBri 5.1.0-rc.1 und Fink 0.11.0 nachgebaut, je Basis mit denselben Prüfungen in drei Läufen. Messstand 2026-12-30. Die frühere Stichprobe mit Teilumfang steht eingeklappt am Ende.
+12 Komponenten sind auf React Aria, Lion, Ark UI und Base UI mit dem Funktionsumfang von KoliBri 5.1.0-rc.1 und Fink 0.11.0 nachgebaut, je Basis mit denselben Prüfungen in drei Läufen. Messstand 2026-12-31. Die frühere Stichprobe mit Teilumfang steht eingeklappt am Ende.
 
-KoliBri besteht 148 von 155 Prüfungen, Fink 173 von 180, die Nachbauten je nach Basis 177 bis 180 von 180. Dieser Abstand ist kein neutraler Vergleich: Die Nachbauten sind gegen genau diese Prüfungen entwickelt, KoliBri und Fink wurden unverändert geprüft. Die Fehlschläge stehen unten, die Fehler von KoliBri mit ihrem Issue; drei der Prüfungen betreffen dokumentiertes Verhalten.
+KoliBri besteht 149 von 152 Prüfungen, Fink 174 von 177, die Nachbauten je nach Basis 174 bis 177 von 177. Dieser Abstand ist kein neutraler Vergleich: Die Nachbauten sind gegen genau diese Prüfungen entwickelt, KoliBri und Fink wurden unverändert geprüft. Die Fehlschläge stehen unten: Befunde und, getrennt davon, begründetes Verhalten.
 
 - **Nachgebaut:** 12 Komponenten × 4 Basen
 
@@ -14,7 +14,7 @@ KoliBri besteht 148 von 155 Prüfungen, Fink 173 von 180, die Nachbauten je nach
 
 - **Eigene Zeilen heute auf KoliBri (gezählt):** 8.588
 
-- **Prüfungen bestanden, KoliBri:** 148 von 155
+- **Prüfungen bestanden, KoliBri:** 149 von 152
 
 ## Hochrechnung auf 97 Komponenten
 
@@ -65,9 +65,9 @@ Gemeinsame Hilfsdateien kommen je Basis einmal dazu: 204 Zeilen bei Fink, 119 bi
 
 | Komponente       | Fink  | KoliBri | React Aria | Lion  | Ark UI | Base UI |
 | ---------------- | ----- | ------- | ---------- | ----- | ------ | ------- |
-| `input-text`     | 30/33 | 30/33   | 33/33      | 33/33 | 33/33  | 33/33   |
-| `button`         | 14/16 | 14/16   | 16/16      | 15/16 | 16/16  | 16/16   |
-| `input-checkbox` | 18/20 | 18/20   | 20/20      | 20/20 | 20/20  | 20/20   |
+| `input-text`     | 31/32 | 31/32   | 32/32      | 32/32 | 32/32  | 32/32   |
+| `button`         | 14/15 | 14/15   | 15/15      | 14/15 | 15/15  | 15/15   |
+| `input-checkbox` | 18/19 | 18/19   | 19/19      | 19/19 | 19/19  | 19/19   |
 | `combobox`       | 16/16 | 16/16   | 16/16      | 16/16 | 16/16  | 15/16   |
 | `tag-input`      | 11/11 | –       | 11/11      | 11/11 | 11/11  | 11/11   |
 | `dialog`         | 11/11 | 11/11   | 11/11      | 11/11 | 11/11  | 11/11   |
@@ -80,18 +80,23 @@ Gemeinsame Hilfsdateien kommen je Basis einmal dazu: 204 Zeilen bei Fink, 119 bi
 
 ## Wo KoliBri und Fink durchfallen
 
-KoliBri ohne Fink besteht 148 von 155 Prüfungen, Fink 173 von 180. Fink scheitert an denselben Prüfungen wie KoliBri. Alle Fehlschläge treten in allen drei Läufen auf.
+KoliBri ohne Fink besteht 149 von 152 Prüfungen, Fink 174 von 177. Fink scheitert an denselben Prüfungen wie KoliBri. Alle Fehlschläge treten in allen drei Läufen auf.
 
-| Komponente                         | Befund                                                                                        | Prüfungen | Issue  |
-| ---------------------------------- | --------------------------------------------------------------------------------------------- | --------- | ------ |
-| input-text, input-checkbox         | Der Info-Knopf wird Teil des Feldnamens, etwa „Vorname Info“, weil er im label-Element liegt. | 2         | #12065 |
-| button, input-text, input-checkbox | _syncValueBySelector überträgt den Wert nur im experimentellen Modus (so dokumentiert).       | 3         | –      |
-| button                             | _inline hebt die Mindesthöhe von 44 Pixeln nicht auf.                                         | 1         | #11717 |
-| input-text                         | Verlässt der Fokus das Feld über den Knopf im Feld, fehlt onBlur.                             | 1         | #12068 |
+| Komponente                 | Befund                                                                                        | Prüfungen | Issue  |
+| -------------------------- | --------------------------------------------------------------------------------------------- | --------- | ------ |
+| input-text, input-checkbox | Der Info-Knopf wird Teil des Feldnamens, etwa „Vorname Info“, weil er im label-Element liegt. | 2         | #12065 |
+
+## Begründet, kein Befund
+
+| Komponente                         | Verhalten                                                | Begründung                                                                                                                                     | Issue  |
+| ---------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| button                             | _inline hebt die Mindesthöhe von 44 Pixeln nicht auf.    | Bekannte, dokumentierte Einschränkung (KNOWN_ISSUES, dort bei kol-link-button als beabsichtigt). Die Prüfung zählt weiter als nicht bestanden. | #11717 |
+| button, input-text, input-checkbox | _syncValueBySelector wirkt nur im experimentellen Modus. | So dokumentiert; in 5.1.0-rc.1 ist die Eigenschaft intern und wird nicht mehr geprüft.                                                         | –      |
+| input-text                         | onBlur beim Verlassen über den Knopf im Feld.            | Mit KoliBri PR 12097 behoben: onBlur kommt einmal, am ganzen Feld. Ausnahme: Ein Klick vom Knopf auf eine freie Fläche löst kein onBlur aus.   | #12068 |
 
 ## Bekannte Einschränkungen aus KoliBri develop
 
-KoliBri führt in KNOWN_ISSUES.de.md bekannte Einschränkungen durch Browser, Screenreader und Betriebssystem (Tag 5.1.0-rc.1, Commit a6409f6c82). Von den Fehlschlägen oben steht dort nur _inline (#11717), beschrieben für kol-link-button als beabsichtigt. Umgekehrt prüft unser Vergleich keine der Einschränkungen in der Tabelle, weil er nur in Chromium und ohne Screenreader läuft. Ein bestandener Test widerlegt sie also nicht.
+KoliBri führt in KNOWN_ISSUES.de.md bekannte Einschränkungen durch Browser, Screenreader und Betriebssystem (Tag 5.1.0-rc.1, Commit a6409f6c82). Von den Fehlschlägen steht dort nur _inline (#11717), beschrieben für kol-link-button als beabsichtigt. Umgekehrt prüft unser Vergleich keine der Einschränkungen in der Tabelle, weil er nur in Chromium und ohne Screenreader läuft. Ein bestandener Test widerlegt sie also nicht.
 
 | Komponente                 | Einschränkung                                                                                         | Betrifft (eingeschätzt)                             |
 | -------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------- |

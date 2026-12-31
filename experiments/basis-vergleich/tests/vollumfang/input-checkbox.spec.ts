@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { ereignisse, fokusSichtbar, istKolibri, je, methode, namen, setze } from './helfer';
+import { ereignisse, fokusSichtbar, je, methode, namen, setze } from './helfer';
 
 /** Oberkanten sichtbarer Tooltips: der Beschriftungstext außerhalb der verborgenen Beschriftung. */
 const tooltip = (page: Page, text: string) =>
@@ -177,16 +177,6 @@ je(
 			await expect.poll(links).toBe(false);
 			await schalte(page);
 			await expect(page.locator('.icon-an')).toHaveCount(1);
-		});
-
-		test('syncValueBySelector überträgt den Wert', async ({ page }) => {
-			test.fail(istKolibri(id), '[abweichung] KoliBri überträgt nur im experimentellen Modus.');
-			await page.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<input id="ziel" aria-label="Ziel">'));
-			await setze(page, { value: 'ja', syncValueBySelector: '#ziel' });
-			await schalte(page);
-			await expect(page.locator('#ziel')).toHaveValue('ja');
-			await setze(page, { value: 'nein' });
-			await expect(page.locator('#ziel')).toHaveValue('nein');
 		});
 
 		test('Methode focus', async ({ page }) => {
