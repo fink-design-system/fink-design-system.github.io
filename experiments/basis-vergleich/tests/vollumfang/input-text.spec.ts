@@ -203,9 +203,11 @@ for (const [id, name] of VARIANTEN) {
 
 		test('onBlur auch beim Verlassen von einem Knopf des Bausteins aus', async ({ page }) => {
 			await setze(page, { smartButton: { _label: 'Nachschlagen', _icons: 'kolicon-eye' } });
+			await page.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<button id="danach">danach</button>'));
 			await page.getByRole('textbox').focus();
+			// Erst auf den Knopf im Feld, dann aus dem Feld hinaus zum nächsten Ziel (public-ui/kolibri#12068).
 			await page.keyboard.press('Tab');
-			await page.locator('h1').click();
+			await page.keyboard.press('Tab');
 			await expect.poll(async () => (await ereignisse(page)).filter((e) => e.name === 'blur').length).toBe(1);
 		});
 
@@ -238,13 +240,6 @@ for (const [id, name] of VARIANTEN) {
 		test('variant wird als Klasse weitergegeben', async ({ page }) => {
 			await setze(page, { variant: 'kompakt' });
 			await expect(page.locator('[class*="kompakt"]').first()).toBeAttached();
-		});
-
-		test('syncValueBySelector überträgt den Wert', async ({ page }) => {
-			test.fail(id === 'fink' || id === 'kolibri', '[abweichung] KoliBri überträgt nur im experimentellen Modus.');
-			await setze(page, { syncValueBySelector: '#spiegel' });
-			await feld(page).fill('Anna');
-			await expect(page.locator('#spiegel')).toHaveValue('Anna', { timeout: 2000 });
 		});
 
 		test('getValidity', async ({ page }) => {

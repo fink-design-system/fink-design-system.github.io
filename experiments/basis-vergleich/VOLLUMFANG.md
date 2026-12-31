@@ -1,6 +1,6 @@
 # Vergleich mit vollem Funktionsumfang
 
-Stand 2026-12-30. KoliBri 5.1.0-rc.1, Fink 0.11.0. Zwölf Komponenten auf vier Basen nachgebaut. Erzeugt mit `node scripts/vollumfang-messen.mjs` nach drei Prüfläufen.
+Stand 2026-12-31. KoliBri 5.1.0-rc.1, Fink 0.11.0. Zwölf Komponenten auf vier Basen nachgebaut. Erzeugt mit `node scripts/vollumfang-messen.mjs` nach drei Prüfläufen.
 
 ## Hochrechnung auf 97 Komponenten
 
@@ -75,9 +75,9 @@ Ohne Leer- und Kommentarzeilen, einheitlich formatiert. Wiederverwendete Baustei
 
 | Komponente | Fink | KoliBri | React Aria | Lion | Ark UI | Base UI |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| input-text | 30/33 | 30/33 | 33/33 | 33/33 | 33/33 | 33/33 |
-| button | 14/16 | 14/16 | 16/16 | 15/16 | 16/16 | 16/16 |
-| input-checkbox | 18/20 | 18/20 | 20/20 | 20/20 | 20/20 | 20/20 |
+| input-text | 31/32 | 31/32 | 32/32 | 32/32 | 32/32 | 32/32 |
+| button | 14/15 | 14/15 | 15/15 | 14/15 | 15/15 | 15/15 |
+| input-checkbox | 18/19 | 18/19 | 19/19 | 19/19 | 19/19 | 19/19 |
 | combobox | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 | 15/16 |
 | tag-input | 11/11 | – | 11/11 | 11/11 | 11/11 | 11/11 |
 | dialog | 11/11 | 11/11 | 11/11 | 11/11 | 11/11 | 11/11 |
@@ -92,13 +92,9 @@ Ohne Leer- und Kommentarzeilen, einheitlich formatiert. Wiederverwendete Baustei
 
 | Komponente | Prüfung | KoliBri | Fink |
 | --- | ---: | ---: | ---: |
-| input-text | onBlur auch beim Verlassen von einem Knopf des Bausteins aus | 0 von 3 | 0 von 3 |
 | input-text | infoPopover: Name des Felds bleibt | 0 von 3 | 0 von 3 |
-| input-text | syncValueBySelector überträgt den Wert | 0 von 3 | 0 von 3 |
 | button | inline hebt die Mindestgröße von 44 Pixeln auf | 0 von 3 | 0 von 3 |
-| button | syncValueBySelector überträgt beim Klick | 0 von 3 | 0 von 3 |
 | input-checkbox | infoPopover: Name des Kästchens bleibt | 0 von 3 | 0 von 3 |
-| input-checkbox | syncValueBySelector überträgt den Wert | 0 von 3 | 0 von 3 |
 
 ## Abweichungen der Nachbauten
 
@@ -115,9 +111,15 @@ Ohne Leer- und Kommentarzeilen, einheitlich formatiert. Wiederverwendete Baustei
 KoliBri ohne Fink scheitert an denselben Prüfungen wie Fink. Gegenüber KoliBri 5.0.0 bestehen neu in allen drei Läufen: `_hideLabel` nachträglich gesetzt (public-ui/kolibri#12063), der Fokussprung in den Tabs (#12064), `type="submit"` mit `_name`/`_value` (#12067), `onClick` am Kästchen (#12066), `aria-current` in der Seitennavigation (#12069), der Fokus im Hochkontrastmodus (#11953) und die Tag-Eingabe.
 
 - `_infoPopover` (input-text, input-checkbox): Der Info-Knopf liegt im `<label>` und wird Teil des Namens, etwa „Vorname Info“. Öffnen und Schließen funktionieren. (public-ui/kolibri#12065)
-- `_syncValueBySelector` (button, input-text, input-checkbox): wirkt nur im experimentellen Modus, so ist es in KoliBri dokumentiert.
-- button: `_inline` hebt die Mindesthöhe von 44 Pixeln nicht auf. (public-ui/kolibri#11717)
-- input-text: Beim Verlassen vom `smartButton` aus feuert kein `onBlur`. (public-ui/kolibri#12068)
+
+Als bekannte Einschränkung von KoliBri geführt, in der Prüfung weiter nicht bestanden:
+
+- button: `_inline` hebt die Mindesthöhe von 44 Pixeln nicht auf. In KNOWN_ISSUES als beabsichtigt beschrieben (dort bei kol-link-button). (public-ui/kolibri#11717)
+
+Nachgeprüft am 31.12.2026:
+
+- `onBlur` beim Verlassen über den Knopf im Feld (public-ui/kolibri#12068) ist behoben: mit Smart-Button, Info-Knopf und Leeren-Knopf je ein `onBlur`, `_touched` gesetzt. Die frühere Prüfung klickte auf eine freie Fläche statt zum nächsten Ziel zu tabben. Auf diesem Weg (vom Knopf auf eine freie Fläche klicken) kommt weiter kein `onBlur`.
+- `_syncValueBySelector` ist nicht mehr geprüft: In KoliBri 5.1.0-rc.1 ist die Eigenschaft `@internal`, also kein Teil der öffentlichen Schnittstelle.
 
 ## Bekannte Einschränkungen aus KoliBri develop
 
@@ -145,6 +147,5 @@ Quelle: https://github.com/public-ui/kolibri/blob/develop/KNOWN_ISSUES.de.md. Vo
 
 - Die Prüfungen habe ich selbst geschrieben und die Nachbauten gegen genau diese Prüfungen entwickelt; KoliBri und Fink wurden unverändert geprüft. An wenigen Stellen sind je Basis Toleranzen eingebaut. „Bestanden“ heißt nicht gleichwertig mit KoliBri in jedem Detail.
 - KB „KoliBri ohne Lazy-Loader“, Zeile „alle“: nur die übernommenen Komponenten, nicht mit den anderen Spalten vergleichbar.
-- Die Abweichung bei `_syncValueBySelector` ist erwartet, zählt bei KoliBri und Fink aber als nicht bestanden.
 - Die drei React-Basen teilen sich viel Code (Logik, Darstellung).
 - Nicht geprüft: Scroll-Sperre bei gestapelten Dialogen, andere Browser als Chromium, Screenreader.

@@ -33,7 +33,7 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 			</p>
 			<p className="section-intro">
 				{t(
-					'KoliBri besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}, die Nachbauten je nach Basis {{nachbauten}} von {{fa}}. Dieser Abstand ist kein neutraler Vergleich: Die Nachbauten sind gegen genau diese Prüfungen entwickelt, KoliBri und Fink wurden unverändert geprüft. Die Fehlschläge stehen unten, die Fehler von KoliBri mit ihrem Issue; drei der Prüfungen betreffen dokumentiertes Verhalten.',
+					'KoliBri besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}, die Nachbauten je nach Basis {{nachbauten}} von {{fa}}. Dieser Abstand ist kein neutraler Vergleich: Die Nachbauten sind gegen genau diese Prüfungen entwickelt, KoliBri und Fink wurden unverändert geprüft. Die Fehlschläge stehen unten: Befunde und, getrennt davon, begründetes Verhalten.',
 					{ kb: v.bilanz.kolibri.bestanden, ka: v.bilanz.kolibri.alle, fb: v.bilanz.fink.bestanden, fa: v.bilanz.fink.alle, nachbauten },
 				)}
 			</p>
@@ -131,9 +131,36 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 					kopf={[t('Komponente'), t('Befund'), t('Prüfungen'), t('Issue')]}
 					zeilen={[
 						['input-text, input-checkbox', t('Der Info-Knopf wird Teil des Feldnamens, etwa „Vorname Info“, weil er im label-Element liegt.'), 2, issue(12065)],
-						['button, input-text, input-checkbox', t('_syncValueBySelector überträgt den Wert nur im experimentellen Modus (so dokumentiert).'), 3, '–'],
-						['button', t('_inline hebt die Mindesthöhe von 44 Pixeln nicht auf.'), 1, issue(11717)],
-						['input-text', t('Verlässt der Fokus das Feld über den Knopf im Feld, fehlt onBlur.'), 1, issue(12068)],
+					]}
+				/>
+			</section>
+
+			<section className="section" aria-labelledby="vu-begruendet">
+				<h2 id="vu-begruendet">{t('Begründet, kein Befund')}</h2>
+				<Tabelle
+					id="vu-begruendet"
+					kopf={[t('Komponente'), t('Verhalten'), t('Begründung'), t('Issue')]}
+					zeilen={[
+						[
+							'button',
+							t('_inline hebt die Mindesthöhe von 44 Pixeln nicht auf.'),
+							t(
+								'Bekannte, dokumentierte Einschränkung (KNOWN_ISSUES, dort bei kol-link-button als beabsichtigt). Die Prüfung zählt weiter als nicht bestanden.',
+							),
+							issue(11717),
+						],
+						[
+							'button, input-text, input-checkbox',
+							t('_syncValueBySelector wirkt nur im experimentellen Modus.'),
+							t('So dokumentiert; in 5.1.0-rc.1 ist die Eigenschaft intern und wird nicht mehr geprüft.'),
+							'–',
+						],
+						[
+							'input-text',
+							t('onBlur beim Verlassen über den Knopf im Feld.'),
+							t('Mit KoliBri PR 12097 behoben: onBlur kommt einmal, am ganzen Feld. Ausnahme: Ein Klick vom Knopf auf eine freie Fläche löst kein onBlur aus.'),
+							issue(12068),
+						],
 					]}
 				/>
 			</section>
@@ -142,7 +169,7 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 				<h2 id="vu-bekannt">{t('Bekannte Einschränkungen aus KoliBri develop')}</h2>
 				<p className="section-intro">
 					{t(
-						'KoliBri führt in KNOWN_ISSUES.de.md bekannte Einschränkungen durch Browser, Screenreader und Betriebssystem (Tag 5.1.0-rc.1, Commit a6409f6c82). Von den Fehlschlägen oben steht dort nur _inline (#11717), beschrieben für kol-link-button als beabsichtigt. Umgekehrt prüft unser Vergleich keine der Einschränkungen in der Tabelle, weil er nur in Chromium und ohne Screenreader läuft. Ein bestandener Test widerlegt sie also nicht.',
+						'KoliBri führt in KNOWN_ISSUES.de.md bekannte Einschränkungen durch Browser, Screenreader und Betriebssystem (Tag 5.1.0-rc.1, Commit a6409f6c82). Von den Fehlschlägen steht dort nur _inline (#11717), beschrieben für kol-link-button als beabsichtigt. Umgekehrt prüft unser Vergleich keine der Einschränkungen in der Tabelle, weil er nur in Chromium und ohne Screenreader läuft. Ein bestandener Test widerlegt sie also nicht.',
 					)}
 				</p>
 				<Tabelle

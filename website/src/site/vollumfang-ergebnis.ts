@@ -1,6 +1,6 @@
 /** Erzeugt von experiments/basis-vergleich/scripts/vollumfang-website.mjs, nicht von Hand ändern. */
 export const vollumfang = {
-	stand: '2026-12-30',
+	stand: '2026-12-31',
 	komponenten: 97,
 	hochrechnung: [
 		{
@@ -47,29 +47,29 @@ export const vollumfang = {
 	gemeinsam: [204, 119, 122, 127, 125],
 	bilanz: {
 		fink: {
-			alle: 180,
-			bestanden: 173,
+			alle: 177,
+			bestanden: 174,
 		},
 		kolibri: {
-			alle: 155,
-			bestanden: 148,
+			alle: 152,
+			bestanden: 149,
 		},
 		nachbauten: [
 			{
-				alle: 180,
+				alle: 177,
+				bestanden: 174,
+			},
+			{
+				alle: 177,
+				bestanden: 176,
+			},
+			{
+				alle: 177,
 				bestanden: 177,
 			},
 			{
-				alle: 180,
-				bestanden: 179,
-			},
-			{
-				alle: 180,
-				bestanden: 180,
-			},
-			{
-				alle: 180,
-				bestanden: 179,
+				alle: 177,
+				bestanden: 176,
 			},
 		],
 	},
@@ -153,15 +153,15 @@ export const vollumfang = {
 	pruefungen: [
 		{
 			id: 'input-text',
-			werte: ['30/33', '30/33', '33/33', '33/33', '33/33', '33/33'],
+			werte: ['31/32', '31/32', '32/32', '32/32', '32/32', '32/32'],
 		},
 		{
 			id: 'button',
-			werte: ['14/16', '14/16', '16/16', '15/16', '16/16', '16/16'],
+			werte: ['14/15', '14/15', '15/15', '14/15', '15/15', '15/15'],
 		},
 		{
 			id: 'input-checkbox',
-			werte: ['18/20', '18/20', '20/20', '20/20', '20/20', '20/20'],
+			werte: ['18/19', '18/19', '19/19', '19/19', '19/19', '19/19'],
 		},
 		{
 			id: 'combobox',
