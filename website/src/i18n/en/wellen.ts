@@ -25,8 +25,4 @@ export const wellen: Record<string, string> = {
 	'Noch offen:': 'Still open:',
 	'Der Fink-Aufschlag auf der vollen Seite wuchs von 43 auf 48 KB (28. → 30.12.), das Theme lädt vollständig, der Info-Knopf wird Teil des Feldnamens (#12065), und Angular prüft die Typen der KoliBri-Eingaben nicht. Die onBlur-Korrektur aus 5.1.0-rc.1 wurde in KoliBri zurückgenommen und wird mit dem nächsten Release neu geprüft.':
 		'Fink’s surcharge on the full page grew from 43 to 48 KB (28 → 30 Dec), the theme loads in full, the info button becomes part of the field name (#12065), and Angular does not type-check the inputs of the KoliBri wrappers. The onBlur fix in 5.1.0-rc.1 was reverted in KoliBri and will be re-tested with the next release.',
-	'Developer Experience': 'Developer experience',
-	'Fink in React, Vue und Angular: Hürden, Punkte und gemessene Werte je Version.':
-		'Fink in React, Vue and Angular: hurdles, points and measured values per version.',
-	'Report auf GitHub öffnen': 'Open report on GitHub (German)',
 };

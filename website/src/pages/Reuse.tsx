@@ -57,9 +57,7 @@ export function Reuse() {
 			<section className="section" aria-labelledby="reports">
 				<h2 id="reports">{t('Reports')}</h2>
 				<p className="section-intro">
-					{t(
-						'Der Basisvergleich vom 30.12.2026 (Fink 0.11.0, KoliBri 5.1.0-rc.1) und die Abdeckung der Vergleichsmatrix als eigene Seiten, dazu der Developer-Experience-Report.',
-					)}
+					{t('Der Basisvergleich vom 30.12.2026 (Fink 0.11.0, KoliBri 5.1.0-rc.1) und die Abdeckung der Vergleichsmatrix, als eigene Seiten.')}
 				</p>
 				<FinkGrid _min="17rem">
 					<article className="catalog-card" aria-labelledby="report-composition">
@@ -95,13 +93,6 @@ export function Reuse() {
 						<p>{t('Fink auf KoliBri gegen React Aria, Lion, Ark UI und Base UI: Aufwand, Auslieferung und Empfehlung aus dem Experiment.')}</p>
 						<a className="teaser-link" href="#/reuse/headless">
 							{t('Report öffnen')}
-						</a>
-					</article>
-					<article className="catalog-card" aria-labelledby="report-dx">
-						<h3 id="report-dx">{t('Developer Experience')}</h3>
-						<p>{t('Fink in React, Vue und Angular: Hürden, Punkte und gemessene Werte je Version.')}</p>
-						<a className="teaser-link" href="https://github.com/deleonio/component-library/blob/develop/docs/dx-report-frameworks.md">
-							{t('Report auf GitHub öffnen')}
 						</a>
 					</article>
 				</FinkGrid>
