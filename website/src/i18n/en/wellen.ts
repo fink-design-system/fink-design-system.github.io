@@ -17,8 +17,7 @@ export const wellen: Record<string, string> = {
 	'Theme und adopted-style-sheets': 'Theme and adopted-style-sheets',
 	'Theme-Chunk in Fink 0.4.0, gzip: Font Awesome nur auf Wunsch, gemeinsame Fragmente. Seit 0.6.0 parsen große Seiten 20 bis 38 % weniger Theme-CSS; die Ladezeit änderte das nicht.':
 		'Theme chunk in Fink 0.4.0, gzip: Font Awesome only on request, shared fragments. Since 0.6.0 large pages parse 20 to 38 % less theme CSS; load time did not change.',
-	'DX-Report, Verlauf 0.1 bis 0.6': 'DX report, history 0.1 to 0.6 (German)',
-	'DX-Report': 'DX report (German)',
+	'Quelle: DX-Report (intern)': 'Source: DX report (internal)',
 	'Verhalten und Barrierefreiheit': 'Behaviour and accessibility',
 	'Bestandene Prüfungen mit vollem Funktionsumfang, KoliBri 5.0.0 → 5.1.0-rc.1. Fink auf KoliBri: 165 → 173 von 180.':
 		'Checks passed at full scope, KoliBri 5.0.0 → 5.1.0-rc.1. Fink on KoliBri: 165 → 173 of 180.',
