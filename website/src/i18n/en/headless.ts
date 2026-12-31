@@ -457,8 +457,8 @@ export const headless: Record<string, string> = {
 	'Welche Basis trägt ein Design System wie Fink? KoliBri wird gegen React Aria, Lion, Ark UI und Base UI gestellt.':
 		'Which base carries a design system like Fink? KoliBri is compared with React Aria, Lion, Ark UI and Base UI.',
 	'Ergebnis mit vollem Funktionsumfang': 'Result with the full feature set',
-	'{{anzahl}} Komponenten sind auf React Aria, Lion, Ark UI und Base UI mit dem Funktionsumfang von KoliBri 5.1.0-rc.1 und Fink 0.11.0 nachgebaut, je Basis mit denselben Prüfungen in drei Läufen. Messstand {{stand}}. Die frühere Stichprobe mit Teilumfang steht eingeklappt am Ende.':
-		'{{anzahl}} components are rebuilt on React Aria, Lion, Ark UI and Base UI with the feature set of KoliBri 5.1.0-rc.1 and Fink 0.11.0, with the same checks on every base in three runs. Measured {{stand}}. The earlier sample with a partial feature set is collapsed at the end.',
+	'{{anzahl}} Komponenten sind auf React Aria, Lion, Ark UI und Base UI mit dem Funktionsumfang von KoliBri 5.1.0-rc.2 und Fink 0.12.0 nachgebaut, je Basis mit denselben Prüfungen in drei Läufen. Messstand {{stand}}. Die frühere Stichprobe mit Teilumfang steht eingeklappt am Ende.':
+		'{{anzahl}} components are rebuilt on React Aria, Lion, Ark UI and Base UI with the feature set of KoliBri 5.1.0-rc.2 and Fink 0.12.0, with the same checks on every base in three runs. Measured {{stand}}. The earlier sample with a partial feature set is collapsed at the end.',
 	Nachgebaut: 'Rebuilt',
 	'{{anzahl}} Komponenten × 4 Basen': '{{anzahl}} components × 4 bases',
 	'Eigene Zeilen für 97, Headless (geschätzt)': 'Own lines for 97, headless (estimated)',
@@ -473,8 +473,8 @@ export const headless: Record<string, string> = {
 	Befund: 'Finding',
 	Prüfungen: 'Checks',
 	'Wo KoliBri und Fink durchfallen': 'Where KoliBri and Fink fail',
-	'KoliBri ohne Fink besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}. Fink scheitert an denselben Prüfungen wie KoliBri. Alle Fehlschläge treten in allen drei Läufen auf.':
-		'KoliBri without Fink passes {{kb}} of {{ka}} checks, Fink {{fb}} of {{fa}}. Fink fails the same checks as KoliBri. All failures occur in all three runs.',
+	'KoliBri ohne Fink besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}. Fink scheitert an denselben Prüfungen wie KoliBri, dazu einmal in drei Läufen an der Tag-Eingabe (30 Wiederholungen danach bestanden).':
+		'KoliBri without Fink passes {{kb}} of {{ka}} checks, Fink {{fb}} of {{fa}}. Fink fails the same checks as KoliBri, plus the tag input once in three runs (30 repetitions passed afterwards).',
 	'Der Info-Knopf wird Teil des Feldnamens, etwa „Vorname Info“, weil er im label-Element liegt.':
 		'The info button becomes part of the field name, for example “Vorname Info”, because it sits inside the label element.',
 	'Wird _hideLabel nachträglich gesetzt, erscheint kein Tooltip.': 'When _hideLabel is set after the first render, no tooltip appears.',
@@ -503,8 +503,8 @@ export const headless: Record<string, string> = {
 	'So dokumentiert; in 5.1.0-rc.1 ist die Eigenschaft intern und wird nicht mehr geprüft.':
 		'Documented that way; in 5.1.0-rc.1 the property is internal and no longer checked.',
 	'onBlur beim Verlassen über den Knopf im Feld.': 'onBlur when leaving the field via the button inside it.',
-	'Mit KoliBri PR 12097 behoben: onBlur kommt einmal, am ganzen Feld. Ausnahme: Ein Klick vom Knopf auf eine freie Fläche löst kein onBlur aus.':
-		'Fixed by KoliBri PR 12097: onBlur fires once, for the whole field. Exception: clicking from the button onto empty space fires no onBlur.',
+	'Mit 5.1.0-rc.2 (KoliBri PR 12137) in allen drei Läufen bestanden: onBlur kommt einmal, am ganzen Feld.':
+		'Passes in all three runs with 5.1.0-rc.2 (KoliBri PR 12137): onBlur fires once, for the whole field.',
 	'Befunde und Abweichungen': 'Findings and deviations',
 	'Headless: React Aria besteht bei der Tabelle {{tabelle}} Prüfungen. Es führt sie als Raster, Pfeiltasten wandern über Zeilen statt zwischen den Auswahlfeldern; das scheitert in jedem Lauf. Die Prüfungen zum Blättern und zur Auswahl schwanken zwischen den Läufen. Base UI springt in der Combobox mit Pos1 und Ende nicht in der Liste. Bei Lion kommen name und value des Knopfs beim Absenden nicht im Formular an. Lion, Ark UI und Base UI haben keinen Tabellen-Baustein.':
 		'Headless: React Aria passes {{tabelle}} table checks. It treats the table as a grid, so arrow keys move across rows instead of between the checkboxes; that fails in every run. The paging and selection checks vary between runs. Base UI’s combobox does not jump within the list with Home and End. With Lion, the button’s name and value do not reach the form on submit. Lion, Ark UI and Base UI have no table building block.',
@@ -653,4 +653,33 @@ export const headless: Record<string, string> = {
 	'Reportseite mit veralteten, von Hand kopierten Zahlen.': 'Report page with outdated, hand-copied numbers.',
 	'{{titel}}: gelöst ({{anzahl}})': '{{titel}}: resolved ({{anzahl}})',
 	'{{titel}}, gelöst': '{{titel}}, resolved',
+	'type submit ruft onClick auf.': 'type submit calls onClick.',
+	'onChange kommt erst beim Verlassen des Felds, auch nach dem Löschknopf.': 'onChange arrives only when the field is left, also after the clear button.',
+	'type search: Nach dem Löschknopf kommt kein change.': 'type search: no change after the clear button.',
+	'Seit 5.1.0-rc.2 verhält sich der Host wie ein natives Element, und ein nativer Absende-Knopf meldet den Klick. Die Prüfung erwartet das alte Verhalten und zählt als nicht bestanden.':
+		'Since 5.1.0-rc.2 the host behaves like a native element, and a native submit button reports the click. The check expects the old behaviour and counts as failed.',
+	'Wie beim nativen Feld: Solange der Fokus im Baustein bleibt, hält KoliBri change zurück. Zwei Prüfungen erwarten es sofort und zählen als nicht bestanden.':
+		'Like the native field: while focus stays inside the component, KoliBri holds change back. Two checks expect it immediately and count as failed.',
+	'Wie beim nativen Suchfeld: Der Wert ist wieder der zuletzt gemeldete. Die Prüfung erwartet ein change und zählt als nicht bestanden.':
+		'Like the native search field: the value is back to the last reported one. The check expects a change event and counts as failed.',
+	'Ein Tastendruck kommt bei Capture-Listenern über dem Host als zwei input-Events an.':
+		'Every keystroke reaches capture listeners above the host as two input events.',
+	'Mit 5.1.0-rc.2 gemessen: zwei Events im Capture, eines am Host, nativ eines.':
+		'Measured with 5.1.0-rc.2: two events in capture, one on the host, one natively.',
+	'Events am Host sind keine CustomEvent mehr, sondern haben den nativen Typ.': 'Events on the host are no longer CustomEvent but have the native type.',
+	'Beabsichtigter Breaking Change (KoliBri PR 12137). Fink 0.11.0 übernahm damit keine Werte mehr; 0.12.0 ist angepasst.':
+		'Intended breaking change (KoliBri PR 12137). Fink 0.11.0 no longer picked up values with it; 0.12.0 is adapted.',
+	'Wie beim nativen Feld: change erst, wenn der Fokus den Baustein verlässt.': 'Like the native field: change only when focus leaves the component.',
+	'Wie beim nativen Suchfeld: Der Wert ist wieder der zuletzt gemeldete.': 'Like the native search field: the value is back to the last reported one.',
+	'Alle Felder': 'All fields',
+	'Auch mit 5.1.0-rc.2 heißt das Feld „Vorname Info“.': 'With 5.1.0-rc.2 the field is still named “Vorname Info”.',
+	'Seit KoliBri 5.1.0-rc.2 (PR 12137) in allen drei Läufen bestanden.': 'Passes in all three runs since KoliBri 5.1.0-rc.2 (PR 12137).',
+	'Seit Fink 0.11.0 bestanden. Mit 0.12.0 ein Ausreißer in drei Läufen, 30 Wiederholungen danach bestanden.':
+		'Passes since Fink 0.11.0. One outlier in three runs with 0.12.0, 30 repetitions passed afterwards.',
+	'Fink 0.12.0 nutzt weiter den Loader.': 'Fink 0.12.0 still uses the loader.',
+	'Gewachsen: 43 → 48 → 52 KB auf der vollen Seite (28.12. → 30.12. → 31.12.).': 'Grown: 43 → 48 → 52 KB on the full page (28.12. → 30.12. → 31.12.).',
+	'Auch 5.1.0-rc.2 hat keinen Kalender-Baustein.': '5.1.0-rc.2 has no calendar component either.',
+	'Auch in 5.1.0-rc.2 ist keiner davon.': 'None of them is in 5.1.0-rc.2 either.',
+	'Beide Eigenschaften fehlen auch in 5.1.0-rc.2.': 'Both features are still missing in 5.1.0-rc.2.',
+	'Seit 5.1.0-rc.1 62-mal 0,5 s; rc.2 ändert daran nichts.': '0.5 s 62 times since 5.1.0-rc.1; rc.2 does not change that.',
 };

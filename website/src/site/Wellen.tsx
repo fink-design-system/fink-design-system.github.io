@@ -6,11 +6,11 @@ const DX_REPORT = 'https://github.com/deleonio/component-library/blob/develop/do
 const wellen = [
 	{
 		id: 'generation',
-		zeit: 'KoliBri 4.5.0 → 5.1.0-rc.1',
+		zeit: 'KoliBri 4.5.0 → 5.1.0-rc.2',
 		titel: 'Schlanke Generation',
 		von: '1.937',
-		nach: '119 KB',
-		was: 'Kern, Default-Theme und ein Badge, gzip. JS-Speicher bei 450 Elementen: 50,4 → 6,2 MB. Die Renderzeit blieb gleich; 4.0.3 lag bei 147 KB.',
+		nach: '120 KB',
+		was: 'Kern, Default-Theme und ein Badge, gzip. JS-Speicher bei 450 Elementen: 50,4 → 6,3 MB. Beim Rendern ist 4.5.0 schneller (284 gegen 327 ms); 4.0.3 lag bei 147 KB.',
 		beleg: { text: 'Performance-Report', href: '#/reuse/performance' },
 	},
 	{
@@ -24,11 +24,11 @@ const wellen = [
 	},
 	{
 		id: 'frameworks',
-		zeit: '12.–30.12.2026',
+		zeit: '12.–31.12.2026',
 		titel: 'React, Vue und Angular',
 		von: '10 / 11 / 10',
 		nach: '17 / 16 / 15',
-		was: 'Developer-Experience-Punkte von 24 (React / Vue / Angular), Fink 0.1.12 bis 0.11.0: Formulare ohne Eigencode, Server-Rendering für React. Angular verlor zuletzt 1 Punkt durch eine strengere Prüfung.',
+		was: 'Developer-Experience-Punkte von 24 (React / Vue / Angular), Fink 0.1.12 bis 0.12.0: Formulare ohne Eigencode, Server-Rendering für React. Angular verlor mit 0.11.0 einen Punkt durch eine strengere Prüfung; 0.12.0 ändert daran nichts.',
 		beleg: { text: 'DX-Report', href: DX_REPORT },
 	},
 	{
@@ -46,7 +46,7 @@ const wellen = [
 		titel: 'Verhalten und Barrierefreiheit',
 		von: '141',
 		nach: '148 / 155',
-		was: 'Bestandene Prüfungen mit vollem Funktionsumfang, KoliBri 5.0.0 → 5.1.0-rc.1. Fink auf KoliBri: 165 → 173 von 180.',
+		was: 'Bestandene Prüfungen mit vollem Funktionsumfang, KoliBri 5.0.0 → 5.1.0-rc.1. Fink auf KoliBri: 165 → 173 von 180. Mit 5.1.0-rc.2 sind es 145 von 152 und 169 von 177, weil vier Prüfungen noch das alte Ereignisverhalten erwarten.',
 		beleg: { text: 'Alle Findings im Verlauf', href: '#/reuse/headless' },
 	},
 ];
@@ -78,7 +78,7 @@ export function Wellen() {
 			<p className="small">
 				<strong>{t('Noch offen:')}</strong>{' '}
 				{t(
-					'Der Fink-Aufschlag auf der vollen Seite wuchs von 43 auf 48 KB (28. → 30.12.), das Theme lädt vollständig, der Info-Knopf wird Teil des Feldnamens (#12065), und Angular prüft die Typen der KoliBri-Eingaben nicht. Die onBlur-Korrektur aus 5.1.0-rc.1 wurde in KoliBri zurückgenommen und wird mit dem nächsten Release neu geprüft.',
+					'Der Fink-Aufschlag auf der vollen Seite wuchs von 43 auf 52 KB (28. → 31.12.), das Theme lädt vollständig, der Info-Knopf wird Teil des Feldnamens (#12065), ein Tastendruck kommt bei Capture-Listenern als zwei input-Events an, und Angular prüft die Typen der KoliBri-Eingaben nicht. Der onBlur-Befund (#12068) ist mit 5.1.0-rc.2 gelöst.',
 				)}
 			</p>
 		</section>

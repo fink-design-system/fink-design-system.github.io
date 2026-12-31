@@ -15,7 +15,7 @@ const e = headlessErgebnis;
 /** Fink- und KoliBri-Fassung des Messstands, aus den erzeugten Daten (z. B. „0.10.1“ und „5.0.0“). */
 const finkVersion = e.finkTag.replace(/^v/, '');
 const kolibriVersion = e.versionen.fink.match(/KoliBri ([^)]+)\)/)?.[1] ?? '';
-/** Default-Theme allein, gzip: Probe probe/h-theme-default.ts mit probe/statisch.cjs (Vite 7.3.8), KoliBri 5.1.0-rc.1, 30.12.2026. */
+/** Default-Theme allein, gzip: Probe probe/h-theme-default.ts mit probe/statisch.cjs (Vite 7.3.8), KoliBri 5.1.0-rc.2, 31.12.2026. */
 const THEME_KB = 61;
 
 const VARIANTEN = [

@@ -27,7 +27,7 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 		<>
 			<p className="section-intro">
 				{t(
-					'{{anzahl}} Komponenten sind auf React Aria, Lion, Ark UI und Base UI mit dem Funktionsumfang von KoliBri 5.1.0-rc.1 und Fink 0.11.0 nachgebaut, je Basis mit denselben Prüfungen in drei Läufen. Messstand {{stand}}. Die frühere Stichprobe mit Teilumfang steht eingeklappt am Ende.',
+					'{{anzahl}} Komponenten sind auf React Aria, Lion, Ark UI und Base UI mit dem Funktionsumfang von KoliBri 5.1.0-rc.2 und Fink 0.12.0 nachgebaut, je Basis mit denselben Prüfungen in drei Läufen. Messstand {{stand}}. Die frühere Stichprobe mit Teilumfang steht eingeklappt am Ende.',
 					{ anzahl, stand: v.stand },
 				)}
 			</p>
@@ -122,7 +122,7 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 				<h2 id="vu-fehler">{t('Wo KoliBri und Fink durchfallen')}</h2>
 				<p className="section-intro">
 					{t(
-						'KoliBri ohne Fink besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}. Fink scheitert an denselben Prüfungen wie KoliBri. Alle Fehlschläge treten in allen drei Läufen auf.',
+						'KoliBri ohne Fink besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}. Fink scheitert an denselben Prüfungen wie KoliBri, dazu einmal in drei Läufen an der Tag-Eingabe (30 Wiederholungen danach bestanden).',
 						{ kb: v.bilanz.kolibri.bestanden, ka: v.bilanz.kolibri.alle, fb: v.bilanz.fink.bestanden, fa: v.bilanz.fink.alle },
 					)}
 				</p>
@@ -158,8 +158,30 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 						[
 							'input-text',
 							t('onBlur beim Verlassen über den Knopf im Feld.'),
-							t('Mit KoliBri PR 12097 behoben: onBlur kommt einmal, am ganzen Feld. Ausnahme: Ein Klick vom Knopf auf eine freie Fläche löst kein onBlur aus.'),
+							t('Mit 5.1.0-rc.2 (KoliBri PR 12137) in allen drei Läufen bestanden: onBlur kommt einmal, am ganzen Feld.'),
 							issue(12068),
+						],
+						[
+							'button',
+							t('type submit ruft onClick auf.'),
+							t(
+								'Seit 5.1.0-rc.2 verhält sich der Host wie ein natives Element, und ein nativer Absende-Knopf meldet den Klick. Die Prüfung erwartet das alte Verhalten und zählt als nicht bestanden.',
+							),
+							'–',
+						],
+						[
+							'combobox',
+							t('onChange kommt erst beim Verlassen des Felds, auch nach dem Löschknopf.'),
+							t(
+								'Wie beim nativen Feld: Solange der Fokus im Baustein bleibt, hält KoliBri change zurück. Zwei Prüfungen erwarten es sofort und zählen als nicht bestanden.',
+							),
+							'–',
+						],
+						[
+							'input-text',
+							t('type search: Nach dem Löschknopf kommt kein change.'),
+							t('Wie beim nativen Suchfeld: Der Wert ist wieder der zuletzt gemeldete. Die Prüfung erwartet ein change und zählt als nicht bestanden.'),
+							'–',
 						],
 					]}
 				/>

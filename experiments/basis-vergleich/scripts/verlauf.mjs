@@ -161,6 +161,7 @@ const VEROEFFENTLICHT = {
 	'4.8.0': '2026-12-23',
 	'5.0.0': '2026-12-24',
 	'5.1.0-rc.1': '2026-12-30',
+	'5.1.0-rc.2': '2026-12-31',
 };
 const datumKurz = (version) => (VEROEFFENTLICHT[version] ? new Date(VEROEFFENTLICHT[version]).toLocaleDateString('de-DE', { month: 'short', year: 'numeric' }) : '');
 
