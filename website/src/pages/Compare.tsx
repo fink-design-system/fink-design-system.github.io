@@ -3,6 +3,7 @@ import { Fragment, useMemo, useState } from 'react';
 import { findEntry } from '../catalog';
 import { benchmark, coverageOf, systems, type Coverage } from '../catalog/benchmark';
 import { t } from '../i18n';
+import { DocTable } from '../site/DocTable';
 
 const TIERS = [
 	{ tier: 1, id: 'tier-1', title: 'Stufe 1: Grundbausteine', intro: 'Komponenten, die in fast jeder Anwendung vorkommen.' },
@@ -16,6 +17,25 @@ const COVERAGE: Record<Coverage, { label: string; tone: 'success' | 'brand' | 'w
 	partial: { label: 'teilweise', tone: 'warning' },
 	missing: { label: 'fehlt', tone: 'neutral' },
 };
+
+/** Abdeckung je früherem Messstand (aus der Git-Historie von benchmark.ts); je Nachmessung eine Zeile anhängen. */
+const messstaende = [
+	{ datum: '28.11.2026', fink: '0.1.1', kolibri: '5.0.0-beta.3', direkt: '32', ergaenzt: '41', teilweise: '2', fehlt: '3' },
+	{ datum: '06.12.2026', fink: '0.1.6', kolibri: '5.0.0-beta.3', direkt: '31', ergaenzt: '41', teilweise: '2', fehlt: '4' },
+	{ datum: '21.12.2026', fink: '0.9.2', kolibri: '5.0.0-rc.0', direkt: '31', ergaenzt: '41', teilweise: '2', fehlt: '4' },
+	{ datum: '28.12.2026', fink: '0.10.1', kolibri: '5.0.0', direkt: '31', ergaenzt: '41', teilweise: '2', fehlt: '4' },
+	{ datum: '31.12.2026', fink: '0.11.0', kolibri: '5.1.0-rc.1', direkt: '31', ergaenzt: '41', teilweise: '2', fehlt: '4' },
+];
+
+/** Alle Lücken, die je ein Messstand gezeigt hat; geschlossene bleiben mit neuem Stand stehen. */
+const luecken = [
+	{ name: 'Tooltip', seit: '28.11.2026', art: 'teilweise' },
+	{ name: 'Diagramme', seit: '28.11.2026', art: 'teilweise' },
+	{ name: 'Kaskadenauswahl', seit: '28.11.2026', art: 'fehlt' },
+	{ name: 'Erwähnungen', seit: '28.11.2026', art: 'fehlt' },
+	{ name: 'QR-Code', seit: '28.11.2026', art: 'fehlt' },
+	{ name: 'Snackbar / Toast', seit: '06.12.2026', art: 'fehlt' },
+];
 
 /** Vergleich der Komponentenabdeckung mit MUI, Vuetify, Material 3, Carbon und Ant Design. */
 export function Compare() {
@@ -64,6 +84,8 @@ export function Compare() {
 					},
 				)}
 			</p>
+
+			<p className="small muted compare-note">{t('Stand 31.12.2026: Fink 0.11.0, KoliBri 5.1.0-rc.1.')}</p>
 
 			<div className="compare-layout">
 				<div className="compare-main">
@@ -142,6 +164,33 @@ export function Compare() {
 					<FinkToc _sticky _items={TIERS.map((tier) => ({ id: tier.id, label: t(tier.title) }))} />
 				</aside>
 			</div>
+
+			<section className="section" aria-labelledby="verlauf">
+				<h2 id="verlauf">{t('Verlauf')}</h2>
+				<DocTable
+					label={t('Abdeckung je Messstand')}
+					columns={[
+						{ key: 'datum', label: t('Messstand') },
+						{ key: 'fink', label: 'Fink' },
+						{ key: 'kolibri', label: 'KoliBri' },
+						{ key: 'direkt', label: t('Direkt aus KoliBri') },
+						{ key: 'ergaenzt', label: t('Von Fink ergänzt') },
+						{ key: 'teilweise', label: t('teilweise') },
+						{ key: 'fehlt', label: t('fehlt') },
+					]}
+					rows={messstaende}
+				/>
+				<DocTable
+					label={t('Lücken mit Stand')}
+					columns={[
+						{ key: 'name', label: t('Komponente') },
+						{ key: 'seit', label: t('Seit') },
+						{ key: 'art', label: t('Art') },
+						{ key: 'stand', label: t('Stand am 31.12.2026') },
+					]}
+					rows={luecken.map((l) => ({ name: t(l.name), seit: l.seit, art: t(l.art), stand: t('offen') }))}
+				/>
+			</section>
 
 			<section className="section" aria-labelledby="method">
 				<h2 id="method">{t('Methode')}</h2>

@@ -358,4 +358,14 @@ export const site3: Record<string, string> = {
 	'Detailansicht neben der Liste. Ziehen Sie die Trennlinie oder nutzen Sie die Pfeiltasten.':
 		'Detail view next to the list. Drag the divider or use the arrow keys.',
 	'Listenbreite: {{size}} %': 'List width: {{size}}%',
+	'Mapping im Verlauf': 'Mapping over time',
+	'Mapping je Messstand': 'Mapping per measurement',
+	'KoliBri 1:1': 'KoliBri 1:1',
+	'Eigene Fink-Komponenten': 'Own Fink components',
+	'Stand 31.12.2026: Fink 0.11.0, KoliBri 5.1.0-rc.1.': 'As of 31 December 2026: Fink 0.11.0, KoliBri 5.1.0-rc.1.',
+	'Abdeckung je Messstand': 'Coverage per measurement',
+	'Direkt aus KoliBri': 'Directly from KoliBri',
+	'Von Fink ergänzt': 'Added by Fink',
+	'Lücken mit Stand': 'Gaps and their status',
+	'Stand am 31.12.2026': 'Status on 31 December 2026',
 };

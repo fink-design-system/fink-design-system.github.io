@@ -2,7 +2,7 @@ import { FinkPageHeader } from '@fink-ui/react';
 import { t } from '../i18n';
 import { DocTable } from '../site/DocTable';
 
-/** Die 1:1-Komponenten nach Gruppen, Stand Fink 0.10.1 mit KoliBri 5.0.0 (docs/components-mapping.md, gegen die installierte KoliBri-Version geprüft); bei einem neuen Mapping-Stand hier nachziehen. */
+/** Die 1:1-Komponenten nach Gruppen, Stand Fink 0.11.0 mit KoliBri 5.1.0-rc.1 (docs/components-mapping.md, gegen die installierte KoliBri-Version geprüft); bei einem neuen Mapping-Stand hier nachziehen. */
 const kolibriGroups = [
 	{ group: 'Aktionen', tags: 'fink-button, fink-button-link, fink-link, fink-link-button, fink-split-button, fink-popover-button, fink-toolbar' },
 	{
@@ -18,9 +18,9 @@ const kolibriGroups = [
 	{ group: 'Überlagerungen', tags: 'fink-dialog, fink-drawer, fink-modal (veraltet)' },
 ] as const;
 
-/** Umstiegstabelle nach docs/migration.md, Pakete und Theme-Anmeldung auf Fink 0.10.1 nachgezogen. */
+/** Umstiegstabelle nach docs/migration.md, Pakete und Theme-Anmeldung auf Fink 0.11.0 nachgezogen. */
 const vorherNachher = [
-	{ vorher: 'KoliBri 4.7.0-rc.1', nachher: 'KoliBri 5.0.0' },
+	{ vorher: 'KoliBri 4.7.0-rc.1', nachher: 'KoliBri 5.1.0-rc.1' },
 	{ vorher: 'KoliBri-Elemente kol-* (<kol-button>)', nachher: 'alle Elemente fink-* (<fink-button>)' },
 	{ vorher: 'React KolButton', nachher: 'React, Vue und Angular FinkButton' },
 	{
@@ -40,6 +40,12 @@ const vorherNachher = [
 	},
 ] as const;
 
+/** Frühere Messstände bleiben stehen; je Nachmessung eine Zeile anhängen. */
+const messstaende = [
+	{ datum: '28.12.2026', fink: '0.10.1', kolibri: '5.0.0', eins: '50', eigene: '47' },
+	{ datum: '31.12.2026', fink: '0.11.0', kolibri: '5.1.0-rc.1', eins: '50', eigene: '47' },
+];
+
 /** Report „Migration & Mapping“: das Lösungskonzept hinter der Zusammensetzung. */
 export function ReuseMigration() {
 	return (
@@ -50,7 +56,7 @@ export function ReuseMigration() {
 			<FinkPageHeader
 				_heading={t('Migration & Mapping')}
 				_description={t(
-					'Das Lösungskonzept hinter der Zusammensetzung: Was KoliBri erfüllt, bleibt 1:1 KoliBri und wird nur unter dem Präfix fink- registriert – Anwendungen sehen nie kol-*. Eigene Komponenten entstehen nur für echte Lücken. Stand 28.12.2026: Fink 0.10.1, KoliBri 5.0.0.',
+					'Das Lösungskonzept hinter der Zusammensetzung: Was KoliBri erfüllt, bleibt 1:1 KoliBri und wird nur unter dem Präfix fink- registriert – Anwendungen sehen nie kol-*. Eigene Komponenten entstehen nur für echte Lücken. Stand 31.12.2026: Fink 0.11.0, KoliBri 5.1.0-rc.1.',
 				)}
 			/>
 
@@ -80,7 +86,7 @@ export function ReuseMigration() {
 				</ul>
 				<p className="section-intro">
 					{t(
-						'Stand des Mappings (Fink 0.10.1, KoliBri 5.0.0): 50 Komponenten 1:1 unter dem Fink-Präfix, dazu 47 eigene Fink-Komponenten (Kompositionen, Muster-Bausteine, Layout-Primitive). Die Live-Zählung mit Nutzung aller Komponenten steht auf der Übersichtsseite.',
+						'Stand des Mappings (Fink 0.11.0, KoliBri 5.1.0-rc.1): 50 Komponenten 1:1 unter dem Fink-Präfix, dazu 47 eigene Fink-Komponenten (Kompositionen, Muster-Bausteine, Layout-Primitive). Die Live-Zählung mit Nutzung aller Komponenten steht auf der Übersichtsseite.',
 					)}
 				</p>
 			</section>
@@ -115,6 +121,21 @@ export function ReuseMigration() {
 						'Unverändert bleiben Props (_label, _on), Events der eigenen Komponenten (finkTaskSelect), CSS-Klassen im Shadow DOM (.kol-button), die KoliBri-Hooks (--kolibri-*, --kol-surface) und die Übersetzungsschlüssel.',
 					)}
 				</p>
+			</section>
+
+			<section className="section" aria-labelledby="migration-history">
+				<h2 id="migration-history">{t('Mapping im Verlauf')}</h2>
+				<DocTable
+					label={t('Mapping je Messstand')}
+					columns={[
+						{ key: 'datum', label: t('Messstand') },
+						{ key: 'fink', label: 'Fink' },
+						{ key: 'kolibri', label: 'KoliBri' },
+						{ key: 'eins', label: t('KoliBri 1:1') },
+						{ key: 'eigene', label: t('Eigene Fink-Komponenten') },
+					]}
+					rows={messstaende}
+				/>
 			</section>
 
 			<section className="section" aria-labelledby="migration-steps">
