@@ -589,7 +589,7 @@ export const headless: Record<string, string> = {
 	'Seit Fink 0.11.0 in allen drei Läufen bestanden.': 'Passes in all three runs since Fink 0.11.0.',
 	'Aufklappknopf ohne zugänglichen Namen.': 'Expand button without an accessible name.',
 	'Laut Erkenntnissen in KoliBri 4.6.0 behoben.': 'Fixed in KoliBri 4.6.0 according to the findings notes.',
-	'filename-text und action-running enden auf „...“.': 'filename-text and action-running end in “...”.',
+	'filename-text und action-running enden auf drei Punkte.': 'filename-text and action-running end in three dots.',
 	'Laut Erkenntnissen in 4.7.0-rc.1 behoben.': 'Fixed in 4.7.0-rc.1 according to the findings notes.',
 	'register({ translations }) ersetzte alle Standardtexte.': 'register({ translations }) replaced all default texts.',
 	'Der Dateiname wird mit Auslassungspunkten gekürzt.': 'The file name is cut off with an ellipsis.',

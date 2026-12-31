@@ -25,7 +25,7 @@ export function FindingsVerlauf({ Tabelle }: { Tabelle: Tab }) {
 					},
 				)}
 			</p>
-			<h3>{t('Kennzahlen je Messlauf')}</h3>
+			<h3 id="verlauf-laeufe">{t('Kennzahlen je Messlauf')}</h3>
 			<Tabelle
 				id="verlauf-laeufe"
 				kopf={[t('Messlauf'), 'KoliBri', t('Stichprobe, alle Basen'), t('Voller Umfang, KoliBri'), t('Voller Umfang, Fink'), t('Volle Seite, KB gzip')]}
@@ -34,7 +34,7 @@ export function FindingsVerlauf({ Tabelle }: { Tabelle: Tab }) {
 			<p className="small muted">{t('Am 31.12. wurde der Prüfumfang um die drei Prüfungen zu _syncValueBySelector verkleinert.')}</p>
 			{findingGruppen.map((g) => (
 				<div key={g.id}>
-					<h3>{t(g.titel)}</h3>
+					<h3 id={`verlauf-${g.id}`}>{t(g.titel)}</h3>
 					<Tabelle
 						id={`verlauf-${g.id}`}
 						kopf={[t('Komponente'), t('Befund'), t('Seit'), t('Stand'), t('Nachweis'), t('Issue')]}

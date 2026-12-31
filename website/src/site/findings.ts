@@ -115,7 +115,7 @@ export const findingGruppen: { id: string; titel: string; eintraege: Finding[] }
 			},
 			{
 				wo: 'Standardtexte',
-				finding: 'filename-text und action-running enden auf „...“.',
+				finding: 'filename-text und action-running enden auf drei Punkte.',
 				seit: '11/2026',
 				stand: 'gelöst',
 				nachweis: 'Laut Erkenntnissen in 4.7.0-rc.1 behoben.',
