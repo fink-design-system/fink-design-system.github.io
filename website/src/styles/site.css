@@ -1757,10 +1757,23 @@ h6,
 
 /* DX-Report-Seite: der gerenderte Markdown-Report (redaktionelle Fassung; das Rohdokument liegt im Library-Repo).
    Farben mit light-dark(): die Seite folgt dem Farbschema-Schalter der Website. */
+.dx-report-toc {
+	line-height: 1.6;
+}
+
+.dx-report-toc a {
+	margin-right: 0.35rem;
+	white-space: nowrap;
+}
+
 .dx-report {
 	line-height: 1.55;
 	margin: 0 auto;
 	max-width: 72rem;
+}
+
+.dx-report h2 {
+	scroll-margin-top: 5rem;
 }
 
 .dx-report-meta {

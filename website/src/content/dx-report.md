@@ -1,14 +1,12 @@
-# DX-Report — wie gut nutzt Fink KoliBri in React, Vue und Angular?
-
 **Stand 01.01.2027 · Fink 0.12.1 · KoliBri 5.1.0-rc.2 · React 19.3.1 · Vue 3.5.47 · Angular 22.3.2 · Report-Version 4.7**
 
 ## Das Ergebnis in fünf Sätzen
 
-1. **Fink-Komponenten lassen sich in allen drei Frameworks so binden wie native** — Formulare ohne Rezept: React Hook Form `register`, Vue `v-model` und Angular `ngModel`/`formControl` funktionieren direkt; App-Code für Ereignisse folgt dem Framework-Idiom (`onClick`, `@click`, `(click)`).
-2. **Auf der Bewertungsskala des Reports erreichen die Adapter 16–17 von 24 Punkten** (React 17, Vue und Angular 16) — gegen 22 Punkte für hypothetische framework-eigene Komponenten. Der Abstand ist **1,29× (React) bzw. 1,38× (Vue/Angular)**.
-3. **Für Fachverfahren hinter einer Anmeldung — der typische Fink-Einsatz — schrumpft der Abstand auf 1,15–1,21×**, weil dort Server-Rendering keine Rolle spielt und Barrierefreiheit doppelt zählt.
-4. **Der verbleibende Abstand ist Architektur, nicht Faulheit:** Server-Rendering nur für React, die Grundlast von KoliBri und Theme (≈ 250 KB gzip), Shadow DOM in Unit-Tests und Styling, die `_`-API.
-5. **Empfehlung: Adapter behalten.** Framework-eigene Komponenten hießen 291 statt 47 Implementierungen, dreifache A11y-Prüfung und keine KoliBri-Verbesserungen mehr — sie lohnen nur, wenn eine Anwendung Server-Rendering, SEO und ein hartes Ladebudget zugleich braucht.
+1. Fink-Komponenten lassen sich in allen drei Frameworks **so binden wie native** — Formulare ohne Rezept: React Hook Form `register`, Vue `v-model` und Angular `ngModel`/`formControl` funktionieren direkt; App-Code für Ereignisse folgt dem Framework-Idiom (`onClick`, `@click`, `(click)`).
+2. Auf der Bewertungsskala des Reports erreichen die Adapter **16–17 von 24 Punkten** (React 17, Vue und Angular 16) — gegen 22 Punkte für hypothetische framework-eigene Komponenten. Der Abstand ist 1,29× (React) bzw. 1,38× (Vue/Angular).
+3. Für Fachverfahren hinter einer Anmeldung — der typische Fink-Einsatz — schrumpft der Abstand auf **1,15–1,21×**, weil dort Server-Rendering keine Rolle spielt und Barrierefreiheit doppelt zählt.
+4. Der verbleibende Abstand ist **Architektur, nicht Faulheit**: Server-Rendering nur für React, die Grundlast von KoliBri und Theme (≈ 250 KB gzip), Shadow DOM in Unit-Tests und Styling, die `_`-API.
+5. Empfehlung: **Adapter behalten.** Framework-eigene Komponenten hießen 291 statt 47 Implementierungen, dreifache A11y-Prüfung und keine KoliBri-Verbesserungen mehr — sie lohnen nur, wenn eine Anwendung Server-Rendering, SEO und ein hartes Ladebudget zugleich braucht.
 
 ## Welcher Weg für wen?
 
