@@ -252,3 +252,17 @@ die heading-propsConfig ist zu klein, als dass der Seed dort trägt. Im Gesamt-9
 
 **Offen:** heading-Rest-Bisect (Basis-Klassen-Lifecycle), Form-Field-Layout-Ursache, FA-PR #12141 (Review),
 Listener-Issue-Entwurf (Anlage auf Freigabe), ReusePerformance.tsx-Doku-Fix.
+
+### Stufe 3: Layout-Ursache — CSS-Menge entkräftet (02.01.2027)
+
+`scripts/stylesheet-zaehlung.mjs` zählt je Element (input-text und heading, Pi 5): adoptedStyleSheets
+**3 je Element in beiden Versionen**, CSS-Regeln **3.281,5 gegen 3.289 (+0,2 %)**, CSS-Bytes je Element
+401 KB gegen 333 KB (−17 %: rc.2 liefert die komprimierte Ausgabe, #11804). Der Form-Field-Layout-Anstieg
+(100 → 128 ms im gemischten Block) erklärt sich aus **keinem** messbaren CSS-Merkmal — die Kandidaten
+Regel-Menge, Sheet-Anzahl und CSS-Bytes sind je entkräftet. Offen bleibt die Ursache in der DOM-Geometrie
+der Feld-Struktur; sie ist mit den Prüfstand-Mitteln (DOM-Zählung, CSS-Zählung, Profil) nicht auf eine
+Zeile zurückgeführt. Fazit der Kette: Die verbleibende Regression (heading ~94 µs/El. Rest nach allen
+Diagnose-Patches; Form-Field-Layout) verteilt sich über die 5.x-Pipeline als Ganzes (Prod-Profil: breite
+Verteilung, kein Hotspot) — die Auflösung ist ein KoliBri-Design-Thema (Schicht-Reduktion in der
+FC-Pipeline), kein einzelner Patch. Der einreichbare Befund: typ-bisect (komponentenspezifisch) +
+seed-cache (bewiesener fix für den größten Einzel-Posten input) + die Entkräftungsliste.
