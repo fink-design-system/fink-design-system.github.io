@@ -1756,6 +1756,12 @@ h6,
 }
 
 /* DX-Report-Seite: der gerenderte Markdown-Report (Kopie aus dem Library-Repo). */
+.dx-report {
+	line-height: 1.55;
+	margin: 0 auto;
+	max-width: 72rem;
+}
+
 .dx-report-meta {
 	background: var(--fink-color-surface, #f6f6f8);
 	border: 1px solid #ddd;

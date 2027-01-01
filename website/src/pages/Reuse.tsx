@@ -95,6 +95,17 @@ export function Reuse() {
 							{t('Report öffnen')}
 						</a>
 					</article>
+					<article className="catalog-card" aria-labelledby="report-dx">
+						<h3 id="report-dx">{t('DX-Report')}</h3>
+						<p>
+							{t(
+								'Developer Experience der Adapter in React, Vue und Angular: Hürden, Nachmessungen je Release, Punkte gegen native Komponenten. Version 4.7, Fink 0.12.1.',
+							)}
+						</p>
+						<a className="teaser-link" href="#/reuse/dx-report">
+							{t('Report öffnen')}
+						</a>
+					</article>
 				</FinkGrid>
 			</section>
 

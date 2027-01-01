@@ -1,9 +1,10 @@
 # Developer-Experience-Report: Fink-Web-Components in React, Vue und Angular
 
-Stand 16.12.2026 · `@fink-ui/*` 0.6.3 · KoliBri `5.0.0-beta.8` · adopted-style-sheets `1.2.0-rc.9` · Stencil 4.45.6 ·
-React 19.3.1 · Vue 3.5.47 · Angular 22.3.2 · **Version 4.3: Tokens im Dokument, DX-Prüfung in der CI, Editor-Daten
-(Abschnitte 18, 19); Version 4.2: Performance-Analyse, warum 0.2.0–0.3.0 am schnellsten war
-(Abschnitt 17); Version 4.1: Doku, Konsole, Testrezept mit happy-dom und R2 umgesetzt (Abschnitt 16); Version 4:
+Stand 01.01.2027 · `@fink-ui/*` 0.12.1 · KoliBri `5.1.0-rc.2` · adopted-style-sheets `1.2.0-rc.11` · Stencil 4.45.6 ·
+React 19.3.1 · Vue 3.5.47 · Angular 22.3.2 · **Version 4.7: Vorlagen binden Events nativ (24); Version 4.6:
+Nachmessung mit KoliBri 5.1.0-rc.2 (23); Version 4.5: Hürden und Punkte neu erhoben (22); Version 4.4: Nachmessung
+mit 5.1.0-rc.1 (21); Version 4.3: Tokens im Dokument, DX-Prüfung in der CI, Editor-Daten (Abschnitte 18, 19);
+Version 4.2: Performance-Analyse (17); Version 4.1: Doku, Konsole, Testrezept mit happy-dom und R2 (16); Version 4:
 Entwicklung über alle Releases 0.1.0–0.6.1 (Abschnitte 12–15)**
 
 | Version | Datum      | Fink   | Inhalt                                                                           |
@@ -122,23 +123,18 @@ beobachtet. **Gefolgert** heißt aus Code oder Framework-Regeln abgeleitet und i
 
 ### Welcher Weg für wen? (Stand 0.6.1)
 
-| Situation                                             | Empfehlung                                                                                                                                      |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| neues Projekt in React, Vue, Angular, Next.js, Nuxt … | `npm create @fink-ui/app` mit der passenden Vorlage: Adapter, Theme, Formular und Farbschema fertig eingerichtet                                |
-| bestehende Anwendung in React, Vue oder Angular       | Adapter plus `@fink-ui/theme-default` (`import '@fink-ui/theme-default/auto'`, [README](../README.md)); Formulare ohne Rezept (Abschnitt 11)    |
-| öffentliche Seite mit SEO und Server-Rendering, React | Vorlage `react-router`: Server-Rendering mit Theme, ohne JavaScript gestaltet (E-H7)                                                            |
-| öffentliche Seite mit SEO und Server-Rendering, sonst | Nuxt, Next.js und Angular rendern den Fink-Teil heute im Client; Inseln oder SSR über `@fink-ui/hydrate` selbst verdrahten (15, Empfehlung 5)   |
-| Unit-Tests                                            | Playwright, oder jsdom mit `shadow-dom-testing-library` (E-H10)                                                                                 |
-| Vue ohne Adapter                                      | geht mit `isCustomElement` (E-V6), aber ohne Typen in Templates; der Gewichtsvorteil von 0.1.12 (E-B10) entfiel mit der zweiten Laufzeit (E-U1) |
-| React ohne Adapter                                    | nur mit eigener `IntrinsicElements`-Deklaration und Events in Kleinschreibung (`onfinkTaskSelect`, E-R13)                                       |
-| Angular ohne Adapter                                  | nicht empfohlen: `CUSTOM_ELEMENTS_SCHEMA` schaltet die Typprüfung ab (E-A6)                                                                     |
-
---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| React, Vue oder Angular, normale Anwendung | Adapter (Typen, Events, ein Paket); ab Version 3 ohne Formular-Rezept (Abschnitt 11) |
-| Vue und das Ladegewicht zählt mehr als Typen in Templates | direkt mit `isCustomElement`: −35 KB gzip, −0,9 s bei Slow 4G (E-B10, E-P2), Events gehen (E-V6) |
-| React ohne Adapter | nur mit eigener `IntrinsicElements`-Deklaration und Events in Kleinschreibung (`onfinkTaskSelect`, E-R13) |
-| Angular ohne Adapter | nicht empfohlen: `CUSTOM_ELEMENTS_SCHEMA` schaltet die Typprüfung ab (E-A6) |
-| öffentliche Seite mit SEO, SSR und knappem Ladebudget | Fink nur für Inseln im Client oder native Komponenten prüfen (G6, G7) |
+| Situation                                                 | Empfehlung                                                                                                                                      |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| neues Projekt in React, Vue, Angular, Next.js, Nuxt …     | `npm create @fink-ui/app` mit der passenden Vorlage: Adapter, Theme, Formular und Farbschema fertig eingerichtet                                |
+| bestehende Anwendung in React, Vue oder Angular           | Adapter plus `@fink-ui/theme-default` (`import '@fink-ui/theme-default/auto'`, [README](../README.md)); Formulare ohne Rezept (Abschnitt 11)    |
+| öffentliche Seite mit SEO und Server-Rendering, React     | Vorlage `react-router`: Server-Rendering mit Theme, ohne JavaScript gestaltet (E-H7)                                                            |
+| öffentliche Seite mit SEO und Server-Rendering, sonst     | Nuxt, Next.js und Angular rendern den Fink-Teil heute im Client; Inseln oder SSR über `@fink-ui/hydrate` selbst verdrahten (15, Empfehlung 5)   |
+| öffentliche Seite mit SEO, SSR und knappem Ladebudget     | Fink nur für Inseln im Client oder native Komponenten prüfen (G6, G7)                                                                           |
+| Unit-Tests                                                | Playwright, oder jsdom mit `shadow-dom-testing-library` (E-H10)                                                                                 |
+| Vue und das Ladegewicht zählt mehr als Typen in Templates | direkt mit `isCustomElement`: −35 KB gzip, −0,9 s bei Slow 4G (E-B10, E-P2), Events gehen (E-V6)                                                |
+| Vue ohne Adapter                                          | geht mit `isCustomElement` (E-V6), aber ohne Typen in Templates; der Gewichtsvorteil von 0.1.12 (E-B10) entfiel mit der zweiten Laufzeit (E-U1) |
+| React ohne Adapter                                        | nur mit eigener `IntrinsicElements`-Deklaration und Events in Kleinschreibung (`onfinkTaskSelect`, E-R13)                                       |
+| Angular ohne Adapter                                      | nicht empfohlen: `CUSTOM_ELEMENTS_SCHEMA` schaltet die Typprüfung ab (E-A6)                                                                     |
 
 ---
 
