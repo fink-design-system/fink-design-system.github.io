@@ -169,3 +169,31 @@ Vertragsnote für Font-Awesome-Konsumenten in der Beschreibung.
 **Verbleibende offene Posten:** die Rest-Render-Differenz (~+8 % ohne Icons bei identischer DOM-/Aufruf-/Attribut-
 Arbeit — Ausführungszeit im und um den Stencil-Kern, Ursache im KoliBri-Code-Upgrade noch nicht bis zur Zeile
 zurückverfolgt) und die Form-Field-Layout-Ursache (100 → 128 ms, DOM kleiner, Kandidaten CSS-Menge/Selektoren).
+
+## Deltas-Bisect abgeschlossen: Host-Events entkräftet als dominanter Posten (01.01.2027, Abend)
+
+Der Deltas-Bisect nach Martins Einwand („Sachen, die vorher anders waren") liefert den Abschluss der Ursachen-
+kette:
+
+1. **Asset-Diff der Prod-Bundles:** rc.2 hat gegenüber 4.5.0 die Chunks `host` (Host-Events), `validators`/
+   `validity`/`value`/`label`/`id` (die FC-Prop-Welt), `default`/`hex` und die Kolicons-Font-Assets neu; weg
+   sind die 4.5er-Chunks `api`/`ariaCurrentService`/`component`/`element`/`clsx`.
+2. **Registrierungs-Differenz gemessen** (listener-bisect.mjs, erster Lauf, Zählung gültig): 16 gegen 2,33
+   `addEventListener` je Element im gemischten Block — nur Bedienelemente (button/badge/input) registrieren;
+   heading/progress/quote registrieren in beiden Versionen 0. Die ADR-021-Listener (~29 Events im Quelltext,
+   24 im Konstruktor + silenced/relayed) erklären die Differenz.
+3. **Zwei Messläufe mit addEventListener-Wrapper sind ungültig** (Instrumentations-Overhead verlangsamte die
+   Seite um Faktor 4,5; beide Läufe brachen am Kontrolldoppel ab — `gueltig: false` im JSON). Der Wrapper zwingt
+   jeden Registrierungs-Aufruf der Seite durch eine JS-Funktion statt den nativen Fast-Path.
+4. **Der saubere Test: deferred-Patch statt Wrapper** (KoliBri-Branch `perf/host-events-deferred`, Commit
+   f7a6c93e47): Die 19 CONTROL_EVENTS-Listener registrieren erst bei der ersten Fokus- oder Zeiger-Phase des
+   Hosts (idempotent; ein operables inneres Control ist vor seinem ersten Event nur über eine der beiden
+   Phasen erreichbar — danach ist die Behandlung identisch zum eifrigen Stand). Mess-Gate (normales Protokoll,
+   10 Blöcke, Kontrolldoppel bestanden): 450 Elemente 566,6 gegen 574,0 ms (4,1 % Abweichung, im Toleranz-
+   bereich), 900 gemischt 1.122,5 gegen 1.137,9 ms (2,1 %, Spannen überlappen). **Die Registrierungs-Kosten
+   tragen die Render-Differenz nicht** — der ADR-021-Posten ist als Ursache entkräftet, das deferred-Design
+   ist als Optimierung ohne belastbaren Gewinn (Branch bleibt als Befund, kein PR).
+5. **Verbleibende Ursache nach dem Deltas-Bisect:** die Ausführungszeit der rc.2-Komponenten-Codebasis zwischen
+   den identischen DOM-Aufrufen (FC-Pipeline/Behaviors/props-from-config-Chunk — die neuen Chunks des Asset-
+   Diffs) — weiter zu verfolgen nur noch mit Code-Bisect (Modul für Modul deaktivieren) in der components-
+   Codebasis, nicht mit DOM-Messung.
