@@ -1,19 +1,32 @@
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { FinkPageHeader } from '@fink-ui/react';
-import report from '../content/dx-report-frameworks.md?raw';
+import { FinkLink, FinkPageHeader } from '@fink-ui/react';
+import report from '../content/dx-report.md?raw';
 
 /**
- * Der DX-Report als Kopie von docs/dx-report-frameworks.md im Library-Repo (dort liegt die Quelle der Wahrheit).
- * Bei jeder Nachmessung im Library-Repo die Kopie mitschieben; der Stand-Kopf in der Datei zeigt das Datum.
+ * Redaktionelle Fassung des DX-Reports für die Website: Ergebnis, Entscheidungstabelle, Zahlen, offene Punkte.
+ * Quelle der Wahrheit ist das Rohdokument docs/dx-report-frameworks.md im Library-Repo — dort stehen alle Belege
+ * (E-…-Messzeilen), die Kreuzverhör-Runden und der Verlauf. Die Zahlen dieser Fassung sind daraus übernommen.
  */
 export function DxReport() {
 	return (
 		<>
 			<FinkPageHeader _heading="DX-Report" />
 			<p className="dx-report-meta">
-				Quelle: <code>docs/dx-report-frameworks.md</code> im Repository <strong>component-library</strong> (Quelle der Wahrheit). Diese Kopie folgt dem Stand
-				01.01.2027 — Version 4.7, Fink 0.12.1, KoliBri 5.1.0-rc.2. Text auf Deutsch.
+				Redaktionelle Fassung für die Website. Das Rohdokument mit allen Belegen (E-…-Messzeilen), den Kreuzverhör-Runden und dem Verlauf der elf
+				Report-Versionen liegt als{' '}
+				<FinkLink
+					_label="docs/dx-report-frameworks.md"
+					_href="https://github.com/deleonio/component-library/blob/develop/docs/dx-report-frameworks.md"
+					_target="_blank"
+				/>{' '}
+				im Repository <strong>component-library</strong>; die Rohdaten der Messreihen in{' '}
+				<FinkLink
+					_label="experiments/dx-adapter/history"
+					_href="https://github.com/deleonio/component-library/tree/develop/experiments/dx-adapter/history"
+					_target="_blank"
+				/>
+				.
 			</p>
 			<article className="dx-report">
 				<ReactMarkdown remarkPlugins={[remarkGfm]}>{report}</ReactMarkdown>
