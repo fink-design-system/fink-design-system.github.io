@@ -77,3 +77,38 @@ node probe/kolibri-optimierung/messen.mjs . dist-treemap/k-schlank probe/kolibri
 ```
 
 Ausgabe nach `dist-treemap/<NAME>/` samt Treemap `dist-treemap/<NAME>.html` (nicht eingecheckt). Das Theme-Plugin in `vite.config.ts` kürzt `theme-default` nur im Build; es simuliert die Wirkung von KoliBri 2 und 3, ist keine Umsetzung.
+
+## CPU-Profil: Woher die Render-Differenz 4.5.0 → 5.1.0-rc.2 kommt (01.01.2027)
+
+Phase 1 des Optimierungsplans. Messung auf dem Pi 5 (`scripts/profil.mjs`, unminified Builds `4.5-profile`
+und `rc2-profile` aus den Tags 4.5.0 und 5.1.0-rc.2, Sampling 200 µs, je Slot 2 Warmup- und 3 gemessene
+Blöcke, Self-Time über `samples`/`timeDeltas`). Werte: [results/profil.json](results/profil.json).
+Blockzeiten sind unter Profiling aufgebläht und nur für die Verteilung gültig; die belastbaren Blockzeiten
+stehen in PERF.md (In-Process-Messung).
+
+Identifikation der Spitzen (Bundle-Kontext gelesen, esbuild-Namen aufgelöst):
+
+| Funktion (Modul) | Bedeutung | Δ ms je Block: ohne / gemischt / input |
+| --- | --- | --- |
+| `k` — Stencil `createElement` je vNode | **mehr DOM-Knoten** werden erzeugt | +15,9 / k. A. / +6,6 |
+| `Be` — Stencil Element-Attribut-Diffing | mehr Attribute je Knoten | +21,6 / +35,6 / +10,2 |
+| `Ne` — Stencil `setAccessor` (class/style/attrs) | mehr Attribut-Arbeit je Knoten | +33,6 / +75,7 / +15,5 |
+| `addEventListener` (DOM) | **5× mehr Listener-Zeit** (9,7 → 48,3 ms gemischt): Host-Events (ADR-021, #12137) und Listener-Behaviors (#11382) | +11,1 / +38,6 / +7,9 |
+| `ve` — Stencil Stylesheet-Injektion je Shadow Root + `p` (adopted-style-sheets) | Adopt des großen GLOBAL-Icon-CSS (#11629-Rest) | +20,0 / +32,5 / +6,1 (+5,7) |
+| `i` — `contrast`-Modul | Kontrastberechnung im Renderpfad, in 4.5.0 nicht im Profil | 0 / +31,8 / 0 |
+| `(anonym)` @ `host-events-*.js` | ADR-021-Modul direkt | 0 / +16,6 / +2,9 |
+| `$`/`ti` @ `base-web-component-*.js` | Skeleton-Orchestrator-Basis | k. A. / +22,3 / +3,5 |
+
+**Leseart:** Der Rückstand verteilt sich auf vier Posten — (1) **mehr DOM** je Komponente (createElement +
+Attribut-Diffing; passt zum Layout-Anstieg von 100 → 128 ms im Form-Field-Szenario), (2) **mehr Listener**,
+(3) **Stylesheet-Adoption** des großen GLOBAL, (4) **Kontrastberechnung**. Die Prop-Pipeline-Kandidaten aus
+dem Changelog (applyProp-Warnpfad #11722, Watcher-Erstpfad #11684) tauchen **nicht** als Profil-Spitzen auf —
+sie sind entkräftet als Hauptursachen. Da 5.0.0-rc.0 und 5.1.0-rc.2 gleich schnell sind (In-Process-Messung),
+liegt fast alles im Delta 4.5.0 → 5.0.0-rc.0.
+
+**Neue Reihenfolge für Phase 2 (ersetzt die Changelog-Annahmen des Plans):**
+1. DOM-Menge je Komponente senken (Wrapper der Form-Fields prüfen, #11531/#11545) — größter Block.
+2. Icon-CSS in GLOBAL kürzen (#11629-Rest) — bewiesener Adopt-Posten plus Size-Gewinn.
+3. Listener je Element prüfen (Host-Events #12137, Behaviors #11382) — 5× Steigerung ist ein starkes Signal.
+4. Kontrastberechnung cachen/geometrieren — Prüfticket, Ursache klären, bevor geändert wird.
+5. applyProp-Warnpfad (#11722) nur als Rest-Posten, wenn nach 1–3 noch Lücken bleiben.
