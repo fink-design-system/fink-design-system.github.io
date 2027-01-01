@@ -112,3 +112,36 @@ liegt fast alles im Delta 4.5.0 → 5.0.0-rc.0.
 3. Listener je Element prüfen (Host-Events #12137, Behaviors #11382) — 5× Steigerung ist ein starkes Signal.
 4. Kontrastberechnung cachen/geometrieren — Prüfticket, Ursache klären, bevor geändert wird.
 5. applyProp-Warnpfad (#11722) nur als Rest-Posten, wenn nach 1–3 noch Lücken bleiben.
+
+## Korrekturen und Nachmessungen zum CPU-Profil (01.01.2027, pr-audit + Kreuzverhör)
+
+Zwei Aussagen der Profil-Lesart halten der Nachmessung nicht stand, und ein Bisect verschiebt den
+Hauptverdächtigen:
+
+1. **„Mehr DOM" entkräftet.** Die Knotenzählung ([scripts/dom-zaehlung.mjs](scripts/dom-zaehlung.mjs), Pi 5):
+   450 Elemente bauen in 4.5.0 und 5.1.0-rc.2 **exakt 2.400** Shadow-DOM-Knoten (Attribute 7.950 gegen 8.100,
+   +1,9 %); die 150 `kol-input-text` bauen in rc.2 sogar **weniger** (1.650 → 1.500 Knoten, 3.150 → 2.700
+   Attribute). Die `k`/`Be`/`Ne`-Spitzen messen teureres DOM-Handling bei gleicher Knotenzahl — nicht mehr DOM.
+2. **„contrast neu im Renderpfad" entkräftet.** Die Funktion existiert in 4.5.0 (6 Referenzen im Badge-Entry);
+   in rc.2 liegt sie in einem geteilten Modul (1 Referenz im Badge-Entry). Die Profilspitze ist ein
+   Bündelungs-/Sampling-Artefakt bei 3 Blöcken, kein neuer Posten.
+3. **Stencil-Runtime entkräftet (Bisect).** 4.5.0-Quellcode, gebaut mit `@stencil/core` 4.45.3 statt 4.38.3
+   (nur ein Typ-Patch `ariaDescribedBy?: string` in FormFieldFCProps, keine Laufzeitänderung; rc.2-Quelle
+   umgekehrt nicht baubar — sie braucht die neue `setTagTransformer`-API): 450 Elemente 553,9 ms (+2,9 %
+   gegenüber 4.38.3), 900 gemischt 1.046,8 ms (−1 %). Das Runtime-Upgrade ist nicht die Ursache.
+4. **Verbleibende Ursache: das KoliBri-Code-Upgrade selbst.** Gleiche Knotenzahl, gleiche Runtime — die rc.2-
+   Codebasis rendert trotzdem langsamer (+5,5 % / +10,8 % im Bisect-Lauf gegen die 4.5-Basis). Das Profil
+   zeigt mehr Render- und Diffing-Arbeit je Element; zu klären ist die Aufrufstruktur (Render-Pässe je Element)
+   im components-Code — nicht die DOM-Struktur und nicht die Runtime.
+5. **Erster Optimierungsschritt (umgesetzt, KoliBri-Branch `perf/prune-fa-from-global`, Commit 069acab4cd):**
+   Das Default-Theme duplizierte den vollständigen Font-Awesome-Glyphenbestand (~139 KB SCSS, ~104 KB
+   Theme-dist), obwohl KoliBri intern keine `fa-*`-Klasse referenziert (nur Codicons und Kolicons). Nach dem
+   Entfernen: Theme-dist 717.793 → 613.582 Bytes (−14,5 %). Die Renderzeit ändert sich nicht (Gate 0,3 % —
+   innerhalb der Streuung): Die Adoption-Kosten hängen an der Sheet-Struktur, nicht an den Sheet-Bytes. Der
+   Gewinn ist reine Lademenge; ein PR an public-ui/kolibri steht aus.
+
+**Korrigierte Phase-2-Reihenfolge (ersetzt die Tabelle vom 01.01.):**
+1. Render-Pässe je Element im components-Code messen (Aufrufstruktur hinter `k`/`Be`/`Ne`) — Hauptposten.
+2. FA-Entfernung aus dem Theme-GLOBAL als Size-PR einreichen (umgesetzt, siehe oben) — kein Renderhebel.
+3. Listener je Element (ADR-021/Behaviors) — bleibt offen, 5× Steigerung unverklärt.
+4. Form-Field-Layout (100 → 128 ms) — Ursache offen, Kandidaten CSS-Menge/Selektoren, nicht die Wrapper-DOM.

@@ -43,6 +43,9 @@ function version(key) {
 	return JSON.parse(readFileSync(resolve(root, '.kolibri', key, 'package.json'), 'utf8')).dependencies['@public-ui/components'];
 }
 
+// Start-Log der gebundenen Versionen: Die Vite-Alias-Falle (fehlt .kolibri/<key>, baut Vite still
+// die gepinnte Fassung) ist sonst unsichtbar — jede gemessene Version wird hier benannt.
+console.log('Gemessene Versionen:', SLOTS.map((s) => `${s.id} = ${version(s.id === '4.5-ctrl' ? '4.5' : s.id)}`).join(', '));
 for (const s of SLOTS) {
 	if (!existsSync(resolve(root, s.dist, 'kolibri-perf.html'))) {
 		console.log(`Baue ${s.dist} (KOLIBRI_BUILD=${s.buildKey}) …`);
@@ -168,7 +171,7 @@ for (const [sid, bySlot] of Object.entries(raw)) {
 		if (behalten.length < 10) throw new Error(`Nur ${behalten.length} Blöcke nach Warmup für ${id} (${sid})`);
 		const medianMs = quantil(behalten.map((b) => b.ms), 0.5);
 		summary[sid][id] = {
-			blaecke: behalten.length,
+			bloecke: behalten.length,
 			elemente: ELEMENTE[sid],
 			ms: streuung(behalten.map((b) => b.ms)),
 			recalcStyleMs: streuung(behalten.map((b) => b.recalcStyleMs)),
@@ -198,7 +201,7 @@ mkdirSync(resolve(root, 'results'), { recursive: true });
 writeFileSync(resolve(root, 'results/perf-inprocess-5.1.json'), `${JSON.stringify({ stand: new Date().toISOString(), runs: ROUNDS, warmup: WARMUP, perType: PER_TYPE, gate, summary, raw }, null, '\t')}\n`);
 const f = (n) => n.toFixed(0).padStart(4);
 for (const [sid, bySlot] of Object.entries(summary)) {
-	console.log(`\n== ${sid} (${bySlot['4.5'].blaecke} Blöcke nach ${WARMUP} Warmup, rotierende Reihenfolge, Kontrolldoppel ±5 % bestanden) — Rendern ms: min / p25 / Median / p75 / max`);
+	console.log(`\n== ${sid} (${bySlot['4.5'].bloecke} Blöcke nach ${WARMUP} Warmup, rotierende Reihenfolge, Kontrolldoppel ±5 % bestanden) — Rendern ms: min / p25 / Median / p75 / max`);
 	for (const [id, m] of Object.entries(bySlot)) {
 		console.log(
 			`${id.padEnd(10)} ${f(m.ms.min)} ${f(m.ms.p25)} ${f(m.ms.median)} ${f(m.ms.p75)} ${f(m.ms.max)}   Stil ${m.recalcStyleMs.median.toFixed(0).padStart(3)} ms   Layout ${m.layoutMs.median.toFixed(0).padStart(3)} ms   Heap ${m.heapMb.median.toFixed(1).padStart(6)} MB   ${(m.elementeProSekunde).toLocaleString('de-DE')} El./s`,

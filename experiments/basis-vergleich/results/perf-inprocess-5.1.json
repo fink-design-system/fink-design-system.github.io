@@ -20,7 +20,7 @@
 	"summary": {
 		"ohne": {
 			"4.5": {
-				"blaecke": 10,
+				"bloecke": 10,
 				"elemente": 450,
 				"ms": {
 					"min": 530.0999999996275,
@@ -54,7 +54,7 @@
 				"elementeProSekunde": 836
 			},
 			"5.0-rc0": {
-				"blaecke": 10,
+				"bloecke": 10,
 				"elemente": 450,
 				"ms": {
 					"min": 565,
@@ -88,7 +88,7 @@
 				"elementeProSekunde": 790
 			},
 			"5.1-rc2": {
-				"blaecke": 10,
+				"bloecke": 10,
 				"elemente": 450,
 				"ms": {
 					"min": 573,
@@ -122,7 +122,7 @@
 				"elementeProSekunde": 775
 			},
 			"4.5-ctrl": {
-				"blaecke": 10,
+				"bloecke": 10,
 				"elemente": 450,
 				"ms": {
 					"min": 534.8999999994412,
@@ -156,7 +156,7 @@
 				"elementeProSekunde": 820
 			},
 			"dev-baseline": {
-				"blaecke": 10,
+				"bloecke": 10,
 				"elemente": 450,
 				"ms": {
 					"min": 572.2999999998137,
@@ -192,7 +192,7 @@
 		},
 		"gemischt": {
 			"4.5": {
-				"blaecke": 10,
+				"bloecke": 10,
 				"elemente": 900,
 				"ms": {
 					"min": 1002.8000000007451,
@@ -226,7 +226,7 @@
 				"elementeProSekunde": 860
 			},
 			"5.0-rc0": {
-				"blaecke": 10,
+				"bloecke": 10,
 				"elemente": 900,
 				"ms": {
 					"min": 1110,
@@ -260,7 +260,7 @@
 				"elementeProSekunde": 796
 			},
 			"5.1-rc2": {
-				"blaecke": 10,
+				"bloecke": 10,
 				"elemente": 900,
 				"ms": {
 					"min": 1155.7999999998137,
@@ -294,7 +294,7 @@
 				"elementeProSekunde": 765
 			},
 			"4.5-ctrl": {
-				"blaecke": 10,
+				"bloecke": 10,
 				"elemente": 900,
 				"ms": {
 					"min": 996.6000000005588,
@@ -328,7 +328,7 @@
 				"elementeProSekunde": 880
 			},
 			"dev-baseline": {
-				"blaecke": 10,
+				"bloecke": 10,
 				"elemente": 900,
 				"ms": {
 					"min": 1093.8999999994412,
