@@ -197,3 +197,36 @@ kette:
    den identischen DOM-Aufrufen (FC-Pipeline/Behaviors/props-from-config-Chunk — die neuen Chunks des Asset-
    Diffs) — weiter zu verfolgen nur noch mit Code-Bisect (Modul für Modul deaktivieren) in der components-
    Codebasis, nicht mit DOM-Messung.
+
+## Komponenten-Bisect: der Rückstand ist komponentenspezifisch, Heading-FC-Kette eingegrenzt (02.01.2027)
+
+`scripts/typ-bisect.mjs` misst jeden Typ einzeln (150 Elemente, In-Process-Protokoll, Kontrolldoppel ±5 %,
+results/typ-bisect.json). Der Rückstand ist **komponentenspezifisch** — gegen die These „die ganze Kern-
+Runtime ist langsamer":
+
+| Typ | 4.5.0 ms/El. | 5.1.0-rc.2 | Rückstand |
+| --- | ---: | ---: | ---: |
+| kol-heading | 0,298 | 0,404 | **+35,6 %** |
+| kol-input-text | 1,709 | 1,880 | +10,0 % |
+| kol-badge | 1,180 | 1,289 | +9,2 % |
+| kol-button | 0,831 | 0,882 | +6,1 % |
+| kol-progress | 11,475 | 11,383 | −0,8 % |
+| kol-quote | 0,793 | 0,683 | **−13,9 %** |
+
+kol-quote ist in rc.2 schneller — die Regression ist keine Kern-Strafe, sondern sitzt in konkreten
+Komponenten-Pfaden (heading massiv, input/badge/button moderat). Heading-Quelle schrittweise isoliert
+(je Schritt Diagnose-Patch, Build, heading-only-Messung):
+
+| Diagnose | heading ms/El. | Lesart |
+| --- | ---: | --- |
+| rc.2 unverändert | 0,406–0,409 | Referenz |
+| SpanFC auf die 4.5.0-Renderlogik zurückgesetzt (renderLabel ohne Lang-Segmente, `span` statt BemRootNodeFC) | 0,409 | **SpanFC entkräftet** |
+| Watcher auf `setRenderProp` statt `applyProp` (4.5.0-Weg) | 0,408 | **Prop-Phase entkräftet** |
+| HeadingFC ohne `resolveFcProps`/`BemRootNodeFC` (direkte Props, natives `hgroup`/`HeadlineTag`) | **0,380** | **erster bewiesener Posten: −28 µs/El. (≈7 %)** |
+
+Die `resolveFcProps`-Auflösung (props-from-config-Chunk) und die BemRootNodeFC-Schicht kosten messbare
+Zeit je Element — aber es bleiben ~81 µs/El. Rest in der heading-Kette. Der nächste Bisect-Punkt ist die
+gemeinsame Basis-Klasse `BaseWebComponent` (`internal/functional-components/base-web-component.ts`), die
+alle 5.x-Komponenten teilen — dort erklärt ein Delta auch die Rückstände von input/badge/button.
+Diagnose-Branches (uncommitted-Befund, Messdaten in results/): perf/span45-diag, perf/heading-diag,
+perf/heading-resolve-diag.
