@@ -1,0 +1,104 @@
+{
+	"stand": "2027-01-01T12:13:05.630Z",
+	"perType": 150,
+	"raw": {
+		"4.5": {
+			"elemente": 450,
+			"blockMs": 535.8,
+			"updateMs": 178,
+			"aufrufe": {
+				"setAccessor": {
+					"initialProElement": 18.67,
+					"updateProElement": 18.67
+				},
+				"createElement": {
+					"initialProElement": 7.33,
+					"updateProElement": 0
+				},
+				"updateElement": {
+					"initialProElement": 0,
+					"updateProElement": 0
+				}
+			},
+			"setAccessorNamen": {
+				"initialTop": {
+					"class": 1800,
+					"height": 600,
+					"key": 450,
+					"width": 450,
+					"x": 450,
+					"y": 450,
+					"rx": 450,
+					"fill": 450,
+					"stroke": 450,
+					"stroke-width": 450,
+					"name": 300,
+					"aria-hidden": 300
+				},
+				"updateTop": {
+					"class": 1800,
+					"height": 600,
+					"key": 450,
+					"width": 450,
+					"x": 450,
+					"y": 450,
+					"rx": 450,
+					"fill": 450,
+					"stroke": 450,
+					"stroke-width": 450,
+					"name": 300,
+					"aria-hidden": 300
+				}
+			}
+		},
+		"5.1-rc2": {
+			"elemente": 450,
+			"blockMs": 651.1,
+			"updateMs": 178.4,
+			"aufrufe": {
+				"setAccessor": {
+					"initialProElement": 19,
+					"updateProElement": 19
+				},
+				"createElement": {
+					"initialProElement": 7,
+					"updateProElement": 0
+				},
+				"updateElement": {
+					"initialProElement": 0,
+					"updateProElement": 0
+				}
+			},
+			"setAccessorNamen": {
+				"initialTop": {
+					"class": 1800,
+					"height": 600,
+					"key": 450,
+					"width": 450,
+					"x": 450,
+					"y": 450,
+					"rx": 450,
+					"fill": 450,
+					"stroke": 450,
+					"stroke-width": 450,
+					"name": 300,
+					"aria-hidden": 300
+				},
+				"updateTop": {
+					"class": 1800,
+					"height": 600,
+					"key": 450,
+					"width": 450,
+					"x": 450,
+					"y": 450,
+					"rx": 450,
+					"fill": 450,
+					"stroke": 450,
+					"stroke-width": 450,
+					"name": 300,
+					"aria-hidden": 300
+				}
+			}
+		}
+	}
+}

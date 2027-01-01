@@ -145,3 +145,27 @@ Hauptverdächtigen:
 2. FA-Entfernung aus dem Theme-GLOBAL als Size-PR einreichen (umgesetzt, siehe oben) — kein Renderhebel.
 3. Listener je Element (ADR-021/Behaviors) — bleibt offen, 5× Steigerung unverklärt.
 4. Form-Field-Layout (100 → 128 ms) — Ursache offen, Kandidaten CSS-Menge/Selektoren, nicht die Wrapper-DOM.
+
+## Phase 2: Ursachen eingegrenzt, erster Optimierungs-PR eingereicht (01.01.2027)
+
+**Aufrufzählung der Stencil-DOM-Funktionen** ([scripts/aufruf-zaehlung.mjs](scripts/aufruf-zaehlung.mjs), Pi 5,
+Prod-Bundles, route-Interception mit body-Keyword-Erkennung, Zähler je Aufruf): Die Aufrufzahlen sind zwischen
+4.5.0 und 5.1.0-rc.2 praktisch identisch — setAccessor 18,67 gegen 19,0 Aufrufe je Element, createElement 7,33
+gegen 7,0, updateElement 0 — und die Attribut-Verteilung ist wortgleich (class 1.800 je Block, dann die
+SVG-Attribute der progress; results/aufruf-zaehlung.json). Damit sind „mehr Render-Pässe" und „mehr/andere
+Attribut-Arbeit" **entkräftet**; der Rest der Render-Differenz ist Ausführungszeit in und um die Runtime-Funktionen.
+
+**Der Listener-Posten ist benannt:** Das Host-Events-Modul (ADR-021, #12137, `utils/host-events.ts`) registriert
+je Element die Feld-Ereignisse (10) und die Bedien-Ereignisse (~19) als Listener — rund 29 `addEventListener`
+je Komponente, im 450-Elemente-Block rund 13.000 Registrierungen; das Prod-Profil weist +38,9 ms (gemischt)
+und +10,7 bis +11,4 ms (ohne Icons) dafür aus. 4.5.0 hatte diese Host-Events-Emulation nicht. **Issue-Entwurf
+für public-ui/kolibri** (Anlage auf Freigabe): passive Flags für Bewegungs-Ereignisse und eine bedarfsgesteuerte
+Registrierung prüfen, mit der Messung als Beleg.
+
+**FA-Entfernung als PR eingereicht:** public-ui/kolibri [PR #12141](https://github.com/public-ui/kolibri/pull/12141)
+(Branch `perf/prune-fa-from-global`, Commit 069acab4cd) — Theme-dist −14,5 %, Renderzeit unverändert, Theming-
+Vertragsnote für Font-Awesome-Konsumenten in der Beschreibung.
+
+**Verbleibende offene Posten:** die Rest-Render-Differenz (~+8 % ohne Icons bei identischer DOM-/Aufruf-/Attribut-
+Arbeit — Ausführungszeit im und um den Stencil-Kern, Ursache im KoliBri-Code-Upgrade noch nicht bis zur Zeile
+zurückverfolgt) und die Form-Field-Layout-Ursache (100 → 128 ms, DOM kleiner, Kandidaten CSS-Menge/Selektoren).

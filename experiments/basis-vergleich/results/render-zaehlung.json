@@ -1,0 +1,102 @@
+{
+	"stand": "2027-01-01T12:02:09.906Z",
+	"perType": 150,
+	"raw": {
+		"ohne": {
+			"4.5": {
+				"elemente": 450,
+				"initial": {
+					"childAddsProElement": 1,
+					"childRemovesProElement": 0,
+					"textChangesProElement": 0,
+					"attrSetsProElement": 0,
+					"gesamt": {
+						"childAdds": 450,
+						"childRemoves": 0,
+						"textChanges": 0,
+						"attrSets": 0
+					}
+				},
+				"update": {
+					"childAddsProElement": 0,
+					"childRemovesProElement": 0,
+					"textChangesProElement": 0.33,
+					"attrSetsProElement": 0,
+					"attrNames": {}
+				},
+				"ohneShadowRoot": 0
+			},
+			"5.1-rc2": {
+				"elemente": 450,
+				"initial": {
+					"childAddsProElement": 1,
+					"childRemovesProElement": 0,
+					"textChangesProElement": 0,
+					"attrSetsProElement": 0,
+					"gesamt": {
+						"childAdds": 450,
+						"childRemoves": 0,
+						"textChanges": 0,
+						"attrSets": 0
+					}
+				},
+				"update": {
+					"childAddsProElement": 0,
+					"childRemovesProElement": 0,
+					"textChangesProElement": 0,
+					"attrSetsProElement": 0,
+					"attrNames": {}
+				},
+				"ohneShadowRoot": 0
+			}
+		},
+		"input": {
+			"4.5": {
+				"elemente": 150,
+				"initial": {
+					"childAddsProElement": 1,
+					"childRemovesProElement": 0,
+					"textChangesProElement": 0,
+					"attrSetsProElement": 0,
+					"gesamt": {
+						"childAdds": 150,
+						"childRemoves": 0,
+						"textChanges": 0,
+						"attrSets": 0
+					}
+				},
+				"update": {
+					"childAddsProElement": 0,
+					"childRemovesProElement": 0,
+					"textChangesProElement": 1,
+					"attrSetsProElement": 0,
+					"attrNames": {}
+				},
+				"ohneShadowRoot": 0
+			},
+			"5.1-rc2": {
+				"elemente": 150,
+				"initial": {
+					"childAddsProElement": 1,
+					"childRemovesProElement": 0,
+					"textChangesProElement": 0,
+					"attrSetsProElement": 0,
+					"gesamt": {
+						"childAdds": 150,
+						"childRemoves": 0,
+						"textChanges": 0,
+						"attrSets": 0
+					}
+				},
+				"update": {
+					"childAddsProElement": 0,
+					"childRemovesProElement": 0,
+					"textChangesProElement": 0,
+					"attrSetsProElement": 0,
+					"attrNames": {}
+				},
+				"ohneShadowRoot": 0
+			}
+		}
+	}
+}
