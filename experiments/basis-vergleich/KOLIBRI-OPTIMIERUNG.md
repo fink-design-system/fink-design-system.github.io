@@ -302,3 +302,26 @@ heading-Rest (~94-100 µs/El.) — die validators/validity-Schicht (Asset-Diff-N
 Ausführungs-Ursache. Grenze: 5 Läufe ohne Kontrolldoppel, Streuspanne hoch (44-78 ms) — Härtung per
 Kontroll-Lauf offen. Umsetzung (Validierung lazy/nur bei Bedarf) berührt die _validity-Semantik —
 Design-Entscheidung der Maintainer; der Issue-Entwurf enthält die Messung.
+
+### Stufe 2 Konklusion: Modul-Zerlegung — der Rest ist verteilter Architektur-Aufwand (unminified-Profil 4.5-profile gegen basis45-profile)
+
+Der Methoden-Bisect auf Methodenebene läuft leer: das unminified-Profil (4.5-profile gegen
+basis45-profile — die 4.5.0-Basisklasse als Diagnose) zeigt **keinen Hotspot**; die Differenz
+verteilt sich in 2-7-ms-Posten über die 5.x-Module:
+
+| Modul (rc.2-neu oder -gewachsen) | +ms: 450 El. | +ms: 900 gemischt | +ms: 150 input | Inhalt |
+| --- | ---: | ---: | ---: | --- |
+| `props-from-config` | +16,4 | +35,4 | +11,4 | resolveFcProps/Config-Auflösung je Render |
+| `base-web-component` (rc.2-Basis) | +16,1 | +36,1 | +12,4 | Seed/applyProp/rawProps-Mechaniken |
+| `host-events` | +7,9 | +25,5 | +6,5 | ADR-021-Listener-Emulation |
+| `contrast` | 0 | +29,2 | 0 | Kontrastauflösung (Badge-Pfad) |
+| `api` | 0 | +10,8 | +12,0 | API-Zwischenschicht |
+| Kern-Bundle | +256 | +625 | +120 | Stencil-Runtime + FC-Körper (unter Profiling-Overhead) |
+
+Netto-Funktions-Differenz: +43,4 ms (450) / +86,3 ms (900) — konsistent mit den unprofilierten
+Block-Differenzen (+43/+130 ms). Die Konklusion: Der Rest ist **verteilter Architektur-Aufwand der
+5.x-Schichten** (props-from-config, Basis-Mechaniken, Host-Events-Emulation, API-Zwischenschicht) —
+kein einzelner Patch-Hebel. Der vertragssichere umsetzbare Teil ist der seed-cache (input behoben);
+die Schicht-Reduktion ist eine KoliBri-Design-Entscheidung. Einreichungs-Vorschlag an
+public-ui/kolibri: typ-bisect (komponentenspezifisch) + seed-cache-Patch + die Modul-Kostentabelle
+dieser Sektion.
