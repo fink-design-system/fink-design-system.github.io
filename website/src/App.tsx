@@ -8,6 +8,7 @@ import { ComponentsIndex } from './pages/ComponentsIndex';
 import { CompositionsIndex } from './pages/CompositionsIndex';
 import { Foundations } from './pages/Foundations';
 import { GettingStarted } from './pages/GettingStarted';
+import { DxReport } from './pages/DxReport';
 import { Home } from './pages/Home';
 import { PatternDetail } from './pages/PatternDetail';
 import { PatternsIndex } from './pages/PatternsIndex';
@@ -39,6 +40,7 @@ const pages = [
 	{ path: '/patterns', label: t('Patterns'), icon: 'codicon codicon-library' },
 	{ path: '/compositions', label: t('Kompositionen'), icon: 'codicon codicon-play' },
 	{ path: '/reuse', label: t('KoliBri-Nachnutzung'), icon: 'codicon codicon-references' },
+	{ path: '/dx-report', label: t('DX-Report'), icon: 'codicon codicon-book' },
 ];
 
 function renderPage(route: string) {
@@ -55,6 +57,7 @@ function renderPage(route: string) {
 	if (route === '/reuse/performance') return <ReusePerformance />;
 	if (route === '/reuse/migration') return <ReuseMigration />;
 	if (route === '/reuse/headless') return <ReuseHeadless />;
+	if (route === '/dx-report') return <DxReport />;
 	return <Home />;
 }
 
