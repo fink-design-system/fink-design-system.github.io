@@ -282,3 +282,14 @@ vertragssichere Produktions-Hebel ist der **seed-cache** (perf/seed-cache, ef0e6
 statt je Instanz; heilt input-text auf 4.5-Niveau) plus die Route, die je-Klassen-Konstanten weiter aus der
 Instanz zu heben (Design-Entscheidung der Maintainer, da die Mechaniken #11449/#11475/#11722-Verhalten
 tragen). Die übrigen Typen (input/badge/button +6-10 %) folgen derselben Basis-Route.
+
+### Ursachen-Zone identifiziert: die neue FC-Prop-Validierungs-Schicht (02.01.2027)
+
+Die Bundle-Zonen-Analyse der rc.2-Profil-Spitzen (`Ne` +33,6 ms, `Be` +21,6, `k` +15,9 — alle NEU, in
+4.5.0 nicht vorhanden) sitzt in der Bundle-Zone mit den Stichworten **label/validators/validity** — das ist
+die neue FC-Prop-Schicht, deren Chunks der Asset-Diff als Neu-Zugänge benannte: `validators`, `validity`,
+`value`, `label`, `id`. Die heading-Kette (und die übrigen FC-Komponenten) läuft in rc.2 über diese
+Validierungs-/Label-Pipeline, die 4.5.0 nicht hatte. Der Seed-Cache (buildDefaultPropsFromConfig) cacht
+nur den Seed — die Validator-/Label-Verarbeitung im Render-Pfad selbst ist der offene Kosten-Posten.
+Nächster Diagnose-Zug: die validators/validity-Verarbeitung im heading-Render zählen (Zählung wie
+aufruf-zaehlung, oder Chunk-Stub) und dann die Optimierung (Verarbeitung cachen bzw. nur bei Bedarf).
