@@ -2,7 +2,7 @@ import { Fragment, type MouseEvent } from 'react';
 import ReactMarkdown from 'react-markdown';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
-import { FinkLink, FinkPageHeader } from '@fink-ui/react';
+import { FinkBarChart, FinkGrid, FinkLink, FinkPageHeader } from '@fink-ui/react';
 import report from '../content/dx-report.md?raw';
 
 /** Abschnitte des Reports mit den Anker-IDs, die rehype-slug aus den h2-Überschriften erzeugt. */
@@ -25,6 +25,36 @@ const scrollTo = (id: string) => (event: MouseEvent<HTMLAnchorElement>) => {
 	event.preventDefault();
 	document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 };
+
+function DxDevChart() {
+	const versions = ['0.1.12', '0.1.13', '0.6.1', '0.6.2', '0.11.0 / 0.12.1'];
+	const points: Array<[string, number[]]> = [
+		['React', [10, 15, 16, 17, 17]],
+		['Vue', [11, 15, 16, 16, 16]],
+		['Angular', [10, 15, 16, 16, 15]],
+	];
+	return (
+		<FinkGrid _min="18rem">
+			{points.map(([framework, values]) => (
+				<FinkBarChart
+					key={framework}
+					_label={`${framework}: Punktestand je Version`}
+					_labelHeader="Stand"
+					_valueHeader="Punkte"
+					_unit="von 24"
+					_data={[
+						...versions.map((version, index) => ({ label: version, value: values[index] })),
+						{ label: 'nativ (Referenz)', value: 22, tone: 'warning' as const },
+					]}
+				/>
+			))}
+		</FinkGrid>
+	);
+}
+
+const chartMarker = 'Die Einzelmaßnahmen, in der Version in der sie kamen:';
+const reportBeforeChart = report.slice(0, report.indexOf(chartMarker));
+const reportAfterChart = report.slice(report.indexOf(chartMarker));
 
 /**
  * Redaktionelle Fassung des DX-Reports für die Website: Ergebnis, Entscheidungstabelle, Zahlen, offene Punkte.
@@ -64,7 +94,11 @@ export function DxReport() {
 			</p>
 			<article className="dx-report">
 				<ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSlug]}>
-					{report}
+					{reportBeforeChart}
+				</ReactMarkdown>
+				<DxDevChart />
+				<ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSlug]}>
+					{reportAfterChart}
 				</ReactMarkdown>
 			</article>
 		</>
