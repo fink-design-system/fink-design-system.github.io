@@ -139,8 +139,8 @@ function StepperDemo() {
 		<FinkStack _gap="4">
 			<FinkStepper _steps={steps} _current={current} _clickable onFinkStepChange={(e) => setCurrent(e.detail)} />
 			<FinkStack _direction="row" _gap="2">
-				<FinkButton _label={t('Zurück')} _disabled={current === 0} _on={{ onClick: () => setCurrent((c) => Math.max(0, c - 1)) }} />
-				<FinkButton _label={t('Weiter')} _variant="primary" _disabled={current >= steps.length - 1} _on={{ onClick: () => setCurrent((c) => c + 1) }} />
+				<FinkButton _label={t('Zurück')} _disabled={current === 0} onClick={() => setCurrent((c) => Math.max(0, c - 1))} />
+				<FinkButton _label={t('Weiter')} _variant="primary" _disabled={current >= steps.length - 1} onClick={() => setCurrent((c) => c + 1)} />
 			</FinkStack>
 		</FinkStack>
 	);

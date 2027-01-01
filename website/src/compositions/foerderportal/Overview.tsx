@@ -21,7 +21,7 @@ export function Overview({ applications, onNew, onOpen }: Props) {
 	return (
 		<>
 			<FinkPageHeader _heading={t('Guten Tag, Jonas')} _description={t('Der aktuelle Stand im Förderportal auf einen Blick.')}>
-				<FinkButton slot="actions" _label={t('Neuer Antrag')} _variant="primary" _icons="codicon codicon-add" _on={{ onClick: onNew }} />
+				<FinkButton slot="actions" _label={t('Neuer Antrag')} _variant="primary" _icons="codicon codicon-add" onClick={onNew} />
 			</FinkPageHeader>
 
 			<FinkStack _gap="6">

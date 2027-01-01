@@ -70,7 +70,7 @@ function StartView() {
 							_icons="codicon codicon-search"
 							_suggestions={articles.map((a) => a.title)}
 							_value={query}
-							_on={{ onInput: (_e, v) => setQuery(String(v ?? '')), onChange: (_e, v) => setQuery(String(v ?? '')) }}
+							onInput={(e) => setQuery(String((e.target as HTMLInputElement).value ?? ''))}
 						/>
 						<FinkButton _label={t('Suchen')} _variant="primary" _type="submit" />
 					</div>
@@ -162,7 +162,7 @@ function ArticleList() {
 					_type="search"
 					_icons="codicon codicon-search"
 					_value={state.query}
-					_on={{ onInput: (_e, v) => update({ query: String(v ?? '') }) }}
+					onInput={(e) => update({ query: String((e.target as HTMLInputElement).value ?? '') })}
 				/>
 				<div className="chip-filter" role="group" aria-label={t('Nach Thema filtern')}>
 					{CATEGORIES.map((c) => (
@@ -192,7 +192,7 @@ function ArticleList() {
 				</FinkStack>
 				{filtered.length === 0 ? (
 					<FinkEmptyState _heading={t('Keine Artikel gefunden')} _description={t('Versuchen Sie einen anderen Suchbegriff oder entfernen Sie Filter.')}>
-						<FinkButton _label={t('Filter zurücksetzen')} _variant="primary" _on={{ onClick: () => update({ query: '', categories: [] }) }} />
+						<FinkButton _label={t('Filter zurücksetzen')} _variant="primary" onClick={() => update({ query: '', categories: [] })} />
 						<FinkLinkButton _label={t('Kontakt aufnehmen')} _href={`#${BASE}/kontakt`} />
 					</FinkEmptyState>
 				) : view === 'list' ? (

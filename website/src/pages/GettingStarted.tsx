@@ -132,7 +132,7 @@ export function App() {
   return (
     <main>
       <FinkInputText _label="Name" _value={name} _on={{ onInput: (_event, value) => setName(String(value ?? '')) }} />
-      <FinkButton _label="Speichern" _variant="primary" _on={{ onClick: () => alert(\`Gespeichert für \${name}\`) }} />
+      <FinkButton _label="Speichern" _variant="primary" onClick={() => alert(\`Gespeichert für \${name}\`)} />
       <FinkTaskList _tasks={tasks} onFinkTaskSelect={(event) => setTask(event.detail)} />
       {task && <FinkAlert _label={\`Gewählt: \${task}\`} _type="info" />}
     </main>

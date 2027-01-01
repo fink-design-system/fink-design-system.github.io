@@ -392,7 +392,7 @@ function TourDemo() {
 					<span className="codicon codicon-inbox" aria-hidden="true"></span> {t('Postfach')} (3)
 				</div>
 			</div>
-			<FinkButton _label={t('Tour starten')} _icons="codicon codicon-play" _variant="primary" _on={{ onClick: () => setOpen(true) }} />
+			<FinkButton _label={t('Tour starten')} _icons="codicon codicon-play" _variant="primary" onClick={() => setOpen(true)} />
 			<FinkTour
 				_label={t('Neu im Förderportal')}
 				_open={open}

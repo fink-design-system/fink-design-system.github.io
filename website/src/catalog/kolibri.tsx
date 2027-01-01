@@ -28,13 +28,13 @@ function DialogDemo() {
 	const ref = useRef<HTMLKolDialogElement>(null);
 	return (
 		<>
-			<FinkButton _label={t('Dialog öffnen')} _variant="primary" _on={{ onClick: () => void ref.current?.openModal() }} />
+			<FinkButton _label={t('Dialog öffnen')} _variant="primary" onClick={() => void ref.current?.openModal()} />
 			<FinkDialog ref={ref} _label={t('Antrag zurückziehen?')} _width="32rem" _variant="card">
 				<FinkStack _gap="4">
 					<p style={{ margin: 0 }}>{t('Der Antrag wird archiviert und kann nicht weiter bearbeitet werden.')}</p>
 					<FinkStack _direction="row" _gap="2" _justify="end">
-						<FinkButton _label={t('Abbrechen')} _on={{ onClick: () => void ref.current?.closeModal() }} />
-						<FinkButton _label={t('Zurückziehen')} _variant="danger" _on={{ onClick: () => void ref.current?.closeModal() }} />
+						<FinkButton _label={t('Abbrechen')} onClick={() => void ref.current?.closeModal()} />
+						<FinkButton _label={t('Zurückziehen')} _variant="danger" onClick={() => void ref.current?.closeModal()} />
 					</FinkStack>
 				</FinkStack>
 			</FinkDialog>

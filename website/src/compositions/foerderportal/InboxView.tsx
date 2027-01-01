@@ -46,7 +46,7 @@ export function InboxView({ applications, onOpen }: Props) {
 												_hideLabel
 												_icons="codicon codicon-chevron-right"
 												_variant="tertiary"
-												_on={{ onClick: () => onOpen(app.id) }}
+												onClick={() => onOpen(app.id)}
 											/>
 										</FinkStack>
 									</FinkStack>

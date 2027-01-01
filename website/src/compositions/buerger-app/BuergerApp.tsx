@@ -95,7 +95,7 @@ function HomeTab() {
 						<span className="muted small">
 							{dateLabel(next.date)} · {next.time} · {t('Bürgeramt Musterstadt')}
 						</span>
-						<FinkButton _label={t('Alle Termine')} _variant="secondary" _on={{ onClick: () => set((s) => ({ ...s, tab: 'appointments' })) }} />
+						<FinkButton _label={t('Alle Termine')} _variant="secondary" onClick={() => set((s) => ({ ...s, tab: 'appointments' }))} />
 					</FinkStack>
 				) : (
 					<span className="muted small">{t('Keine Termine geplant.')}</span>
@@ -104,7 +104,7 @@ function HomeTab() {
 			<FinkCard _label={t('Postfach')} _level={2}>
 				<FinkStack _gap="2">
 					<FinkStatus _label={unread ? t('{{count}} ungelesen', { count: unread }) : t('Alles gelesen')} _tone={unread ? 'warning' : 'success'} />
-					<FinkButton _label={t('Nachrichten öffnen')} _variant="secondary" _on={{ onClick: () => set((s) => ({ ...s, tab: 'inbox' })) }} />
+					<FinkButton _label={t('Nachrichten öffnen')} _variant="secondary" onClick={() => set((s) => ({ ...s, tab: 'inbox' }))} />
 				</FinkStack>
 			</FinkCard>
 		</FinkStack>
@@ -152,7 +152,7 @@ function AppointmentsTab() {
 					))}
 				</ul>
 			)}
-			<FinkButton _label={t('Termin buchen')} _variant="primary" _icons="codicon codicon-add" _on={{ onClick: () => setSheet(true) }} />
+			<FinkButton _label={t('Termin buchen')} _variant="primary" _icons="codicon codicon-add" onClick={() => setSheet(true)} />
 			<FinkDrawer _label={t('Termin buchen')} _open={sheet} _align="bottom" _hasCloser _level={2} _on={{ onClose: () => setSheet(false) }}>
 				<FinkStack _gap="4">
 					<FinkSingleSelect _label={t('Anliegen')} _options={SERVICES} _value={service} _on={{ onChange: (_e, v) => setService(String(v)) }} />
@@ -172,7 +172,7 @@ function AppointmentsTab() {
 						onFinkChange={(e) => setTime(e.detail)}
 						_options={['08:30', '10:00', '13:30', '15:00'].map((v) => ({ value: v, label: v }))}
 					/>
-					<FinkButton _label={t('Verbindlich buchen')} _variant="primary" _on={{ onClick: book }} />
+					<FinkButton _label={t('Verbindlich buchen')} _variant="primary" onClick={book} />
 				</FinkStack>
 			</FinkDrawer>
 		</FinkStack>
@@ -186,7 +186,7 @@ function InboxTab() {
 	if (open) {
 		return (
 			<FinkStack _gap="4">
-				<FinkButton _label={t('Zurück')} _icons="codicon codicon-arrow-left" _variant="tertiary" _on={{ onClick: () => setOpenId(null) }} />
+				<FinkButton _label={t('Zurück')} _icons="codicon codicon-arrow-left" _variant="tertiary" onClick={() => setOpenId(null)} />
 				<h1 className="phone-title">{open.subject}</h1>
 				<FinkSummaryList _plain _readOnly _items={[{ key: t('Von'), value: open.from }]} />
 				<p>{open.body}</p>
@@ -260,7 +260,7 @@ function ProfileTab() {
 				<ThemeSwitcher hideOnCompact={false} />
 				<SchemeToggle />
 			</FinkStack>
-			<FinkButton _label={t('Demo zurücksetzen')} _variant="tertiary" _icons="codicon codicon-discard" _on={{ onClick: () => store.reset() }} />
+			<FinkButton _label={t('Demo zurücksetzen')} _variant="tertiary" _icons="codicon codicon-discard" onClick={() => store.reset()} />
 		</FinkStack>
 	);
 }
@@ -292,7 +292,7 @@ export function BuergerApp() {
 						_hideLabel
 						_icons={unread ? 'codicon codicon-bell-dot' : 'codicon codicon-bell'}
 						_variant="ghost"
-						_on={{ onClick: () => set((s) => ({ ...s, tab: 'inbox' })) }}
+						onClick={() => set((s) => ({ ...s, tab: 'inbox' }))}
 					/>
 				</header>
 				<main className="phone-content" id="phone-main" tabIndex={-1} key={state.tab}>

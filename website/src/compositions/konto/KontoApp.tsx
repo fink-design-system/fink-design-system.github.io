@@ -84,7 +84,7 @@ function Login() {
 							_required
 							_autoComplete="username"
 							_value={email}
-							_on={{ onInput: (_e, v) => setEmail(String(v ?? '')) }}
+							onInput={(e) => setEmail(String((e.target as HTMLInputElement).value ?? ''))}
 						/>
 						<FinkInputPassword
 							_label={t('Passwort')}
@@ -92,7 +92,7 @@ function Login() {
 							_autoComplete="current-password"
 							_hint={t('Demo-Passwort: fink')}
 							_value={password}
-							_on={{ onInput: (_e, v) => setPassword(String(v ?? '')) }}
+							onInput={(e) => setPassword(String((e.target as HTMLInputElement).value ?? ''))}
 						/>
 						<FinkInputCheckbox _label={t('Auf diesem Gerät angemeldet bleiben')} />
 						<FinkStack _direction="row" _gap="3" _align="center">
@@ -118,7 +118,7 @@ function ProfileView({ account }: { account: Account }) {
 	return (
 		<>
 			<FinkPageHeader _heading={t('Profil')} _description={t('Ihre Stammdaten für alle Anträge.')}>
-				{!editing && <FinkButton slot="actions" _label={t('Bearbeiten')} _icons="codicon codicon-edit" _on={{ onClick: () => setEditing(true) }} />}
+				{!editing && <FinkButton slot="actions" _label={t('Bearbeiten')} _icons="codicon codicon-edit" onClick={() => setEditing(true)} />}
 			</FinkPageHeader>
 			<FinkPanel _heading={editing ? 'Profil bearbeiten' : 'Stammdaten'}>
 				{editing ? (
@@ -139,7 +139,7 @@ function ProfileView({ account }: { account: Account }) {
 								_value={form.name}
 								_touched={touched}
 								_msg={touched && nameError ? { _type: 'error', _description: nameError } : undefined}
-								_on={{ onInput: (_e, v) => setForm((f) => ({ ...f, name: String(v ?? '') })) }}
+								onInput={(e) => setForm((f) => ({ ...f, name: String((e.target as HTMLInputElement).value ?? '') }))}
 							/>
 							<FinkInputEmail
 								_label={t('E-Mail-Adresse')}
@@ -147,18 +147,18 @@ function ProfileView({ account }: { account: Account }) {
 								_value={form.email}
 								_touched={touched}
 								_msg={touched && emailError ? { _type: 'error', _description: emailError } : undefined}
-								_on={{ onInput: (_e, v) => setForm((f) => ({ ...f, email: String(v ?? '') })) }}
+								onInput={(e) => setForm((f) => ({ ...f, email: String((e.target as HTMLInputElement).value ?? '') }))}
 							/>
 							<FinkInputText
 								_label={t('Telefon')}
 								_type="tel"
 								_value={form.phone}
-								_on={{ onInput: (_e, v) => setForm((f) => ({ ...f, phone: String(v ?? '') })) }}
+								onInput={(e) => setForm((f) => ({ ...f, phone: String((e.target as HTMLInputElement).value ?? '') }))}
 							/>
 							<FinkInputText
 								_label={t('Organisation')}
 								_value={form.organisation}
-								_on={{ onInput: (_e, v) => setForm((f) => ({ ...f, organisation: String(v ?? '') })) }}
+								onInput={(e) => setForm((f) => ({ ...f, organisation: String((e.target as HTMLInputElement).value ?? '') }))}
 							/>
 							<FinkStack _direction="row" _gap="2">
 								<FinkButton _label={t('Speichern')} _variant="primary" _type="submit" />
@@ -282,7 +282,7 @@ function SecurityView({ account }: { account: Account }) {
 								_value={pw.current}
 								_touched={touched}
 								_msg={msg('current')}
-								_on={{ onInput: (_e, v) => setPw((p) => ({ ...p, current: String(v ?? '') })) }}
+								onInput={(e) => setPw((p) => ({ ...p, current: String((e.target as HTMLInputElement).value ?? '') }))}
 							/>
 							<FinkInputPassword
 								id="pw-next"
@@ -292,7 +292,7 @@ function SecurityView({ account }: { account: Account }) {
 								_value={pw.next}
 								_touched={touched}
 								_msg={msg('next')}
-								_on={{ onInput: (_e, v) => setPw((p) => ({ ...p, next: String(v ?? '') })) }}
+								onInput={(e) => setPw((p) => ({ ...p, next: String((e.target as HTMLInputElement).value ?? '') }))}
 							/>
 							<FinkInputPassword
 								id="pw-repeat"
@@ -301,7 +301,7 @@ function SecurityView({ account }: { account: Account }) {
 								_value={pw.repeat}
 								_touched={touched}
 								_msg={msg('repeat')}
-								_on={{ onInput: (_e, v) => setPw((p) => ({ ...p, repeat: String(v ?? '') })) }}
+								onInput={(e) => setPw((p) => ({ ...p, repeat: String((e.target as HTMLInputElement).value ?? '') }))}
 							/>
 							<div>
 								<FinkButton _label={t('Passwort ändern')} _variant="primary" _type="submit" />
@@ -384,7 +384,7 @@ function DangerView() {
 						{t('Offene Anträge werden zurückgezogen. Bescheide bleiben gesetzlich 10 Jahre bei der Behörde gespeichert.')}
 					</FinkAlert>
 					<div>
-						<FinkButton _label={t('Konto löschen')} _variant="danger" _icons="codicon codicon-trash" _on={{ onClick: () => void ref.current?.openModal() }} />
+						<FinkButton _label={t('Konto löschen')} _variant="danger" _icons="codicon codicon-trash" onClick={() => void ref.current?.openModal()} />
 					</div>
 				</FinkStack>
 			</FinkPanel>
@@ -406,9 +406,9 @@ function KolDialogConfirm({
 		<FinkDialog ref={dialogRef} _label={t('Konto endgültig löschen?')} _width="30rem" _variant="card" _on={{ onClose: () => setConfirm('') }}>
 			<FinkStack _gap="4">
 				<p style={{ margin: 0 }}>{t('Geben Sie zur Bestätigung LÖSCHEN ein.')}</p>
-				<FinkInputText _label={t('Bestätigung')} _value={confirm} _on={{ onInput: (_e, v) => setConfirm(String(v ?? '')) }} />
+				<FinkInputText _label={t('Bestätigung')} _value={confirm} onInput={(e) => setConfirm(String((e.target as HTMLInputElement).value ?? ''))} />
 				<FinkStack _direction="row" _gap="2" _justify="end">
-					<FinkButton _label={t('Abbrechen')} _on={{ onClick: () => void dialogRef.current?.closeModal() }} />
+					<FinkButton _label={t('Abbrechen')} onClick={() => void dialogRef.current?.closeModal()} />
 					<FinkButton
 						_label={t('Endgültig löschen')}
 						_variant="danger"
@@ -435,8 +435,8 @@ export function KontoApp() {
 		return (
 			<div className="standalone">
 				<FinkResult _variant="info" _heading={t('Ihr Konto wurde gelöscht')} _description={t('(Demo) Alle Daten dieser Sitzung wurden entfernt.')}>
-					<FinkButton _label={t('Demo zurücksetzen')} _variant="primary" _on={{ onClick: () => store.reset() }} />
-					<FinkButton _label={t('Alle Kompositionen')} _on={{ onClick: () => navigate('/compositions') }} />
+					<FinkButton _label={t('Demo zurücksetzen')} _variant="primary" onClick={() => store.reset()} />
+					<FinkButton _label={t('Alle Kompositionen')} onClick={() => navigate('/compositions')} />
 				</FinkResult>
 			</div>
 		);
@@ -463,7 +463,7 @@ export function KontoApp() {
 						_icons="codicon codicon-sign-out"
 						_variant="ghost"
 						_hideLabel
-						_on={{ onClick: () => store.set((a) => ({ ...a, loggedIn: false })) }}
+						onClick={() => store.set((a) => ({ ...a, loggedIn: false }))}
 					/>
 				) : null
 			}

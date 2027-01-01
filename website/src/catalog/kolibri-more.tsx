@@ -85,11 +85,11 @@ function DrawerDemo() {
 	const [open, setOpen] = useState(false);
 	return (
 		<>
-			<FinkButton _label={t('Drawer öffnen')} _variant="primary" _on={{ onClick: () => setOpen(true) }} />
+			<FinkButton _label={t('Drawer öffnen')} _variant="primary" onClick={() => setOpen(true)} />
 			<FinkDrawer _label={t('Filter')} _open={open} _align="right" _hasCloser _on={{ onClose: () => setOpen(false) }}>
 				<FinkStack _gap="4">
 					<FinkSingleSelect _label={t('Programm')} _options={OPTIONS} _value="dig" />
-					<FinkButton _label={t('Anwenden')} _variant="primary" _on={{ onClick: () => setOpen(false) }} />
+					<FinkButton _label={t('Anwenden')} _variant="primary" onClick={() => setOpen(false)} />
 				</FinkStack>
 			</FinkDrawer>
 		</>
@@ -107,7 +107,7 @@ function SpinDemo() {
 		<FinkStack _direction="row" _gap="4" _align="center">
 			<FinkSpin _show={show} _label={t('Daten werden geladen')} _variant="cycle" />
 			<FinkSpin _show={show} _label={t('Daten werden geladen')} _variant="dot" />
-			<FinkButton _label={show ? t('Anhalten') : t('Starten')} _on={{ onClick: () => setShow((s) => !s) }} />
+			<FinkButton _label={show ? t('Anhalten') : t('Starten')} onClick={() => setShow((s) => !s)} />
 		</FinkStack>
 	);
 }

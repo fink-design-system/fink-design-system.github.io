@@ -138,7 +138,7 @@ function TasksPage({ draft, go }: { draft: Draft; go: (p: Page) => void }) {
 						_label={t('Entwurf verwerfen')}
 						_variant="tertiary"
 						_icons="codicon codicon-discard"
-						_on={{ onClick: () => store.set((d) => ({ ...empty(), consent: d.consent })) }}
+						onClick={() => store.set((d) => ({ ...empty(), consent: d.consent }))}
 					/>
 				</FinkStack>
 			</FinkStack>
@@ -249,7 +249,7 @@ function PersonPage({ draft, back }: { draft: Draft; back: () => void }) {
 					</div>
 					<FinkStack _direction="row" _gap="2">
 						<FinkButton _label={t('Speichern und zurück')} _variant="primary" _type="submit" />
-						<FinkButton _label={t('Später fortfahren')} _variant="tertiary" _on={{ onClick: back }} />
+						<FinkButton _label={t('Später fortfahren')} _variant="tertiary" onClick={back} />
 					</FinkStack>
 				</FinkStack>
 			</FinkForm>
@@ -344,7 +344,7 @@ function ProjectPage({ draft, back }: { draft: Draft; back: () => void }) {
 					/>
 					<FinkStack _direction="row" _gap="2">
 						<FinkButton _label={t('Speichern und zurück')} _variant="primary" _type="submit" />
-						<FinkButton _label={t('Später fortfahren')} _variant="tertiary" _on={{ onClick: back }} />
+						<FinkButton _label={t('Später fortfahren')} _variant="tertiary" onClick={back} />
 					</FinkStack>
 				</FinkStack>
 			</FinkForm>
@@ -386,7 +386,7 @@ function DocsPage({ draft, back }: { draft: Draft; back: () => void }) {
 							},
 						}}
 					/>
-					<FinkButton _label={t('Später fortfahren')} _variant="tertiary" _on={{ onClick: back }} />
+					<FinkButton _label={t('Später fortfahren')} _variant="tertiary" onClick={back} />
 				</FinkStack>
 			</FinkStack>
 		</>
@@ -473,7 +473,7 @@ function DonePage({ draft }: { draft: Draft }) {
 				_reference={draft.submitted ?? ''}
 				_description={t('Wir haben eine Bestätigung an {{email}} gesendet.', { email: draft.person.email })}
 			>
-				<FinkButton _label={t('Neuen Antrag beginnen')} _variant="secondary" _on={{ onClick: () => store.set((d) => ({ ...empty(), consent: d.consent })) }} />
+				<FinkButton _label={t('Neuen Antrag beginnen')} _variant="secondary" onClick={() => store.set((d) => ({ ...empty(), consent: d.consent }))} />
 			</FinkResult>
 			<FinkGrid _min="20rem" _gap="5">
 				<FinkPanel _heading={t('Wie geht es weiter?')}>
@@ -515,7 +515,7 @@ function AntragView() {
 		<>
 			{page !== 'tasks' && (
 				<div style={{ marginBottom: 'var(--fink-space-4)' }}>
-					<FinkButton _label={t('Zurück zur Übersicht')} _icons="codicon codicon-arrow-left" _variant="tertiary" _on={{ onClick: back }} />
+					<FinkButton _label={t('Zurück zur Übersicht')} _icons="codicon codicon-arrow-left" _variant="tertiary" onClick={back} />
 				</div>
 			)}
 			{page === 'tasks' && <TasksPage draft={draft} go={go} />}

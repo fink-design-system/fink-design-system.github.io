@@ -24,7 +24,7 @@ export function SchemeToggle() {
 			_hideLabel
 			_icons={ICON[current]}
 			_variant="ghost"
-			_on={{ onClick: () => setColorScheme(next) }}
+			onClick={() => setColorScheme(next)}
 		/>
 	);
 }

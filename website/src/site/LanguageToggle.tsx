@@ -14,7 +14,7 @@ export function LanguageToggle() {
 			_icons="codicon codicon-globe"
 			_variant="ghost"
 			_ariaDescription={next === 'en' ? 'Switch to English' : 'Auf Deutsch umschalten'}
-			_on={{ onClick: () => setLanguage(next) }}
+			onClick={() => setLanguage(next)}
 		/>
 	);
 }

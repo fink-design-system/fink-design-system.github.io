@@ -32,7 +32,7 @@ export function PatternsIndex() {
 					_icons="codicon codicon-search"
 					_placeholder={t('z. B. Tabelle, Upload, Banner, Autocomplete')}
 					_value={query}
-					_on={{ onInput: (_e, v) => setQuery(String(v ?? '')) }}
+					onInput={(e) => setQuery(String((e.target as HTMLInputElement).value ?? ''))}
 				/>
 				<div className="chip-filter" role="group" aria-label={t('Nach Vorbild filtern')}>
 					<span className="small">

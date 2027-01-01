@@ -57,7 +57,7 @@ function SelectionBarDemo() {
 				<FinkButton _label={t('Exportieren')} _icons="codicon codicon-export" />
 				<FinkButton _label={t('Deaktivieren')} _variant="danger" _icons="codicon codicon-circle-slash" />
 			</FinkSelectionBar>
-			{count === 0 && <FinkButton _label={t('Wieder 3 auswählen')} _on={{ onClick: () => setCount(3) }} />}
+			{count === 0 && <FinkButton _label={t('Wieder 3 auswählen')} onClick={() => setCount(3)} />}
 		</FinkStack>
 	);
 }
@@ -144,7 +144,7 @@ function ConsentDemo() {
 	return (
 		<FinkStack _gap="3">
 			<FinkConsentBanner key={key} _position="inline" />
-			<FinkButton _label={t('Banner erneut zeigen')} _icons="codicon codicon-refresh" _variant="tertiary" _on={{ onClick: () => setKey((k) => k + 1) }} />
+			<FinkButton _label={t('Banner erneut zeigen')} _icons="codicon codicon-refresh" _variant="tertiary" onClick={() => setKey((k) => k + 1)} />
 		</FinkStack>
 	);
 }
@@ -154,7 +154,7 @@ function FeedbackDemo() {
 	return (
 		<FinkStack _gap="3">
 			<FinkFeedback key={key} />
-			<FinkButton _label={t('Zurücksetzen')} _variant="tertiary" _on={{ onClick: () => setKey((k) => k + 1) }} />
+			<FinkButton _label={t('Zurücksetzen')} _variant="tertiary" onClick={() => setKey((k) => k + 1)} />
 		</FinkStack>
 	);
 }

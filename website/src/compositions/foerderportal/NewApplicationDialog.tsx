@@ -233,14 +233,14 @@ export function NewApplicationDialog({ open, onClose, onSubmit }: Props) {
 				)}
 
 				<FinkStack _direction="row" _gap="2" _justify="space-between">
-					<FinkButton _label={t('Abbrechen')} _variant="tertiary" _on={{ onClick: onClose }} />
+					<FinkButton _label={t('Abbrechen')} _variant="tertiary" onClick={onClose} />
 					<FinkStack _direction="row" _gap="2">
-						{step > 0 && <FinkButton _label={t('Zurück')} _icons="codicon codicon-arrow-left" _on={{ onClick: () => setStep(step - 1) }} />}
+						{step > 0 && <FinkButton _label={t('Zurück')} _icons="codicon codicon-arrow-left" onClick={() => setStep(step - 1)} />}
 						<FinkButton
 							_label={step === STEPS.length - 1 ? t('Antrag absenden') : t('Weiter')}
 							_variant="primary"
 							_icons={step === STEPS.length - 1 ? 'codicon codicon-send' : 'codicon codicon-arrow-right'}
-							_on={{ onClick: next }}
+							onClick={next}
 						/>
 					</FinkStack>
 				</FinkStack>

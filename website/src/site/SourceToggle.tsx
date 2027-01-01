@@ -17,7 +17,7 @@ export function SourceToggle({ name, load }: { name: string; load: () => Promise
 				_icons="codicon codicon-code"
 				_variant="tertiary"
 				_ariaExpanded={open}
-				_on={{ onClick: toggle }}
+				onClick={toggle}
 			/>
 			{open && tabs && <FinkCodeBlock _tabs={tabs} _maxHeight="32rem" />}
 		</>

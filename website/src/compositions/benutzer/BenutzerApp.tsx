@@ -118,7 +118,7 @@ function InviteDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLKolDialogE
 						_value={form.name}
 						_touched={submitted}
 						_msg={msg('name')}
-						_on={{ onInput: (_e, v) => setForm((f) => ({ ...f, name: String(v ?? '') })) }}
+						onInput={(e) => setForm((f) => ({ ...f, name: String((e.target as HTMLInputElement).value ?? '') }))}
 					/>
 					<FinkInputEmail
 						id="invite-email"
@@ -127,7 +127,7 @@ function InviteDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLKolDialogE
 						_value={form.email}
 						_touched={submitted}
 						_msg={msg('email')}
-						_on={{ onInput: (_e, v) => setForm((f) => ({ ...f, email: String(v ?? '') })) }}
+						onInput={(e) => setForm((f) => ({ ...f, email: String((e.target as HTMLInputElement).value ?? '') }))}
 					/>
 					<div className="form-row">
 						<FinkSingleSelect
@@ -144,7 +144,7 @@ function InviteDialog({ dialogRef }: { dialogRef: React.RefObject<HTMLKolDialogE
 						/>
 					</div>
 					<FinkStack _direction="row" _gap="2" _justify="end">
-						<FinkButton _label={t('Abbrechen')} _on={{ onClick: close }} />
+						<FinkButton _label={t('Abbrechen')} onClick={close} />
 						<FinkButton _label={t('Einladen')} _variant="primary" _type="submit" _icons="codicon codicon-mail" />
 					</FinkStack>
 				</FinkStack>
@@ -323,7 +323,7 @@ function PeopleView() {
 					_label={t('Person einladen')}
 					_variant="primary"
 					_icons="codicon codicon-person-add"
-					_on={{ onClick: () => void inviteRef.current?.openModal() }}
+					onClick={() => void inviteRef.current?.openModal()}
 				/>
 				<FinkStatus slot="meta" _label={t('{{count}} Personen', { count: state.people.length })} _tone="brand" />
 				<FinkStatus slot="meta" _label={t('{{count}} aktiv', { count: state.people.filter((p) => p.active).length })} _tone="success" />
@@ -339,7 +339,7 @@ function PeopleView() {
 								_icons="codicon codicon-search"
 								_placeholder={t('Name oder E-Mail')}
 								_value={query}
-								_on={{ onInput: (_e, v) => setQuery(String(v ?? '')) }}
+								onInput={(e) => setQuery(String((e.target as HTMLInputElement).value ?? ''))}
 							/>
 							<FinkSegmented
 								_label={t('Status')}
@@ -383,9 +383,9 @@ function PeopleView() {
 				</FinkPanel>
 
 				<FinkSelectionBar _count={selected.length} _itemLabel={t('Personen')} onFinkClear={() => setSelected([])}>
-					<FinkButton _label={t('Aktivieren')} _icons="codicon codicon-pass" _on={{ onClick: () => bulk(true) }} />
-					<FinkButton _label={t('Deaktivieren')} _icons="codicon codicon-circle-slash" _on={{ onClick: () => bulk(false) }} />
-					<FinkButton _label={t('Entfernen')} _variant="danger" _icons="codicon codicon-trash" _on={{ onClick: () => void confirmRef.current?.openModal() }} />
+					<FinkButton _label={t('Aktivieren')} _icons="codicon codicon-pass" onClick={() => bulk(true)} />
+					<FinkButton _label={t('Deaktivieren')} _icons="codicon codicon-circle-slash" onClick={() => bulk(false)} />
+					<FinkButton _label={t('Entfernen')} _variant="danger" _icons="codicon codicon-trash" onClick={() => void confirmRef.current?.openModal()} />
 				</FinkSelectionBar>
 
 				<p className="visually-hidden" role="status">
@@ -408,7 +408,7 @@ function PeopleView() {
 					</FinkPanel>
 				) : rows.length === 0 ? (
 					<FinkEmptyState _heading={t('Keine Personen gefunden')} _description={t('Mit den aktuellen Filtern gibt es keine Treffer.')}>
-						<FinkButton _label={t('Filter zurücksetzen')} _variant="primary" _on={{ onClick: resetFilters }} />
+						<FinkButton _label={t('Filter zurücksetzen')} _variant="primary" onClick={resetFilters} />
 					</FinkEmptyState>
 				) : (
 					<FinkPanel _heading={t('Personen')} _flush>
@@ -432,8 +432,8 @@ function PeopleView() {
 				<FinkStack _gap="4">
 					<p style={{ margin: 0 }}>{t('Die Zugänge werden sofort gesperrt. Zugeordnete Vorgänge bleiben erhalten.')}</p>
 					<FinkStack _direction="row" _gap="2" _justify="end">
-						<FinkButton _label={t('Abbrechen')} _on={{ onClick: () => void confirmRef.current?.closeModal() }} />
-						<FinkButton _label={t('Entfernen')} _variant="danger" _on={{ onClick: removeSelected }} />
+						<FinkButton _label={t('Abbrechen')} onClick={() => void confirmRef.current?.closeModal()} />
+						<FinkButton _label={t('Entfernen')} _variant="danger" onClick={removeSelected} />
 					</FinkStack>
 				</FinkStack>
 			</FinkDialog>
@@ -513,7 +513,7 @@ function LogView() {
 						<FinkPagination _label={t('Seiten')} _page={page} _max={state.log.length} _pageSize={size} _on={{ onChangePage: (_e, v) => setPage(Number(v)) }} />
 					)}
 					<div>
-						<FinkButton _label={t('Demo-Daten zurücksetzen')} _variant="tertiary" _icons="codicon codicon-discard" _on={{ onClick: () => store.reset() }} />
+						<FinkButton _label={t('Demo-Daten zurücksetzen')} _variant="tertiary" _icons="codicon codicon-discard" onClick={() => store.reset()} />
 					</div>
 				</FinkStack>
 			</FinkPanel>

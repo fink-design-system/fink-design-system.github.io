@@ -59,16 +59,16 @@ export function ApplicationsView({ applications, onNew, onOpen }: Props) {
 					_label={t('Exportieren')}
 					_icons="codicon codicon-desktop-download"
 					_disabled={filtered.length === 0}
-					_on={{ onClick: exportCsv }}
+					onClick={exportCsv}
 				/>
-				<FinkButton slot="actions" _label={t('Neuer Antrag')} _variant="primary" _icons="codicon codicon-add" _on={{ onClick: onNew }} />
+				<FinkButton slot="actions" _label={t('Neuer Antrag')} _variant="primary" _icons="codicon codicon-add" onClick={onNew} />
 				<FinkStatus slot="meta" _label={t('{{count}} Treffer', { count: filtered.length })} _tone="brand" />
 				<FinkStatus slot="meta" _label={t('Summe {{sum}}', { sum: euro(sum) })} _tone="neutral" />
 			</FinkPageHeader>
 
 			<FinkPanel _heading={t('Filter')} _level={2}>
 				{active && (
-					<FinkButton slot="actions" _label={t('Filter zurücksetzen')} _icons="codicon codicon-clear-all" _variant="tertiary" _on={{ onClick: reset }} />
+					<FinkButton slot="actions" _label={t('Filter zurücksetzen')} _icons="codicon codicon-clear-all" _variant="tertiary" onClick={reset} />
 				)}
 				<div className="catalog-filter" role="search" style={{ marginBottom: 0 }}>
 					<FinkInputText
@@ -104,7 +104,7 @@ export function ApplicationsView({ applications, onNew, onOpen }: Props) {
 						_heading={t('Keine Anträge gefunden')}
 						_description={t('Mit den aktuellen Filtern gibt es keine Treffer. Passe die Suche an oder setze die Filter zurück.')}
 					>
-						<FinkButton _label={t('Filter zurücksetzen')} _variant="primary" _on={{ onClick: reset }} />
+						<FinkButton _label={t('Filter zurücksetzen')} _variant="primary" onClick={reset} />
 					</FinkEmptyState>
 				) : (
 					<FinkPanel _heading={t('Ergebnisse')} _description={t('Klicke auf den Pfeil, um einen Antrag zu öffnen.')} _flush>

@@ -45,13 +45,13 @@ function StepperDemo() {
 					_label={t('Zurück')}
 					_icons="codicon codicon-arrow-left"
 					_disabled={current === 0}
-					_on={{ onClick: () => setCurrent((c) => Math.max(0, c - 1)) }}
+					onClick={() => setCurrent((c) => Math.max(0, c - 1))}
 				/>
 				<FinkButton
 					_label={current === steps.length - 1 ? t('Absenden') : t('Weiter')}
 					_variant="primary"
 					_disabled={current === steps.length}
-					_on={{ onClick: () => setCurrent((c) => Math.min(steps.length, c + 1)) }}
+					onClick={() => setCurrent((c) => Math.min(steps.length, c + 1))}
 				/>
 			</FinkStack>
 			<p className="muted small" aria-live="polite">

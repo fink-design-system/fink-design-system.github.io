@@ -28,7 +28,7 @@ function BannersDemo() {
 					{t('Zwischen 18 und 22 Uhr ist das Portal nicht erreichbar. Gespeicherte Entwürfe bleiben erhalten.')}
 				</FinkAlert>
 			) : (
-				<FinkButton _label={t('Banner wieder anzeigen')} _variant="tertiary" _on={{ onClick: () => setVisible(true) }} />
+				<FinkButton _label={t('Banner wieder anzeigen')} _variant="tertiary" onClick={() => setVisible(true)} />
 			)}
 			<FinkAlert _type="info" _variant="msg">
 				{t('Ihr Antrag wurde automatisch als Entwurf gespeichert.')}
@@ -50,15 +50,15 @@ function DialogDemo() {
 			<FinkPanel _heading={t('Gefahrenzone')} _level={3}>
 				<FinkStack _direction="row" _gap="3" _align="center" _justify="space-between">
 					<span>{t('Konto und alle Anträge endgültig löschen.')}</span>
-					<FinkButton _label={t('Konto löschen')} _variant="danger" _icons="codicon codicon-trash" _on={{ onClick: () => void ref.current?.openModal() }} />
+					<FinkButton _label={t('Konto löschen')} _variant="danger" _icons="codicon codicon-trash" onClick={() => void ref.current?.openModal()} />
 				</FinkStack>
 			</FinkPanel>
 			<FinkDialog ref={ref} _label={t('Konto endgültig löschen?')} _width="30rem" _variant="card" _on={{ onClose: () => setConfirm('') }}>
 				<FinkStack _gap="4">
 					<p style={{ margin: 0 }}>{t('Alle Anträge, Nachrichten und Bescheide werden gelöscht. Das lässt sich nicht rückgängig machen.')}</p>
-					<FinkInputText _label={t('Geben Sie LÖSCHEN ein, um zu bestätigen')} _value={confirm} _on={{ onInput: (_e, v) => setConfirm(String(v ?? '')) }} />
+					<FinkInputText _label={t('Geben Sie LÖSCHEN ein, um zu bestätigen')} _value={confirm} onInput={(e) => setConfirm(String((e.target as HTMLInputElement).value ?? ''))} />
 					<FinkStack _direction="row" _gap="2" _justify="end">
-						<FinkButton _label={t('Abbrechen')} _on={{ onClick: () => void ref.current?.closeModal() }} />
+						<FinkButton _label={t('Abbrechen')} onClick={() => void ref.current?.closeModal()} />
 						<FinkButton
 							_label={t('Endgültig löschen')}
 							_variant="danger"
@@ -137,7 +137,7 @@ function LoadingDemo() {
 	return (
 		<FinkStack _gap="4">
 			<FinkStack _direction="row" _gap="3" _align="center">
-				<FinkButton _label={t('Neu laden')} _icons="codicon codicon-refresh" _disabled={loading} _on={{ onClick: () => setLoading(true) }} />
+				<FinkButton _label={t('Neu laden')} _icons="codicon codicon-refresh" _disabled={loading} onClick={() => setLoading(true)} />
 				<FinkSpin _show={loading} _variant="cycle" _label={t('Daten werden geladen')} />
 			</FinkStack>
 			<FinkProgress _label={t('Upload')} _value={progress} _max={100} _unit="%" _variant="bar" />

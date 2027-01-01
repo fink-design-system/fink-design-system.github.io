@@ -154,7 +154,7 @@ function LoginDemo() {
 	if (state === 'ok') {
 		return (
 			<FinkAlert _type="success" _variant="card" _label={t('Angemeldet')}>
-				Willkommen zurück, Erika! <FinkButton _label={t('Abmelden')} _variant="tertiary" _inline _on={{ onClick: () => setState('idle') }} />
+				Willkommen zurück, Erika! <FinkButton _label={t('Abmelden')} _variant="tertiary" _inline onClick={() => setState('idle')} />
 			</FinkAlert>
 		);
 	}
@@ -172,14 +172,14 @@ function LoginDemo() {
 						_required
 						_autoComplete="username"
 						_value={email}
-						_on={{ onInput: (_e, v) => setEmail(String(v ?? '')) }}
+						onInput={(e) => setEmail(String((e.target as HTMLInputElement).value ?? ''))}
 					/>
 					<FinkInputPassword
 						_label={t('Passwort')}
 						_required
 						_autoComplete="current-password"
 						_value={password}
-						_on={{ onInput: (_e, v) => setPassword(String(v ?? '')) }}
+						onInput={(e) => setPassword(String((e.target as HTMLInputElement).value ?? ''))}
 					/>
 					<FinkInputCheckbox _label={t('Angemeldet bleiben')} />
 					<FinkStack _direction="row" _gap="3" _align="center">
@@ -210,7 +210,7 @@ function DatesDemo() {
 					_type="date"
 					_min="2026-11-14"
 					_value={from}
-					_on={{ onInput: (_e, v) => setFrom(String(v ?? '') as IsoDate) }}
+					onInput={(e) => setFrom(String((e.target as HTMLInputElement).value ?? '') as IsoDate)}
 				/>
 				<FinkInputDate
 					_label={t('Ende des Vorhabens')}
@@ -219,7 +219,7 @@ function DatesDemo() {
 					_value={to}
 					_touched
 					_msg={invalid ? { _type: 'error', _description: t('Das Ende muss nach dem Beginn liegen.') } : undefined}
-					_on={{ onInput: (_e, v) => setTo(String(v ?? '') as IsoDate) }}
+					onInput={(e) => setTo(String((e.target as HTMLInputElement).value ?? '') as IsoDate)}
 				/>
 			</div>
 			<p className="muted small" role="status">

@@ -27,7 +27,7 @@ export function Demo({ title, children, snippet, plain, codeOpen = false }: Demo
 					_icons="codicon codicon-code"
 					_variant="tertiary"
 					_ariaExpanded={showCode}
-					_on={{ onClick: () => setShowCode((v) => !v) }}
+					onClick={() => setShowCode((v) => !v)}
 				/>
 			</div>
 			<div className={plain ? 'demo-stage demo-stage--plain' : 'demo-stage'}>{children}</div>

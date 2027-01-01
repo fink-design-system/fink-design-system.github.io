@@ -41,7 +41,7 @@ function SearchDemo() {
 				_hasClearButton
 				_suggestions={articles.map((a) => a.title)}
 				_value={query}
-				_on={{ onInput: (_e, v) => setQuery(String(v ?? '')), onChange: (_e, v) => setQuery(String(v ?? '')) }}
+				onInput={(e) => setQuery(String((e.target as HTMLInputElement).value ?? ''))}
 			/>
 			<p className="muted small" role="status">
 				{query.trim().length < 2 ? 'Mindestens 2 Zeichen eingeben.' : `${hits.length} Treffer für „${query}“`}
@@ -95,7 +95,7 @@ function FilterDemo() {
 				))}
 			</FinkStack>
 			<div className="form-row">
-				<FinkInputText _label={t('Titel enthält')} _type="search" _value={text} _on={{ onInput: (_e, v) => setText(String(v ?? '')) }} />
+				<FinkInputText _label={t('Titel enthält')} _type="search" _value={text} onInput={(e) => setText(String((e.target as HTMLInputElement).value ?? ''))} />
 				<FinkSelect
 					_label={t('Lesezeit (viele Werte → Auswahlliste)')}
 					_multiple
