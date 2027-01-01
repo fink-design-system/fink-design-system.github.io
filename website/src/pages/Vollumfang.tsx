@@ -122,7 +122,7 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 				<h2 id="vu-fehler">{t('Wo KoliBri und Fink durchfallen')}</h2>
 				<p className="section-intro">
 					{t(
-						'KoliBri ohne Fink besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}. Fink scheitert an denselben Prüfungen wie KoliBri, dazu einmal in drei Läufen an der Tag-Eingabe (30 Wiederholungen danach bestanden).',
+						'KoliBri ohne Fink besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}. Beide scheitern in allen drei Läufen an denselben drei Prüfungen. Bei Fink schwanken zwei weitere: Die Tag-Eingabe leert das Feld nicht, wenn Enter unmittelbar auf die Eingabe folgt, und der Tooltip von input-text fehlte in einem Lauf.',
 						{ kb: v.bilanz.kolibri.bestanden, ka: v.bilanz.kolibri.alle, fb: v.bilanz.fink.bestanden, fa: v.bilanz.fink.alle },
 					)}
 				</p>
@@ -165,7 +165,7 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 							'button',
 							t('type submit ruft onClick auf.'),
 							t(
-								'Seit 5.1.0-rc.2 verhält sich der Host wie ein natives Element, und ein nativer Absende-Knopf meldet den Klick. Die Prüfung erwartet das alte Verhalten und zählt als nicht bestanden.',
+								'Seit 5.1.0-rc.2 verhält sich der Host wie ein natives Element, und ein nativer Absende-Knopf meldet den Klick. Die Prüfung ist seit 01.01.2027 darauf umgestellt und bestanden.',
 							),
 							'–',
 						],
@@ -173,14 +173,16 @@ export function Vollumfang({ Tabelle }: { Tabelle: Tab }) {
 							'combobox',
 							t('onChange kommt erst beim Verlassen des Felds, auch nach dem Löschknopf.'),
 							t(
-								'Wie beim nativen Feld: Solange der Fokus im Baustein bleibt, hält KoliBri change zurück. Zwei Prüfungen erwarten es sofort und zählen als nicht bestanden.',
+								'Wie beim nativen Feld: Solange der Fokus im Baustein bleibt, hält KoliBri change zurück. Zwei Prüfungen sind seit 01.01.2027 darauf umgestellt und bestanden.',
 							),
 							'–',
 						],
 						[
 							'input-text',
 							t('type search: Nach dem Löschknopf kommt kein change.'),
-							t('Wie beim nativen Suchfeld: Der Wert ist wieder der zuletzt gemeldete. Die Prüfung erwartet ein change und zählt als nicht bestanden.'),
+							t(
+								'Wie beim nativen Suchfeld: Das Leeren kommt als input, der Wert ist wieder der zuletzt übernommene. Die Prüfung ist seit 01.01.2027 darauf umgestellt und bestanden.',
+							),
 							'–',
 						],
 					]}

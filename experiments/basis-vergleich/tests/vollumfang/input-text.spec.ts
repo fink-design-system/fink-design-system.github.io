@@ -192,7 +192,11 @@ for (const [id, name] of VARIANTEN) {
 			await knopf.click();
 			await expect(feld(page)).toHaveValue('');
 			await expect(feld(page)).toBeFocused();
-			expect((await ereignisse(page)).filter((e) => e.name === 'change').at(-1)).toEqual({ name: 'change', detail: '' });
+			// Wie beim nativen Suchfeld: Das Leeren kommt als input. Ein change ist nicht nötig, weil der Wert wieder der zuletzt
+			// übernommene ist; meldet eine Basis trotzdem eines, muss es den leeren Wert tragen.
+			const alle = await ereignisse(page);
+			expect(alle.filter((e) => e.name === 'input').at(-1)).toEqual({ name: 'input', detail: '' });
+			expect(alle.filter((e) => e.name === 'change').at(-1)?.detail ?? '').toBe('');
 		});
 
 		test('icons links und rechts mit Beschriftung', async ({ page }) => {

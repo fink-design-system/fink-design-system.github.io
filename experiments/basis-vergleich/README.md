@@ -1,4 +1,4 @@
-> **Aktueller Messstand: 31.12.2026, Fink 0.12.0 (KoliBri 5.1.0-rc.2), React Aria 1.23.0, Lion 0.29.1,
+> **Aktueller Messstand: 31.12.2026 (voller Umfang: 01.01.2027), Fink 0.12.0 (KoliBri 5.1.0-rc.2), React Aria 1.23.0, Lion 0.29.1,
 > Ark UI 5.40.3, Base UI 1.10.0, gebaut mit Vite 8.4.2.** Er steht in [STICHPROBE.md](STICHPROBE.md), in `results/` und im Bericht
 > [HEADLESS-REPORT.md](HEADLESS-REPORT.md), veröffentlicht auf der Website unter `#/reuse/headless`
 > (`website/src/pages/ReuseHeadless.tsx`, Daten in `website/src/site/headless-ergebnis.ts`, erzeugt mit

@@ -4,9 +4,9 @@
 
 Welche Basis trägt ein Design System wie Fink? KoliBri wird gegen React Aria, Lion, Ark UI und Base UI gestellt.
 
-12 Komponenten sind auf React Aria, Lion, Ark UI und Base UI mit dem Funktionsumfang von KoliBri 5.1.0-rc.2 und Fink 0.12.0 nachgebaut, je Basis mit denselben Prüfungen in drei Läufen. Messstand 2026-12-31. Die frühere Stichprobe mit Teilumfang steht eingeklappt am Ende.
+12 Komponenten sind auf React Aria, Lion, Ark UI und Base UI mit dem Funktionsumfang von KoliBri 5.1.0-rc.2 und Fink 0.12.0 nachgebaut, je Basis mit denselben Prüfungen in drei Läufen. Messstand 2027-01-01. Die frühere Stichprobe mit Teilumfang steht eingeklappt am Ende.
 
-KoliBri besteht 145 von 152 Prüfungen, Fink 169 von 177, die Nachbauten je nach Basis 176 bis 177 von 177. Dieser Abstand ist kein neutraler Vergleich: Die Nachbauten sind gegen genau diese Prüfungen entwickelt, KoliBri und Fink wurden unverändert geprüft. Die Fehlschläge stehen unten: Befunde und, getrennt davon, begründetes Verhalten.
+KoliBri besteht 149 von 152 Prüfungen, Fink 172 von 177, die Nachbauten je nach Basis 176 bis 177 von 177. Dieser Abstand ist kein neutraler Vergleich: Die Nachbauten sind gegen genau diese Prüfungen entwickelt, KoliBri und Fink wurden unverändert geprüft. Die Fehlschläge stehen unten: Befunde und, getrennt davon, begründetes Verhalten.
 
 - **Nachgebaut:** 12 Komponenten × 4 Basen
 
@@ -14,7 +14,7 @@ KoliBri besteht 145 von 152 Prüfungen, Fink 169 von 177, die Nachbauten je nach
 
 - **Eigene Zeilen heute auf KoliBri (gezählt):** 8.588
 
-- **Prüfungen bestanden, KoliBri:** 145 von 152
+- **Prüfungen bestanden, KoliBri:** 149 von 152
 
 ## Hochrechnung auf 97 Komponenten
 
@@ -65,10 +65,10 @@ Gemeinsame Hilfsdateien kommen je Basis einmal dazu: 204 Zeilen bei Fink, 119 bi
 
 | Komponente       | Fink  | KoliBri | React Aria | Lion  | Ark UI | Base UI |
 | ---------------- | ----- | ------- | ---------- | ----- | ------ | ------- |
-| `input-text`     | 30/32 | 30/32   | 32/32      | 32/32 | 32/32  | 32/32   |
-| `button`         | 13/15 | 13/15   | 15/15      | 14/15 | 15/15  | 15/15   |
+| `input-text`     | 30/32 | 31/32   | 32/32      | 32/32 | 32/32  | 32/32   |
+| `button`         | 14/15 | 14/15   | 15/15      | 14/15 | 15/15  | 15/15   |
 | `input-checkbox` | 18/19 | 18/19   | 19/19      | 19/19 | 19/19  | 19/19   |
-| `combobox`       | 14/16 | 14/16   | 16/16      | 16/16 | 16/16  | 15/16   |
+| `combobox`       | 16/16 | 16/16   | 16/16      | 16/16 | 16/16  | 15/16   |
 | `tag-input`      | 10/11 | –       | 11/11      | 11/11 | 11/11  | 11/11   |
 | `dialog`         | 11/11 | 11/11   | 11/11      | 11/11 | 11/11  | 11/11   |
 | `tabs`           | 15/15 | 15/15   | 15/15      | 15/15 | 15/15  | 15/15   |
@@ -80,7 +80,7 @@ Gemeinsame Hilfsdateien kommen je Basis einmal dazu: 204 Zeilen bei Fink, 119 bi
 
 ## Wo KoliBri und Fink durchfallen
 
-KoliBri ohne Fink besteht 145 von 152 Prüfungen, Fink 169 von 177. Fink scheitert an denselben Prüfungen wie KoliBri, dazu einmal in drei Läufen an der Tag-Eingabe (30 Wiederholungen danach bestanden).
+KoliBri ohne Fink besteht 149 von 152 Prüfungen, Fink 172 von 177. Beide scheitern in allen drei Läufen an denselben drei Prüfungen. Bei Fink schwanken zwei weitere: Die Tag-Eingabe leert das Feld nicht, wenn Enter unmittelbar auf die Eingabe folgt, und der Tooltip von input-text fehlte in einem Lauf.
 
 | Komponente                 | Befund                                                                                        | Prüfungen | Issue  |
 | -------------------------- | --------------------------------------------------------------------------------------------- | --------- | ------ |
@@ -88,14 +88,14 @@ KoliBri ohne Fink besteht 145 von 152 Prüfungen, Fink 169 von 177. Fink scheite
 
 ## Begründet, kein Befund
 
-| Komponente                         | Verhalten                                                               | Begründung                                                                                                                                                                            | Issue  |
-| ---------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| button                             | _inline hebt die Mindesthöhe von 44 Pixeln nicht auf.                   | Bekannte, dokumentierte Einschränkung (KNOWN_ISSUES, dort bei kol-link-button als beabsichtigt). Die Prüfung zählt weiter als nicht bestanden.                                        | #11717 |
-| button, input-text, input-checkbox | _syncValueBySelector wirkt nur im experimentellen Modus.                | So dokumentiert; in 5.1.0-rc.1 ist die Eigenschaft intern und wird nicht mehr geprüft.                                                                                                | –      |
-| input-text                         | onBlur beim Verlassen über den Knopf im Feld.                           | Mit 5.1.0-rc.2 (KoliBri PR 12137) in allen drei Läufen bestanden: onBlur kommt einmal, am ganzen Feld.                                                                                | #12068 |
-| button                             | type submit ruft onClick auf.                                           | Seit 5.1.0-rc.2 verhält sich der Host wie ein natives Element, und ein nativer Absende-Knopf meldet den Klick. Die Prüfung erwartet das alte Verhalten und zählt als nicht bestanden. | –      |
-| combobox                           | onChange kommt erst beim Verlassen des Felds, auch nach dem Löschknopf. | Wie beim nativen Feld: Solange der Fokus im Baustein bleibt, hält KoliBri change zurück. Zwei Prüfungen erwarten es sofort und zählen als nicht bestanden.                            | –      |
-| input-text                         | type search: Nach dem Löschknopf kommt kein change.                     | Wie beim nativen Suchfeld: Der Wert ist wieder der zuletzt gemeldete. Die Prüfung erwartet ein change und zählt als nicht bestanden.                                                  | –      |
+| Komponente                         | Verhalten                                                               | Begründung                                                                                                                                                                      | Issue  |
+| ---------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| button                             | _inline hebt die Mindesthöhe von 44 Pixeln nicht auf.                   | Bekannte, dokumentierte Einschränkung (KNOWN_ISSUES, dort bei kol-link-button als beabsichtigt). Die Prüfung zählt weiter als nicht bestanden.                                  | #11717 |
+| button, input-text, input-checkbox | _syncValueBySelector wirkt nur im experimentellen Modus.                | So dokumentiert; in 5.1.0-rc.1 ist die Eigenschaft intern und wird nicht mehr geprüft.                                                                                          | –      |
+| input-text                         | onBlur beim Verlassen über den Knopf im Feld.                           | Mit 5.1.0-rc.2 (KoliBri PR 12137) in allen drei Läufen bestanden: onBlur kommt einmal, am ganzen Feld.                                                                          | #12068 |
+| button                             | type submit ruft onClick auf.                                           | Seit 5.1.0-rc.2 verhält sich der Host wie ein natives Element, und ein nativer Absende-Knopf meldet den Klick. Die Prüfung ist seit 01.01.2027 darauf umgestellt und bestanden. | –      |
+| combobox                           | onChange kommt erst beim Verlassen des Felds, auch nach dem Löschknopf. | Wie beim nativen Feld: Solange der Fokus im Baustein bleibt, hält KoliBri change zurück. Zwei Prüfungen sind seit 01.01.2027 darauf umgestellt und bestanden.                   | –      |
+| input-text                         | type search: Nach dem Löschknopf kommt kein change.                     | Wie beim nativen Suchfeld: Das Leeren kommt als input, der Wert ist wieder der zuletzt übernommene. Die Prüfung ist seit 01.01.2027 darauf umgestellt und bestanden.            | –      |
 
 ## Bekannte Einschränkungen aus KoliBri develop
 
@@ -126,7 +126,7 @@ Vollständige Liste in KoliBri
 
 ## Alle Findings im Verlauf
 
-51 Findings seit dem 05.12.: 24 gelöst, 16 offen, 6 begründet, 5 nicht nachgeprüft. Erledigte Einträge bleiben stehen.
+51 Findings seit dem 05.12.: 23 gelöst, 17 offen, 6 begründet, 5 nicht nachgeprüft. Erledigte Einträge bleiben stehen.
 
 ### Kennzahlen je Messlauf
 
@@ -137,40 +137,40 @@ Vollständige Liste in KoliBri
 | 28.12.   | 5.0.0        | 250/251                | 141/155                | 165/180             | 197                  |
 | 30.12.   | 5.1.0-rc.1   | 251/251                | 148/155                | 173/180             | 189                  |
 | 31.12.   | 5.1.0-rc.1   | –                      | 149/152                | 174/177             | –                    |
-| 31.12.   | 5.1.0-rc.2   | 251/251                | 145/152                | 169/177             | 191                  |
+| 01.01.   | 5.1.0-rc.2   | 251/251                | 149/152                | 172/177             | 191                  |
 
-Am 31.12. wurde der Prüfumfang um die drei Prüfungen zu _syncValueBySelector verkleinert.
+Am 31.12. wurde der Prüfumfang um die drei Prüfungen zu _syncValueBySelector verkleinert. Am 01.01. wurden vier Prüfungen auf das native Ereignisverhalten von 5.1.0-rc.2 umgestellt; mit der alten Vorgabe bestanden KoliBri 145 von 152 und Fink 169 von 177.
 
 ### Verhalten von KoliBri und Fink
 
-| Komponente                         | Stand             | Befund                                                                              | Nachweis                                                                                                              | Seit    | Issue  |
-| ---------------------------------- | ----------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------- | ------ |
-| input-text, input-checkbox         | offen             | Der Info-Knopf wird Teil des Feldnamens.                                            | Auch mit 5.1.0-rc.2 heißt das Feld „Vorname Info“.                                                                    | 28.12.  | #12065 |
-| Alle Felder                        | offen             | Ein Tastendruck kommt bei Capture-Listenern über dem Host als zwei input-Events an. | Mit 5.1.0-rc.2 gemessen: zwei Events im Capture, eines am Host, nativ eines.                                          | 31.12.  | –      |
-| kol-input-file                     | nicht nachgeprüft | Der Dateiname wird mit Auslassungspunkten gekürzt.                                  | Zuletzt offen; Fink überschreibt es im Theme.                                                                         | 11/2026 | #11603 |
-| Hosts                              | nicht nachgeprüft | KoliBris Notfall-Stil gibt jedem Host eine Hintergrundfarbe.                        | Laut Erkenntnissen im Fink-Theme überschrieben.                                                                       | 11/2026 | –      |
-| button                             | begründet         | _inline hebt die Mindesthöhe von 44 Pixeln nicht auf.                               | Bekannte Einschränkung in KNOWN_ISSUES (dort bei kol-link-button als beabsichtigt).                                   | 28.12.  | #11717 |
-| button, input-text, input-checkbox | begründet         | _syncValueBySelector überträgt den Wert nicht.                                      | Nur experimentell und in 5.1.0-rc.1 intern; nicht mehr geprüft.                                                       | 28.12.  | –      |
-| Events                             | begründet         | Events am Host sind keine CustomEvent mehr, sondern haben den nativen Typ.          | Beabsichtigter Breaking Change (KoliBri PR 12137). Fink 0.11.0 übernahm damit keine Werte mehr; 0.12.0 ist angepasst. | 31.12.  | –      |
-| button                             | begründet         | type submit ruft onClick auf.                                                       | Wie ein nativer Absende-Knopf.                                                                                        | 31.12.  | –      |
-| combobox                           | begründet         | onChange kommt erst beim Verlassen des Felds, auch nach dem Löschknopf.             | Wie beim nativen Feld: change erst, wenn der Fokus den Baustein verlässt.                                             | 31.12.  | –      |
-| input-text                         | begründet         | type search: Nach dem Löschknopf kommt kein change.                                 | Wie beim nativen Suchfeld: Der Wert ist wieder der zuletzt gemeldete.                                                 | 31.12.  | –      |
+| Komponente                         | Stand             | Befund                                                                              | Nachweis                                                                                                                            | Seit    | Issue  |
+| ---------------------------------- | ----------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------- | ------ |
+| input-text, input-checkbox         | offen             | Der Info-Knopf wird Teil des Feldnamens.                                            | Auch mit 5.1.0-rc.2 heißt das Feld „Vorname Info“.                                                                                  | 28.12.  | #12065 |
+| fink-tag-input                     | offen             | Enter oder Komma direkt nach der Eingabe leert das Feld nicht.                      | Galt seit 0.11.0 als gelöst. Kommt Enter vor dem nächsten Rendern, bleibt der Text stehen; gezielt ausgelöst mit 0.11.0 und 0.12.0. | 28.12.  | –      |
+| Alle Felder                        | offen             | Ein Tastendruck kommt bei Capture-Listenern über dem Host als zwei input-Events an. | Mit 5.1.0-rc.2 gemessen: zwei Events im Capture, eines am Host, nativ eines.                                                        | 31.12.  | –      |
+| kol-input-file                     | nicht nachgeprüft | Der Dateiname wird mit Auslassungspunkten gekürzt.                                  | Zuletzt offen; Fink überschreibt es im Theme.                                                                                       | 11/2026 | #11603 |
+| Hosts                              | nicht nachgeprüft | KoliBris Notfall-Stil gibt jedem Host eine Hintergrundfarbe.                        | Laut Erkenntnissen im Fink-Theme überschrieben.                                                                                     | 11/2026 | –      |
+| button                             | begründet         | _inline hebt die Mindesthöhe von 44 Pixeln nicht auf.                               | Bekannte Einschränkung in KNOWN_ISSUES (dort bei kol-link-button als beabsichtigt).                                                 | 28.12.  | #11717 |
+| button, input-text, input-checkbox | begründet         | _syncValueBySelector überträgt den Wert nicht.                                      | Nur experimentell und in 5.1.0-rc.1 intern; nicht mehr geprüft.                                                                     | 28.12.  | –      |
+| Events                             | begründet         | Events am Host sind keine CustomEvent mehr, sondern haben den nativen Typ.          | Beabsichtigter Breaking Change (KoliBri PR 12137). Fink 0.11.0 übernahm damit keine Werte mehr; 0.12.0 ist angepasst.               | 31.12.  | –      |
+| button                             | begründet         | type submit ruft onClick auf.                                                       | Wie ein nativer Absende-Knopf.                                                                                                      | 31.12.  | –      |
+| combobox                           | begründet         | onChange kommt erst beim Verlassen des Felds, auch nach dem Löschknopf.             | Wie beim nativen Feld: change erst, wenn der Fokus den Baustein verlässt.                                                           | 31.12.  | –      |
+| input-text                         | begründet         | type search: Nach dem Löschknopf kommt kein change.                                 | Wie beim nativen Suchfeld: Der Wert ist wieder der zuletzt gemeldete.                                                               | 31.12.  | –      |
 
-#### Verhalten von KoliBri und Fink: gelöst (11)
+#### Verhalten von KoliBri und Fink: gelöst (10)
 
-| Komponente                 | Stand  | Befund                                                                                         | Nachweis                                                                                                 | Seit    | Issue  |
-| -------------------------- | ------ | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------- | ------ |
-| tabs                       | gelöst | Im Hochkontrastmodus sieht der Fokus auf dem gewählten Reiter aus wie die Auswahl (Hebel K10). | Seit KoliBri 5.1.0-rc.1 in allen drei Läufen bestanden.                                                  | 21.12.  | #11953 |
-| input-text, input-checkbox | gelöst | _hideLabel nachträglich gesetzt: kein Tooltip.                                                 | Seit KoliBri 5.1.0-rc.1 bestanden.                                                                       | 28.12.  | #12063 |
-| tabs                       | gelöst | Neu gesetzte _tabs oder _selected ziehen den Fokus in die Reiterleiste.                        | Seit KoliBri 5.1.0-rc.1 bestanden.                                                                       | 28.12.  | #12064 |
-| input-checkbox             | gelöst | onClick wird nie aufgerufen.                                                                   | Seit KoliBri 5.1.0-rc.1 bestanden.                                                                       | 28.12.  | #12066 |
-| button                     | gelöst | name und value fehlen beim Absenden.                                                           | Seit KoliBri 5.1.0-rc.1 bestanden.                                                                       | 28.12.  | #12067 |
-| input-text                 | gelöst | Kein onBlur, wenn der Fokus das Feld über den Knopf im Feld verlässt.                          | Seit KoliBri 5.1.0-rc.2 (PR 12137) in allen drei Läufen bestanden.                                       | 28.12.  | #12068 |
-| pagination                 | gelöst | aria-current sitzt auf einem umschließenden div.                                               | Seit KoliBri 5.1.0-rc.1 bestanden.                                                                       | 28.12.  | #12069 |
-| fink-tag-input             | gelöst | Enter oder Komma direkt nach der Eingabe leert das Feld nicht.                                 | Seit Fink 0.11.0 bestanden. Mit 0.12.0 ein Ausreißer in drei Läufen, 30 Wiederholungen danach bestanden. | 28.12.  | –      |
-| kol-combobox               | gelöst | Aufklappknopf ohne zugänglichen Namen.                                                         | Laut Erkenntnissen in KoliBri 4.6.0 behoben.                                                             | 11/2026 | –      |
-| Standardtexte              | gelöst | filename-text und action-running enden auf drei Punkte.                                        | Laut Erkenntnissen in 4.7.0-rc.1 behoben.                                                                | 11/2026 | #11601 |
-| Übersetzungen              | gelöst | register({ translations }) ersetzte alle Standardtexte.                                        | Laut Erkenntnissen in KoliBri 4.6.0 behoben.                                                             | 11/2026 | #11602 |
+| Komponente                 | Stand  | Befund                                                                                         | Nachweis                                                           | Seit    | Issue  |
+| -------------------------- | ------ | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------- | ------ |
+| tabs                       | gelöst | Im Hochkontrastmodus sieht der Fokus auf dem gewählten Reiter aus wie die Auswahl (Hebel K10). | Seit KoliBri 5.1.0-rc.1 in allen drei Läufen bestanden.            | 21.12.  | #11953 |
+| input-text, input-checkbox | gelöst | _hideLabel nachträglich gesetzt: kein Tooltip.                                                 | Seit KoliBri 5.1.0-rc.1 bestanden.                                 | 28.12.  | #12063 |
+| tabs                       | gelöst | Neu gesetzte _tabs oder _selected ziehen den Fokus in die Reiterleiste.                        | Seit KoliBri 5.1.0-rc.1 bestanden.                                 | 28.12.  | #12064 |
+| input-checkbox             | gelöst | onClick wird nie aufgerufen.                                                                   | Seit KoliBri 5.1.0-rc.1 bestanden.                                 | 28.12.  | #12066 |
+| button                     | gelöst | name und value fehlen beim Absenden.                                                           | Seit KoliBri 5.1.0-rc.1 bestanden.                                 | 28.12.  | #12067 |
+| input-text                 | gelöst | Kein onBlur, wenn der Fokus das Feld über den Knopf im Feld verlässt.                          | Seit KoliBri 5.1.0-rc.2 (PR 12137) in allen drei Läufen bestanden. | 28.12.  | #12068 |
+| pagination                 | gelöst | aria-current sitzt auf einem umschließenden div.                                               | Seit KoliBri 5.1.0-rc.1 bestanden.                                 | 28.12.  | #12069 |
+| kol-combobox               | gelöst | Aufklappknopf ohne zugänglichen Namen.                                                         | Laut Erkenntnissen in KoliBri 4.6.0 behoben.                       | 11/2026 | –      |
+| Standardtexte              | gelöst | filename-text und action-running enden auf drei Punkte.                                        | Laut Erkenntnissen in 4.7.0-rc.1 behoben.                          | 11/2026 | #11601 |
+| Übersetzungen              | gelöst | register({ translations }) ersetzte alle Standardtexte.                                        | Laut Erkenntnissen in KoliBri 4.6.0 behoben.                       | 11/2026 | #11602 |
 
 ### Ladegröße und Aufbau
 

@@ -46,7 +46,7 @@ const wellen = [
 		titel: 'Verhalten und Barrierefreiheit',
 		von: '141',
 		nach: '148 / 155',
-		was: 'Bestandene Prüfungen mit vollem Funktionsumfang, KoliBri 5.0.0 → 5.1.0-rc.1. Fink auf KoliBri: 165 → 173 von 180. Mit 5.1.0-rc.2 sind es 145 von 152 und 169 von 177, weil vier Prüfungen noch das alte Ereignisverhalten erwarten.',
+		was: 'Bestandene Prüfungen mit vollem Funktionsumfang, KoliBri 5.0.0 → 5.1.0-rc.1. Fink auf KoliBri: 165 → 173 von 180. 5.1.0-rc.2 hält den Stand mit 149 von 152 und meldet Ereignisse am Host wie ein natives Element.',
 		beleg: { text: 'Alle Findings im Verlauf', href: '#/reuse/headless' },
 	},
 ];
@@ -78,7 +78,7 @@ export function Wellen() {
 			<p className="small">
 				<strong>{t('Noch offen:')}</strong>{' '}
 				{t(
-					'Der Fink-Aufschlag auf der vollen Seite wuchs von 43 auf 52 KB (28. → 31.12.), das Theme lädt vollständig, der Info-Knopf wird Teil des Feldnamens (#12065), ein Tastendruck kommt bei Capture-Listenern als zwei input-Events an, und Angular prüft die Typen der KoliBri-Eingaben nicht. Der onBlur-Befund (#12068) ist mit 5.1.0-rc.2 gelöst.',
+					'Der Fink-Aufschlag auf der vollen Seite wuchs von 43 auf 52 KB (28. → 31.12.), das Theme lädt vollständig, der Info-Knopf wird Teil des Feldnamens (#12065), ein Tastendruck kommt bei Capture-Listenern als zwei input-Events an, die Tag-Eingabe leert das Feld nach sehr schnellem Enter nicht, und Angular prüft die Typen der KoliBri-Eingaben nicht. Der onBlur-Befund (#12068) ist mit 5.1.0-rc.2 gelöst.',
 				)}
 			</p>
 		</section>

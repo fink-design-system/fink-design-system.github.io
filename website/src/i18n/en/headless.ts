@@ -473,8 +473,8 @@ export const headless: Record<string, string> = {
 	Befund: 'Finding',
 	Prüfungen: 'Checks',
 	'Wo KoliBri und Fink durchfallen': 'Where KoliBri and Fink fail',
-	'KoliBri ohne Fink besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}. Fink scheitert an denselben Prüfungen wie KoliBri, dazu einmal in drei Läufen an der Tag-Eingabe (30 Wiederholungen danach bestanden).':
-		'KoliBri without Fink passes {{kb}} of {{ka}} checks, Fink {{fb}} of {{fa}}. Fink fails the same checks as KoliBri, plus the tag input once in three runs (30 repetitions passed afterwards).',
+	'KoliBri ohne Fink besteht {{kb}} von {{ka}} Prüfungen, Fink {{fb}} von {{fa}}. Beide scheitern in allen drei Läufen an denselben drei Prüfungen. Bei Fink schwanken zwei weitere: Die Tag-Eingabe leert das Feld nicht, wenn Enter unmittelbar auf die Eingabe folgt, und der Tooltip von input-text fehlte in einem Lauf.':
+		'KoliBri without Fink passes {{kb}} of {{ka}} checks, Fink {{fb}} of {{fa}}. Both fail the same three checks in all three runs. Two more vary with Fink: the tag input does not clear the field when Enter follows the input immediately, and the input-text tooltip was missing in one run.',
 	'Der Info-Knopf wird Teil des Feldnamens, etwa „Vorname Info“, weil er im label-Element liegt.':
 		'The info button becomes part of the field name, for example “Vorname Info”, because it sits inside the label element.',
 	'Wird _hideLabel nachträglich gesetzt, erscheint kein Tooltip.': 'When _hideLabel is set after the first render, no tooltip appears.',
@@ -559,8 +559,8 @@ export const headless: Record<string, string> = {
 	'Voller Umfang, KoliBri': 'Full scope, KoliBri',
 	'Voller Umfang, Fink': 'Full scope, Fink',
 	'Volle Seite, KB gzip': 'Full page, KB gzip',
-	'Am 31.12. wurde der Prüfumfang um die drei Prüfungen zu _syncValueBySelector verkleinert.':
-		'On 31.12. the scope shrank by the three checks for _syncValueBySelector.',
+	'Am 31.12. wurde der Prüfumfang um die drei Prüfungen zu _syncValueBySelector verkleinert. Am 01.01. wurden vier Prüfungen auf das native Ereignisverhalten von 5.1.0-rc.2 umgestellt; mit der alten Vorgabe bestanden KoliBri 145 von 152 und Fink 169 von 177.':
+		'On 31.12. the scope shrank by the three checks for _syncValueBySelector. On 01.01. four checks were adapted to the native event behaviour of 5.1.0-rc.2; with the old specification KoliBri passed 145 of 152 and Fink 169 of 177.',
 	Seit: 'Since',
 	Stand: 'Status',
 	Nachweis: 'Evidence',
@@ -656,12 +656,12 @@ export const headless: Record<string, string> = {
 	'type submit ruft onClick auf.': 'type submit calls onClick.',
 	'onChange kommt erst beim Verlassen des Felds, auch nach dem Löschknopf.': 'onChange arrives only when the field is left, also after the clear button.',
 	'type search: Nach dem Löschknopf kommt kein change.': 'type search: no change after the clear button.',
-	'Seit 5.1.0-rc.2 verhält sich der Host wie ein natives Element, und ein nativer Absende-Knopf meldet den Klick. Die Prüfung erwartet das alte Verhalten und zählt als nicht bestanden.':
-		'Since 5.1.0-rc.2 the host behaves like a native element, and a native submit button reports the click. The check expects the old behaviour and counts as failed.',
-	'Wie beim nativen Feld: Solange der Fokus im Baustein bleibt, hält KoliBri change zurück. Zwei Prüfungen erwarten es sofort und zählen als nicht bestanden.':
-		'Like the native field: while focus stays inside the component, KoliBri holds change back. Two checks expect it immediately and count as failed.',
-	'Wie beim nativen Suchfeld: Der Wert ist wieder der zuletzt gemeldete. Die Prüfung erwartet ein change und zählt als nicht bestanden.':
-		'Like the native search field: the value is back to the last reported one. The check expects a change event and counts as failed.',
+	'Seit 5.1.0-rc.2 verhält sich der Host wie ein natives Element, und ein nativer Absende-Knopf meldet den Klick. Die Prüfung ist seit 01.01.2027 darauf umgestellt und bestanden.':
+		'Since 5.1.0-rc.2 the host behaves like a native element, and a native submit button reports the click. The check was adapted on 1 Jan 2027 and passes.',
+	'Wie beim nativen Feld: Solange der Fokus im Baustein bleibt, hält KoliBri change zurück. Zwei Prüfungen sind seit 01.01.2027 darauf umgestellt und bestanden.':
+		'Like the native field: while focus stays inside the component, KoliBri holds change back. Two checks were adapted on 1 Jan 2027 and pass.',
+	'Wie beim nativen Suchfeld: Das Leeren kommt als input, der Wert ist wieder der zuletzt übernommene. Die Prüfung ist seit 01.01.2027 darauf umgestellt und bestanden.':
+		'Like the native search field: clearing arrives as input, and the value is back to the last committed one. The check was adapted on 1 Jan 2027 and passes.',
 	'Ein Tastendruck kommt bei Capture-Listenern über dem Host als zwei input-Events an.':
 		'Every keystroke reaches capture listeners above the host as two input events.',
 	'Mit 5.1.0-rc.2 gemessen: zwei Events im Capture, eines am Host, nativ eines.':
@@ -674,8 +674,8 @@ export const headless: Record<string, string> = {
 	'Alle Felder': 'All fields',
 	'Auch mit 5.1.0-rc.2 heißt das Feld „Vorname Info“.': 'With 5.1.0-rc.2 the field is still named “Vorname Info”.',
 	'Seit KoliBri 5.1.0-rc.2 (PR 12137) in allen drei Läufen bestanden.': 'Passes in all three runs since KoliBri 5.1.0-rc.2 (PR 12137).',
-	'Seit Fink 0.11.0 bestanden. Mit 0.12.0 ein Ausreißer in drei Läufen, 30 Wiederholungen danach bestanden.':
-		'Passes since Fink 0.11.0. One outlier in three runs with 0.12.0, 30 repetitions passed afterwards.',
+	'Galt seit 0.11.0 als gelöst. Kommt Enter vor dem nächsten Rendern, bleibt der Text stehen; gezielt ausgelöst mit 0.11.0 und 0.12.0.':
+		'Considered solved since 0.11.0. If Enter arrives before the next render, the text stays; triggered deliberately with 0.11.0 and 0.12.0.',
 	'Fink 0.12.0 nutzt weiter den Loader.': 'Fink 0.12.0 still uses the loader.',
 	'Gewachsen: 43 → 48 → 52 KB auf der vollen Seite (28.12. → 30.12. → 31.12.).': 'Grown: 43 → 48 → 52 KB on the full page (28.12. → 30.12. → 31.12.).',
 	'Auch 5.1.0-rc.2 hat keinen Kalender-Baustein.': '5.1.0-rc.2 has no calendar component either.',

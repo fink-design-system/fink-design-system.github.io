@@ -20,9 +20,9 @@ export const wellen: Record<string, string> = {
 	'DX-Report, Verlauf 0.1 bis 0.6': 'DX report, history 0.1 to 0.6 (German)',
 	'DX-Report': 'DX report (German)',
 	'Verhalten und Barrierefreiheit': 'Behaviour and accessibility',
-	'Bestandene Prüfungen mit vollem Funktionsumfang, KoliBri 5.0.0 → 5.1.0-rc.1. Fink auf KoliBri: 165 → 173 von 180. Mit 5.1.0-rc.2 sind es 145 von 152 und 169 von 177, weil vier Prüfungen noch das alte Ereignisverhalten erwarten.':
-		'Checks passed at full scope, KoliBri 5.0.0 → 5.1.0-rc.1. Fink on KoliBri: 165 → 173 of 180. With 5.1.0-rc.2 it is 145 of 152 and 169 of 177, because four checks still expect the old event behaviour.',
+	'Bestandene Prüfungen mit vollem Funktionsumfang, KoliBri 5.0.0 → 5.1.0-rc.1. Fink auf KoliBri: 165 → 173 von 180. 5.1.0-rc.2 hält den Stand mit 149 von 152 und meldet Ereignisse am Host wie ein natives Element.':
+		'Checks passed at full scope, KoliBri 5.0.0 → 5.1.0-rc.1. Fink on KoliBri: 165 → 173 of 180. 5.1.0-rc.2 holds the level with 149 of 152 and reports host events like a native element.',
 	'Noch offen:': 'Still open:',
-	'Der Fink-Aufschlag auf der vollen Seite wuchs von 43 auf 52 KB (28. → 31.12.), das Theme lädt vollständig, der Info-Knopf wird Teil des Feldnamens (#12065), ein Tastendruck kommt bei Capture-Listenern als zwei input-Events an, und Angular prüft die Typen der KoliBri-Eingaben nicht. Der onBlur-Befund (#12068) ist mit 5.1.0-rc.2 gelöst.':
-		'Fink’s surcharge on the full page grew from 43 to 52 KB (28 → 31 Dec), the theme loads in full, the info button becomes part of the field name (#12065), one keystroke reaches capture listeners as two input events, and Angular does not type-check the inputs of the KoliBri wrappers. The onBlur finding (#12068) is solved with 5.1.0-rc.2.',
+	'Der Fink-Aufschlag auf der vollen Seite wuchs von 43 auf 52 KB (28. → 31.12.), das Theme lädt vollständig, der Info-Knopf wird Teil des Feldnamens (#12065), ein Tastendruck kommt bei Capture-Listenern als zwei input-Events an, die Tag-Eingabe leert das Feld nach sehr schnellem Enter nicht, und Angular prüft die Typen der KoliBri-Eingaben nicht. Der onBlur-Befund (#12068) ist mit 5.1.0-rc.2 gelöst.':
+		'Fink’s surcharge on the full page grew from 43 to 52 KB (28 → 31 Dec), the theme loads in full, the info button becomes part of the field name (#12065), one keystroke reaches capture listeners as two input events, the tag input does not clear the field after a very fast Enter, and Angular does not type-check the inputs of the KoliBri wrappers. The onBlur finding (#12068) is solved with 5.1.0-rc.2.',
 };

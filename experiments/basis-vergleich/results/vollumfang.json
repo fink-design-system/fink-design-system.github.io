@@ -1,5 +1,5 @@
 {
-	"stand": "2026-12-31",
+	"stand": "2027-01-01",
 	"code": {
 		"input-text": {
 			"react-aria": 616,
@@ -474,10 +474,10 @@
 					true,
 					true
 				],
-				"type submit sendet das Formular, name am Knopf, kein onClick": [
-					false,
-					false,
-					false
+				"type submit sendet das Formular, name am Knopf, höchstens ein onClick": [
+					true,
+					true,
+					true
 				],
 				"type submit überträgt name und value": [
 					true,
@@ -551,10 +551,10 @@
 					true,
 					true
 				],
-				"type submit sendet das Formular, name am Knopf, kein onClick": [
-					false,
-					false,
-					false
+				"type submit sendet das Formular, name am Knopf, höchstens ein onClick": [
+					true,
+					true,
+					true
 				],
 				"type submit überträgt name und value": [
 					true,
@@ -628,7 +628,7 @@
 					true,
 					true
 				],
-				"type submit sendet das Formular, name am Knopf, kein onClick": [
+				"type submit sendet das Formular, name am Knopf, höchstens ein onClick": [
 					true,
 					true,
 					true
@@ -705,7 +705,7 @@
 					true,
 					true
 				],
-				"type submit sendet das Formular, name am Knopf, kein onClick": [
+				"type submit sendet das Formular, name am Knopf, höchstens ein onClick": [
 					true,
 					true,
 					true
@@ -782,7 +782,7 @@
 					true,
 					true
 				],
-				"type submit sendet das Formular, name am Knopf, kein onClick": [
+				"type submit sendet das Formular, name am Knopf, höchstens ein onClick": [
 					true,
 					true,
 					true
@@ -859,7 +859,7 @@
 					true,
 					true
 				],
-				"type submit sendet das Formular, name am Knopf, kein onClick": [
+				"type submit sendet das Formular, name am Knopf, höchstens ein onClick": [
 					true,
 					true,
 					true
@@ -1545,14 +1545,14 @@
 					true
 				],
 				"Freier Text bleibt stehen und ist der Wert": [
-					false,
-					false,
-					false
+					true,
+					true,
+					true
 				],
 				"hasClearButton: „Auswahl entfernen\" per Maus und Tastatur": [
-					false,
-					false,
-					false
+					true,
+					true,
+					true
 				],
 				"Nach Auswahl zeigt die Liste wieder alle Vorschläge": [
 					true,
@@ -1627,14 +1627,14 @@
 					true
 				],
 				"Freier Text bleibt stehen und ist der Wert": [
-					false,
-					false,
-					false
+					true,
+					true,
+					true
 				],
 				"hasClearButton: „Auswahl entfernen\" per Maus und Tastatur": [
-					false,
-					false,
-					false
+					true,
+					true,
+					true
 				],
 				"Nach Auswahl zeigt die Liste wieder alle Vorschläge": [
 					true,
@@ -2983,7 +2983,7 @@
 				],
 				"tooltipAlign setzt den Tooltip auf die gewählte Seite": [
 					true,
-					true,
+					false,
 					true
 				],
 				"msg erscheint erst nach „touched“, als Alarm außerhalb des Fokus": [
@@ -3032,9 +3032,9 @@
 					true
 				],
 				"type search: Löschknopf leert, meldet und hält den Fokus": [
-					false,
-					false,
-					false
+					true,
+					true,
+					true
 				],
 				"icons links und rechts mit Beschriftung": [
 					true,
@@ -3194,9 +3194,9 @@
 					true
 				],
 				"type search: Löschknopf leert, meldet und hält den Fokus": [
-					false,
-					false,
-					false
+					true,
+					true,
+					true
 				],
 				"icons links und rechts mit Beschriftung": [
 					true,
@@ -5248,9 +5248,9 @@
 					true
 				],
 				"Enter übernimmt, meldet finkChange und sagt an": [
-					false,
 					true,
-					true
+					true,
+					false
 				],
 				"Komma übernimmt, Schreibweise folgt dem Vorschlag": [
 					true,

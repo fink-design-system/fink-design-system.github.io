@@ -103,8 +103,8 @@ export const findingGruppen: { id: string; titel: string; eintraege: Finding[] }
 				wo: 'fink-tag-input',
 				finding: 'Enter oder Komma direkt nach der Eingabe leert das Feld nicht.',
 				seit: '28.12.',
-				stand: 'gelöst',
-				nachweis: 'Seit Fink 0.11.0 bestanden. Mit 0.12.0 ein Ausreißer in drei Läufen, 30 Wiederholungen danach bestanden.',
+				stand: 'offen',
+				nachweis: 'Galt seit 0.11.0 als gelöst. Kommt Enter vor dem nächsten Rendern, bleibt der Text stehen; gezielt ausgelöst mit 0.11.0 und 0.12.0.',
 			},
 			{
 				wo: 'kol-combobox',
@@ -361,5 +361,5 @@ export const messlaeufe = [
 	{ datum: '28.12.', kolibri: '5.0.0', stichprobe: '250/251', vollumfang: '141/155', fink: '165/180', kb: 197 },
 	{ datum: '30.12.', kolibri: '5.1.0-rc.1', stichprobe: '251/251', vollumfang: '148/155', fink: '173/180', kb: 189 },
 	{ datum: '31.12.', kolibri: '5.1.0-rc.1', stichprobe: '–', vollumfang: '149/152', fink: '174/177', kb: '–' },
-	{ datum: '31.12.', kolibri: '5.1.0-rc.2', stichprobe: '251/251', vollumfang: '145/152', fink: '169/177', kb: 191 },
+	{ datum: '01.01.', kolibri: '5.1.0-rc.2', stichprobe: '251/251', vollumfang: '149/152', fink: '172/177', kb: 191 },
 ] as const;

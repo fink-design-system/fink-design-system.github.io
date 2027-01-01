@@ -27,6 +27,11 @@ const oeffne = async (page: Page) => {
 	// Das ARIA-Muster erlaubt beides: der erste Pfeildruck öffnet nur oder hebt gleich den ersten Vorschlag hervor.
 	if (!(await aktiv(page))) await page.keyboard.press('ArrowDown');
 };
+/** Fokus ganz aus dem Baustein: Wie beim nativen Feld ist change spätestens dann fällig, nicht schon beim Wechsel auf einen Knopf im Feld. */
+const verlasse = async (page: Page) => {
+	await page.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<button id="danach">danach</button>'));
+	await page.locator('#danach').focus();
+};
 const details = async (page: Page, name: string) => (await ereignisse(page)).filter((e) => e.name === name).map((e) => e.detail);
 
 je(
@@ -88,7 +93,7 @@ je(
 
 		test('Freier Text bleibt stehen und ist der Wert', async ({ page }) => {
 			await feld(page).pressSequentially('Jena');
-			await page.keyboard.press('Tab');
+			await verlasse(page);
 			await page.waitForTimeout(200);
 			await expect(feld(page)).toHaveValue('Jena');
 			expect(await methode(page, 'getValue')).toBe('Jena');
@@ -105,6 +110,7 @@ je(
 			await page.keyboard.press('Enter');
 			await expect(feld(page)).toHaveValue('');
 			await expect(feld(page)).toBeFocused();
+			await verlasse(page);
 			await expect.poll(() => details(page, 'onChange')).toContain('');
 			await setze(page, { value: 'Bremen', hasClearButton: false });
 			await expect(leeren).toHaveCount(0);

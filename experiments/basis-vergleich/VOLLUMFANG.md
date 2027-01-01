@@ -1,6 +1,6 @@
 # Vergleich mit vollem Funktionsumfang
 
-Stand 2026-12-31. KoliBri 5.1.0-rc.2, Fink 0.12.0. Zwölf Komponenten auf vier Basen nachgebaut. Erzeugt mit `node scripts/vollumfang-messen.mjs` nach drei Prüfläufen.
+Stand 2027-01-01. KoliBri 5.1.0-rc.2, Fink 0.12.0. Zwölf Komponenten auf vier Basen nachgebaut. Erzeugt mit `node scripts/vollumfang-messen.mjs` nach drei Prüfläufen.
 
 ## Hochrechnung auf 97 Komponenten
 
@@ -75,10 +75,10 @@ Ohne Leer- und Kommentarzeilen, einheitlich formatiert. Wiederverwendete Baustei
 
 | Komponente | Fink | KoliBri | React Aria | Lion | Ark UI | Base UI |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| input-text | 30/32 | 30/32 | 32/32 | 32/32 | 32/32 | 32/32 |
-| button | 13/15 | 13/15 | 15/15 | 14/15 | 15/15 | 15/15 |
+| input-text | 30/32 (1 wechselnd) | 31/32 | 32/32 | 32/32 | 32/32 | 32/32 |
+| button | 14/15 | 14/15 | 15/15 | 14/15 | 15/15 | 15/15 |
 | input-checkbox | 18/19 | 18/19 | 19/19 | 19/19 | 19/19 | 19/19 |
-| combobox | 14/16 | 14/16 | 16/16 | 16/16 | 16/16 | 15/16 |
+| combobox | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 | 15/16 |
 | tag-input | 10/11 (1 wechselnd) | – | 11/11 | 11/11 | 11/11 | 11/11 |
 | dialog | 11/11 | 11/11 | 11/11 | 11/11 | 11/11 | 11/11 |
 | tabs | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 |
@@ -92,13 +92,10 @@ Ohne Leer- und Kommentarzeilen, einheitlich formatiert. Wiederverwendete Baustei
 
 | Komponente | Prüfung | KoliBri | Fink |
 | --- | ---: | ---: | ---: |
-| input-text | type search: Löschknopf leert, meldet und hält den Fokus | 0 von 3 | 0 von 3 |
+| input-text | tooltipAlign setzt den Tooltip auf die gewählte Seite | 3 von 3 | 2 von 3 |
 | input-text | infoPopover: Name des Felds bleibt | 0 von 3 | 0 von 3 |
-| button | type submit sendet das Formular, name am Knopf, kein onClick | 0 von 3 | 0 von 3 |
 | button | inline hebt die Mindestgröße von 44 Pixeln auf | 0 von 3 | 0 von 3 |
 | input-checkbox | infoPopover: Name des Kästchens bleibt | 0 von 3 | 0 von 3 |
-| combobox | Freier Text bleibt stehen und ist der Wert | 0 von 3 | 0 von 3 |
-| combobox | hasClearButton: „Auswahl entfernen" per Maus und Tastatur | 0 von 3 | 0 von 3 |
 | tag-input | Enter übernimmt, meldet finkChange und sagt an | – | 2 von 3 |
 
 ## Abweichungen der Nachbauten

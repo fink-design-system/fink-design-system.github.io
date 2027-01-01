@@ -1,6 +1,6 @@
 /** Erzeugt von experiments/basis-vergleich/scripts/vollumfang-website.mjs, nicht von Hand ändern. */
 export const vollumfang = {
-	stand: '2026-12-31',
+	stand: '2027-01-01',
 	komponenten: 97,
 	hochrechnung: [
 		{
@@ -48,11 +48,11 @@ export const vollumfang = {
 	bilanz: {
 		fink: {
 			alle: 177,
-			bestanden: 169,
+			bestanden: 172,
 		},
 		kolibri: {
 			alle: 152,
-			bestanden: 145,
+			bestanden: 149,
 		},
 		nachbauten: [
 			{
@@ -153,11 +153,11 @@ export const vollumfang = {
 	pruefungen: [
 		{
 			id: 'input-text',
-			werte: ['30/32', '30/32', '32/32', '32/32', '32/32', '32/32'],
+			werte: ['30/32', '31/32', '32/32', '32/32', '32/32', '32/32'],
 		},
 		{
 			id: 'button',
-			werte: ['13/15', '13/15', '15/15', '14/15', '15/15', '15/15'],
+			werte: ['14/15', '14/15', '15/15', '14/15', '15/15', '15/15'],
 		},
 		{
 			id: 'input-checkbox',
@@ -165,7 +165,7 @@ export const vollumfang = {
 		},
 		{
 			id: 'combobox',
-			werte: ['14/16', '14/16', '16/16', '16/16', '16/16', '15/16'],
+			werte: ['16/16', '16/16', '16/16', '16/16', '16/16', '15/16'],
 		},
 		{
 			id: 'tag-input',
