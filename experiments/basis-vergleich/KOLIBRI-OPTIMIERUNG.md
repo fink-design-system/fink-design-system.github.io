@@ -230,3 +230,25 @@ gemeinsame Basis-Klasse `BaseWebComponent` (`internal/functional-components/base
 alle 5.x-Komponenten teilen — dort erklärt ein Delta auch die Rückstände von input/badge/button.
 Diagnose-Branches (uncommitted-Befund, Messdaten in results/): perf/span45-diag, perf/heading-diag,
 perf/heading-resolve-diag.
+
+## Stufe 2: Seed-Cache-Patch — input-text auf 4.5-Niveau, heading-Rest bleibt (02.01.2027)
+
+**Ursache des größten Postens gefunden und gepatcht** (KoliBri-Branch `perf/seed-cache`, Commit ef0e6dfc7d):
+`seedRenderProps` in der Basis-Klasse lief `buildDefaultPropsFromConfig` über die gesamte propsConfig
+(~250 Members) **je Komponenten-Instanz** — ein 450-Elemente-Block lief den Walk 450×. Die Defaults sind
+deterministisch pro Config: Der Patch cache sie je Config (WeakMap) und gibt Instanzen eine shallow copy
+(Verhalten unverändert, Defaults als immutable).
+
+Messung (TYPEN=heading,input-text, Pi 5): **kol-input-text 1,826 ms/El. gegen 4.5.0 mit 1,819 ms/El. — der
++9,5 %-Rückstand ist weg** (rc.2 ohne Patch: 1,991 ms/El., +9,5 %). kol-heading nur −6 µs (0,409 → 0,403):
+die heading-propsConfig ist zu klein, als dass der Seed dort trägt. Im Gesamt-900er-Block: 1.171,2 →
+1.154,3 ms (−1,4 %, unter der ±5-%-Gate-Schwelle — der Einzeltyp-Effekt geht im Block-Median unter).
+
+**Ergebnis der Optimierungskette bis hier:**
+- input-text: Rückstand behoben (4.5-Niveau) — der größte Einzel-Posten.
+- kol-heading: +36 % bleiben — SpanFC, applyProp-Phase, Seed sind je entkräftet; der ~100 µs-Rest sitzt in
+  der noch nicht isolierten Ebene (Basis-Klassen-Lifecycle/bootstrap, HeadingFC-Umfeld).
+- Gesamt-Regression: ~+9-11 % statt +12,4 % (gemischt) — Teilerfolg, kein Vollausgleich.
+
+**Offen:** heading-Rest-Bisect (Basis-Klassen-Lifecycle), Form-Field-Layout-Ursache, FA-PR #12141 (Review),
+Listener-Issue-Entwurf (Anlage auf Freigabe), ReusePerformance.tsx-Doku-Fix.
