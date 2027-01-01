@@ -30,11 +30,15 @@ const EINZELTYPEN_BASIS = [
 const EINZELTYPEN = typFilter.length ? EINZELTYPEN_BASIS.filter(([name]) => typFilter.includes(name)) : EINZELTYPEN_BASIS;
 if (!EINZELTYPEN.length) throw new Error('TYPEN-Filter ohne Treffer: ' + typFilter.join(','));
 
-const servers = SLOTS.map((s) => startPreview(s.port, s.dist));
-await bereit(SLOTS.map((s) => s.port));
-const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 const raw = {};
+let servers = [];
+let browser = null;
 try {
+	// Server-Erzeugung und Bereitschafts-Wartung im try-Block: Ein Fehler hier darf keine
+	// vite-preview-Waisen auf den Messports zurücklassen (die blockierten spätere Läufe).
+	servers = SLOTS.map((s) => startPreview(s.port, s.dist));
+	await bereit(SLOTS.map((s) => s.port));
+	browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 	for (const [typ, types] of EINZELTYPEN) {
 		raw[typ] = Object.fromEntries(SLOTS.map((s) => [s.id, []]));
 		const pages = [];
@@ -78,7 +82,7 @@ try {
 		for (const { page } of pages) await page.close();
 	}
 } finally {
-	await browser.close();
+	if (browser) await browser.close();
 	servers.forEach((s) => s.kill());
 }
 const quantil = (list, p) => {
