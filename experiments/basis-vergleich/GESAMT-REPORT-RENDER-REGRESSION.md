@@ -1,0 +1,138 @@
+# Gesamtreport: KoliBri-Render-Regression 4.5.0 → 5.1.0-rc.2
+
+Stand 02.01.2027. Bericht über die Optimierungsphasen 0–2 (Auftrag vom 01.01.2027, Freigaben „dann weiter“
+und „Optimiere alles“). Messmaschine: Raspberry Pi 5 (aarch64, 4 Kerne, ruhend, Chromium 156, node 22.24.0,
+System-Chromium via `PW_CHROMIUM`). Die Absolutwerte der Mac-Läufe vom 01.01. Morgen sind nicht mischbar und
+separat gekennzeichnet. Frage des Auftrags: Rendert 5.1.0-rc.2 langsamer als 4.5.0 — und warum?
+
+## Ergebnis in einem Absatz
+
+Die Regression ist **dreifach unabhängig bestätigt** (Mac In-Process +8/+7 %, Pi 5 +8,0/+12,4 %,
+fix-order-Neumessung vom 31.12.: 271→320 ms bei 450 Elementen) und **komponentenspezifisch**: kol-heading
++35,6 % ms/El., input-text +10,0 %, badge +9,2 %, button +6,1 % — während kol-quote in rc.2 SCHNELLER ist
+(−13,9 %) und kol-progress unverändert (−0,8 %). Fünf Ursachen-Kandidaten sind mit Nachmessungen
+**entkräftet**; ein bewiesener Optimierungs-Posten steht (resolveFcProps/BemRootNodeFC-Schicht, −28 µs je
+Element bei heading); ein Size-PR ist eingereicht (public-ui/kolibri #12141, −14,5 % Theme-dist). Die
+verbleibende Ursache (~81 µs/El. Rest in der heading-Kette) verlangt einen Code-Bisect in der
+components-Codebasis.
+
+## Phase 0 — Mess-Ökosystem (Commit abcb772, erweitert fc88a03)
+
+- In-Process-Protokoll (`scripts/perf-inprocess-5.1.mjs`): eine Chromium-Instanz je Serie, Blöcke interleaved
+  mit rotierender Reihenfolge, 3 Warmup-Blöcke verworfen, **Kontrolldoppel 4.5-ctrl mit ±5 %-%-Gate als
+  Notausstieg** (Gates 2,1 %/2,7 % beim Erstlauf; ein Last-Lauf um 10:05 Uhr brach korrekt am Gate ab und wurde
+  verworfen), Durchsatz in Elementen/s.
+- Messmaschine Pi 5 — der Mac war teils last-behaftet (Faktor-3-Schwankung derselben Version dokumentiert).
+- `kolibri-lokal.mjs` bindet lokale KoliBri-Checkouts ein; dev-baseline (Tag 5.1.0-rc.2) validiert gegen npm:
+  **0,6 % / 0,4 %** — lokale Builds sind als Messbasis gültig.
+- Gate-Lauf (10 Blöcke je Version): Regression **+8,0 % (450 Elemente: 538 → 581 ms)** und **+12,4 % (900
+  gemischt: 1.046 → 1.176 ms)**, beide Median-Deltas außerhalb der Streuspannen.
+
+## Phase 1 — Ursachenprofil und erste Entkräftungen (Commits fc88a03, e645e36)
+
+- CPU-Profil (`profil.mjs`, unminified Builds der Tags 4.5.0 und 5.1.0-rc.2, Sampling 200 µs): Die Spitzen
+  sitzen bei Stencil-DOM-Funktionen (setAccessor/createElement/updateElement), Stylesheet-Injektion,
+  addEventListener. Die Funktionsnamen wurden per Bundle-Kontext aufgelöst.
+- **Entkräftet durch Nachmessung**: „mehr DOM“ (Knotenzählung: 2.400 = 2.400 Shadow-DOM-Knoten bei 450
+  Elementen; Form-Fields in rc.2 sogar kleiner, 1.650 → 1.500) und „contrast neu“ (existiert in 4.5.0, nur
+  Chunk-verschoben — Sampling-/Bündelungs-Artefakt).
+
+## Phase 2 — Aufrufzählung, Deltas-Bisect, Komponenten-Bisect (Commits a74db0a, 953dc62, 0c0adfa)
+
+### Aufruf- und Attribut-Zählung (`aufruf-zaehlung.mjs`, Prod-Bundles, route-Interception)
+
+- setAccessor **18,67 vs 19,0** Aufrufe je Element, createElement 7,33 vs 7,0, updateElement 0 — und die
+  Attribut-Verteilung wortgleich (class 1.800 je Block, dann die SVG-Attribute). **„Mehr Render-Pässe“ ist
+  entkräftet** — bei identischer DOM- und Aufruf-Arbeit ist die Differenz Ausführungszeit.
+- `render-zaehlung.mjs` (MutationObserver) bewies nebenbei: das Initialrendering läuft **synchron** beim
+  Upgrade; die Observer-Variante ist als Messung verworfen.
+
+### Reverse-Bisect der Stencil-Runtime
+
+rc.2-Quelle ist mit Stencil 4.38.3 nicht baubar (braucht `setTagTransformer`) — umgekehrt: 4.5.0-Quellcode mit
+@stencil/core **4.45.3** (nur ein typseitiger Diagnose-Patch `ariaDescribedBy?: string`): 450 Elemente
+**+2,9 %**, 900 gemischt **−1 %**. Das Runtime-Upgrade 4.38.3 → 4.45.3 ist **nicht die Ursache**.
+
+### Deltas-Bisect: Host-Events entkräftet (`listener-bisect.mjs`, Commit 953dc62)
+
+- Registrierungs-Differenz gemessen: **16 gegen 2,33 addEventListener je Element** (gemischt) — nur
+  Bedienelemente (button/badge/input); heading/progress/quote registrieren 0 in beiden Versionen. ADR-021
+  (`utils/host-events.ts`, #12137) registriert 24 Listener im Konstruktor (4 Fokus + 1 click + 19
+  CONTROL_EVENTS) plus dynamisch silenced/relayed.
+- Zwei Messläufe mit addEventListener-Wrapper sind **ungültig** (Instrumentation verlangsamte die Seite um
+  Faktor 4,5; beide brachen am Kontrolldoppel ab, `gueltig: false` im JSON).
+- Der saubere Test: deferred-Patch (Branch `perf/host-events-deferred`, Commit f7a6c93e47 — CONTROL_EVENTS
+  registrieren erst bei der ersten Fokus-/Zeiger-Phase des Hosts, idempotent). Mess-Gate (normales Protokoll):
+  450 Elemente 566,6 vs 574,0 ms (4,1 %, im Toleranzbereich), 900 gemischt 1.122,5 vs 1.137,9 ms (2,1 %).
+  **Die Listener-Registrierung trägt die Render-Differenz nicht — als Ursache entkräftet**; der Branch bleibt
+  als dokumentierter Befund, kein PR daraus.
+
+### Komponenten-Bisect (`typ-bisect.mjs`, Commit 0c0adfa)
+
+Der Rückstand ist **komponentenspezifisch** (alle Typen einzeln gemessen, 150 Elemente, Gate bestanden):
+
+| Typ | 4.5.0 ms/El. | 5.1.0-rc.2 | Rückstand |
+| --- | ---: | ---: | ---: |
+| kol-heading | 0,298 | 0,404 | **+35,6 %** |
+| kol-input-text | 1,709 | 1,880 | +10,0 % |
+| kol-badge | 1,180 | 1,289 | +9,2 % |
+| kol-button | 0,831 | 0,882 | +6,1 % |
+| kol-progress | 11,475 | 11,383 | −0,8 % |
+| kol-quote | 0,793 | 0,683 | **−13,9 %** |
+
+kol-quote ist in rc.2 schneller — die „Kern-Strafe“-These ist zerlegt. Heading-Kette schrittweise isoliert
+(je Schritt Diagnose-Patch, Build, heading-only-Messung):
+
+| Diagnose | heading ms/El. | Lesart |
+| --- | ---: | --- |
+| rc.2 unverändert | 0,406–0,409 | Referenz |
+| SpanFC auf die 4.5.0-Renderlogik zurück | 0,409 | **SpanFC entkräftet** |
+| Watcher auf `setRenderProp` statt `applyProp` | 0,408 | **Prop-Phase entkräftet** |
+| HeadingFC ohne `resolveFcProps`/`BemRootNodeFC` | **0,380** | **bewiesener Posten: −28 µs/El. (≈7 %)** |
+
+### Size-Optimierung (eingereicht)
+
+**public-ui/kolibri PR [#12141](https://github.com/public-ui/kolibri/pull/12141)** (Branch
+`perf/prune-fa-from-global`, Base release/5, Commit 069acab4cd): Font-Awesome-Glyphen aus dem Theme-GLOBAL
+entfernt (KoliBri intern nutzt nur Codicons/Kolicons; FA-Nutzer laden die identische FA-CSS selbst, Kontext
+#11596). Theme-dist **717.793 → 613.582 Bytes (−14,5 %)**, Renderzeit unverändert (Gate 0,3 % — die Adoption
+hängt an der Sheet-Struktur, nicht an den Bytes). Theming-Vertragsnote für FA-Konsumenten in der
+Beschreibung. **Status: Review/Merge bei public-ui/kolibri offen** (Martins Maintainer-Entscheidung).
+
+## Kritische Prüfung (Schwächen der Belege, hinterfragt)
+
+1. **Die Diagnose-Messungen (SpanFC/applyProp/resolveFcProps) liefen ohne Kontrolldoppel** — die
+   heading-only-Läufe hatten kein 4.5-ctrl im Slot-Set, das Umgebungs-Gate war damit leer. Die
+   resolveFcProps-Ziffer (−28 µs) ist dadurch „solide gerichtet, aber ohne Kontroll-Lauf-Wiederholung“; ein
+   Re-Lauf mit 4.5-ctrl steht aus (Blocker: vite-preview-Waisen auf dem Pi — der Lifecycle-Fix in
+   typ-bisect.mjs verhindert künftige Waisen, die bestehenden blockierten Ports mussten per fuser freigeräumt
+   werden).
+2. **Wrapper-basierte Zeitvergleiche sind unbrauchbar** (Faktor-4,5-Verlangsamung durch den Prototyp-Wrapper;
+   zwei Läufe als `gueltig: false` verworfen) — nur Zählungen aus dem Wrapper sind gültig.
+3. **Das CPU-Profil lief auf unminified Builds** — Funktionsnamen lesbar, aber die Absolutverteilung ist
+   dev-lastig; die Prod-Profil-Zuordnungen wurden per Bundle-Kontext-Grep verifiziert.
+4. **p-Werte sind Normal-Näherungen** bei n = 10–12 Blöcken; die Aussagen stützen sich primär auf
+   Median-vs-Spanne und das Kontrolldoppel.
+5. **Aufrufzählung deckt nur drei DOM-Funktionen ab** — Render-Arbeit außerhalb dieser Funktionen (FC-Pipeline,
+   Behaviors, props-from-config) ist über die Profile indirekt belegt, nicht aufgerufen gezählt.
+
+## Offene Punkte (auf Freigabe oder Folgeauftrag wartend)
+
+1. **Rest-Ursache**: ~81 µs/El. in der heading-Kette + die Feld-Rückstände (+6–10 %) — Code-Bisect in der
+   components-Codebasis (Modul für Modul deaktivieren), der einzig verbleibende Weg zur Zeile.
+2. **Form-Field-Layout** (100 → 128 ms): Ursache offen (Kandidaten CSS-Menge/Selektoren; DOM ist kleiner).
+3. **Listener-Issue an public-ui/kolibri**: Entwurf fertig (16 vs 2,33 Registrierungen je Element, passive
+   Flags/bedarfsgesteuerte Registrierung) — Anlage auf Freigabe.
+4. **PR #12141**: Review/Merge bei public-ui/kolibri.
+5. **Website-Doku**: Renderzeit-Spalte in ReusePerformance.tsx zeigt weiterhin die falsche Richtung.
+
+## Ablage
+
+Alle Messdaten: `results/` (perf-inprocess-5.1.json, perf-inprocess-5.1-mac.json, perf-gegenmessung-5.1.json,
+aufruf-zaehlung.json, render-zaehlung.json, dom-zaehlung bleibt Skript, profil-prod.json, typ-bisect.json,
+listener-bisect.json mit `gueltig: false`). Skripte: `scripts/` (perf-inprocess-5.1.mjs, profil.mjs,
+aufruf-zaehlung.mjs, dom-zaehlung.mjs, listener-bisect.mjs, typ-bisect.mjs, kolibri-lokal.mjs). Phase-Commits
+im fink-Repo: abcb772 (Phase 0), fc88a03 + e645e36 (Phase 1), a74db0a + 953dc62 + 0c0adfa (Phase 2).
+KoliBri-Diagnose-Branches im Worktree `kolibri-perf`: perf/prune-fa-from-global (gepusht, PR #12141),
+perf/host-events-deferred (f7a6c93e47), perf/span45-diag, perf/heading-diag, perf/heading-resolve-diag
+(uncommitted-Befund-Diffs, Messdaten liegen committed im fink-Repo).
