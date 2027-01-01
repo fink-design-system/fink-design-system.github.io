@@ -1755,7 +1755,8 @@ h6,
 	margin-top: auto;
 }
 
-/* DX-Report-Seite: der gerenderte Markdown-Report (Kopie aus dem Library-Repo). */
+/* DX-Report-Seite: der gerenderte Markdown-Report (redaktionelle Fassung; das Rohdokument liegt im Library-Repo).
+   Farben mit light-dark(): die Seite folgt dem Farbschema-Schalter der Website. */
 .dx-report {
 	line-height: 1.55;
 	margin: 0 auto;
@@ -1763,8 +1764,8 @@ h6,
 }
 
 .dx-report-meta {
-	background: var(--fink-color-surface, #f6f6f8);
-	border: 1px solid #ddd;
+	background: light-dark(#f6f6f8, #262a2e);
+	border: 1px solid light-dark(#ddd, #444);
 	border-radius: 8px;
 	margin: 0 0 1.5rem;
 	padding: 0.75rem 1rem;
@@ -1776,7 +1777,7 @@ h6,
 }
 
 .dx-report h2 {
-	border-bottom: 1px solid #ddd;
+	border-bottom: 1px solid light-dark(#ddd, #444);
 	font-size: 1.3rem;
 	margin: 2rem 0 0.75rem;
 	padding-bottom: 0.25rem;
@@ -1796,17 +1797,17 @@ h6,
 
 .dx-report th,
 .dx-report td {
-	border: 1px solid #ccc;
+	border: 1px solid light-dark(#ccc, #444);
 	padding: 0.35rem 0.6rem;
 	text-align: left;
 }
 
 .dx-report th {
-	background: #f0f0f3;
+	background: light-dark(#f0f0f3, #2a2e33);
 }
 
 .dx-report code {
-	background: #f0f0f3;
+	background: light-dark(#f0f0f3, #2a2e33);
 	border-radius: 4px;
 	padding: 0.1rem 0.35rem;
 }
@@ -1817,14 +1818,14 @@ h6,
 }
 
 .dx-report blockquote {
-	border-left: 3px solid #ccc;
-	color: #444;
+	border-left: 3px solid light-dark(#ccc, #555);
+	color: light-dark(#444, #bbb);
 	margin: 0.75rem 0;
 	padding: 0.25rem 0 0.25rem 1rem;
 }
 
 .dx-report hr {
 	border: none;
-	border-top: 1px solid #ddd;
+	border-top: 1px solid light-dark(#ddd, #444);
 	margin: 2rem 0;
 }
