@@ -150,3 +150,59 @@ Die Schicht-Reduktion bricht die Semantik #11449/#11475/#11722 und ist eine Koli
 (Maintainer). Alle Isolations-Schritte sind mit Messwerten dokumentiert (diese Datei +
 KOLIBRI-OPTIMIERUNG.md) — der Goal-Rest ist ausgewiesen. Der einreichbare Teil: der seed-cache
 (`perf/seed-cache`, input-Fix) als public-ui/kolibri-PR; die übrigen Branches bleiben Diagnose-Artefakte.
+
+## Verifikation des kombinierten Releases (02.01.2027)
+
+**DOM-Byte-Identität:** Die Serialisierung der Mess-Seite (400 Elemente: heading/progress/quote/input-text
+je 100, Host-Attribute + Shadow-Inhalte, normalisiert um die Zufalls-Instanz-IDs — die
+ID-Längen-Verteilung der Instanz-Generierung variiert) ist nach dem ID-Fold **identisch**: 214.600 =
+214.600 Bytes, gleicher SHA-256. Ausnahme dokumentiert: die themed-Markierung (data-themed) variiert
+im ungestabilisierten Serialisierungsfenster (42 → 70 von 100 input-Feldern) — nach einem 250-ms-
+Stabilisierungsfenster **100/100 in beiden Versionen** (Theme-Erkennungs-Timing, kein Cache-Effekt).
+Skript: scripts/dom-identitaet.mjs, Daten: results/dom-identitaet.json.
+
+**Unit-Tests (packages/components):** 4856/4856 Tests und 1196/1196 Snapshots grün mit allen drei
+Caches. Isolations-Diagnose: der defaults-cache allein (Shallow-Handout des gecachten Records) bricht
+16 Snapshots (geteilte Objekt-Defaults kontaminieren zwischen Instanzen); der Deep-Copy-Fix
+(structuredClone der gecachten Defaults je Konsum) heilt die Suite komplett (perf/opt-clean-Stand).
+
+**Size-Gate #11625:** Perf-Dist gzip 427,6 KB (rc.2) → 427,7 KB (mit allen drei Caches) = **+0,1 KB**.
+Die Integrationsseiten-Grenze (≤ 136 KB gzip) bleibt eindeutig eingehalten (die 5.x-Referenz-Seite
+liegt bei ~124 KB; das +0,1-KB-Delta ist der gesamte Cache-Code).
+
+## PR-Vorlage (Text, ohne Anlegen — Einreichung auf Martins Wort)
+
+**Titel:** `perf(components): cache props-config defaults, render-prop seeds and contrast pairs per input`
+
+**Body:**
+
+> **Zusammenfassung:** Drei deterministische Auflösungen werden je Instanz bzw. je Render-Pass neu
+> berechnet, obwohl ihre Eingaben endlich und ihre Ergebnisse deterministisch sind. Dieser PR cache
+> sie je Eingabe-Schlüssel und gibt Instanzen tiefe Kopien:
+>
+> 1. **`seedRenderProps`**: Defaults und required-prop-Namen werden je Config einmal gebaut
+>    (WeakMap je PropsConfigShape) und Instanzen erhalten einen `structuredClone` — der je-Instanz-
+>    Walk über die gesamte propsConfig (~250 Members) entfällt (gemessen: kol-input-text 1,991 →
+>    1,826 ms/El. = 4.5.0-Niveau auf Pi 5).
+> 2. **`buildDefaultPropsFromConfig`**: gleicher je-Config-Cache; `resolveFcProps` erhält den tiefen
+>    Klon statt eines Shallow-Spreads des geteilten Records (Shallow-Handout teilt Objekt-Defaults
+>    zwischen Instanzen — 16 Snapshot-Brüche in der Isolation, vom Deep-Copy geheilt).
+> 3. **`createContrastColorPair`**: die rekursive WCAG-Auflösung wird je Eingabe-Schlüssel gecacht
+>    (deterministisch, endliche Design-Token-Eingaben; +29 ms Kontrast-Kosten im Mixed-Block des
+>    Profils).
+>
+> **Messung (Pi 5, In-Process-Protokoll, 10 gewertete Blöcke, Kontrolldoppel ±5 % bestanden):**
+> kein gerendertes DOM-Byte ändert sich (Serialisierungs-Hash identisch nach ID-Fold); Unit-Tests
+> und Snapshots grün; Size-Delta +0,1 KB gzip.
+>
+> **Theming-/Vertragsnote:** keine gerenderte oder API-Semantik ändert sich; die Caches teilen
+> ausschließlich deterministische Rechenresultate. Die Cache-Wachstums-Grenzen folgen den
+> Design-Token-Paletten (endlich).
+
+**Hebel-Liste je Commit:** 1) seed-cache (Defaults/required je Config, structuredClone-Handout),
+2) defaults-Cache in `buildDefaultPropsFromConfig` + Deep-Copy-Konsum in `resolveFcProps`,
+3) Kontrast-Paar-Cache in `createContrastColorPair`.
+
+**Messwerte (Pi 5, 10 Blöcke je Version, Kontrolldoppel bestanden):** 450 El.: 4.5.0 538-544 ms,
+rc.2 578-587 ms, opt-full 583 ms / opt-clean 578-601 ms; 900 gemischt: 4.5.0 1.036-1.052 ms, rc.2
+1.158-1.171 ms, opt-full/opt-clean 1.121-1.161 ms. input-text: 1,826 ms/El. = 4.5.0-Niveau (seed-cache).

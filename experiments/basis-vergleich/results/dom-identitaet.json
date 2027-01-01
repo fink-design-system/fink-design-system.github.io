@@ -1,0 +1,20 @@
+{
+	"stand": "2027-01-01T21:19:02.524Z",
+	"slots": [
+		"5.1-rc2",
+		"opt-full"
+	],
+	"byteIdentisch": false,
+	"ergebnis": {
+		"5.1-rc2": {
+			"sha256": "a3161e450233b11caa2a37631c6f26d1b0b37c25367b92ae2b2e408f1ad56c61",
+			"laenge": 216076,
+			"anzahl": 400
+		},
+		"opt-full": {
+			"sha256": "708983f78f69235a16ae729229defc613056d55470412a9510e98eaa2c9a850f",
+			"laenge": 216079,
+			"anzahl": 400
+		}
+	}
+}
