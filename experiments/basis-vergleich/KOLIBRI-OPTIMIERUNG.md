@@ -266,3 +266,19 @@ Diagnose-Patches; Form-Field-Layout) verteilt sich über die 5.x-Pipeline als Ga
 Verteilung, kein Hotspot) — die Auflösung ist ein KoliBri-Design-Thema (Schicht-Reduktion in der
 FC-Pipeline), kein einzelner Patch. Der einreichbare Befund: typ-bisect (komponentenspezifisch) +
 seed-cache (bewiesener fix für den größten Einzel-Posten input) + die Entkräftungsliste.
+
+### Stufe 2 abgeschlossen: die Basisklasse ist die halbe heading-Ursache (Bisect, 02.01.2027)
+
+Der Basis-Klassen-Austausch als Diagnose (Branch `perf/basis45-diag`, Commit-Kette
+ceeea920d4/f5e1d07936/lokal): die heading-Komponente erbt testweise von der **4.5.0-Fassung der
+Basis-Klasse** (`base-web-component-45.ts`, Defaults im Konstruktor statt lazy Seed). Messung im selben
+Lauf (10 Blöcke, heading-only, Pi 5): 4.5.0 **0,298 ms/El.**, rc.2 unverändert **0,349 (+17,1 %)**,
+**basis45-diag 0,326 (+9,4 %)** — der Basisklassen-Rollback **halbiert den heading-Rest**. Der verbleibende
+~28-µs-Posten ist der bereits bewiesene resolveFcProps-Beitrag.
+
+Die rc.2-Basisklasse trägt die Kosten über ihre 5.x-Mechanismen (Basis-Diff, 100 Zeilen): lazy Seed je
+Erstzugriff (#11475), requiredPropNames-Set je Instanz, applyProp-Warnpfad (#11722), rawProps-Objekt — der
+vertragssichere Produktions-Hebel ist der **seed-cache** (perf/seed-cache, ef0e6dfc7d: Defaults je Config
+statt je Instanz; heilt input-text auf 4.5-Niveau) plus die Route, die je-Klassen-Konstanten weiter aus der
+Instanz zu heben (Design-Entscheidung der Maintainer, da die Mechaniken #11449/#11475/#11722-Verhalten
+tragen). Die übrigen Typen (input/badge/button +6-10 %) folgen derselben Basis-Route.
