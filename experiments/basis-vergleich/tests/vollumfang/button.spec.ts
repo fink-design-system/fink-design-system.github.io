@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { ereignisse, fokusSichtbar, je, methode, namen, setze } from './helfer';
+import { ereignisse, fokusSichtbar, istKolibri, je, methode, namen, setze } from './helfer';
 
 /** Oberkanten sichtbarer Tooltips: der Beschriftungstext außerhalb der verborgenen Beschriftung. */
 const tooltip = (page: Page, text: string) =>
@@ -75,7 +75,7 @@ je(
 			await expect(knopf(page, /Speichern/)).toHaveAccessibleName('Speichern');
 		});
 
-		test('type submit sendet das Formular, name am Knopf, kein onClick', async ({ page }) => {
+		test('type submit sendet das Formular, name am Knopf, höchstens ein onClick', async ({ page }) => {
 			await page.evaluate(() => {
 				const f = document.createElement('form');
 				const app = document.querySelector('#app')!;
@@ -90,7 +90,11 @@ je(
 			await expect(knopf(page)).toHaveAttribute('name', 'aktion');
 			await knopf(page).click();
 			await expect.poll(() => page.evaluate(() => !!(window as any).gesendet)).toBe(true);
-			expect(await namen(page)).not.toContain('onClick');
+			// Ein nativer Absende-Knopf meldet genau einen Klick (KoliBri ab 5.1.0-rc.2, ADR-021). Bis 5.1.0-rc.1 war die Vorgabe
+			// „kein onClick“; die danach gebauten Nachbauten bleiben gültig.
+			const klicks = (await namen(page)).filter((n) => n === 'onClick').length;
+			if (istKolibri(id)) expect(klicks).toBe(1);
+			else expect(klicks).toBeLessThanOrEqual(1);
 		});
 
 		test('type submit überträgt name und value', async ({ page }) => {

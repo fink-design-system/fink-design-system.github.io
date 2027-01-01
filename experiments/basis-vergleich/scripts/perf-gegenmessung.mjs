@@ -17,7 +17,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const RUNS = 15;
 const PER_TYPE = 150;
 
-const KEYS = ['4.5', '4.6', '4.8', '5.0', '5.1-rc1'];
+const KEYS = ['4.5', '4.6', '4.8', '5.0', '5.1-rc1', '5.1-rc2'];
 const VARIANTS = KEYS.map((key, i) => ({ id: key, dist: `dist-einzeln/kolibri-perf-${key}`, port: 4345 + i }));
 
 function version(key) {

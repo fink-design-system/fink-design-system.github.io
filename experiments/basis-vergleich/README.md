@@ -1,8 +1,8 @@
-> **Aktueller Messstand: 30.12.2026, Fink 0.11.0 (KoliBri 5.1.0-rc.1), React Aria 1.23.0, Lion 0.29.1,
+> **Aktueller Messstand: 31.12.2026 (voller Umfang: 01.01.2027), Fink 0.12.0 (KoliBri 5.1.0-rc.2), React Aria 1.23.0, Lion 0.29.1,
 > Ark UI 5.40.3, Base UI 1.10.0, gebaut mit Vite 8.4.2.** Er steht in [STICHPROBE.md](STICHPROBE.md), in `results/` und im Bericht
 > [HEADLESS-REPORT.md](HEADLESS-REPORT.md), veröffentlicht auf der Website unter `#/reuse/headless`
 > (`website/src/pages/ReuseHeadless.tsx`, Daten in `website/src/site/headless-ergebnis.ts`, erzeugt mit
-> `scripts/stichprobe-website.mjs`). Am selben Tag neu gemessen sind [PERF.md](PERF.md), [SOURCEMAP.md](SOURCEMAP.md)
+> `scripts/stichprobe-website.mjs`). Am 31.12.2026 neu gemessen sind [PERF.md](PERF.md), [SOURCEMAP.md](SOURCEMAP.md)
 > und [VERLAUF.md](VERLAUF.md) (Reports Performance und Zusammensetzung). [ERGEBNIS.md](ERGEBNIS.md) und
 > [KERN-VERGLEICH.md](KERN-VERGLEICH.md) sind ältere Messstände und nur noch Orientierung.
 >
@@ -14,7 +14,7 @@
 > Das Experiment gehört nicht zum pnpm-Workspace des Repositorys. Installieren mit
 > `pnpm install --ignore-workspace` im Experiment-Verzeichnis. Die gezählten Fink-Quellen liegen im privaten
 > Fink-Monorepo und sind hier nicht eingecheckt, nur die gezählten Werte. Die Stichprobe liest sie per
-> `git show` am Tag `FINK_TAG` (Vorgabe `v0.10.1`) aus einem Klon unter `FINK_REPO`, die älteren Skripte aus
+> `git show` am Tag `FINK_TAG` (Vorgabe `v0.12.0`) aus einem Klon unter `FINK_REPO`, die älteren Skripte aus
 > `FINK_SRC`; Vorgabe ist jeweils ein Klon des privaten Repositorys `component-library` neben diesem Repository.
 >
 > Ablauf der Stichprobe: `node scripts/fink-tokens.mjs`, `pnpm stichprobe:build`, drei Prüfläufe `LAUF=1..3 pnpm stichprobe:test`, dann

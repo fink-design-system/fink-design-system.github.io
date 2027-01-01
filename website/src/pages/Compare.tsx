@@ -25,6 +25,7 @@ const messstaende = [
 	{ datum: '21.12.2026', fink: '0.9.2', kolibri: '5.0.0-rc.0', direkt: '31', ergaenzt: '41', teilweise: '2', fehlt: '4' },
 	{ datum: '28.12.2026', fink: '0.10.1', kolibri: '5.0.0', direkt: '31', ergaenzt: '41', teilweise: '2', fehlt: '4' },
 	{ datum: '31.12.2026', fink: '0.11.0', kolibri: '5.1.0-rc.1', direkt: '31', ergaenzt: '41', teilweise: '2', fehlt: '4' },
+	{ datum: '31.12.2026', fink: '0.12.0', kolibri: '5.1.0-rc.2', direkt: '31', ergaenzt: '41', teilweise: '2', fehlt: '4' },
 ];
 
 /** Alle Lücken, die je ein Messstand gezeigt hat; geschlossene bleiben mit neuem Stand stehen. */
@@ -85,7 +86,7 @@ export function Compare() {
 				)}
 			</p>
 
-			<p className="small muted compare-note">{t('Stand 31.12.2026: Fink 0.11.0, KoliBri 5.1.0-rc.1.')}</p>
+			<p className="small muted compare-note">{t('Stand 31.12.2026: Fink 0.12.0, KoliBri 5.1.0-rc.2.')}</p>
 
 			<div className="compare-layout">
 				<div className="compare-main">

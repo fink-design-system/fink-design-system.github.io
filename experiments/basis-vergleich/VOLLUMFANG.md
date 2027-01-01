@@ -1,6 +1,6 @@
 # Vergleich mit vollem Funktionsumfang
 
-Stand 2026-12-31. KoliBri 5.1.0-rc.1, Fink 0.11.0. Zwölf Komponenten auf vier Basen nachgebaut. Erzeugt mit `node scripts/vollumfang-messen.mjs` nach drei Prüfläufen.
+Stand 2027-01-01. KoliBri 5.1.0-rc.2, Fink 0.12.0. Zwölf Komponenten auf vier Basen nachgebaut. Erzeugt mit `node scripts/vollumfang-messen.mjs` nach drei Prüfläufen.
 
 ## Hochrechnung auf 97 Komponenten
 
@@ -11,7 +11,7 @@ Stand 2026-12-31. KoliBri 5.1.0-rc.1, Fink 0.11.0. Zwölf Komponenten auf vier B
 | Ark UI | 23.600 | 20.600–28.100 | 5,0 | 519 |
 | Base UI | 23.200 | 20.300–27.500 | 3,3 | 361 |
 
-Fink: 0 eigene Zeilen für die übernommenen KoliBri-Komponenten, die eigenen Fink-Komponenten sind schon vorhanden. KB je weiterem Baustein: 8,0; bei 97 Bausteinen 816 KB (Schätzung).
+Fink: 0 eigene Zeilen für die übernommenen KoliBri-Komponenten, die eigenen Fink-Komponenten sind schon vorhanden. KB je weiterem Baustein: 8,0; bei 97 Bausteinen 822 KB (Schätzung).
 
 Zeilen: Mittelwert je Art mal Anzahl, Spanne aus kleinstem und größtem Messwert. KB: linear aus dem Zuwachs zwischen „nur input-text“ und „alle zwölf auf einer Seite“; das überschätzt eher, weil geteilter Code mit jeder Komponente weniger hinzukommt. Arten mit einem Messwert sind schwach belegt.
 
@@ -56,34 +56,34 @@ Ohne Leer- und Kommentarzeilen, einheitlich formatiert. Wiederverwendete Baustei
 
 | Komponente | Fink | KoliBri ohne Lazy-Loader | React Aria | Lion | Ark UI | Base UI |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| input-text | 51,3 | 60,2 | 36,1 | 26,1 | 39,2 | 45,2 |
-| button | 32,4 | 48,8 | 19,0 | 7,6 | 22,5 | 30,1 |
-| input-checkbox | 47,1 | 58,9 | 35,8 | 29,0 | 40,0 | 44,7 |
-| combobox | 49,9 | 60,4 | 64,5 | 56,1 | 49,1 | 61,8 |
-| tag-input | 53,0 | – | 61,4 | 30,0 | 40,2 | 46,3 |
-| dialog | 33,3 | 48,9 | 24,8 | 14,0 | 34,4 | 36,7 |
-| tabs | 31,3 | 49,9 | 35,5 | 7,2 | 26,7 | 35,5 |
-| pagination | 51,7 | 60,3 | 13,5 | 5,4 | 24,9 | 29,2 |
-| table-stateful | 73,2 | 89,5 | 75,8 | 19,9 | 41,7 | 41,7 |
-| calendar | 35,4 | – | 36,6 | 20,9 | 43,4 | 5,3 |
-| alert | 30,3 | 47,4 | 13,2 | 5,0 | 22,1 | 28,9 |
-| card | 31,4 | 49,0 | 13,0 | 4,8 | 22,0 | 28,7 |
-| **alle auf einer Seite** | 138,9 | 116,6 | 134,0 | 80,0 | 94,2 | 81,4 |
-| Grundlast (leere Seite) | 181,5 | 132,3 | 68,6 | 7,3 | 68,5 | 67,7 |
+| input-text | 52,3 | 61,6 | 36,1 | 26,1 | 39,2 | 45,2 |
+| button | 33,2 | 50,3 | 19,0 | 7,6 | 22,5 | 30,1 |
+| input-checkbox | 48,1 | 60,3 | 35,8 | 29,0 | 40,0 | 44,7 |
+| combobox | 50,9 | 61,8 | 64,5 | 56,1 | 49,1 | 61,8 |
+| tag-input | 54,2 | – | 61,4 | 30,0 | 40,2 | 46,3 |
+| dialog | 34,1 | 50,1 | 24,8 | 14,0 | 34,4 | 36,7 |
+| tabs | 32,1 | 51,3 | 35,5 | 7,2 | 26,7 | 35,5 |
+| pagination | 52,8 | 62,0 | 13,5 | 5,4 | 24,9 | 29,2 |
+| table-stateful | 74,2 | 91,3 | 75,8 | 19,9 | 41,7 | 41,7 |
+| calendar | 36,2 | – | 36,6 | 20,9 | 43,4 | 5,3 |
+| alert | 31,0 | 48,7 | 13,2 | 5,0 | 22,1 | 28,9 |
+| card | 32,2 | 50,2 | 13,0 | 4,8 | 22,0 | 28,7 |
+| **alle auf einer Seite** | 140,5 | 118,5 | 134,0 | 80,0 | 94,2 | 81,4 |
+| Grundlast (leere Seite) | 182,5 | 132,3 | 68,6 | 7,3 | 68,5 | 67,7 |
 
 ## Prüfungen: in allen drei Läufen bestanden
 
 | Komponente | Fink | KoliBri | React Aria | Lion | Ark UI | Base UI |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| input-text | 31/32 | 31/32 | 32/32 | 32/32 | 32/32 | 32/32 |
+| input-text | 30/32 (1 wechselnd) | 31/32 | 32/32 | 32/32 | 32/32 | 32/32 |
 | button | 14/15 | 14/15 | 15/15 | 14/15 | 15/15 | 15/15 |
 | input-checkbox | 18/19 | 18/19 | 19/19 | 19/19 | 19/19 | 19/19 |
 | combobox | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 | 15/16 |
-| tag-input | 11/11 | – | 11/11 | 11/11 | 11/11 | 11/11 |
+| tag-input | 10/11 (1 wechselnd) | – | 11/11 | 11/11 | 11/11 | 11/11 |
 | dialog | 11/11 | 11/11 | 11/11 | 11/11 | 11/11 | 11/11 |
 | tabs | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 |
 | pagination | 11/11 | 11/11 | 11/11 | 11/11 | 11/11 | 11/11 |
-| table-stateful | 17/17 | 17/17 | 14/17 (2 wechselnd) | 17/17 | 17/17 | 17/17 |
+| table-stateful | 17/17 | 17/17 | 16/17 | 17/17 | 17/17 | 17/17 |
 | calendar | 14/14 | – | 14/14 | 14/14 | 14/14 | 14/14 |
 | alert | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 |
 | card | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 |
@@ -92,9 +92,11 @@ Ohne Leer- und Kommentarzeilen, einheitlich formatiert. Wiederverwendete Baustei
 
 | Komponente | Prüfung | KoliBri | Fink |
 | --- | ---: | ---: | ---: |
+| input-text | tooltipAlign setzt den Tooltip auf die gewählte Seite | 3 von 3 | 2 von 3 |
 | input-text | infoPopover: Name des Felds bleibt | 0 von 3 | 0 von 3 |
 | button | inline hebt die Mindestgröße von 44 Pixeln auf | 0 von 3 | 0 von 3 |
 | input-checkbox | infoPopover: Name des Kästchens bleibt | 0 von 3 | 0 von 3 |
+| tag-input | Enter übernimmt, meldet finkChange und sagt an | – | 2 von 3 |
 
 ## Abweichungen der Nachbauten
 

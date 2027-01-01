@@ -1,6 +1,6 @@
 /** Erzeugt von experiments/basis-vergleich/scripts/vollumfang-website.mjs, nicht von Hand ändern. */
 export const vollumfang = {
-	stand: '2026-12-31',
+	stand: '2027-01-01',
 	komponenten: 97,
 	hochrechnung: [
 		{
@@ -40,15 +40,15 @@ export const vollumfang = {
 			kbGesamt: 429,
 		},
 	],
-	finkKb: 816,
-	finkKbGesamt: 998,
+	finkKb: 822,
+	finkKbGesamt: 1004,
 	ariaLeichter: 11,
 	sammlungProzent: [26, 27, 24, 24],
 	gemeinsam: [204, 119, 122, 127, 125],
 	bilanz: {
 		fink: {
 			alle: 177,
-			bestanden: 174,
+			bestanden: 172,
 		},
 		kolibri: {
 			alle: 152,
@@ -57,7 +57,7 @@ export const vollumfang = {
 		nachbauten: [
 			{
 				alle: 177,
-				bestanden: 174,
+				bestanden: 176,
 			},
 			{
 				alle: 177,
@@ -126,8 +126,8 @@ export const vollumfang = {
 	seiteKb: [
 		{
 			id: 'fink',
-			leer: 181.5,
-			zuwachs: 138.9,
+			leer: 182.5,
+			zuwachs: 140.5,
 		},
 		{
 			id: 'react-aria',
@@ -153,7 +153,7 @@ export const vollumfang = {
 	pruefungen: [
 		{
 			id: 'input-text',
-			werte: ['31/32', '31/32', '32/32', '32/32', '32/32', '32/32'],
+			werte: ['30/32', '31/32', '32/32', '32/32', '32/32', '32/32'],
 		},
 		{
 			id: 'button',
@@ -169,7 +169,7 @@ export const vollumfang = {
 		},
 		{
 			id: 'tag-input',
-			werte: ['11/11', '–', '11/11', '11/11', '11/11', '11/11'],
+			werte: ['10/11', '–', '11/11', '11/11', '11/11', '11/11'],
 		},
 		{
 			id: 'dialog',
@@ -185,7 +185,7 @@ export const vollumfang = {
 		},
 		{
 			id: 'table-stateful',
-			werte: ['17/17', '17/17', '14/17', '17/17', '17/17', '17/17'],
+			werte: ['17/17', '17/17', '16/17', '17/17', '17/17', '17/17'],
 		},
 		{
 			id: 'calendar',

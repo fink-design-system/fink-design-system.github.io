@@ -1,4 +1,4 @@
-/* Erzeugt mit scripts/fink-tokens.mjs aus @fink-ui/theme-default 0.11.0. Prüfstand, zählt nicht zum Aufwand. */
+/* Erzeugt mit scripts/fink-tokens.mjs aus @fink-ui/theme-default 0.12.0. Prüfstand, zählt nicht zum Aufwand. */
 :root {
 	--fink-color-primary: light-dark(#3b2fc9, #b7b0ff);
 	--fink-color-primary-variant: light-dark(#2a1f9e, #d6d2ff);

@@ -362,7 +362,7 @@ export const site3: Record<string, string> = {
 	'Mapping je Messstand': 'Mapping per measurement',
 	'KoliBri 1:1': 'KoliBri 1:1',
 	'Eigene Fink-Komponenten': 'Own Fink components',
-	'Stand 31.12.2026: Fink 0.11.0, KoliBri 5.1.0-rc.1.': 'As of 31 December 2026: Fink 0.11.0, KoliBri 5.1.0-rc.1.',
+	'Stand 31.12.2026: Fink 0.12.0, KoliBri 5.1.0-rc.2.': 'As of 31 December 2026: Fink 0.12.0, KoliBri 5.1.0-rc.2.',
 	'Abdeckung je Messstand': 'Coverage per measurement',
 	'Direkt aus KoliBri': 'Directly from KoliBri',
 	'Von Fink ergänzt': 'Added by Fink',

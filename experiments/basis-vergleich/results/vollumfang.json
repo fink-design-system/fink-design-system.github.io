@@ -1,5 +1,5 @@
 {
-	"stand": "2026-12-31",
+	"stand": "2027-01-01",
 	"code": {
 		"input-text": {
 			"react-aria": 616,
@@ -94,32 +94,32 @@
 		"fink": 204
 	},
 	"gzip": {
-		"leer-fink": 185863,
-		"alle-fink": 328110,
-		"input-text-fink": 238373,
-		"button-fink": 219000,
-		"input-checkbox-fink": 234062,
-		"combobox-fink": 236960,
-		"tag-input-fink": 240181,
-		"dialog-fink": 219940,
-		"tabs-fink": 217960,
-		"pagination-fink": 238762,
-		"table-stateful-fink": 260866,
-		"calendar-fink": 222117,
-		"alert-fink": 216844,
-		"card-fink": 218012,
-		"leer-kolibri": 135456,
-		"alle-kolibri": 254881,
-		"input-text-kolibri": 197060,
-		"button-kolibri": 185460,
-		"input-checkbox-kolibri": 195768,
-		"combobox-kolibri": 197314,
-		"dialog-kolibri": 185512,
-		"tabs-kolibri": 186508,
-		"pagination-kolibri": 197162,
-		"table-stateful-kolibri": 227054,
-		"alert-kolibri": 183986,
-		"card-kolibri": 185682,
+		"leer-fink": 186842,
+		"alle-fink": 330693,
+		"input-text-fink": 240387,
+		"button-fink": 220873,
+		"input-checkbox-fink": 236058,
+		"combobox-fink": 238914,
+		"tag-input-fink": 242319,
+		"dialog-fink": 221792,
+		"tabs-fink": 219741,
+		"pagination-fink": 240891,
+		"table-stateful-fink": 262865,
+		"calendar-fink": 223932,
+		"alert-fink": 218619,
+		"card-fink": 219779,
+		"leer-kolibri": 135520,
+		"alle-kolibri": 256837,
+		"input-text-kolibri": 198649,
+		"button-kolibri": 187033,
+		"input-checkbox-kolibri": 197285,
+		"combobox-kolibri": 198796,
+		"dialog-kolibri": 186778,
+		"tabs-kolibri": 188064,
+		"pagination-kolibri": 199004,
+		"table-stateful-kolibri": 228985,
+		"alert-kolibri": 185380,
+		"card-kolibri": 186921,
 		"leer-react-aria": 70224,
 		"alle-react-aria": 207418,
 		"input-text-react-aria": 107216,
@@ -474,7 +474,7 @@
 					true,
 					true
 				],
-				"type submit sendet das Formular, name am Knopf, kein onClick": [
+				"type submit sendet das Formular, name am Knopf, höchstens ein onClick": [
 					true,
 					true,
 					true
@@ -551,7 +551,7 @@
 					true,
 					true
 				],
-				"type submit sendet das Formular, name am Knopf, kein onClick": [
+				"type submit sendet das Formular, name am Knopf, höchstens ein onClick": [
 					true,
 					true,
 					true
@@ -628,7 +628,7 @@
 					true,
 					true
 				],
-				"type submit sendet das Formular, name am Knopf, kein onClick": [
+				"type submit sendet das Formular, name am Knopf, höchstens ein onClick": [
 					true,
 					true,
 					true
@@ -705,7 +705,7 @@
 					true,
 					true
 				],
-				"type submit sendet das Formular, name am Knopf, kein onClick": [
+				"type submit sendet das Formular, name am Knopf, höchstens ein onClick": [
 					true,
 					true,
 					true
@@ -782,7 +782,7 @@
 					true,
 					true
 				],
-				"type submit sendet das Formular, name am Knopf, kein onClick": [
+				"type submit sendet das Formular, name am Knopf, höchstens ein onClick": [
 					true,
 					true,
 					true
@@ -859,7 +859,7 @@
 					true,
 					true
 				],
-				"type submit sendet das Formular, name am Knopf, kein onClick": [
+				"type submit sendet das Formular, name am Knopf, höchstens ein onClick": [
 					true,
 					true,
 					true
@@ -2983,7 +2983,7 @@
 				],
 				"tooltipAlign setzt den Tooltip auf die gewählte Seite": [
 					true,
-					true,
+					false,
 					true
 				],
 				"msg erscheint erst nach „touched“, als Alarm außerhalb des Fokus": [
@@ -4451,7 +4451,7 @@
 				"selection: Zeilen, alle, getSelection, onSelectionChange": [
 					true,
 					true,
-					false
+					true
 				],
 				"selection: vorgewählt, gesperrt, Einfachauswahl": [
 					true,
@@ -4464,8 +4464,8 @@
 					false
 				],
 				"pagination: Seiten, Seitengröße, Rückruf, Auswahl bleibt": [
-					false,
-					false,
+					true,
+					true,
 					true
 				],
 				"paginationPosition": [
@@ -5250,7 +5250,7 @@
 				"Enter übernimmt, meldet finkChange und sagt an": [
 					true,
 					true,
-					true
+					false
 				],
 				"Komma übernimmt, Schreibweise folgt dem Vorschlag": [
 					true,

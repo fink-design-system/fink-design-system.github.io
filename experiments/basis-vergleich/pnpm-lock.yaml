@@ -15,14 +15,14 @@ importers:
         specifier: 1.10.0
         version: 1.10.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@fink-ui/components':
-        specifier: 0.11.0
-        version: 0.11.0(lightningcss@1.33.0)(postcss@8.5.34)(typescript@7.0.2)
+        specifier: 0.12.0
+        version: 0.12.0(lightningcss@1.33.0)(postcss@8.5.34)(typescript@7.0.2)
       '@fink-ui/react':
-        specifier: 0.11.0
-        version: 0.11.0(@stencil/core@4.45.6)(@types/react@19.3.3)(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34))(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2)
+        specifier: 0.12.0
+        version: 0.12.0(@stencil/core@4.45.6)(@types/react@19.3.3)(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34))(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2)
       '@fink-ui/theme-default':
-        specifier: 0.11.0
-        version: 0.11.0(@fink-ui/components@0.11.0(lightningcss@1.33.0)(postcss@8.5.34)(typescript@7.0.2))(@public-ui/components@5.1.0-rc.1(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34)))
+        specifier: 0.12.0
+        version: 0.12.0(@fink-ui/components@0.12.0(lightningcss@1.33.0)(postcss@8.5.34)(typescript@7.0.2))(@public-ui/components@5.1.0-rc.2(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34)))
       '@internationalized/date':
         specifier: 3.12.4
         version: 3.12.4
@@ -30,14 +30,14 @@ importers:
         specifier: 0.29.1
         version: 0.29.1
       '@public-ui/components':
-        specifier: 5.1.0-rc.1
-        version: 5.1.0-rc.1(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34))
+        specifier: 5.1.0-rc.2
+        version: 5.1.0-rc.2(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34))
       '@public-ui/react':
-        specifier: 5.1.0-rc.1
-        version: 5.1.0-rc.1(@public-ui/components@5.1.0-rc.1(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34)))(@stencil/core@4.45.6)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 5.1.0-rc.2
+        version: 5.1.0-rc.2(@public-ui/components@5.1.0-rc.2(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34)))(@stencil/core@4.45.6)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@public-ui/theme-default':
-        specifier: 5.1.0-rc.1
-        version: 5.1.0-rc.1(@public-ui/components@5.1.0-rc.1(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34)))(@vscode/codicons@0.0.46-24)
+        specifier: 5.1.0-rc.2
+        version: 5.1.0-rc.2(@public-ui/components@5.1.0-rc.2(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34)))(@vscode/codicons@0.0.46-24)
       lit:
         specifier: 3.3.3
         version: 3.3.3
@@ -288,23 +288,23 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fink-ui/components@0.11.0':
-    resolution: {integrity: sha512-u3vRicdvNGr3FVECwaIxeR/UnAR7fikcWmy6SrS8TOgiYh3Iq8z1GXrFAfXm7lLHOuwUctC6V3S4Haj0YRYBKg==}
+  '@fink-ui/components@0.12.0':
+    resolution: {integrity: sha512-SXekKvG0LKKt61atSDaFo4xgzUTQxMqcfYCl0I0GGCi6AdSIzKjn4scbdSReW/0uM6WgS0aoZjK6P5V6t3ONhw==}
 
-  '@fink-ui/react@0.11.0':
-    resolution: {integrity: sha512-1j4nh1bnkJAQyqDJ+5KdyerhJLJ8Fnahe36pEv3qEJkJNsklN19peC0CSF+mbf6+Slo5uGefb7NXS73LsZATZQ==}
+  '@fink-ui/react@0.12.0':
+    resolution: {integrity: sha512-xWocYrg0f4ML253+hicA9yndrsRJ52lRKXD7NTJ1sdr0gkCubs4n7QG7Hx3BWWX+t9kBLgDxHCy7u+/qNlzH7g==}
     peerDependencies:
-      '@fink-ui/hydrate': 0.11.0
+      '@fink-ui/hydrate': 0.12.0
       react: ^19.0.0
       react-dom: ^19.0.0
     peerDependenciesMeta:
       '@fink-ui/hydrate':
         optional: true
 
-  '@fink-ui/theme-default@0.11.0':
-    resolution: {integrity: sha512-Eu6IAJ9MsmgicfAgGUwX//sfWS+nAIKeTE/eQwT5sgAj409l0/SdrmDemvSePOovjl9dTKqOoypB6++wZsvsJg==}
+  '@fink-ui/theme-default@0.12.0':
+    resolution: {integrity: sha512-RvgQdIa23/7EfHFzX+i5i5YTiz7phWukuRtiOY/0E9yhWyNpnNUhfFAOgXMuP+o0JBocSs1dPfMqOJFVowRqzQ==}
     peerDependencies:
-      '@fink-ui/components': ^0.11.0
+      '@fink-ui/components': ^0.12.0
 
   '@floating-ui/core@1.8.0':
     resolution: {integrity: sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==}
@@ -374,24 +374,24 @@ packages:
   '@popperjs/core@2.11.8':
     resolution: {integrity: sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==}
 
-  '@public-ui/components@5.1.0-rc.1':
-    resolution: {integrity: sha512-tREbAeYdL4/hDpkEHXfkcr/+RWa5O8wXTFOMBV50KiseHrispg2yUVe3dcYmV4On25JVAstbP9FXWBtKPoagaA==}
+  '@public-ui/components@5.1.0-rc.2':
+    resolution: {integrity: sha512-cVdKBd181PPk2UZzv4ZeZZn9R2O74AY6CsyF4PvE2Lp5dDWnMcKZsELrPEe4Mzufw+if+i0visKCC0jUCg46aA==}
     hasBin: true
     peerDependencies:
       adopted-style-sheets: 1.2.0-rc.11
 
-  '@public-ui/react@5.1.0-rc.1':
-    resolution: {integrity: sha512-ddAmE8fBD4sEyLzF7BDa/uakhrGu+l7XdsIZQA/n5QIUzhjvXKi/DLpAMkkQvEhom1bdfnASTk333CCGRP5h/w==}
+  '@public-ui/react@5.1.0-rc.2':
+    resolution: {integrity: sha512-/UhdfSnpKumH3u7Ka29n8MxEqnwU6enzovnHmu2niLKqab0KW5NRpQM6Bzt+jW4wX4fVePAzZ85rGEYLKdZWmw==}
     peerDependencies:
-      '@public-ui/components': 5.1.0-rc.1
+      '@public-ui/components': 5.1.0-rc.2
       react: 19.x
       react-dom: 19.x
 
-  '@public-ui/theme-default@5.1.0-rc.1':
-    resolution: {integrity: sha512-CpecDS5vvjLkLZ0FKiEQOYZTmUn4bmXyS16e1E99zapNy78laBIRXZYNO12W+WrZD5EUO+DTFBJvz0j7+5OWlw==}
+  '@public-ui/theme-default@5.1.0-rc.2':
+    resolution: {integrity: sha512-VOvBskX/NFmEiW83zoCsjrVikhOUfkmDxvQm9FtJgBZ8mtiYH2p4LdQNf4chmjps53JuyqhnekRYuJqqz+ly6w==}
     peerDependencies:
       '@fortawesome/fontawesome-free': 6.7.2
-      '@public-ui/components': 5.1.0-rc.1
+      '@public-ui/components': 5.1.0-rc.2
       '@vscode/codicons': 0.0.46-24
     peerDependenciesMeta:
       '@fortawesome/fontawesome-free':
@@ -449,42 +449,36 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
-    libc: [glibc]
 
   '@rolldown/binding-linux-arm64-musl@1.4.0':
     resolution: {integrity: sha512-m82cq/8eVjEwNHiqY50PWlMUH7H41PJVuj4B5i6oHjRLvst5uelqfE4ssd+pOcRW0bFn4cyzZ50gXimZghlwSg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
-    libc: [musl]
 
   '@rolldown/binding-linux-ppc64-gnu@1.4.0':
     resolution: {integrity: sha512-PE0c4F0YSFEu8Ce0QnCoI63gtFQqT2WrJM2PGN3lcR0iXL6CNLMx9h2NrGf4nOWurIvjKBUx8SJ0ol11jNvj+Q==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ppc64]
     os: [linux]
-    libc: [glibc]
 
   '@rolldown/binding-linux-s390x-gnu@1.4.0':
     resolution: {integrity: sha512-dZdyz6Jopus+HPoGUnFu+y2zJoBdueWw+WV1B3nOaKi//sUnxp6gjLNYlb/srfPnFR/aSX4n3JbdhclzZgDRDA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [s390x]
     os: [linux]
-    libc: [glibc]
 
   '@rolldown/binding-linux-x64-gnu@1.4.0':
     resolution: {integrity: sha512-ORhO42q6+vHmpu9jns2WB3WoBYGLJLJYqtFJLRow0J+WqdGls0W6WTfYIPS6U0/j4JRzkcdH/KEAi1Pa83mcjQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
-    libc: [glibc]
 
   '@rolldown/binding-linux-x64-musl@1.4.0':
     resolution: {integrity: sha512-7vfFdVAExGFf2Kh9RDJKtID/M/p/BDohXjWXHonANmFu+cPgYqpTFjsm7KgBkKnBo1LYcz4yTn1QISl+W9GGzw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
-    libc: [musl]
 
   '@rolldown/binding-openharmony-arm64@1.4.0':
     resolution: {integrity: sha512-xR9cPk5OrPYlvVfbnI9VdomeeGweeuVAlcZ+KepplkhRkmG3+ySWW7tAvdPCfH0qXprZUSYUrK5zeGH8/YsyEw==}
@@ -561,103 +555,86 @@ packages:
     resolution: {integrity: sha512-J9JGwMHb6B2Pi6ewp6kVMhzKHSblqC5QS5gV5u8NKw7semdTzETwwZeJLLUfV3YQqAAQxXNz5FGZDGukcwgO4A==}
     cpu: [arm]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-arm-musleabihf@4.68.9':
     resolution: {integrity: sha512-cD3CbynGfXBU0BKX6AJ2TCqyd14ChhDQsH2P6BMAKSQaDXGzY1DUPZoQWcNXeJnsTqmoEWo59VlKgnZ9iAAd1w==}
     cpu: [arm]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-arm64-gnu@4.44.0':
     resolution: {integrity: sha512-ZTR2mxBHb4tK4wGf9b8SYg0Y6KQPjGpR4UWwTFdnmjB4qRtoATZ5dWn3KsDwGa5Z2ZBOE7K52L36J9LueKBdOQ==}
     cpu: [arm64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-arm64-gnu@4.68.9':
     resolution: {integrity: sha512-pEMURtf2ARso1VzpDp66G7FGdvpHcOKAT1+9TEqbbkWZ2ek91/KUGSP7RUSH1io8JpZiBkvoNhwELdgHH9b38g==}
     cpu: [arm64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-arm64-musl@4.44.0':
     resolution: {integrity: sha512-GFWfAhVhWGd4r6UxmnKRTBwP1qmModHtd5gkraeW2G490BpFOZkFtem8yuX2NyafIP/mGpRJgTJ2PwohQkUY/Q==}
     cpu: [arm64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-arm64-musl@4.68.9':
     resolution: {integrity: sha512-x3Ei7a0FYjMe2FMonmgjtRqVlCmrek2NgWC57b4mUbpwtHI9mZV58F0aEdTeA90U0liRks/NRXGQSVETsGP1kg==}
     cpu: [arm64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-loong64-gnu@4.68.9':
     resolution: {integrity: sha512-teiOZq8Eka0Yb3IJypBc4dq2U3u5l6P1vZ4sVjOPWJhOFBeOc3bjUnxv2RHn88jsL2qwX4tXuPc0MoqTO+8gww==}
     cpu: [loong64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-loong64-musl@4.68.9':
     resolution: {integrity: sha512-51rITRfuF6LN+kZgAdYwk7qkQFlO87Tm1L/nO34kWEIuu8tJmMn1EBdBNdCOM68f93dILWY64QZECKcW2j2i7Q==}
     cpu: [loong64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-ppc64-gnu@4.68.9':
     resolution: {integrity: sha512-nA1dtgROg2B4FPJbp3cpldu1dfbAs/uGFGsy+ZgZyIojvrGldgdeasnsKHNRuDI6gF47mb63rge6GKZHCiItuA==}
     cpu: [ppc64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-ppc64-musl@4.68.9':
     resolution: {integrity: sha512-BG9NS84ehLVomSi35jSFDeMCRL+Mkz0PsBrjuAkgGHT/k+ZZIQ6rlQBmrAa11q/voQsiH8UeaUzi4FZFQn3syw==}
     cpu: [ppc64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-riscv64-gnu@4.68.9':
     resolution: {integrity: sha512-771hNPYszO5g7FeqxR4LO8Qmi2xpjRcXjXfMYsgXLFz+5bNkCR4OPllgyz65v9wlTX4ZoVmbh8pCZhpm2LsykA==}
     cpu: [riscv64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-riscv64-musl@4.68.9':
     resolution: {integrity: sha512-zLCA6Rw0J04hsqogzzsUxEUr5jaInUgqkKnw3WsSHuCSQPbXWexrgphDDRJZGMeSCn2GQP7gJtzq/I5NwzVc3w==}
     cpu: [riscv64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-s390x-gnu@4.68.9':
     resolution: {integrity: sha512-TDl99JOOD8/uz6I3ECtboFOTZzodZ4VzJqfVjHqCo12fF+F/3bcf4dC5UC3lsGXQCGBMCxGZqrjj3h7fQijf1Q==}
     cpu: [s390x]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-x64-gnu@4.44.0':
     resolution: {integrity: sha512-iUVJc3c0o8l9Sa/qlDL2Z9UP92UZZW1+EmQ4xfjTc1akr0iUFZNfxrXJ/R1T90h/ILm9iXEY6+iPrmYB3pXKjw==}
     cpu: [x64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-x64-gnu@4.68.9':
     resolution: {integrity: sha512-oagkVYyesngXT4SmFKcGigT1rOZm/uYYowzg7JPP2k9wngF8cw8Kaunzn+HjejJl+Ec2ZD1F68hiXw2FB4cHYA==}
     cpu: [x64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-x64-musl@4.44.0':
     resolution: {integrity: sha512-PQUobbhLTQT5yz/SPg116VJBgz+XOtXt8D1ck+sfJJhuEsMj2jSej5yTdp8CvWBSceu+WW+ibVL6dm0ptG5fcA==}
     cpu: [x64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-x64-musl@4.68.9':
     resolution: {integrity: sha512-uDyXfmD1FCL+6WtyjhHDjqBKl4j0Kej11iQybR6+h72o5fFL6xyEmWsQWoMngJph9tOeiCeD45f+X0OccYyRlQ==}
     cpu: [x64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-openbsd-x64@4.68.9':
     resolution: {integrity: sha512-sHr4zSqntivPmVau57RrRBMEoTqW8V/iLLfWghbvWcLMOR9PuswVASI4cGA4rJ3PLt8rynrNGK5tVftrH2g+dw==}
@@ -1337,28 +1314,24 @@ packages:
     engines: {node: '>= 12.0.0'}
     cpu: [arm64]
     os: [linux]
-    libc: [glibc]
 
   lightningcss-linux-arm64-musl@1.33.0:
     resolution: {integrity: sha512-yiO5ROMuYQgXbC60yjZU5CYSFZGKXL0HFATXt9mHJn1+zW55oCtMI9NfcVhYLMFDL7gV7oBPon/EmMMGg2OvtQ==}
     engines: {node: '>= 12.0.0'}
     cpu: [arm64]
     os: [linux]
-    libc: [musl]
 
   lightningcss-linux-x64-gnu@1.33.0:
     resolution: {integrity: sha512-ar+Ju7LmcN0Jo4FpL4hpFybwNG9/3A/Br5KW2n2jyODg3MEZXaDYADdemoNS+BDNfMgKvylJLj4S5tyRActuAg==}
     engines: {node: '>= 12.0.0'}
     cpu: [x64]
     os: [linux]
-    libc: [glibc]
 
   lightningcss-linux-x64-musl@1.33.0:
     resolution: {integrity: sha512-RYiYbkokw0trfKqqzfF55lginwEPrD3OJDfTuJzFs1MK6iFnDenaz1fqLLtX4ITG3OktJQXOeTaw1awrBAlZPw==}
     engines: {node: '>= 12.0.0'}
     cpu: [x64]
     os: [linux]
-    libc: [musl]
 
   lightningcss-win32-arm64-msvc@1.33.0:
     resolution: {integrity: sha512-1K+MPfLSFVpphzpdbfkhlWk6wBrTObBzS2T6db10PNOZgR9GoVsAWzwNyuhUYYbTp23j+4RrncfujZ4uAzXvwA==}
@@ -1846,9 +1819,9 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fink-ui/components@0.11.0(lightningcss@1.33.0)(postcss@8.5.34)(typescript@7.0.2)':
+  '@fink-ui/components@0.12.0(lightningcss@1.33.0)(postcss@8.5.34)(typescript@7.0.2)':
     dependencies:
-      '@public-ui/components': 5.1.0-rc.1(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34))
+      '@public-ui/components': 5.1.0-rc.2(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34))
       adopted-style-sheets: 1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34)
       i18next: 26.3.4(typescript@7.0.2)
     transitivePeerDependencies:
@@ -1856,11 +1829,11 @@ snapshots:
       - postcss
       - typescript
 
-  '@fink-ui/react@0.11.0(@stencil/core@4.45.6)(@types/react@19.3.3)(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34))(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2)':
+  '@fink-ui/react@0.12.0(@stencil/core@4.45.6)(@types/react@19.3.3)(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34))(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2)':
     dependencies:
-      '@fink-ui/components': 0.11.0(lightningcss@1.33.0)(postcss@8.5.34)(typescript@7.0.2)
-      '@public-ui/components': 5.1.0-rc.1(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34))
-      '@public-ui/react': 5.1.0-rc.1(@public-ui/components@5.1.0-rc.1(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34)))(@stencil/core@4.45.6)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@fink-ui/components': 0.12.0(lightningcss@1.33.0)(postcss@8.5.34)(typescript@7.0.2)
+      '@public-ui/components': 5.1.0-rc.2(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34))
+      '@public-ui/react': 5.1.0-rc.2(@public-ui/components@5.1.0-rc.2(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34)))(@stencil/core@4.45.6)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@stencil/react-output-target': 1.8.1(@stencil/core@4.45.6)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -1872,10 +1845,10 @@ snapshots:
       - postcss
       - typescript
 
-  '@fink-ui/theme-default@0.11.0(@fink-ui/components@0.11.0(lightningcss@1.33.0)(postcss@8.5.34)(typescript@7.0.2))(@public-ui/components@5.1.0-rc.1(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34)))':
+  '@fink-ui/theme-default@0.12.0(@fink-ui/components@0.12.0(lightningcss@1.33.0)(postcss@8.5.34)(typescript@7.0.2))(@public-ui/components@5.1.0-rc.2(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34)))':
     dependencies:
-      '@fink-ui/components': 0.11.0(lightningcss@1.33.0)(postcss@8.5.34)(typescript@7.0.2)
-      '@public-ui/theme-default': 5.1.0-rc.1(@public-ui/components@5.1.0-rc.1(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34)))(@vscode/codicons@0.0.46-24)
+      '@fink-ui/components': 0.12.0(lightningcss@1.33.0)(postcss@8.5.34)(typescript@7.0.2)
+      '@public-ui/theme-default': 5.1.0-rc.2(@public-ui/components@5.1.0-rc.2(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34)))(@vscode/codicons@0.0.46-24)
       '@vscode/codicons': 0.0.46-24
     transitivePeerDependencies:
       - '@fortawesome/fontawesome-free'
@@ -1957,7 +1930,7 @@ snapshots:
 
   '@popperjs/core@2.11.8': {}
 
-  '@public-ui/components@5.1.0-rc.1(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34))':
+  '@public-ui/components@5.1.0-rc.2(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34))':
     dependencies:
       '@floating-ui/dom': 1.8.0
       adopted-style-sheets: 1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34)
@@ -1967,9 +1940,9 @@ snapshots:
       typed-bem: 1.0.2
       wcag-contrast: 3.0.0
 
-  '@public-ui/react@5.1.0-rc.1(@public-ui/components@5.1.0-rc.1(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34)))(@stencil/core@4.45.6)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@public-ui/react@5.1.0-rc.2(@public-ui/components@5.1.0-rc.2(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34)))(@stencil/core@4.45.6)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@public-ui/components': 5.1.0-rc.1(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34))
+      '@public-ui/components': 5.1.0-rc.2(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34))
       '@stencil/react-output-target': 1.8.1(@stencil/core@4.45.6)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -1977,9 +1950,9 @@ snapshots:
       - '@stencil/core'
       - '@types/react'
 
-  '@public-ui/theme-default@5.1.0-rc.1(@public-ui/components@5.1.0-rc.1(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34)))(@vscode/codicons@0.0.46-24)':
+  '@public-ui/theme-default@5.1.0-rc.2(@public-ui/components@5.1.0-rc.2(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34)))(@vscode/codicons@0.0.46-24)':
     dependencies:
-      '@public-ui/components': 5.1.0-rc.1(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34))
+      '@public-ui/components': 5.1.0-rc.2(adopted-style-sheets@1.2.0-rc.11(lightningcss@1.33.0)(postcss@8.5.34))
     optionalDependencies:
       '@vscode/codicons': 0.0.46-24
 

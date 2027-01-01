@@ -50,7 +50,11 @@ export function FindingsVerlauf({ Tabelle }: { Tabelle: Tab }) {
 				kopf={[t('Messlauf'), 'KoliBri', t('Stichprobe, alle Basen'), t('Voller Umfang, KoliBri'), t('Voller Umfang, Fink'), t('Volle Seite, KB gzip')]}
 				zeilen={messlaeufe.map((m) => [m.datum, m.kolibri, m.stichprobe, m.vollumfang, m.fink, m.kb])}
 			/>
-			<p className="small muted">{t('Am 31.12. wurde der Prüfumfang um die drei Prüfungen zu _syncValueBySelector verkleinert.')}</p>
+			<p className="small muted">
+				{t(
+					'Am 31.12. wurde der Prüfumfang um die drei Prüfungen zu _syncValueBySelector verkleinert. Am 01.01. wurden vier Prüfungen auf das native Ereignisverhalten von 5.1.0-rc.2 umgestellt; mit der alten Vorgabe bestanden KoliBri 145 von 152 und Fink 169 von 177.',
+				)}
+			</p>
 			{findingGruppen.map((g) => {
 				const id = `verlauf-${g.id}`;
 				const aktuell = g.eintraege.filter((f) => f.stand !== 'gelöst').sort((a, b) => rang(a.stand) - rang(b.stand));
