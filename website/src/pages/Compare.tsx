@@ -1,4 +1,4 @@
-import { FinkGrid, FinkPageHeader, FinkSegmented, FinkStatCard, FinkStatus, FinkToc } from '@fink-ui/react';
+import { FinkBarChart, FinkGrid, FinkPageHeader, FinkSegmented, FinkStatCard, FinkStatus, FinkToc } from '@fink-ui/react';
 import { Fragment, useMemo, useState } from 'react';
 import { findEntry } from '../catalog';
 import { benchmark, coverageOf, systems, type Coverage } from '../catalog/benchmark';
@@ -85,6 +85,17 @@ export function Compare() {
 					},
 				)}
 			</p>
+			<FinkBarChart
+				_label={t('Abdeckung der Vergleichsmatrix je System')}
+				_labelHeader={t('System')}
+				_valueHeader={t('Komponenten')}
+				_unit={t(`von ${total}`)}
+				_sorted
+				_data={[
+					{ label: 'Fink', value: coverageOf('fink'), tone: 'brand' as const },
+					...systems.map((system) => ({ label: system.label, value: coverageOf(system.key) })),
+				]}
+			/>
 
 			<p className="small muted compare-note">{t('Stand 31.12.2026: Fink 0.12.0, KoliBri 5.1.0-rc.2.')}</p>
 

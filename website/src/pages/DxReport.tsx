@@ -3,6 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
 import { FinkBarChart, FinkGrid, FinkLink, FinkPageHeader } from '@fink-ui/react';
+import { t } from '../i18n';
 import report from '../content/dx-report.md?raw';
 
 /** Abschnitte des Reports mit den Anker-IDs, die rehype-slug aus den h2-Überschriften erzeugt. */
@@ -64,7 +65,13 @@ const reportAfterChart = report.slice(report.indexOf(chartMarker));
 export function DxReport() {
 	return (
 		<>
-			<FinkPageHeader _heading="DX-Report" />
+			<p className="report-back">
+				<a href="#/reuse">{t('← Zurück zur Übersicht')}</a>
+			</p>
+			<FinkPageHeader
+				_heading="DX-Report"
+				_description="Developer Experience der Adapter in React, Vue und Angular: Hürden, Nachmessungen je Release, Punkte gegen native Komponenten. Redaktionelle Fassung; das Rohdokument mit allen Belegen steht im Library-Repo."
+			/>
 			<nav className="dx-report-toc" aria-label="Inhalt des DX-Reports">
 				<strong>Auf dieser Seite:</strong>{' '}
 				{SECTIONS.map(([id, label], index) => (

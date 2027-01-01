@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { FinkGrid, FinkPageHeader, FinkStatCard } from '@fink-ui/react';
+import { FinkBarChart, FinkGrid, FinkPageHeader, FinkStatCard } from '@fink-ui/react';
 import { t } from '../i18n';
 import { FindingsVerlauf } from './FindingsVerlauf';
 import { Vollumfang } from './Vollumfang';
@@ -575,6 +575,18 @@ export function ReuseHeadless() {
 								),
 							],
 						]}
+					/>
+					<FinkBarChart
+						_label={t('Eigener Code gesamt, Summe der fünf Bausteine')}
+						_labelHeader={t('Basis')}
+						_valueHeader={t('Zeilen')}
+						_unit={t('Zeilen')}
+						_sorted
+						_data={VARIANTEN.map((v) => ({
+							label: t(v.name),
+							value: KOMPONENTEN.reduce((sum, k) => sum + (e.code[k.id]?.[v.id] ?? 0), 0),
+							tone: v.id === 'fink' ? ('brand' as const) : 'neutral',
+						}))}
 					/>
 					<p className="section-intro">
 						<strong>{t('Warum braucht Fink bei Tag-Eingabe und Datei-Upload mehr Zeilen?')}</strong>{' '}
