@@ -293,3 +293,12 @@ Validierungs-/Label-Pipeline, die 4.5.0 nicht hatte. Der Seed-Cache (buildDefaul
 nur den Seed — die Validator-/Label-Verarbeitung im Render-Pfad selbst ist der offene Kosten-Posten.
 Nächster Diagnose-Zug: die validators/validity-Verarbeitung im heading-Render zählen (Zählung wie
 aufruf-zaehlung, oder Chunk-Stub) und dann die Optimierung (Verarbeitung cachen bzw. nur bei Bedarf).
+
+### Validierungs-Schicht gemessen: ~111 µs je Element (02.01.2027)
+
+`validierung-bisect.mjs`: der validators-Chunk (route-Stub mit leeren Exporten `i, n, r, t`) bei 150
+kol-heading-Elementen: 77,6 → 61,0 ms Median (**−16,6 ms ≈ 111 µs je Element**). Das erklärt den
+heading-Rest (~94-100 µs/El.) — die validators/validity-Schicht (Asset-Diff-Neuzugang) ist die
+Ausführungs-Ursache. Grenze: 5 Läufe ohne Kontrolldoppel, Streuspanne hoch (44-78 ms) — Härtung per
+Kontroll-Lauf offen. Umsetzung (Validierung lazy/nur bei Bedarf) berührt die _validity-Semantik —
+Design-Entscheidung der Maintainer; der Issue-Entwurf enthält die Messung.
