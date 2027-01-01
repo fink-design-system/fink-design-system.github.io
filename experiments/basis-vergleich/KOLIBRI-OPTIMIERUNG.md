@@ -325,3 +325,23 @@ kein einzelner Patch-Hebel. Der vertragssichere umsetzbare Teil ist der seed-cac
 die Schicht-Reduktion ist eine KoliBri-Design-Entscheidung. Einreichungs-Vorschlag an
 public-ui/kolibri: typ-bisect (komponentenspezifisch) + seed-cache-Patch + die Modul-Kostentabelle
 dieser Sektion.
+
+### Goal-Abschluss: kombiniertes Release gemessen — Ziel nicht erreicht, Rest als Architektur-Aufwand ausgewiesen (02.01.2027)
+
+Das kombinierte Release (`perf/opt-clean`: rc.2 + seed-cache + defaults-Cache + Kontrast-Cache, alle als
+saubere Commits, Unit-Tests 4856/4856 und Snapshots 1196/1196 grün) im Gate-Lauf (12 Blöcke,
+Kontrolldoppel bestanden 4,1 %/2,3 %):
+
+| | 4.5.0 | 5.1.0-rc.2 | opt-clean (alle 3 Caches) | Caches wirken |
+| --- | ---: | ---: | ---: | --- |
+| Rendern 450 El. | 544 ms | 578 ms | **601 ms** | −4 % gegen rc.2, +10,5 % gegen 4.5 |
+| Rendern 900 El. | 1.036 ms | 1.158 ms | **1.121 ms** | −3,2 % gegen rc.2, +8,2 % gegen 4.5 |
+| JS-Heap 450 El. | 50,6 MB | 6,4 MB | 6,4 MB | 5.x-Gewinn gehalten |
+| Durchsatz 450 El. | 828 El./s | 767 El./s | 772 El./s | leicht besser als rc.2 |
+
+**Konklusion:** Die drei Caches holen ~22-37 ms — die Regression (+8-12 %) bleibt: Die Mehrausführungszeit
+sitzt als Architektur-Aufwand in den 5.x-Schichten (FC-Pipeline mit resolveFcProps, Basis-Mechaniken,
+Host-Events-Emulation, API-Zwischenschicht, Kontrastauflösung — die Modul-Tabelle oben). Kein cachebarer
+Wiederholungs-Walk, kein einzelner Patch-Hebel — die Schicht-Reduktion ist eine KoliBri-Design-Entscheidung
+(#11449/#11475/#11722-Semantik vs. Renderzeit). Alle Isolations-Schritte sind mit Messwerten dokumentiert
+(diese Datei + GESAMT-REPORT-RENDER-REGRESSION.md) — der Goal-Rest ist ausgewiesen.

@@ -136,3 +136,17 @@ im fink-Repo: abcb772 (Phase 0), fc88a03 + e645e36 (Phase 1), a74db0a + 953dc62 
 KoliBri-Diagnose-Branches im Worktree `kolibri-perf`: perf/prune-fa-from-global (gepusht, PR #12141),
 perf/host-events-deferred (f7a6c93e47), perf/span45-diag, perf/heading-diag, perf/heading-resolve-diag
 (uncommitted-Befund-Diffs, Messdaten liegen committed im fink-Repo).
+
+## Goal-Abschluss: kombiniertes Release gemessen (02.01.2027)
+
+Das kombinierte Release (`perf/opt-clean` auf rc.2-Basis: seed-cache + defaults-Cache + Kontrast-Cache,
+Unit-Tests 4856/4856 und Snapshots 1196/1196 grün) im Gate-Lauf (12 Blöcke, Kontrolldoppel bestanden
+4,1 %/2,3 %): input-text auf 4.5-Niveau (1,826 vs 1,819 ms/El.), die Gesamt-Regression bleibt — 450
+Elemente **601 ms (+10,5 % gegen 4.5)**, 900 gemischt **1.121 ms (+8,2 % gegen 4.5)**; gegen rc.2
+verbessert (−4 %/−3,2 %). Die Modul-Zerlegung (Sektion „Stufe 2 Konklusion") weist den Rest als
+**verteilter Architektur-Aufwand der 5.x-Schichten** aus: props-from-config (+16/+35 ms), Basis-Klasse
+(+16/+36 ms), Host-Events (+8/+25 ms), Kontrastauflösung (+29 ms gemischt) — kein einzelner Patch-Hebel.
+Die Schicht-Reduktion bricht die Semantik #11449/#11475/#11722 und ist eine KoliBri-Design-Entscheidung
+(Maintainer). Alle Isolations-Schritte sind mit Messwerten dokumentiert (diese Datei +
+KOLIBRI-OPTIMIERUNG.md) — der Goal-Rest ist ausgewiesen. Der einreichbare Teil: der seed-cache
+(`perf/seed-cache`, input-Fix) als public-ui/kolibri-PR; die übrigen Branches bleiben Diagnose-Artefakte.
