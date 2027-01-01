@@ -56,7 +56,11 @@ function DialogDemo() {
 			<FinkDialog ref={ref} _label={t('Konto endgültig löschen?')} _width="30rem" _variant="card" _on={{ onClose: () => setConfirm('') }}>
 				<FinkStack _gap="4">
 					<p style={{ margin: 0 }}>{t('Alle Anträge, Nachrichten und Bescheide werden gelöscht. Das lässt sich nicht rückgängig machen.')}</p>
-					<FinkInputText _label={t('Geben Sie LÖSCHEN ein, um zu bestätigen')} _value={confirm} onInput={(e) => setConfirm(String((e.target as HTMLInputElement).value ?? ''))} />
+					<FinkInputText
+						_label={t('Geben Sie LÖSCHEN ein, um zu bestätigen')}
+						_value={confirm}
+						onInput={(e) => setConfirm(String((e.target as HTMLInputElement).value ?? ''))}
+					/>
 					<FinkStack _direction="row" _gap="2" _justify="end">
 						<FinkButton _label={t('Abbrechen')} onClick={() => void ref.current?.closeModal()} />
 						<FinkButton

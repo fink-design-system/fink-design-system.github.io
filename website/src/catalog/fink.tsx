@@ -41,12 +41,7 @@ function StepperDemo() {
 		<FinkStack _gap="5">
 			<FinkStepper _steps={steps} _current={current} _clickable onFinkStepChange={(event) => setCurrent(event.detail)} />
 			<FinkStack _direction="row" _gap="2">
-				<FinkButton
-					_label={t('Zurück')}
-					_icons="codicon codicon-arrow-left"
-					_disabled={current === 0}
-					onClick={() => setCurrent((c) => Math.max(0, c - 1))}
-				/>
+				<FinkButton _label={t('Zurück')} _icons="codicon codicon-arrow-left" _disabled={current === 0} onClick={() => setCurrent((c) => Math.max(0, c - 1))} />
 				<FinkButton
 					_label={current === steps.length - 1 ? t('Absenden') : t('Weiter')}
 					_variant="primary"

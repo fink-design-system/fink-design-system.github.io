@@ -54,22 +54,14 @@ export function ApplicationsView({ applications, onNew, onOpen }: Props) {
 	return (
 		<>
 			<FinkPageHeader _heading={t('Anträge')} _description={t('Alle Anträge im Förderportal. Filtere, sortiere und öffne Details.')}>
-				<FinkButton
-					slot="actions"
-					_label={t('Exportieren')}
-					_icons="codicon codicon-desktop-download"
-					_disabled={filtered.length === 0}
-					onClick={exportCsv}
-				/>
+				<FinkButton slot="actions" _label={t('Exportieren')} _icons="codicon codicon-desktop-download" _disabled={filtered.length === 0} onClick={exportCsv} />
 				<FinkButton slot="actions" _label={t('Neuer Antrag')} _variant="primary" _icons="codicon codicon-add" onClick={onNew} />
 				<FinkStatus slot="meta" _label={t('{{count}} Treffer', { count: filtered.length })} _tone="brand" />
 				<FinkStatus slot="meta" _label={t('Summe {{sum}}', { sum: euro(sum) })} _tone="neutral" />
 			</FinkPageHeader>
 
 			<FinkPanel _heading={t('Filter')} _level={2}>
-				{active && (
-					<FinkButton slot="actions" _label={t('Filter zurücksetzen')} _icons="codicon codicon-clear-all" _variant="tertiary" onClick={reset} />
-				)}
+				{active && <FinkButton slot="actions" _label={t('Filter zurücksetzen')} _icons="codicon codicon-clear-all" _variant="tertiary" onClick={reset} />}
 				<div className="catalog-filter" role="search" style={{ marginBottom: 0 }}>
 					<FinkInputText
 						_label={t('Suche')}
