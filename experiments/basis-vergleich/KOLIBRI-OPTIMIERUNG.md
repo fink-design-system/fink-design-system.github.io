@@ -403,3 +403,19 @@ Ursachensuche bleibt auf dem rc.2-Slot). Ergebnis: `results/perf-inprocess-opt-f
 **Stand zum Ziel**: besser als 4.5 weiterhin offen; Abstand gemischt +10,8 % (rc.2) → **+3,7 %
 (opt-full)**. Der Rest ist der belegte 5.x-Modul-Aufwand (props-from-config +35 / Basis-Klasse +36 /
 host-events +25 / api +13 ms, Form-Field-Layout 127 vs 100 ms).
+
+## 02.01.2027 — Feinschliff: Kopie-Strategie je Pfad (88c25a21bd)
+
+Der Isolation-Fix klonte je `buildDefaultPropsFromConfig`-Aufruf — auch in `resolveFcProps`,
+das je Render-Pass läuft und die Deep-Kopie im nachfolgenden Spread ohnehin verwirft. Belegt:
+heading/progress/quote rufen `resolveFcProps` im FC-Body (je Render-Pass), Mikrobench ~2,2 µs
+je Klon — der 450er-Block (+2,1 %/+12,3 ms, Klon-Overhead ohne Hebel-Gewinn) erklärt sich daraus.
+Fix: der Cache dient lesenden Spreadern als geteilte Referenz (`cachedDefaults`, nicht exportiert),
+die besitzenden Consumer (item-factories, Seed) kriegen die Deep-Kopie weiter über
+`buildDefaultPropsFromConfig`. Suite komplett grün (0 failende Tests, 1196/1196 Snapshots).
+Pi-Gate-Lauf (Bestätigung, Kontrolldoppel grün): gemischt 1114,4 vs rc.2 1167,1 = **−4,5 %**,
+ohne 592,4 vs 591,4 = **+0,2 %** (neutral) — der Feinschliff hebt beide Serien; der
+Zwischen-Lauf (−2,0 %/ +1,2 %, max 1305 ms-Spitze) war Rauschen. Ergebnis:
+results/perf-inprocess-opt-full-refine.json. #12143 PR-Body auf Feinschliff-Stand; #12141 von
+Martin geschlossen (FA-Umsetzung als Font im Default für Nachnutzung anders lösen, bestehendes
+Issue).
