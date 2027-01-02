@@ -47,3 +47,7 @@ Referenzstand (02.01. 07:41 UTC, Lauf D): 4.5.0 = 544/1057 ms, rc.3-äquivalent 
 - DOM-Bruch bei Verhaltensfrei-Anspruch.
 
 Abbruch = Bericht (was geprüft, was fehlt), Entscheidung zurückgegeben.
+
+## Status
+
+ABGESETZT UND ABGESCHLOSSEN am 02.01.2027 — alle drei Schritte mit verifizierten Ergebnissen (Schritt 3: passive-Erweiterung `53efc11ee2` + Entkräftung; Schritt 4: Vermessung 0 Differenzen; Schritt 5: Profil-Verteilung). Details in KOLIBRI-OPTIMIERUNG.md, GESAMT-REPORT-RENDER-REGRESSION.md (Phase-2-Abschluss) und results/ (feld-layout-vermessung.json, profil.json). Commits lokal ohne Push.
