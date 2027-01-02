@@ -9,7 +9,7 @@ Je Basis: eigene Codezeilen, geladene KB (gzip), Prüfergebnis; danach Hochrechn
 ## Voraussetzungen (auf macOS)
 - Aktuellen Stand holen: Der lokale Branch feat/kolibri-powered steht bei 0563f56 (27.12.), GitHub-Hauptstand bei ccb0f3a (28.12.).
 - `corepack pnpm@10.34.5 install`: node_modules ist veraltet (KoliBri 5.0.0-beta.7, Fink 0.1.12; package.json verlangt 5.0.0 und 0.10.1).
-- Fink-Quellen: fink/github-private (0.10.1, 38456a9), als FINK_REPO setzen. Lokal fehlt der Tag v0.10.1.
+- Fink-Quellen: fink/component-library (0.10.1, 38456a9), als FINK_REPO setzen. Lokal fehlt der Tag v0.10.1.
 - KoliBri-Vorgabe: public-ui/kolibri, Tag 5.0.0.
 
 ## Umfang
