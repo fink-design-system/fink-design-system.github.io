@@ -364,3 +364,42 @@ eliminiert sie: nach dem ersten Seed je Config **null Kontrast-Auflösung in den
 Auflösung des input-Rückstands (der Seed-Walk inklusive Kontrast-Rekursion) und erklärt die Kontrast-
 Modulkosten (+29 ms gemischt im Prod-Profil) als Seed-Kosten. Das Modul +29 ms im gemischt-Block ≈ die
 22.350 Iterationen × ~1,3 µs.
+
+## 02.01.2027 — numeric-Pfad in perf/opt-full integriert, Gate grün, Pi-Messung
+
+**Integration** (`perf/numeric-contrast` abedb708c7, cherry-pick nach `perf/opt-full` 183c047c78):
+`relativeLuminanz`/`kontrastVerhaeltnis` ersetzen den Hex-String-Roundtrip in der Kontrast-Rekursion;
+identische Formel (Kanal/255, Gamma-Verzweigung bei 0.03928, Koeffizienten 0.2126/0.7152/0.0722).
+
+**Abweichungs-Gate** `contrast-numeric.spec.ts` — 1368 Fälle, grün: relativeLuminanz gegen die
+Referenz-Formel (18), kontrastVerhaeltnis gegen `wcag-contrast.hex` (324), Farbpaare × Ratios 7/4.5/3
+× kalt/warm Cache-Aufruf (972), String-Fall (54). Die Referenz ist die 1:1-Kopie der rc.2-Implementierung
+(Hex-Pfad, ohne Ergebnis-Cache). Drei Spec-Bugs unterwegs behoben: `hexVon` mappte den Alpha-Kanal mit
+(`#00000001` statt `#000000`); die erste Referenz-Schleife brach auf der Basis-Summe ab statt auf der
+Foreground-Summe (rc.2-Verhalten); der Paar-Vergleich lief über den String-Fall, in dem die Foreground
+ignoriert wird (fg = bg) — jetzt Objekt-Fall plus eigener String-Block.
+
+**Suite**: 12 Fails = Worktree-Baseline (7 bekannte Snapshot-Fails der Reihenfolge-Zuordnung plus
+component-structure/import-groups/pagination), 0 neue Fails durch den Patch; flaky-Wanderung
+public-api form↔tree als einziges Lauf-zu-Lauf-Delta.
+
+**Korrigendum devDep**: `wcag-contrast` bleibt dependency — `prop.validators.ts` importiert `hex, score`
+weiter zur Laufzeit. Die Kontrast-Auflösung ist lib-frei; das Gate testet in der Spec gegen die
+Bibliothek (devDep-Kontext).
+
+**Nachrechnung** (Mikrobenchmark, Lastmodell aus der Aufrufzählung: 750 Entries × 149 Iterationen):
+Hex-Pfad 98,8 ms vs numeric 6,5 ms je Block = **15,1×**. Ohne Cache-Kette wäre der Kontrast-Posten
+(~29 ms gemischt) auf ~2 ms gefallen. Mit der Cache-Kette: 111.750 → 0 Iterationen — numeric hat im
+Mess-Szenario nichts mehr zu beschleunigen (0 × 15,1× = 0) und sichert nur noch Laufzeit-Cache-Misses
+(dynamische Farbwerte) ab.
+
+**Pi-Messung opt-full** (03:13 UTC, Kontrolldoppel bestanden, 10 Blöcke): gemischt **1073,6 ms =
+−73,4 ms (−6,4 %) gegen rc.2 im selben Lauf** — mehr als die Prognose (−37 ms), weil der
+rc.2-gemischt-Median heute breit bandete (p25 1077, Median 1147) und opt-full eng darunter lag
+(986–1086). Gegen 4.5 (1035,4): **+3,7 %**. Ohne-Serie: 591,9 ms (+0,7 % vs rc.2 — neutral, wie
+gerechnet). Das ±5 %-Gate gegen rc.2 schlägt bewusst an (optimierter Stand ≠ rc.2-Äquivalent;
+Ursachensuche bleibt auf dem rc.2-Slot). Ergebnis: `results/perf-inprocess-opt-full.json`.
+
+**Stand zum Ziel**: besser als 4.5 weiterhin offen; Abstand gemischt +10,8 % (rc.2) → **+3,7 %
+(opt-full)**. Der Rest ist der belegte 5.x-Modul-Aufwand (props-from-config +35 / Basis-Klasse +36 /
+host-events +25 / api +13 ms, Form-Field-Layout 127 vs 100 ms).

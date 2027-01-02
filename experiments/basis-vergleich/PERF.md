@@ -111,3 +111,21 @@ Komponenten (100 → 128 ms) ist auf dem Pi deutlicher als auf dem Mac (8,5 → 
 Optimierungsschritte (Phase 0.3 des Plans vom 01.01.2027): a11y-Suite, visuelle Snapshots (Zero-Delta), Unit-Tests,
 Size-Gate #11625 — ein Schritt gilt erst mit Mess-Gate und allen vier Rückfall-Gates als abgeschlossen.
 >>>>>>> 2201f1c (Performance-Prüfstand: In-Process-Gegenmessung mit Kontrolldoppel und lokalen Builds)
+
+### Optimierungsstand opt-full auf dem Pi (02.01.2027, 03:13 UTC)
+
+rc.2 + Cache-Kette (props/defaults/Kontrast) + numeric-Kontrast (Branch `perf/opt-full`, 183c047c78),
+Slot `kolibri-perf-opt-full` (Vite-Bau `KOLIBRI_BUILD=opt-full`), Kontrolldoppel bestanden (ohne
+1,4 %, gemischt 3,3 %), 10 gewertete Blöcke nach 3 Warmup:
+
+| | 4.5.0 | 5.1.0-rc.2 | 4.5-ctrl | opt-full | opt-full vs rc.2 | opt-full vs 4.5 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| ohne (450) | 549 ms | 587,7 ms | 541,5 ms | 591,9 ms | +0,7 % | +7,8 % |
+| gemischt (900) | 1.035,4 ms | 1.147,0 ms | 1.002,1 ms | 1.073,6 ms | **−6,4 %** | +3,7 % |
+
+Das ±5 %-Äquivalenz-Gate gegen rc.2 schlägt in der gemischt-Serie bewusst an (−6,4 %): der Stand ist
+optimiert und damit kein rc.2-Ersatz für Ursachen-Messungen — dafür bleibt der rc.2-Slot die Basis.
+Ergebnis: `results/perf-inprocess-opt-full.json`. Numeric allein ist im Mess-Szenario neutral
+(Aufrufzählung: 111.750 → 0 Kontrast-Iterationen durch den Kontrast-Cache, 0 × 15,1× = 0); der Gewinn
+stammt aus der Cache-Kette. Das Ziel „besser als 4.5" bleibt offen: +3,7 % gemischt — der Rest ist
+der dokumentierte 5.x-Modul-Aufwand.
