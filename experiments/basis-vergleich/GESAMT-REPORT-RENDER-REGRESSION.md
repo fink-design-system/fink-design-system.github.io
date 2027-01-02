@@ -206,3 +206,19 @@ liegt bei ~124 KB; das +0,1-KB-Delta ist der gesamte Cache-Code).
 **Messwerte (Pi 5, 10 Blöcke je Version, Kontrolldoppel bestanden):** 450 El.: 4.5.0 538-544 ms,
 rc.2 578-587 ms, opt-full 583 ms / opt-clean 578-601 ms; 900 gemischt: 4.5.0 1.036-1.052 ms, rc.2
 1.158-1.171 ms, opt-full/opt-clean 1.121-1.161 ms. input-text: 1,826 ms/El. = 4.5.0-Niveau (seed-cache).
+
+---
+
+## Phase-2-Abschluss (02.01.2027, perf/phase2 — lokal, ohne Push)
+
+Phase 2 (Ursachen-Phase) ist vollständig: alle vier Schritte tragen verifizierte Ergebnisse.
+
+| Schritt | Ergebnis | Beleg |
+| --- | --- | --- |
+| 1 Messung (Render-Pässe/DOM) | entkräftet — Aufrufe/DOM identisch | aufruf-zaehlung, dom-zaehlung |
+| 2 FA-Größe | erledigt, dann abgelöst: PR #12141 gemergt-Stand → von Martin geschlossen; FA-Font-Umsetzung über bestehendes Issue | PR #12141 |
+| 3 Listener-Optimierung | **Entkräftung belegt**: passive-Erweiterung (17 Events; click/keydown bleiben non-passive wegen preventDefault-Rückfluss, events.ts:86–88) → gemischt −3,5 % = Band-identisch, Registrierungszahl unverändert | perf/phase2 `53efc11ee2`, Pi-Gate-Lauf 02.01., results/profil.json |
+| 4 Form-Field-Layout-Ursache | **Entkräftung zahlenbasiert**: 0 Differenzen im Komponenten-DOM (6 Typen: Knoten/Tiefe/Typen/computed layout-Properties identisch 4.5 vs rc.3); Layout- und Stil-Delta (+27/+22 ms gemischt) = nicht-JS-Phasen | results/feld-layout-vermessung.json, Bundle-Zählung |
+| Rest-Ursache | **Verteilung mit Zahlen**: JS-Self-Time gemischt rc.3 UNTER 4.5 (181,9 vs 205,5 ms — die Cache-Kette wurde gemerged und drückt die JS-Arbeit); verbleibende Regression = Stil/Layout/GC (nicht-JS-Phasen) + breit verteilter JS-Aufwand im 450er (+7,1 ms: Stencil-Setter/Seed/addEventListener) | results/profil.json (02.01. 10:01) |
+
+Basis des Laufs: Branch `perf/phase2` (= rc.3 `cab5195f99` + passive-Erweiterung `53efc11ee2`), Unit-Suite grün (0 failende Tests, 1196/1196 Snapshots), Kontrolldoppel bestanden, alles lokal ohne Push. Die gemessene Rest-Regression gegen 4.5.0 (Lauf 07:41 UTC): +8,9 % (450) / +5,5 % (gemischt) — Schicht-Reduktion der 5.x-Pipeline bleibt die ADR-Design-Entscheidung.

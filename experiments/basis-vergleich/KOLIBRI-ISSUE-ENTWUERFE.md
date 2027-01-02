@@ -303,3 +303,13 @@ Das Verlassen über `focusout` am Host entscheiden, wie es `kol-combobox` seit #
 > `kol-button` ist ebenfalls betroffen. Gemessen mit 5.0.0, Default-Theme, Chromium: mit und ohne `_inline` jeweils 44 Pixel hoch, sowohl `.kol-button` als auch das native `<button>`.
 >
 > Bei `kol-button` reicht es nicht, `min-height` in `_button.mixin.scss` (Zeile 27) auf `--standalone` zu beschränken. `components/a11y.scss` (Zeilen 65–68) setzt `min-width` und `min-height` zusätzlich auf jedes `button`-Element. `_inline` muss auch dort greifen.
+
+---
+
+## Messergebnisse zum Listener-Entwurf (02.01.2027, perf/phase2)
+
+Der passive-Flags-Anteil des Entwurfs ist seit rc.2 produktiv (SCROLLING_EVENTS: touchmove/touchstart/wheel mit `passive: true`). Die Erweiterung auf alle übrigen Control-Events ist an einer belegten Semantik-Grenze gezogen: `dispatchHostEvent` (`events.ts:86–88`) trägt `preventDefault` vom Host-Event zurück auf das native Event — der Rückfluss läuft durch den Control-Listener-Stapel. Nur `click` und `keydown` erreichen diesen Pfad (`onControlEvent` reagiert ausschließlich auf beide); sie bleiben non-passive. Die übrigen 17 Control-Events wurden passiv registriert (Commit `53efc11ee2`, Branch `perf/phase2`).
+
+Gemessen (Pi 5, 10 Blöcke, Kontrolldoppel bestanden 0,4 %/2,7 %): gemischt 900 Elemente **−3,5 %** gegen rc.2 — identisch zum Stand ohne die passive-Erweiterung (Band −2,0 bis −4,5 % über die heutigen Läufe); 450 Elemente +2,0 % (Lauf-Band 0,2–2,1 %). Registrierungszahl unverändert (der Patch ändert nur das passive-Flag, nicht die addEventListener-Aufrufe). CPU-Profil: addEventListener-Self-Time +1,3 ms (450) / +3,4 ms (900, Mac-Skala).
+
+**Konsequenz für das Issue:** Die passive-Erweiterung ist kein Render-Hebel — der Listener-Posten im Render-Szenario ist die Registrierungs-Kosten-Konstante des ADR-021-Designs (~29 Listener je Host). Jede weitere Reduktion (Gebündelung, Delegation) ändert die native Event-Semantik und ist eine ADR-021-Design-Entscheidung, kein Bugfix. Der verbleibende Entwurfsanteil (bedarfsgesteuerte Registrierung) wurde bereits entkräftet (deferred, 4,1 %/2,1 % unter dem Gate).

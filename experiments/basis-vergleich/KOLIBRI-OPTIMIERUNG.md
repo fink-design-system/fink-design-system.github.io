@@ -419,3 +419,13 @@ Zwischen-Lauf (−2,0 %/ +1,2 %, max 1305 ms-Spitze) war Rauschen. Ergebnis:
 results/perf-inprocess-opt-full-refine.json. #12143 PR-Body auf Feinschliff-Stand; #12141 von
 Martin geschlossen (FA-Umsetzung als Font im Default für Nachnutzung anders lösen, bestehendes
 Issue).
+
+## 02.01.2027 — Phase 2 abgeschlossen (perf/phase2, lokal)
+
+**Schritt 3 Listener — Entkräftung belegt:** passive war seit rc.2 für die Scroll-Events produktiv; die Erweiterung auf die übrigen 17 Control-Events (`53efc11ee2`) ist an der preventDefault-Rückfluss-Grenze gezogen (`events.ts:86–88`): click/keydown bleiben non-passive, die übrigen Events wurden passiv registriert. Gate-Messung: gemischt −3,5 % (= Band-identisch zum Stand ohne Patch), ohne +2,0 % (Band) — **kein Render-Hebel**; der Listener-Posten ist Registrierungs-Kosten-Konstante des ADR-021-Designs. Issue-Entwurf um Messergebnisse ergänzt.
+
+**Schritt 4 Form-Field-Layout — Entkräftung zahlenbasiert:** Feld-DOM-Vermessung über alle 6 gemischt-Typen (`feld-layout-vermessung.mjs`, results/feld-layout-vermessung.json): **0 Differenzen** in Knotenzahl, Schachteltiefe, Element-Typen und computed layout-Properties (display/grid/flex/position/contain/padding/gap). Zusätzlich Bundle-Zählung: layout-lesende APIs ~identisch (getBoundingClientRect 7 vs 9). Das Layout-Delta (95 → 122 ms gemischt) sitzt **außerhalb des Komponenten-DOMs**; daneben ist der Stil-Posten separat gewachsen (101 → 123 ms) — beides nicht-JS-Phasen.
+
+**Schritt 5 Rest-Ursache — Verteilung mit Zahlen (Prod-Profil 4.5-profile vs rc3-profile, Mac-Skala):** gemischt: JS-Self-Time rc.3 **unter 4.5** (181,9 vs 205,5 ms — die Cache-Kette hat die JS-Arbeit unter das 4.5-Niveau gedrückt); die verbleibende Regression sitzt in Stil/Layout/GC. ohne: JS-Zuwachs +7,1 ms breit verteilt (Stencil-Setter +2,9, Seed/Cache +2,4, addEventListener +1,3) — kein Single-Hotspot.
+
+**Phase-2-Schluss:** Alle Schritte tragen verifizierte Ergebnisse (2× Hebel übernommen in rc.3, 3× Entkräftung mit Zahlen); die verbleibende Regression ist der nicht-JS-Phasen-Anteil (Stil/Layout) plus breit verteilter JS-Aufwand — Schicht-Reduktion bleibt ADR-Design-Entscheidung.

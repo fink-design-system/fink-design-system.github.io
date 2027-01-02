@@ -116,3 +116,11 @@ Schicht-Reduktion (Design-Entscheidung) hebelbar → Welle 4 vorziehen.
 - Kein Push, kein PR ohne Freigabe; Diagnose-Branches bleiben lokal.
 - Build-Rezepte: Icons vor components-Build; pnpm 10 (`CI=true`) für 4.5.0-Builds, pnpm 12 für rc.2;
   unminified Builds nur fürs Profiling.
+
+## Wellen-Status nach Phase 2 (02.01.2027)
+
+- **W1** Kontrolldoppel-Nachtrag: erledigt — die Diagnose-Läufe dieser Phase liefen mit 4.5-ctrl.
+- **W2** Basis-Struktur: überholt durch die optimierte Kette — Seed-/Defaults-/Kontrast-Cache gemerged (rc.3), JS-Self-Time im gemischt-Block unter 4.5 (Prod-Profil).
+- **W3** heading-Rest: verdrängt durch die Gesamtbewertung — die JS-Rest-Zuwächse sind breit verteilt (Prod-Profil, kein Single-Hotspot).
+- **W4** Form-Field-Layout: Entkräftung zahlenbasiert (Vermessung: 0 Differenzen im Komponenten-DOM, computed Properties identisch; Layout/Stil-Delta = nicht-JS-Phasen).
+- Listener-Posten: passive-Erweiterung entkräftet (perf/phase2 53efc11ee2), Entwurf um Messwerte ergänzt.

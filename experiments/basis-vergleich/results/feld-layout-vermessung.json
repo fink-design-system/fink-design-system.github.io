@@ -1,0 +1,1041 @@
+{
+	"stand": "2027-01-02T10:00:54.320Z",
+	"typen": [
+		"kol-input-text",
+		"kol-heading",
+		"kol-progress",
+		"kol-quote",
+		"kol-button",
+		"kol-badge"
+	],
+	"raw": {
+		"4.5": [
+			{
+				"typ": "kol-input-text",
+				"knoten": 12,
+				"tiefe": 0,
+				"elementTypen": {
+					"div": 4,
+					"label": 1,
+					"span": 5,
+					"slot": 1,
+					"input": 1
+				},
+				"ebenen": [
+					{
+						"tag": "div",
+						"ebene": 0,
+						"display": "grid",
+						"gridTemplateColumns": "1264px",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "4px"
+					},
+					{
+						"tag": "label",
+						"ebene": 0,
+						"display": "flex",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "4px"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "flex",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "0px"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "flex",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "8px"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "block",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "none",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "slot",
+						"ebene": 0,
+						"display": "contents",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "div",
+						"ebene": 0,
+						"display": "block",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					}
+				],
+				"inputRect": {
+					"x": 10,
+					"y": 72,
+					"width": 1260,
+					"height": 40,
+					"top": 72,
+					"right": 1270,
+					"bottom": 112,
+					"left": 10
+				}
+			},
+			{
+				"typ": "kol-heading",
+				"knoten": 2,
+				"tiefe": 0,
+				"elementTypen": {
+					"strong": 1,
+					"slot": 1
+				},
+				"ebenen": [
+					{
+						"tag": "strong",
+						"ebene": 0,
+						"display": "inline",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "slot",
+						"ebene": 0,
+						"display": "contents",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					}
+				],
+				"inputRect": null
+			},
+			{
+				"typ": "kol-progress",
+				"knoten": 11,
+				"tiefe": 0,
+				"elementTypen": {
+					"div": 5,
+					"svg": 1,
+					"rect": 3,
+					"progress": 1,
+					"span": 1
+				},
+				"ebenen": [
+					{
+						"tag": "div",
+						"ebene": 0,
+						"display": "block",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "div",
+						"ebene": 0,
+						"display": "grid",
+						"gridTemplateColumns": "1200.27px 38.5156px 17.2188px",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal 4px"
+					},
+					{
+						"tag": "div",
+						"ebene": 0,
+						"display": "block",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "svg",
+						"ebene": 0,
+						"display": "block",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "rect",
+						"ebene": 0,
+						"display": "inline",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "rect",
+						"ebene": 0,
+						"display": "inline",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "rect",
+						"ebene": 0,
+						"display": "inline",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "div",
+						"ebene": 0,
+						"display": "block",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					}
+				],
+				"inputRect": null
+			},
+			{
+				"typ": "kol-quote",
+				"knoten": 4,
+				"tiefe": 0,
+				"elementTypen": {
+					"figure": 1,
+					"q": 1,
+					"span": 1,
+					"slot": 1
+				},
+				"ebenen": [
+					{
+						"tag": "figure",
+						"ebene": 0,
+						"display": "inline",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "q",
+						"ebene": 0,
+						"display": "inline",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "none",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "slot",
+						"ebene": 0,
+						"display": "contents",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					}
+				],
+				"inputRect": null
+			},
+			{
+				"typ": "kol-button",
+				"knoten": 7,
+				"tiefe": 0,
+				"elementTypen": {
+					"div": 1,
+					"button": 1,
+					"span": 4,
+					"slot": 1
+				},
+				"ebenen": [
+					{
+						"tag": "div",
+						"ebene": 0,
+						"display": "flex",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "button",
+						"ebene": 0,
+						"display": "flex",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "flex",
+						"gridTemplateColumns": "none",
+						"flexDirection": "column",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "8px 14px",
+						"gap": "8px"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "flex",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "8px"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "block",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "none",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "slot",
+						"ebene": 0,
+						"display": "contents",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					}
+				],
+				"inputRect": null
+			},
+			{
+				"typ": "kol-badge",
+				"knoten": 6,
+				"tiefe": 0,
+				"elementTypen": {
+					"div": 1,
+					"span": 4,
+					"br": 1
+				},
+				"ebenen": [
+					{
+						"tag": "div",
+						"ebene": 0,
+						"display": "flex",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "flex",
+						"gridTemplateColumns": "none",
+						"flexDirection": "column",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "4px 12px",
+						"gap": "8px"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "flex",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "4px"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "block",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "none",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "br",
+						"ebene": 0,
+						"display": "block",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					}
+				],
+				"inputRect": null
+			}
+		],
+		"rc2": [
+			{
+				"typ": "kol-input-text",
+				"knoten": 12,
+				"tiefe": 0,
+				"elementTypen": {
+					"div": 4,
+					"label": 1,
+					"span": 5,
+					"slot": 1,
+					"input": 1
+				},
+				"ebenen": [
+					{
+						"tag": "div",
+						"ebene": 0,
+						"display": "grid",
+						"gridTemplateColumns": "1264px",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "4px"
+					},
+					{
+						"tag": "label",
+						"ebene": 0,
+						"display": "flex",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "4px"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "flex",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "0px"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "flex",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "8px"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "block",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "none",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "slot",
+						"ebene": 0,
+						"display": "contents",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "div",
+						"ebene": 0,
+						"display": "block",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					}
+				],
+				"inputRect": {
+					"x": 10,
+					"y": 77,
+					"width": 1260,
+					"height": 40,
+					"top": 77,
+					"right": 1270,
+					"bottom": 117,
+					"left": 10
+				}
+			},
+			{
+				"typ": "kol-heading",
+				"knoten": 2,
+				"tiefe": 0,
+				"elementTypen": {
+					"strong": 1,
+					"slot": 1
+				},
+				"ebenen": [
+					{
+						"tag": "strong",
+						"ebene": 0,
+						"display": "inline",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "slot",
+						"ebene": 0,
+						"display": "contents",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					}
+				],
+				"inputRect": null
+			},
+			{
+				"typ": "kol-progress",
+				"knoten": 11,
+				"tiefe": 0,
+				"elementTypen": {
+					"div": 5,
+					"svg": 1,
+					"rect": 3,
+					"progress": 1,
+					"span": 1
+				},
+				"ebenen": [
+					{
+						"tag": "div",
+						"ebene": 0,
+						"display": "block",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "div",
+						"ebene": 0,
+						"display": "grid",
+						"gridTemplateColumns": "1200.27px 38.5156px 17.2188px",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal 4px"
+					},
+					{
+						"tag": "div",
+						"ebene": 0,
+						"display": "block",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "svg",
+						"ebene": 0,
+						"display": "block",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "rect",
+						"ebene": 0,
+						"display": "inline",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "rect",
+						"ebene": 0,
+						"display": "inline",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "rect",
+						"ebene": 0,
+						"display": "inline",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "div",
+						"ebene": 0,
+						"display": "block",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					}
+				],
+				"inputRect": null
+			},
+			{
+				"typ": "kol-quote",
+				"knoten": 4,
+				"tiefe": 0,
+				"elementTypen": {
+					"figure": 1,
+					"q": 1,
+					"span": 1,
+					"slot": 1
+				},
+				"ebenen": [
+					{
+						"tag": "figure",
+						"ebene": 0,
+						"display": "inline",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "q",
+						"ebene": 0,
+						"display": "inline",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "none",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "slot",
+						"ebene": 0,
+						"display": "contents",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					}
+				],
+				"inputRect": null
+			},
+			{
+				"typ": "kol-button",
+				"knoten": 7,
+				"tiefe": 0,
+				"elementTypen": {
+					"div": 1,
+					"button": 1,
+					"span": 4,
+					"slot": 1
+				},
+				"ebenen": [
+					{
+						"tag": "div",
+						"ebene": 0,
+						"display": "flex",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "button",
+						"ebene": 0,
+						"display": "flex",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "flex",
+						"gridTemplateColumns": "none",
+						"flexDirection": "column",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "8px 14px",
+						"gap": "8px"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "flex",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "8px"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "block",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "none",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "slot",
+						"ebene": 0,
+						"display": "contents",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					}
+				],
+				"inputRect": null
+			},
+			{
+				"typ": "kol-badge",
+				"knoten": 6,
+				"tiefe": 0,
+				"elementTypen": {
+					"div": 1,
+					"span": 4,
+					"br": 1
+				},
+				"ebenen": [
+					{
+						"tag": "div",
+						"ebene": 0,
+						"display": "flex",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "flex",
+						"gridTemplateColumns": "none",
+						"flexDirection": "column",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "4px 12px",
+						"gap": "8px"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "flex",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "4px"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "block",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "span",
+						"ebene": 0,
+						"display": "none",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					},
+					{
+						"tag": "br",
+						"ebene": 0,
+						"display": "block",
+						"gridTemplateColumns": "none",
+						"flexDirection": "row",
+						"position": "static",
+						"contain": "none",
+						"contentVisibility": "visible",
+						"padding": "0px",
+						"gap": "normal"
+					}
+				],
+				"inputRect": null
+			}
+		]
+	}
+}
