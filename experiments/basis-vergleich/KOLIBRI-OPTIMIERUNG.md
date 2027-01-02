@@ -345,3 +345,22 @@ Host-Events-Emulation, API-Zwischenschicht, Kontrastauflösung — die Modul-Tab
 Wiederholungs-Walk, kein einzelner Patch-Hebel — die Schicht-Reduktion ist eine KoliBri-Design-Entscheidung
 (#11449/#11475/#11722-Semantik vs. Renderzeit). Alle Isolations-Schritte sind mit Messwerten dokumentiert
 (diese Datei + GESAMT-REPORT-RENDER-REGRESSION.md) — der Goal-Rest ist ausgewiesen.
+
+### Kontrast-Rekursion gezählt: 111.750 Iterationen je Block, durch den Seed-Cache eliminiert (02.01.2027)
+
+`kontrast-zaehlung.mjs` instrumentiert den contrast-Chunk (route-Interception, Zähler in createContrastColorPair
+und der Rekursions-Iteration) und misst den gemischt-Block (450 Elemente: 150 badge, 150 input-text,
+150 heading; 5 Runden):
+
+| | 5.1.0-rc.2 | opt-clean (seed-cache) |
+| --- | ---: | ---: |
+| createContrastColorPair je Runde | 150 | 150 (nur erste Runde, danach 0) |
+| Rekursions-Iterationen je Runde | **22.350** | **149 einmalig, danach 0** |
+| WCAG-hex()-Rechnungen je Block | ~223.500 | ~298 |
+
+Je badge-Element: ~149 Iterationen der Kontrast-Auflösung im Seed — die Rekursion läuft je Instanz im
+`colorProp.getDefaultValue()` des Seeds (die AAA-Ratio-7-Schleife). Der Seed-Cache (Defaults je Config)
+eliminiert sie: nach dem ersten Seed je Config **null Kontrast-Auflösung in den Blöcken**. Das ist die
+Auflösung des input-Rückstands (der Seed-Walk inklusive Kontrast-Rekursion) und erklärt die Kontrast-
+Modulkosten (+29 ms gemischt im Prod-Profil) als Seed-Kosten. Das Modul +29 ms im gemischt-Block ≈ die
+22.350 Iterationen × ~1,3 µs.
