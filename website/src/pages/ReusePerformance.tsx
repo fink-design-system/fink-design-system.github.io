@@ -131,7 +131,9 @@ export function ReusePerformance() {
 			<BarList unit="ms" rows={[...perfRenderRows]} />
 
 			<h2 id="perf-staende">{t('Messstände')}</h2>
-			<p className="section-intro">{t('Jeder Lauf misst alle Versionen neu auf derselben Maschine; Zeiten verschiedener Läufe und Maschinen sind nicht vergleichbar.')}</p>
+			<p className="section-intro">
+				{t('Jeder Lauf misst alle Versionen neu auf derselben Maschine; Zeiten verschiedener Läufe und Maschinen sind nicht vergleichbar.')}
+			</p>
 			<DocTable
 				label={t('Messstände')}
 				columns={[
