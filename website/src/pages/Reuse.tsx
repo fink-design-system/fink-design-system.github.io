@@ -69,7 +69,7 @@ export function Reuse() {
 					</article>
 					<article className="catalog-card" aria-labelledby="report-performance">
 						<h3 id="report-performance">{t('Performance')}</h3>
-						<p>{t('Einbindungsgröße, Renderzeit und JS-Speicher der KoliBri-Versionen von 4.0.3 bis 5.1.0-rc.2.')}</p>
+						<p>{t('Einbindungsgröße, Renderzeit und JS-Speicher der KoliBri-Versionen von 4.0.3 bis 5.1.0-rc.4.')}</p>
 						<a className="teaser-link" href="#/reuse/performance">
 							{t('Report öffnen')}
 						</a>

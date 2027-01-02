@@ -45,6 +45,7 @@ const messstaende = [
 	{ datum: '28.12.2026', fink: '0.10.1', kolibri: '5.0.0', eins: '50', eigene: '47' },
 	{ datum: '31.12.2026', fink: '0.11.0', kolibri: '5.1.0-rc.1', eins: '50', eigene: '47' },
 	{ datum: '31.12.2026', fink: '0.12.0', kolibri: '5.1.0-rc.2', eins: '50', eigene: '47' },
+	{ datum: '02.01.2027', fink: '0.13.0', kolibri: '5.1.0-rc.4', eins: '50', eigene: '47' },
 ];
 
 /** Report „Migration & Mapping“: das Lösungskonzept hinter der Zusammensetzung. */
@@ -57,7 +58,7 @@ export function ReuseMigration() {
 			<FinkPageHeader
 				_heading={t('Migration & Mapping')}
 				_description={t(
-					'Das Lösungskonzept hinter der Zusammensetzung: Was KoliBri erfüllt, bleibt 1:1 KoliBri und wird nur unter dem Präfix fink- registriert – Anwendungen sehen nie kol-*. Eigene Komponenten entstehen nur für echte Lücken. Stand 31.12.2026: Fink 0.12.0, KoliBri 5.1.0-rc.2.',
+					'Das Lösungskonzept hinter der Zusammensetzung: Was KoliBri erfüllt, bleibt 1:1 KoliBri und wird nur unter dem Präfix fink- registriert – Anwendungen sehen nie kol-*. Eigene Komponenten entstehen nur für echte Lücken. Stand 02.01.2027: Fink 0.13.0, KoliBri 5.1.0-rc.4 (rc.2→rc.4 berührt keine Komponentenregistrierung).',
 				)}
 			/>
 
@@ -87,7 +88,7 @@ export function ReuseMigration() {
 				</ul>
 				<p className="section-intro">
 					{t(
-						'Stand des Mappings (Fink 0.12.0, KoliBri 5.1.0-rc.2): 50 Komponenten 1:1 unter dem Fink-Präfix, dazu 47 eigene Fink-Komponenten (Kompositionen, Muster-Bausteine, Layout-Primitive). Die Live-Zählung mit Nutzung aller Komponenten steht auf der Übersichtsseite.',
+						'Stand des Mappings (Fink 0.13.0, KoliBri 5.1.0-rc.4): 50 Komponenten 1:1 unter dem Fink-Präfix, dazu 47 eigene Fink-Komponenten (Kompositionen, Muster-Bausteine, Layout-Primitive). Die Live-Zählung mit Nutzung aller Komponenten steht auf der Übersichtsseite.',
 					)}
 				</p>
 			</section>
